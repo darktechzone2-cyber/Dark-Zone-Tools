@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTZ Remote Job Finder — Free Remote Jobs You Can Apply From Pakistan | Dark Tech Zone</title>
+<meta name="description" content="Find real remote jobs you can apply for from anywhere — search by skill, filter by industry and location, save jobs and apply on the original site. Free remote job finder by Dark Tech Zone, no signup.">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://www.darktechzon.site/remote-jobs/">
+<style>
+:root{
+  --bg:#070b16; --panel:#0d1424; --panel2:#111b31; --line:#1e2c4d;
+  --text:#eef3ff; --muted:#93a5c9; --cyan:#00e5ff; --pink:#ff2e88; --purple:#9d4dff;
+  --green:#2ee66b; --amber:#ffb020; --red:#ff4d5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.5;padding-bottom:40px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0a1122,#070b16)}
+.top-inner{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.brand h1{font-size:24px;letter-spacing:1px}
+.brand h1 span{color:var(--cyan)}
+.brand p{color:var(--muted);font-size:13px}
+.top-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:999px;font-size:13px}
+.chip-link:hover{border-color:var(--cyan);text-decoration:none}
+.hero{padding:22px 0 6px;text-align:center}
+.hero h2{font-size:30px;line-height:1.2}
+.hero h2 span{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:740px;margin:8px auto 0;font-size:15px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px}
+.badge b{color:var(--text)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.live-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+.live-pill.on .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.panel h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.panel h3 svg{width:18px;height:18px;color:var(--cyan);flex:none}
+.panel .sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input[type=text]{flex:1;min-width:200px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit}
+.search-row input[type=text]:focus{outline:none;border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(90deg,#0077ff,#00b8d9);border-color:transparent;color:#fff}
+.btn.green{background:linear-gradient(90deg,#0a9d4d,#2ee66b);border-color:transparent;color:#04150a}
+.btn.small{padding:7px 11px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:820px){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.filters{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;font-family:inherit;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--pink)}
+.chip.recent{border-style:dashed;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.active{background:linear-gradient(90deg,#0077ff,#00b8d9);color:#fff;border-color:transparent}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.status-line{margin-top:12px;font-size:13px;color:var(--muted);min-height:20px}
+.status-line b{color:var(--text)}
+.jobs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:760px){.jobs-grid{grid-template-columns:1fr}}
+.job-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.job-card:hover{border-color:var(--cyan)}
+.job-head{display:flex;gap:11px;align-items:flex-start}
+.job-logo{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#0a1120;border:1px solid var(--line);flex:none}
+.job-logo-fallback{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#0077ff,#9d4dff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+.job-title{font-size:15px;font-weight:700;line-height:1.3}
+.job-company{font-size:13px;color:var(--cyan);font-weight:600}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted)}
+.tag.anywhere{color:#04150a;background:var(--green);border-color:transparent}
+.tag.type{color:var(--cyan);border-color:#155e6b}
+.tag.level{color:var(--purple);border-color:#4a2b7a}
+.job-excerpt{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.job-foot{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.job-date{font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.icon-btn svg{width:14px;height:14px}
+.icon-btn:hover{border-color:var(--cyan)}
+.icon-btn.saved{color:var(--amber);border-color:#6b5415}
+.empty-note{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;margin-top:14px}
+.load-wrap{text-align:center;margin-top:16px}
+.saved-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.saved-item{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;flex-wrap:wrap}
+.saved-item .grow{flex:1;min-width:200px}
+.modal-overlay{position:fixed;inset:0;background:rgba(2,4,10,.82);z-index:10000;display:none;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;padding:20px;margin:auto}
+.modal-card h3{font-size:20px;line-height:1.3;margin:6px 0 2px}
+.modal-meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+.modal-desc{font-size:14px;color:#d7e1f7;white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow-y:auto;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.howto ol{margin-left:20px;color:var(--muted);font-size:14px}
+.howto li{margin:6px 0}
+.howto b{color:var(--text)}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;text-align:center}
+footer .flinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0e2a3d;border:1px solid var(--cyan);color:var(--text);padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10001;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <img class="logo-img" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" onerror="this.style.display='none'">
+    <div class="brand">
+      <h1>Dark <span>Tech</span> Zone</h1>
+      <p>Free tools for everyone — Learn. Build. Secure.</p>
+    </div>
+    <nav class="top-links">
+      <a class="chip-link" href="https://www.darktechzon.site/">All Tools</a>
+      <a class="chip-link" href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a>
+      <a class="chip-link" href="https://youtube.com/@darktechzone1" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h2>DTZ <span>Remote Job Finder</span></h2>
+    <p>Real remote jobs from companies hiring worldwide. The list opens on <b>Anywhere</b> jobs — the ones you can apply for from Pakistan. Search a skill, open a job, save it, and apply on the original site. 100% free, no signup.</p>
+    <div class="badges">
+      <span class="badge"><b>Live</b> jobs, updated daily</span>
+      <span class="badge"><b>Anywhere</b> = apply from Pakistan</span>
+      <span class="badge">No signup · No key · Free</span>
+      <span class="live-pill" id="livePill"><span class="dot"></span><span id="livePillText">Connecting…</span></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Find your job</h3>
+    <p class="sub">Type a skill or job title (for example: python, wordpress, video editor, data entry), pick an industry and location, then press Search.</p>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search skill or job title — e.g. python, designer, support" maxlength="60" autocomplete="off">
+      <button class="btn primary" id="btnSearch" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
+      <button class="btn" id="btnClearSearch" type="button">Clear</button>
+      <button class="btn" id="btnRefresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Refresh</button>
+    </div>
+    <div class="filters">
+      <div class="fld"><label for="industrySelect">Industry</label><select id="industrySelect"></select></div>
+      <div class="fld"><label for="geoSelect">Location</label><select id="geoSelect"></select></div>
+      <div class="fld"><label for="typeSelect">Job type</label>
+        <select id="typeSelect">
+          <option value="">All types</option>
+          <option value="Full-Time">Full-Time</option>
+          <option value="Part-Time">Part-Time</option>
+          <option value="Contract">Contract</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Internship">Internship</option>
+        </select>
+      </div>
+      <div class="fld"><label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="newest">Newest first</option>
+          <option value="company">Company A–Z</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="exampleChips">
+      <button class="chip" type="button" data-q="python">Python</button>
+      <button class="chip" type="button" data-q="wordpress">WordPress</button>
+      <button class="chip" type="button" data-q="video editor">Video Editor</button>
+      <button class="chip" type="button" data-q="data entry">Data Entry</button>
+      <button class="chip" type="button" data-q="customer support">Customer Support</button>
+      <button class="chip" type="button" data-q="designer">Designer</button>
+      <button class="chip" type="button" data-q="content writer">Content Writer</button>
+      <button class="chip" type="button" data-q="virtual assistant">Virtual Assistant</button>
+    </div>
+    <div class="chips" id="recentRow"></div>
+    <div class="status-line" id="statusLine">Loading the latest remote jobs…</div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" id="tabBrowse" type="button">Browse Jobs</button>
+    <button class="tab" id="tabSaved" type="button">Saved Jobs (<span id="savedCount">0</span>)</button>
+  </div>
+
+  <section id="browseSection">
+    <div class="stats">
+      <div class="stat"><b id="statShown">0</b><span>Jobs shown</span></div>
+      <div class="stat"><b id="statAnywhere">0</b><span>Anywhere jobs</span></div>
+      <div class="stat"><b id="statCompanies">0</b><span>Companies</span></div>
+      <div class="stat"><b id="statSaved">0</b><span>Saved by you</span></div>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+    <div class="empty-note hidden" id="jobsEmpty">No jobs match these filters. Try another skill, or set Location to Anywhere and Industry to All industries.</div>
+    <div class="load-wrap" id="loadMoreWrap">
+      <button class="btn primary" id="btnLoadMore" type="button">Load More Jobs</button>
+    </div>
+  </section>
+
+  <section id="savedSection" class="hidden">
+    <div class="panel" style="margin-top:14px">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Your saved jobs</h3>
+      <p class="sub">Saved on this device only (up to 30). Download the list and apply one by one on the original job pages.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small green" id="btnDownloadSaved" type="button">Download List (.txt)</button>
+        <button class="btn small" id="btnCopySaved" type="button">Copy List</button>
+        <button class="btn small" id="btnClearSaved" type="button">Clear Saved</button>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+      <div class="empty-note" id="savedEmpty">No saved jobs yet. Tap Save on any job card and it will wait for you here.</div>
+    </div>
+  </section>
+
+  <section class="panel howto">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> How to use — read this first</h3>
+    <ol>
+      <li><b>Location = Anywhere</b> means the company hires from any country, including Pakistan. Always read the full job post before applying — some posts still ask for specific time zones.</li>
+      <li><b>Apply on the original site.</b> This tool only finds and organises jobs. The green Apply button opens the real job page where you submit your application.</li>
+      <li><b>Never pay to apply.</b> Real companies do not charge a fee for a job application. If a "job" asks for money, it is a scam — close it.</li>
+      <li><b>Save first, apply later.</b> Save good jobs here, download your list, then apply with your CV. Need a CV? Use the free <a href="https://www.darktechzon.site/cv-maker/">DTZ AI CV Maker</a>.</li>
+    </ol>
+    <p class="sub" style="margin-top:10px">Jobs are provided by <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and refreshed from their live feed. Dark Tech Zone is not the employer and does not collect applications. Job posts can close at any time — if a link says the job is closed, pick the next one.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://www.darktechzon.site/">All DTZ Tools</a>
+      <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a>
+      <a href="https://youtube.com/@darktechzone1" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://jobicy.com" target="_blank" rel="noopener">Jobs by Jobicy</a>
+    </div>
+    <p>Dark Tech Zone — Learn. Build. Secure. · DTZ Remote Job Finder is free for everyone.</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="job-head">
+      <div id="mLogoWrap"></div>
+      <div>
+        <div class="job-company" id="mCompany"></div>
+        <h3 id="mTitle"></h3>
+      </div>
+    </div>
+    <div class="job-tags" id="mTags" style="margin-top:10px"></div>
+    <div class="modal-meta" id="mMeta"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-actions">
+      <a class="btn green" id="mApply" href="#" target="_blank" rel="noopener">Apply on Jobicy</a>
+      <button class="btn" id="mSave" type="button">Save Job</button>
+      <button class="btn" id="mCopy" type="button">Copy Link</button>
+      <button class="btn" id="mClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*DTZ-HELPERS-START*/
+var DTZ_JOBS_API = 'https://jobicy.com/api/jobs';
+var DTZ_JOBS_API_FALLBACK = 'https://jobicy.com/api/v2/remote-jobs';
+var DTZ_CANONICAL = 'https://www.darktechzon.site/remote-jobs/';
+var DTZ_INDUSTRIES = [
+  ['engineering','Software Engineering'],['admin','DevOps & Infrastructure'],['data-science','Data Science & Analytics'],
+  ['design-multimedia','Creative & Design'],['web-app-design','Web, UI & UX Design'],['marketing','Marketing & Sales'],
+  ['copywriting','Content & Editorial'],['supporting','Customer Support & Success'],['admin-support','Admin & Virtual Assistance'],
+  ['cybersecurity','Cybersecurity'],['qa-testing','QA & Testing'],['technical-support','Technical Support'],
+  ['seo','SEO'],['management','Product & Operations'],['project-management','Project & Program Management'],
+  ['business','Business Development'],['seller','Sales'],['accounting-finance','Finance & Accounting'],
+  ['hr','HR & Recruiting'],['legal','Legal & Compliance'],['healthcare','Healthcare & Medical'],['education','Education & E-learning']
+];
+var DTZ_FALLBACK_LOCATIONS = [
+  ['anywhere','Anywhere'],['apac','APAC'],['emea','EMEA'],['europe','Europe'],['latam','LATAM'],
+  ['usa','USA'],['uk','UK'],['canada','Canada'],['australia','Australia'],['united-arab-emirates','United Arab Emirates'],
+  ['singapore','Singapore'],['malaysia','Malaysia'],['philippines','Philippines'],['vietnam','Vietnam'],['thailand','Thailand']
+];
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function decodeEntities(s){
+  return String(s == null ? '' : s)
+    .replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')
+    .replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'")
+    .replace(/&#(\d+);/g,function(m,n){ try{ return String.fromCharCode(parseInt(n,10)); }catch(e){ return m; } })
+    .replace(/&#x([0-9a-fA-F]+);/g,function(m,n){ try{ return String.fromCharCode(parseInt(n,16)); }catch(e){ return m; } });
+}
+function stripHtml(html){
+  var t = String(html == null ? '' : html);
+  t = t.replace(/<\s*br\s*\/?\s*>/gi,'\n')
+       .replace(/<\s*\/\s*(p|div|li|h[1-6]|tr)\s*>/gi,'\n\n')
+       .replace(/<\s*li[^>]*>/gi,'- ')
+       .replace(/<[^>]*>/g,'');
+  t = decodeEntities(t);
+  t = t.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+  return t;
+}
+function truncateText(s,max){
+  s = String(s == null ? '' : s);
+  if(s.length <= max) return s;
+  var cut = s.slice(0,max);
+  var sp = cut.lastIndexOf(' ');
+  if(sp > max * 0.6) cut = cut.slice(0,sp);
+  return cut + '…';
+}
+function timeAgo(iso,nowMs){
+  var t = Date.parse(iso || '');
+  if(!isFinite(t)) return '';
+  var diff = (nowMs || Date.now()) - t;
+  if(diff < 0) diff = 0;
+  var mins = Math.floor(diff/60000);
+  if(mins < 1) return 'just now';
+  if(mins < 60) return mins + 'm ago';
+  var hrs = Math.floor(mins/60);
+  if(hrs < 24) return hrs + 'h ago';
+  var days = Math.floor(hrs/24);
+  if(days < 30) return days + (days === 1 ? ' day ago' : ' days ago');
+  var months = Math.floor(days/30);
+  return months + (months === 1 ? ' month ago' : ' months ago');
+}
+function fmtDatePKT(iso){
+  var t = Date.parse(iso || '');
+  if(!isFinite(t)) return '';
+  try{
+    return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric'}).format(new Date(t));
+  }catch(e){
+    return String(iso).slice(0,10);
+  }
+}
+function buildApiUrl(opts){
+  opts = opts || {};
+  var base = opts.base || DTZ_JOBS_API;
+  var p = [];
+  p.push('count=' + encodeURIComponent(opts.count || 20));
+  if(opts.industry) p.push('industry=' + encodeURIComponent(opts.industry));
+  if(opts.geo) p.push('geo=' + encodeURIComponent(opts.geo));
+  if(opts.tag) p.push('tag=' + encodeURIComponent(opts.tag));
+  if(opts.cursor) p.push('cursor=' + encodeURIComponent(opts.cursor));
+  return base + '?' + p.join('&');
+}
+function buildListUrl(kind){
+  return DTZ_JOBS_API_FALLBACK + '?get=' + encodeURIComponent(kind);
+}
+function safeJobUrl(u){
+  u = String(u == null ? '' : u).trim();
+  if(u.indexOf('https://jobicy.com/') === 0) return u;
+  return '';
+}
+function safeLogoUrl(u){
+  u = String(u == null ? '' : u).trim();
+  if(u.indexOf('https://') === 0) return u;
+  return '';
+}
+function toStrArray(v){
+  if(Array.isArray(v)) return v.map(function(x){ return String(x == null ? '' : x).trim(); }).filter(Boolean);
+  if(v == null || v === '') return [];
+  return [String(v).trim()].filter(Boolean);
+}
+function normalizeJob(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var url = safeJobUrl(raw.url);
+  var title = String(raw.jobTitle == null ? '' : raw.jobTitle).trim();
+  if(!title || !url) return null;
+  var descText = stripHtml(raw.jobDescription || '');
+  var excerpt = String(raw.jobExcerpt == null ? '' : raw.jobExcerpt).trim();
+  if(!excerpt) excerpt = truncateText(descText.replace(/\s+/g,' '), 220);
+  return {
+    id: String(raw.id == null ? url : raw.id),
+    title: title,
+    company: String(raw.companyName == null ? '' : raw.companyName).trim() || 'Company',
+    logo: safeLogoUrl(raw.companyLogo),
+    industries: toStrArray(raw.jobIndustry),
+    types: toStrArray(raw.jobType),
+    geo: String(raw.jobGeo == null ? '' : raw.jobGeo).trim(),
+    level: String(raw.jobLevel == null ? '' : raw.jobLevel).trim(),
+    excerpt: excerpt,
+    descriptionText: descText,
+    pubDate: String(raw.pubDate == null ? '' : raw.pubDate),
+    url: url
+  };
+}
+function dedupeJobs(list){
+  var seen = {}, out = [];
+  (list || []).forEach(function(j){
+    if(!j || !j.id) return;
+    if(seen[j.id]) return;
+    seen[j.id] = true; out.push(j);
+  });
+  return out;
+}
+function isAnywhere(job){
+  return !!job && String(job.geo || '').trim().toLowerCase() === 'anywhere';
+}
+function filterJobs(jobs,f){
+  f = f || {};
+  var type = String(f.type || '').trim().toLowerCase();
+  var text = String(f.text || '').trim().toLowerCase();
+  return (jobs || []).filter(function(j){
+    if(type){
+      var ok = (j.types || []).some(function(t){ return String(t).toLowerCase() === type; });
+      if(!ok) return false;
+    }
+    if(text){
+      var hay = (j.title + ' ' + j.company + ' ' + (j.industries || []).join(' ') + ' ' + (j.types || []).join(' ') + ' ' + j.geo + ' ' + j.level).toLowerCase();
+      if(hay.indexOf(text) === -1) return false;
+    }
+    return true;
+  });
+}
+function sortJobs(jobs,mode){
+  var arr = (jobs || []).slice();
+  if(mode === 'company'){
+    arr.sort(function(a,b){ return a.company.localeCompare(b.company) || a.title.localeCompare(b.title); });
+  }else if(mode === 'title'){
+    arr.sort(function(a,b){ return a.title.localeCompare(b.title) || a.company.localeCompare(b.company); });
+  }else{
+    arr.sort(function(a,b){ return (Date.parse(b.pubDate || '') || 0) - (Date.parse(a.pubDate || '') || 0); });
+  }
+  return arr;
+}
+function sanitizeSaved(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  for(var i = 0; i < arr.length && out.length < 30; i++){
+    var s = arr[i];
+    if(!s || typeof s !== 'object') continue;
+    var url = safeJobUrl(s.url);
+    var title = String(s.title == null ? '' : s.title).trim().slice(0,200);
+    if(!url || !title) continue;
+    var id = String(s.id == null ? url : s.id);
+    if(seen[id]) continue;
+    seen[id] = true;
+    out.push({
+      id: id, title: title,
+      company: String(s.company == null ? '' : s.company).trim().slice(0,120),
+      geo: String(s.geo == null ? '' : s.geo).trim().slice(0,60),
+      types: toStrArray(s.types).slice(0,4),
+      pubDate: String(s.pubDate == null ? '' : s.pubDate).slice(0,40),
+      url: url,
+      savedAt: String(s.savedAt == null ? '' : s.savedAt).slice(0,40)
+    });
+  }
+  return out;
+}
+function buildReport(jobs,heading){
+  var lines = [];
+  lines.push(heading || 'DTZ Remote Job Finder — Saved Jobs');
+  lines.push('Found with: ' + DTZ_CANONICAL);
+  lines.push('Jobs source: Jobicy (https://jobicy.com) — apply on the original job page.');
+  lines.push('Exported: ' + new Date().toISOString().slice(0,10));
+  lines.push('');
+  (jobs || []).forEach(function(j,idx){
+    lines.push((idx + 1) + '. ' + j.title + ' — ' + j.company);
+    var meta = [];
+    if(j.geo) meta.push('Location: ' + j.geo);
+    if(j.types && j.types.length) meta.push('Type: ' + j.types.join(', '));
+    if(j.industries && j.industries.length) meta.push('Industry: ' + j.industries.join(', '));
+    if(j.pubDate) meta.push('Posted: ' + fmtDatePKT(j.pubDate));
+    if(meta.length) lines.push('   ' + meta.join(' | '));
+    lines.push('   Apply: ' + j.url);
+    lines.push('');
+  });
+  lines.push('Tip: Never pay any fee to apply for a job. Real companies do not charge applicants.');
+  return lines.join('\n');
+}
+function companyInitial(company){
+  var c = String(company == null ? '' : company).trim();
+  return c ? c.charAt(0).toUpperCase() : 'J';
+}
+/*DTZ-HELPERS-END*/
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var state = {
+  jobs: [], cursor: null, hasMore: false, loading: false,
+  query: { tag: '', industry: '', geo: 'anywhere' },
+  saved: [], recent: [], lastUpdate: ''
+};
+var LS_SAVED = 'dtz-remote-jobs-saved-v1';
+var LS_RECENT = 'dtz-remote-jobs-recent-v1';
+var PAGE_SIZE = 20;
+
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function copyText(text,okMsg){
+  function done(){ toast(okMsg || 'Copied'); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy failed — long-press to copy manually'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  }else{ fallback(); }
+}
+function downloadText(filename,text){
+  var blob = new Blob([text],{type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 400);
+}
+function setStatus(html){ $('statusLine').innerHTML = html; }
+function setPill(on,text){
+  $('livePill').classList.toggle('on', !!on);
+  $('livePillText').textContent = text;
+}
+function loadSaved(){
+  try{ state.saved = sanitizeSaved(JSON.parse(localStorage.getItem(LS_SAVED) || '[]')); }
+  catch(e){ state.saved = []; }
+  try{
+    var r = JSON.parse(localStorage.getItem(LS_RECENT) || '[]');
+    state.recent = Array.isArray(r) ? r.filter(function(x){ return typeof x === 'string' && x.trim(); }).slice(0,8) : [];
+  }catch(e){ state.recent = []; }
+}
+function persistSaved(){
+  try{ localStorage.setItem(LS_SAVED, JSON.stringify(state.saved)); }catch(e){}
+  $('savedCount').textContent = state.saved.length;
+  $('statSaved').textContent = state.saved.length;
+}
+function persistRecent(){
+  try{ localStorage.setItem(LS_RECENT, JSON.stringify(state.recent)); }catch(e){}
+}
+function isSaved(id){
+  return state.saved.some(function(s){ return s.id === id; });
+}
+function toggleSave(job){
+  if(isSaved(job.id)){
+    state.saved = state.saved.filter(function(s){ return s.id !== job.id; });
+    toast('Removed from saved jobs');
+  }else{
+    if(state.saved.length >= 30){ toast('Saved list is full (30). Remove a job first.'); return; }
+    state.saved.unshift({
+      id: job.id, title: job.title, company: job.company, geo: job.geo,
+      types: job.types, pubDate: job.pubDate, url: job.url,
+      savedAt: new Date().toISOString()
+    });
+    state.saved = sanitizeSaved(state.saved);
+    toast('Saved — find it in Saved Jobs');
+  }
+  persistSaved(); renderJobs(); renderSaved();
+  if(currentModalJob && currentModalJob.id === job.id) syncModalSave();
+}
+function fillSelect(sel,options,selected){
+  sel.innerHTML = '';
+  options.forEach(function(o){
+    var opt = document.createElement('option');
+    opt.value = o[0]; opt.textContent = o[1];
+    if(o[0] === selected) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+function loadLists(){
+  var ind = [['','All industries']].concat(DTZ_INDUSTRIES);
+  fillSelect($('industrySelect'), ind, '');
+  var geo = [['anywhere','Anywhere (apply from Pakistan)'],['','All locations']].concat(
+    DTZ_FALLBACK_LOCATIONS.filter(function(l){ return l[0] !== 'anywhere'; })
+  );
+  fillSelect($('geoSelect'), geo, 'anywhere');
+  fetch(buildListUrl('locations')).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || !Array.isArray(d.locations) || !d.locations.length) return;
+    var cur = $('geoSelect').value;
+    var opts = [['anywhere','Anywhere (apply from Pakistan)'],['','All locations']];
+    d.locations.forEach(function(l){
+      if(l && l.geoSlug && l.geoSlug !== 'anywhere') opts.push([String(l.geoSlug), String(l.geoName || l.geoSlug)]);
+    });
+    fillSelect($('geoSelect'), opts, cur);
+  }).catch(function(){});
+}
+function fetchJson(url){
+  return fetch(url).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function fetchJobs(reset){
+  if(state.loading) return;
+  state.loading = true;
+  var q = state.query;
+  var opts = { count: PAGE_SIZE, industry: q.industry, geo: q.geo, tag: q.tag, cursor: reset ? null : state.cursor };
+  setStatus('<span class="spinner"></span> Loading jobs…');
+  $('btnLoadMore').disabled = true;
+  fetchJson(buildApiUrl(opts)).catch(function(){
+    return fetchJson(buildApiUrl(Object.assign({}, opts, { base: DTZ_JOBS_API_FALLBACK })));
+  }).then(function(d){
+    var raw = (d && Array.isArray(d.jobs)) ? d.jobs : [];
+    var fresh = raw.map(normalizeJob).filter(Boolean);
+    state.jobs = reset ? dedupeJobs(fresh) : dedupeJobs(state.jobs.concat(fresh));
+    state.cursor = (d && d.nextCursor) ? String(d.nextCursor) : null;
+    state.hasMore = !!(d && d.hasMore && state.cursor);
+    state.lastUpdate = (d && d.lastUpdate) ? String(d.lastUpdate) : '';
+    setPill(true, 'Live · ' + state.jobs.length + ' jobs loaded');
+    var bits = [];
+    bits.push('<b>' + state.jobs.length + '</b> jobs loaded');
+    if(q.tag) bits.push('for “' + esc(q.tag) + '”');
+    if(state.lastUpdate) bits.push('feed updated ' + esc(fmtDatePKT(state.lastUpdate)));
+    setStatus(bits.join(' · ') + '. Tap a job to read the full post and apply.');
+    renderJobs();
+  }).catch(function(){
+    setPill(false, 'Feed unreachable');
+    setStatus('Could not reach the jobs feed. Check your internet and press Refresh.');
+    if(reset && !state.jobs.length) renderJobs();
+  }).then(function(){
+    state.loading = false;
+    $('btnLoadMore').disabled = false;
+    $('loadMoreWrap').classList.toggle('hidden', !state.hasMore);
+  });
+}
+function visibleJobs(){
+  var f = { type: $('typeSelect').value, text: '' };
+  return sortJobs(filterJobs(state.jobs, f), $('sortSelect').value);
+}
+function logoHtml(job){
+  var letter = esc(companyInitial(job.company));
+  if(job.logo){
+    return '<img class="job-logo" src="' + esc(job.logo) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;job-logo-fallback&quot;>' + letter + '</div>\'">';
+  }
+  return '<div class="job-logo-fallback">' + letter + '</div>';
+}
+function tagsHtml(job){
+  var h = '';
+  if(isAnywhere(job)) h += '<span class="tag anywhere">Anywhere</span>';
+  else if(job.geo) h += '<span class="tag">' + esc(job.geo) + '</span>';
+  (job.types || []).forEach(function(t){ h += '<span class="tag type">' + esc(t) + '</span>'; });
+  if(job.level) h += '<span class="tag level">' + esc(job.level) + '</span>';
+  (job.industries || []).slice(0,2).forEach(function(i){ h += '<span class="tag">' + esc(i) + '</span>'; });
+  return h;
+}
+function renderJobs(){
+  var list = visibleJobs();
+  var grid = $('jobsGrid');
+  grid.innerHTML = '';
+  list.forEach(function(job){
+    var card = document.createElement('article');
+    card.className = 'job-card';
+    card.setAttribute('data-id', job.id);
+    var saved = isSaved(job.id);
+    card.innerHTML =
+      '<div class="job-head">' + logoHtml(job) +
+        '<div><div class="job-title">' + esc(job.title) + '</div>' +
+        '<div class="job-company">' + esc(job.company) + '</div></div></div>' +
+      '<div class="job-tags">' + tagsHtml(job) + '</div>' +
+      '<p class="job-excerpt">' + esc(job.excerpt) + '</p>' +
+      '<div class="job-foot"><span class="job-date">' + esc(timeAgo(job.pubDate)) + (job.pubDate ? ' · ' + esc(fmtDatePKT(job.pubDate)) : '') + '</span><span class="spacer"></span>' +
+      '<button class="icon-btn' + (saved ? ' saved' : '') + '" type="button" data-act="save">' + (saved ? 'Saved' : 'Save') + '</button>' +
+      '<button class="icon-btn" type="button" data-act="open">View &amp; Apply</button></div>';
+    card.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
+      if(btn && btn.getAttribute('data-act') === 'save'){ ev.stopPropagation(); toggleSave(job); return; }
+      openModal(job);
+    });
+    grid.appendChild(card);
+  });
+  $('jobsEmpty').classList.toggle('hidden', list.length > 0);
+  var companies = {};
+  list.forEach(function(j){ companies[j.company] = true; });
+  $('statShown').textContent = list.length;
+  $('statAnywhere').textContent = list.filter(isAnywhere).length;
+  $('statCompanies').textContent = Object.keys(companies).length;
+  $('statSaved').textContent = state.saved.length;
+}
+function renderSaved(){
+  var list = $('savedList');
+  list.innerHTML = '';
+  state.saved.forEach(function(s){
+    var item = document.createElement('div');
+    item.className = 'saved-item';
+    item.innerHTML =
+      '<div class="grow"><div class="job-title">' + esc(s.title) + '</div>' +
+      '<div class="job-company">' + esc(s.company) + '</div>' +
+      '<div class="job-date">' + esc(s.geo || '') + (s.types && s.types.length ? ' · ' + esc(s.types.join(', ')) : '') + (s.pubDate ? ' · Posted ' + esc(fmtDatePKT(s.pubDate)) : '') + '</div></div>' +
+      '<a class="btn small green" href="' + esc(s.url) + '" target="_blank" rel="noopener">Apply</a>' +
+      '<button class="btn small" type="button" data-act="copy">Copy Link</button>' +
+      '<button class="btn small" type="button" data-act="remove">Remove</button>';
+    item.querySelector('[data-act="copy"]').addEventListener('click', function(){ copyText(s.url, 'Job link copied'); });
+    item.querySelector('[data-act="remove"]').addEventListener('click', function(){
+      state.saved = state.saved.filter(function(x){ return x.id !== s.id; });
+      persistSaved(); renderSaved(); renderJobs(); toast('Removed from saved jobs');
+    });
+    list.appendChild(item);
+  });
+  $('savedEmpty').classList.toggle('hidden', state.saved.length > 0);
+  $('btnDownloadSaved').disabled = state.saved.length === 0;
+  $('btnCopySaved').disabled = state.saved.length === 0;
+  $('btnClearSaved').disabled = state.saved.length === 0;
+}
+var currentModalJob = null;
+function syncModalSave(){
+  if(!currentModalJob) return;
+  $('mSave').textContent = isSaved(currentModalJob.id) ? 'Saved — Tap to Remove' : 'Save Job';
+}
+function openModal(job){
+  currentModalJob = job;
+  $('mLogoWrap').innerHTML = logoHtml(job);
+  $('mCompany').textContent = job.company;
+  $('mTitle').textContent = job.title;
+  $('mTags').innerHTML = tagsHtml(job);
+  var meta = [];
+  if(job.geo) meta.push('Location: ' + job.geo);
+  if(job.pubDate) meta.push('Posted ' + fmtDatePKT(job.pubDate) + ' (' + timeAgo(job.pubDate) + ')');
+  meta.push('Source: Jobicy');
+  $('mMeta').textContent = meta.join(' · ');
+  $('mDesc').textContent = job.descriptionText || job.excerpt || 'Full details are on the original job page.';
+  $('mApply').href = job.url;
+  syncModalSave();
+  $('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  currentModalJob = null;
+}
+function renderRecent(){
+  var row = $('recentRow');
+  row.innerHTML = '';
+  state.recent.forEach(function(q){
+    var b = document.createElement('button');
+    b.className = 'chip recent'; b.type = 'button'; b.textContent = q;
+    b.addEventListener('click', function(){ $('searchInput').value = q; doSearch(); });
+    row.appendChild(b);
+  });
+}
+function doSearch(){
+  var q = $('searchInput').value.trim().slice(0,60);
+  state.query.tag = q;
+  state.query.industry = $('industrySelect').value;
+  state.query.geo = $('geoSelect').value;
+  state.cursor = null;
+  if(q){
+    state.recent = [q].concat(state.recent.filter(function(x){ return x.toLowerCase() !== q.toLowerCase(); })).slice(0,8);
+    persistRecent(); renderRecent();
+  }
+  fetchJobs(true);
+}
+function switchTab(savedTab){
+  $('tabBrowse').classList.toggle('active', !savedTab);
+  $('tabSaved').classList.toggle('active', savedTab);
+  $('browseSection').classList.toggle('hidden', savedTab);
+  $('savedSection').classList.toggle('hidden', !savedTab);
+  if(savedTab) renderSaved();
+}
+function init(){
+  loadSaved(); loadLists(); renderRecent(); persistSaved(); renderSaved();
+  $('btnSearch').addEventListener('click', doSearch);
+  $('searchInput').addEventListener('keydown', function(ev){ if(ev.key === 'Enter') doSearch(); });
+  $('btnClearSearch').addEventListener('click', function(){
+    $('searchInput').value = ''; $('industrySelect').value = ''; $('geoSelect').value = 'anywhere';
+    $('typeSelect').value = ''; doSearch();
+  });
+  $('btnRefresh').addEventListener('click', function(){ state.cursor = null; fetchJobs(true); });
+  $('industrySelect').addEventListener('change', doSearch);
+  $('geoSelect').addEventListener('change', doSearch);
+  $('typeSelect').addEventListener('change', renderJobs);
+  $('sortSelect').addEventListener('change', renderJobs);
+  $('btnLoadMore').addEventListener('click', function(){ fetchJobs(false); });
+  $('exampleChips').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-q]') : null;
+    if(!b) return;
+    $('searchInput').value = b.getAttribute('data-q'); doSearch();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('tabBrowse').addEventListener('click', function(){ switchTab(false); });
+  $('tabSaved').addEventListener('click', function(){ switchTab(true); });
+  $('btnDownloadSaved').addEventListener('click', function(){
+    downloadText('dtz-saved-remote-jobs.txt', buildReport(state.saved));
+    toast('Saved jobs list downloaded');
+  });
+  $('btnCopySaved').addEventListener('click', function(){ copyText(buildReport(state.saved), 'Saved jobs list copied'); });
+  $('btnClearSaved').addEventListener('click', function(){
+    state.saved = []; persistSaved(); renderSaved(); renderJobs(); toast('Saved jobs cleared');
+  });
+  $('mClose').addEventListener('click', closeModal);
+  $('modalOverlay').addEventListener('click', function(ev){ if(ev.target === $('modalOverlay')) closeModal(); });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') closeModal(); });
+  $('mSave').addEventListener('click', function(){ if(currentModalJob) toggleSave(currentModalJob); });
+  $('mCopy').addEventListener('click', function(){ if(currentModalJob) copyText(currentModalJob.url, 'Job link copied'); });
+  fetchJobs(true);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
