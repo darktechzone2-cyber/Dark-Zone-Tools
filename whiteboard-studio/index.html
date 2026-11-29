@@ -561,6 +561,7 @@ function wbSvgText(el, x, y, maxW, color){
   parts.push('</text>');
   return parts.join('');
 }
+function wbToolToType(tool){ return tool === 'pen' ? 'path' : tool; }
 function wbMk(t, props){
   var el = {id: wbUid(), t: t, c: '#1f2937', f: 'none', s: 3, o: 1};
   for (var k in props) el[k] = props[k];
@@ -872,6 +873,7 @@ function commitDraft(){
   render();
 }
 function newEl(t, x, y){
+  t = wbToolToType(t);
   var el = {id: wbUid(), t: t, c: state.stroke, f: state.fill, s: state.width, o: 1};
   if (t === 'highlight'){ el.o = 0.35; el.s = Math.max(state.width * 4, 10); el.pts = [[x, y]]; }
   else if (t === 'path') el.pts = [[x, y]];
@@ -1218,7 +1220,7 @@ function armConfirm(btn, action){
   btn._armTimer = setTimeout(function(){
     btn._armed = false;
     btn.textContent = btn._label;
-  }, 3500);
+  }, 6000);
 }
 document.getElementById('btnClear').addEventListener('click', function(){
   var btn = this;
