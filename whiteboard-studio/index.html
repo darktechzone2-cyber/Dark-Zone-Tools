@@ -137,7 +137,7 @@ footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margi
 
   <section class="panel" aria-label="Whiteboard">
     <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 12l3-3 3 2 4-4"/></svg>Your board</h3>
-    <p class="sub">Pick a tool and draw. Scroll or pinch to zoom, hold Space and drag to move around. Your board autosaves on this device.</p>
+    <p class="sub">Pick a tool and draw. Ctrl + scroll or pinch to zoom, hold Space and drag to move around. Your board autosaves on this device.</p>
 
     <div class="toolbar" id="toolBar" role="toolbar" aria-label="Drawing tools">
       <button class="tool-btn" data-tool="select" title="Select and move (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 8-6 2-3 6z"/></svg>Select</button>
@@ -247,7 +247,7 @@ footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margi
         <li><b>Draw:</b> Pen for freehand, Box / Circle / Diamond / Line / Arrow for diagrams. Pick a colour and width first.</li>
         <li><b>Write:</b> Text places words anywhere. Note makes a sticky note. Double-click any text to edit it.</li>
         <li><b>Move things:</b> Select tool, then drag. Drag the corner handle to resize. Delete key removes the selected item.</li>
-        <li><b>Move the board:</b> Hand tool, or hold Space and drag. Mouse wheel or pinch zooms.</li>
+        <li><b>Move the board:</b> Hand tool, or hold Space and drag. Ctrl + mouse wheel or pinch zooms (plain scroll moves the page as usual).</li>
         <li><b>Add pictures:</b> Image button, drag a photo onto the board, or paste with Ctrl+V.</li>
         <li><b>Share:</b> Download PNG for WhatsApp and documents, SVG for sharp scaling, or Copy share link to send an editable copy.</li>
       </ol>
@@ -607,15 +607,15 @@ function wbTemplate(name, ox, oy){
     T(0, 310, 'Summary: one line that says it all.', 18, '#16a34a');
   } else if (name === 'welcome'){
     T(0, 0, 'Welcome to DTZ Whiteboard Studio', 28, '#0284c7');
-    T(0, 48, 'Draw with the Pen, add shapes and arrows,', 18);
-    T(0, 78, 'write text, stick notes and drop photos.', 18);
-    R(0, 130, 200, 80, '#dbeafe'); T(20, 158, 'Idea', 20);
-    A(200, 170, 280, 170);
-    D(280, 125, 180, 90, '#fef9c3'); T(325, 160, 'Plan it', 20);
-    A(460, 170, 540, 170);
-    E(540, 130, 180, 80, '#dcfce7'); T(575, 158, 'Share PNG', 20);
-    N(0, 250, 'Tip: press Fit board to see everything.', '#bbf7d0');
-    N(220, 250, 'Tip: templates below add ready diagrams.', '#fbcfe8');
+    T(0, 66, 'Draw with the Pen, add shapes and arrows,', 18);
+    T(0, 96, 'write text, stick notes and drop photos.', 18);
+    R(0, 152, 200, 80, '#dbeafe'); T(20, 180, 'Idea', 20);
+    A(200, 192, 280, 192);
+    D(280, 147, 180, 90, '#fef9c3'); T(325, 182, 'Plan it', 20);
+    A(460, 192, 540, 192);
+    E(540, 152, 180, 80, '#dcfce7'); T(575, 180, 'Share PNG', 20);
+    N(0, 272, 'Tip: press Fit board to see everything.', '#bbf7d0');
+    N(220, 272, 'Tip: templates below add ready diagrams.', '#fbcfe8');
   }
   return els;
 }
@@ -1070,6 +1070,7 @@ function endPointer(e){
 canvas.addEventListener('pointerup', endPointer);
 canvas.addEventListener('pointercancel', endPointer);
 canvas.addEventListener('wheel', function(e){
+  if (!e.ctrlKey && !e.metaKey) return; /* plain wheel scrolls the page; Ctrl+wheel / pinch zooms */
   e.preventDefault();
   var r = canvas.getBoundingClientRect();
   var mx = e.clientX - r.left, my = e.clientY - r.top;
