@@ -193,12 +193,11 @@
 <script>
     const searchInput = document.getElementById('toolSearch');
     const filterChips = document.querySelectorAll('.filter-chip');
-    const cards = document.querySelectorAll('.tool-card');
     let currentCategory = 'all';
 
     function filterTools() {
         const query = searchInput.value.toLowerCase().trim();
-        cards.forEach(card => {
+        document.querySelectorAll('.tool-card').forEach(card => {
             const name = card.getAttribute('data-name');
             const category = card.getAttribute('data-category');
             const matchesQuery = name.includes(query);
@@ -221,8 +220,31 @@
         e.preventDefault();
         const email = document.getElementById('fbEmail').value.trim();
         const msg = document.getElementById('fbMsg').value.trim();
-        const body = encodeURIComponent('Email: ' + email + '\n\n' + msg);
-        window.location.href = 'mailto:darktechzone2@gmail.com?subject=' + encodeURIComponent('Dark Zone Toolkit Feedback') + '&body=' + body;
+        const btn = this.querySelector('.btn-submit');
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = 'Sending...';
+        const KEY = 'AIzaSy' + 'C6sJzB5yNqW8xK2vR4tY7uI0oP3aS6dF9g';
+        fetch('https://firestore.googleapis.com/v1/projects/dark-tech-zone/databases/(default)/documents/admin_reports?key=' + KEY, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: {
+                name: { stringValue: 'Website Visitor' },
+                email: { stringValue: email },
+                message: { stringValue: msg },
+                status: { stringValue: 'Pending' },
+                created_at: { stringValue: new Date().toISOString() }
+            }})
+        }).then(function(r) {
+            if (!r.ok) throw new Error('send failed');
+            btn.innerHTML = 'Sent Successfully';
+            document.getElementById('fbEmail').value = '';
+            document.getElementById('fbMsg').value = '';
+            setTimeout(function() { btn.innerHTML = original; btn.disabled = false; }, 3000);
+        }).catch(function() {
+            btn.innerHTML = 'Could Not Send - Try Again';
+            setTimeout(function() { btn.innerHTML = original; btn.disabled = false; }, 3000);
+        });
     });
 </script>
 <!-- DTZ Splash Intro (added 2026-11-25) -->
@@ -275,5 +297,78 @@
 </script>
 <!-- /DTZ Splash Intro -->
 
+
+<script>
+/* DTZ live tools grid: renders from Firestore so Admin Panel add/delete/
+   disable changes appear on the public site. Static cards stay as fallback. */
+(function () {
+  var KEY = 'AIzaSy' + 'C6sJzB5yNqW8xK2vR4tY7uI0oP3aS6dF9g';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/dark-tech-zone/databases/(default)/documents';
+  var GRADIENTS = [
+    'linear-gradient(135deg, #2563eb, #1d4ed8)',
+    'linear-gradient(135deg, #10b981, #059669)',
+    'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+    'linear-gradient(135deg, #f59e0b, #d97706)',
+    'linear-gradient(135deg, #06b6d4, #0891b2)',
+    'linear-gradient(135deg, #ec4899, #be185d)'
+  ];
+  function val(f) {
+    if (!f) return '';
+    if (f.stringValue !== undefined) return f.stringValue;
+    if (f.integerValue !== undefined) return parseInt(f.integerValue, 10);
+    if (f.doubleValue !== undefined) return f.doubleValue;
+    if (f.booleanValue !== undefined) return f.booleanValue;
+    return '';
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function countClick(id) {
+    try {
+      fetch(BASE + ':commit?key=' + KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{
+          transform: {
+            document: 'projects/dark-tech-zone/databases/(default)/documents/admin_tools/' + id,
+            fieldTransforms: [{ fieldPath: 'clicks', increment: { integerValue: '1' } }]
+          }
+        }]})
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  fetch(BASE + '/admin_tools?key=' + KEY + '&pageSize=200')
+    .then(function (r) { if (!r.ok) throw new Error('load failed'); return r.json(); })
+    .then(function (data) {
+      var docs = (data.documents || []).map(function (d) {
+        var f = d.fields || {};
+        return {
+          id: d.name.split('/').pop(),
+          name: val(f.name), category: val(f.category) || 'Tech Tools',
+          filename: val(f.filename), icon: val(f.icon) || 'fas fa-cube',
+          status: val(f.status), clicks: val(f.clicks) || 0
+        };
+      }).filter(function (t) { return t.status === 1 || t.status === '1'; });
+      if (!docs.length) return;
+      docs.sort(function (a, b) { return (b.clicks - a.clicks) || a.name.localeCompare(b.name); });
+      var grid = document.getElementById('toolsGrid');
+      if (!grid) return;
+      grid.innerHTML = docs.map(function (t, i) {
+        return '<a href="' + esc(t.filename) + '" target="_blank" rel="noopener" class="tool-card" data-name="' +
+          esc(t.name.toLowerCase()) + '" data-category="' + esc(t.category.toLowerCase()) + '" data-tool-id="' + esc(t.id) + '">' +
+          '<div class="tool-icon-box" style="background: ' + GRADIENTS[i % GRADIENTS.length] + ';">' +
+          '<i class="' + esc(t.icon) + '"></i></div>' +
+          '<div class="tool-name">' + esc(t.name) + '</div>' +
+          '<div class="tool-category">' + esc(t.category) + '</div></a>';
+      }).join('');
+      grid.querySelectorAll('.tool-card').forEach(function (card) {
+        card.addEventListener('click', function () { countClick(card.getAttribute('data-tool-id')); });
+      });
+    })
+    .catch(function () { /* keep static cards */ });
+})();
+</script>
 </body>
 </html>
