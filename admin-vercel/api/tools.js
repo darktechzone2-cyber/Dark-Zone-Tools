@@ -34,18 +34,28 @@ function publicTool(doc) {
   return rest;
 }
 
+const SEED_VERSION = 2;
+
 async function loadTools(idToken) {
-  let docs = await listDocs(idToken, COLLECTION);
-  if (docs.length === 0) {
-    // One-time import from the bundled tools.json.
+  const seedDoc = await getDoc(idToken, COUNTERS_COLLECTION, 'seed');
+  const seededVersion = seedDoc ? Number(seedDoc.version) || 0 : 0;
+  if (seededVersion < SEED_VERSION) {
+    // (Re)import the bundled tools.json: clear the collection, then write
+    // every tool fresh. Runs once per SEED_VERSION bump.
+    const existing = await listDocs(idToken, COLLECTION);
+    for (const d of existing) {
+      await deleteDoc(idToken, COLLECTION, d._id);
+    }
     const seedTools = require('../tools.json');
     for (const t of seedTools) {
       await createDoc(idToken, COLLECTION, String(t.id), t);
     }
     const maxId = seedTools.reduce((m, t) => Math.max(m, Number(t.id) || 0), 0);
-    await setDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID, { toolSeq: maxId, reportSeq: 0 });
-    docs = await listDocs(idToken, COLLECTION);
+    const counters = (await getDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID)) || {};
+    await setDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID, { ...counters, toolSeq: maxId });
+    await setDoc(idToken, COUNTERS_COLLECTION, 'seed', { version: SEED_VERSION });
   }
+  const docs = await listDocs(idToken, COLLECTION);
   return docs.map(publicTool);
 }
 

@@ -1,19 +1,542 @@
 [
-  { "id": 1,  "name": "DTZ Instagram Downloader",        "category": "Downloader", "filename": "https://darktechzone2-cyber.github.io/dtz-instagram-downloader/",        "icon": "fab fa-instagram",        "status": 1, "clicks": 0 },
-  { "id": 2,  "name": "DTZ X Video Downloader",          "category": "Downloader", "filename": "https://darktechzone2-cyber.github.io/dtz-x-video-downloader/",          "icon": "fab fa-x-twitter",         "status": 1, "clicks": 0 },
-  { "id": 3,  "name": "DTZ TikTok Downloader",           "category": "Downloader", "filename": "https://dtz-tiktok-downloader.vercel.app",                               "icon": "fab fa-tiktok",           "status": 1, "clicks": 0 },
-  { "id": 4,  "name": "DTZ Thumbnail Downloader",        "category": "Downloader", "filename": "https://dtz-thumbnail-downloader.vercel.app",                            "icon": "far fa-image",            "status": 1, "clicks": 0 },
-  { "id": 5,  "name": "Facebook Downloader",             "category": "Downloader", "filename": "https://darktechzon.site/Fb-Dl/",                                        "icon": "fab fa-facebook",         "status": 1, "clicks": 0 },
-  { "id": 6,  "name": "DTZ AI Caption Generator",        "category": "AI Tools",   "filename": "https://darktechzone2-cyber.github.io/dtz-ai-caption-generator/",        "icon": "fas fa-closed-captioning", "status": 1, "clicks": 0 },
-  { "id": 7,  "name": "DTZ AI Code Assistant",           "category": "AI Tools",   "filename": "https://darktechzone2-cyber.github.io/dtz-ai-code-assistant/",           "icon": "fas fa-code",              "status": 1, "clicks": 0 },
-  { "id": 8,  "name": "DTZ AI Voice Generator",          "category": "AI Tools",   "filename": "https://darktechzone2-cyber.github.io/dtz-ai-voice-generator/",          "icon": "fas fa-microphone",         "status": 1, "clicks": 0 },
-  { "id": 9,  "name": "DTZ AI YouTube Title Generator",  "category": "AI Tools",   "filename": "https://darktechzone2-cyber.github.io/dtz-ai-youtube-title-generator/",  "icon": "fab fa-youtube",           "status": 1, "clicks": 0 },
-  { "id": 10, "name": "Text to Speech",                  "category": "AI Tools",   "filename": "https://darktechzon.site/Tts/",                                        "icon": "fas fa-language",         "status": 1, "clicks": 0 },
-  { "id": 11, "name": "DTZ Speed Test",                  "category": "Tech Tools", "filename": "https://darktechzone2-cyber.github.io/dtz-speed-test/",                 "icon": "fas fa-gauge-high",       "status": 1, "clicks": 0 },
-  { "id": 12, "name": "DTZ Screen Recorder",             "category": "Tech Tools", "filename": "https://darktechzone2-cyber.github.io/dtz-screen-recorder/",            "icon": "fas fa-desktop",           "status": 1, "clicks": 0 },
-  { "id": 13, "name": "DTZ PDF Toolkit",                 "category": "Tech Tools", "filename": "https://darktechzone2-cyber.github.io/dtz-pdf-toolkit/",                 "icon": "fas fa-file-pdf",         "status": 1, "clicks": 0 },
-  { "id": 14, "name": "DTZ Lookup API",                  "category": "Tech Tools", "filename": "https://dtz-lookup-api.vercel.app",                                   "icon": "fas fa-network-wired",    "status": 1, "clicks": 0 },
-  { "id": 15, "name": "Temp Mail",                       "category": "Tech Tools", "filename": "https://darktechzon.site/Temp-Mail/",                                  "icon": "fas fa-envelope",         "status": 1, "clicks": 0 },
-  { "id": 16, "name": "Weather",                         "category": "Tech Tools", "filename": "https://darktechzon.site/Weather/",                                   "icon": "fas fa-cloud-sun",        "status": 1, "clicks": 0 },
-  { "id": 17, "name": "Media Cloud",                     "category": "Tech Tools", "filename": "https://darktechzon.site/M/",                                        "icon": "fas fa-cloud-arrow-up",   "status": 1, "clicks": 0 }
+  {
+    "id": 1,
+    "name": "DTZ Air Quality Tracker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/air-quality/",
+    "icon": "fas fa-cloud-sun",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 2,
+    "name": "DTZ All-in-One Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/all-in-one-downloader/",
+    "icon": "fas fa-download",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 3,
+    "name": "DTZ APK Analyzer",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/apk-analyzer/",
+    "icon": "fab fa-android",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 4,
+    "name": "DTZ Background Remover",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/background-remover/",
+    "icon": "far fa-image",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 5,
+    "name": "DTZ Beat Studio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/beat-studio/",
+    "icon": "fas fa-music",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 6,
+    "name": "DTZ AI Caption Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/caption/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 7,
+    "name": "DTZ WhatsApp Chat Analyzer",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/chat-analyzer/",
+    "icon": "fas fa-cube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 8,
+    "name": "DTZ AI Code Assistant",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/code/",
+    "icon": "fas fa-code",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 9,
+    "name": "DTZ Code Playground",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/code-playground/",
+    "icon": "fas fa-code",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 10,
+    "name": "DTZ Code Screenshot Studio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/code-screenshot/",
+    "icon": "fas fa-code",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 11,
+    "name": "DTZ Live Cricket Scores",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/cricket-scores/",
+    "icon": "fas fa-trophy",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 12,
+    "name": "DTZ AI CV Maker",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/cv-maker/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 13,
+    "name": "DTZ CVE Lookup",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/cve-lookup/",
+    "icon": "fas fa-shield-halved",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 14,
+    "name": "DTZ Earthquake Tracker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/earthquake-tracker/",
+    "icon": "fas fa-house-crack",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 15,
+    "name": "DTZ Facebook Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/fb-dl/",
+    "icon": "fab fa-facebook",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 16,
+    "name": "DTZ File Hash Checker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/file-hash-checker/",
+    "icon": "fas fa-shield-halved",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 17,
+    "name": "DTZ Image Compressor",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/image-compressor/",
+    "icon": "far fa-image",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 18,
+    "name": "DTZ Instagram Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/instagram-dl/",
+    "icon": "fab fa-instagram",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 19,
+    "name": "DTZ AI Interview Coach",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/interview-coach/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 20,
+    "name": "DTZ Kick Clip Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/kick-clips/",
+    "icon": "fas fa-video",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 21,
+    "name": "DTZ AI Letter Writer",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/letter-writer/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 22,
+    "name": "DTZ Live Radio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/live-radio/",
+    "icon": "fas fa-music",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 23,
+    "name": "DTZ Lookup API",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/lookup/",
+    "icon": "fas fa-network-wired",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 24,
+    "name": "DTZ AI Lyrics Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/lyrics/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 25,
+    "name": "DTZ Photo Metadata Remover",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/metadata-remover/",
+    "icon": "far fa-image",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 26,
+    "name": "DTZ Image to Text (OCR)",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/ocr/",
+    "icon": "far fa-image",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 27,
+    "name": "DTZ PDF Toolkit",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/pdf/",
+    "icon": "fas fa-file-pdf",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 28,
+    "name": "DTZ AI PDF Chat",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/pdf-chat/",
+    "icon": "fas fa-file-pdf",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 29,
+    "name": "DTZ Pinterest Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/pinterest-downloader/",
+    "icon": "fab fa-pinterest",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 30,
+    "name": "DTZ Prayer Times & Qibla Finder",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/prayer-times/",
+    "icon": "fas fa-moon",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 31,
+    "name": "DTZ AI Product Writer",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/product-writer/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 32,
+    "name": "DTZ QR Code Studio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/qr-code-studio/",
+    "icon": "fas fa-code",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 33,
+    "name": "DTZ AI Quiz Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/quiz-generator/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 34,
+    "name": "DTZ Screen Recorder",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/record/",
+    "icon": "fas fa-cube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 35,
+    "name": "DTZ Remote Job Finder",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/remote-jobs/",
+    "icon": "fas fa-briefcase",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 36,
+    "name": "DTZ Ringtone Maker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/ringtone/",
+    "icon": "fas fa-cube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 37,
+    "name": "DTZ AI Script Writer",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/script-writer/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 38,
+    "name": "DTZ AI Shayari Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/shayari-generator/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 39,
+    "name": "DTZ Speed Test",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/speed/",
+    "icon": "fas fa-gauge-high",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 40,
+    "name": "DTZ AI Status Maker",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/status-maker/",
+    "icon": "fas fa-robot",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 41,
+    "name": "DTZ WhatsApp Sticker Maker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/sticker-maker/",
+    "icon": "far fa-image",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 42,
+    "name": "DTZ Subdomain Finder",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/subdomain-finder/",
+    "icon": "fas fa-network-wired",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 43,
+    "name": "DTZ Thumbnail Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/thumbnail-dl/",
+    "icon": "fab fa-youtube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 44,
+    "name": "DTZ YouTube Thumbnail Maker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/thumbnail-maker/",
+    "icon": "fab fa-youtube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 45,
+    "name": "DTZ TikTok Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/tiktok-dl/",
+    "icon": "fab fa-tiktok",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 46,
+    "name": "DTZ AI YouTube Title Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/titles/",
+    "icon": "fab fa-youtube",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 47,
+    "name": "DTZ AI Translator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/translator/",
+    "icon": "fas fa-language",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 48,
+    "name": "Dark Tech Zone TTS",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/tts/",
+    "icon": "fas fa-microphone",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 49,
+    "name": "DTZ Twitch Clip Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/twitch-clips/",
+    "icon": "fab fa-twitch",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 50,
+    "name": "DTZ Typing Speed Test",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/typing-speed-test/",
+    "icon": "fas fa-gauge-high",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 51,
+    "name": "DTZ Video Compressor",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/video-compressor/",
+    "icon": "fas fa-video",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 52,
+    "name": "DTZ Video to GIF Maker",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/video-to-gif-maker/",
+    "icon": "fas fa-video",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 53,
+    "name": "DTZ AI Voice Generator",
+    "category": "AI Tools",
+    "filename": "https://www.darktechzon.site/voice/",
+    "icon": "fas fa-microphone",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 54,
+    "name": "DTZ Voice to Text",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/voice-to-text/",
+    "icon": "fas fa-microphone",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 55,
+    "name": "DTZ Wayback Time Machine",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/wayback-machine/",
+    "icon": "fas fa-clock-rotate-left",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 56,
+    "name": "DTZ Weather Dashboard",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/weather/",
+    "icon": "fas fa-cloud-sun",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 57,
+    "name": "DTZ Whiteboard Studio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/whiteboard-studio/",
+    "icon": "fas fa-pen-ruler",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 58,
+    "name": "DTZ X Video Downloader",
+    "category": "Downloader",
+    "filename": "https://www.darktechzon.site/x-dl/",
+    "icon": "fab fa-x-twitter",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 59,
+    "name": "DTZ ZIP Archive Studio",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/zip-studio/",
+    "icon": "fas fa-file-zipper",
+    "status": 1,
+    "clicks": 0
+  },
+  {
+    "id": 60,
+    "name": "DTZ TV Explorer",
+    "category": "Tech Tools",
+    "filename": "https://www.darktechzon.site/tv-explorer/",
+    "icon": "fas fa-tv",
+    "status": 1,
+    "clicks": 0
+  }
 ]
