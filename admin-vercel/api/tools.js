@@ -34,21 +34,24 @@ function publicTool(doc) {
   return rest;
 }
 
-const SEED_VERSION = 2;
+const SEED_VERSION = 3;
 
 async function loadTools(idToken) {
   const seedDoc = await getDoc(idToken, COUNTERS_COLLECTION, 'seed');
   const seededVersion = seedDoc ? Number(seedDoc.version) || 0 : 0;
   if (seededVersion < SEED_VERSION) {
-    // (Re)import the bundled tools.json: clear the collection, then write
-    // every tool fresh. Runs once per SEED_VERSION bump.
+    // (Re)import the bundled tools.json. Upsert every seed tool (safe to
+    // run twice / concurrently), then remove stale docs not in the seed.
+    const seedTools = require('../tools.json');
+    const seedIds = new Set(seedTools.map((t) => String(t.id)));
+    for (const t of seedTools) {
+      await setDoc(idToken, COLLECTION, String(t.id), t);
+    }
     const existing = await listDocs(idToken, COLLECTION);
     for (const d of existing) {
-      await deleteDoc(idToken, COLLECTION, d._id);
-    }
-    const seedTools = require('../tools.json');
-    for (const t of seedTools) {
-      await createDoc(idToken, COLLECTION, String(t.id), t);
+      if (!seedIds.has(d._id)) {
+        await deleteDoc(idToken, COLLECTION, d._id);
+      }
     }
     const maxId = seedTools.reduce((m, t) => Math.max(m, Number(t.id) || 0), 0);
     const counters = (await getDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID)) || {};
