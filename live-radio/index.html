@@ -316,5 +316,69 @@ loadCurrentView();
 </script>
 <!-- /DTZ Splash Intro -->
 
+<!-- DTZ AI Support Widget v1.0 — inject before </body> on every tool page.
+     Talks to the DTZ AI proxy (server-side key + rate limit), never directly
+     to the AI API. Set DTZ_AI_PROXY_URL below after proxy deploy. -->
+<style>
+#dtz-ai-btn{position:fixed;right:16px;bottom:16px;z-index:99990;width:56px;height:56px;border-radius:50%;border:2px solid #00e5ff;background:#02040a;color:#00e5ff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,229,255,.35);transition:transform .2s}
+#dtz-ai-btn:hover{transform:scale(1.07)}
+#dtz-ai-btn:focus-visible{outline:2px solid #ff2e88;outline-offset:2px}
+#dtz-ai-panel{position:fixed;right:16px;bottom:84px;z-index:99991;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 120px));background:#0a0f1e;border:1px solid #1e2a4a;border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#dtz-ai-panel.open{display:flex}
+#dtz-ai-head{background:#02040a;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1e2a4a}
+#dtz-ai-head img{width:32px;height:32px;border-radius:50%}
+#dtz-ai-head .t{color:#fff;font-weight:700;font-size:15px}
+#dtz-ai-head .s{color:#00e5ff;font-size:12px}
+#dtz-ai-close{margin-left:auto;background:none;border:none;color:#8fa3c8;font-size:20px;cursor:pointer;line-height:1}
+#dtz-ai-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dtz-ai-m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.dtz-ai-m.user{align-self:flex-end;background:#0e4d5c;color:#e6fbff;border-bottom-right-radius:4px}
+.dtz-ai-m.ai{align-self:flex-start;background:#141d33;color:#dbe7ff;border-bottom-left-radius:4px}
+.dtz-ai-m.err{align-self:center;background:#3a1220;color:#ffb3c2;font-size:13px}
+#dtz-ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #1e2a4a;background:#02040a}
+#dtz-ai-input{flex:1;background:#141d33;border:1px solid #1e2a4a;border-radius:10px;color:#fff;padding:10px;font-size:14px;outline:none}
+#dtz-ai-input:focus{border-color:#00e5ff}
+#dtz-ai-send{background:#00e5ff;color:#02040a;border:none;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
+#dtz-ai-send:disabled{opacity:.5;cursor:wait}
+@media (prefers-reduced-motion:reduce){#dtz-ai-btn{transition:none}}
+</style>
+<button id="dtz-ai-btn" aria-label="Ask Dark Tech Zone AI" title="Ask AI">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+<div id="dtz-ai-panel" role="dialog" aria-label="Dark Tech Zone AI support chat">
+  <div id="dtz-ai-head">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone">
+    <div><div class="t">Dark Tech Zone AI</div><div class="s">Ask anything about our tools</div></div>
+    <button id="dtz-ai-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="dtz-ai-msgs"></div>
+  <form id="dtz-ai-form">
+    <input id="dtz-ai-input" type="text" placeholder="Type your question..." autocomplete="off" maxlength="1000">
+    <button id="dtz-ai-send" type="submit">Send</button>
+  </form>
+</div>
+<script>
+(function(){
+  var DTZ_AI_PROXY_URL = "https://dtz-ai-support.vercel.app/api/ai-support"; // set after proxy deploy
+  var btn=document.getElementById('dtz-ai-btn'),panel=document.getElementById('dtz-ai-panel'),
+      msgs=document.getElementById('dtz-ai-msgs'),form=document.getElementById('dtz-ai-form'),
+      input=document.getElementById('dtz-ai-input'),send=document.getElementById('dtz-ai-send'),
+      closeBtn=document.getElementById('dtz-ai-close'),greeted=false,busy=false;
+  function add(cls,text){var d=document.createElement('div');d.className='dtz-ai-m '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+  btn.addEventListener('click',function(){panel.classList.toggle('open');if(panel.classList.contains('open')){input.focus();if(!greeted){greeted=true;add('ai','Assalam o Alaikum! I am Dark Tech Zone AI. Ask me anything about our free tools, bots or tech tips.');}}});
+  closeBtn.addEventListener('click',function(){panel.classList.remove('open');});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var q=input.value.trim();if(!q||busy)return;
+    add('user',q);input.value='';busy=true;send.disabled=true;
+    var bubble=add('ai','...');
+    fetch(DTZ_AI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,page:location.pathname})})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+    .then(function(t){bubble.textContent=t||'No response. Please try again.';})
+    .catch(function(){bubble.className='dtz-ai-m err';bubble.textContent='AI is busy right now. Please try again in a moment.';})
+    .finally(function(){busy=false;send.disabled=false;msgs.scrollTop=msgs.scrollHeight;});
+  });
+})();
+</script>
+
 </body>
 </html>
