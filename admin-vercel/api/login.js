@@ -1,34 +1,30 @@
-// POST /api/login  { username, password } -> { ok, token, username }
-// Verifies the password against the scrypt hash stored in KV (dtz:admin:users).
-// NOTE: there is no brute-force protection yet — see README before exposing publicly.
+// POST /api/login  { email, password } -> { ok, token, refreshToken, expiresIn, username, uid }
+// Firebase Auth sign-in + admins/{uid} membership check.
 'use strict';
 
-const { kv } = require('../lib/kv');
-const { verifyPassword, issueToken } = require('../lib/auth');
+const { signIn, verifyIdToken } = require('../lib/auth');
 const { send, getBody, handleError } = require('../lib/http');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Method not allowed' });
   try {
     const body = await getBody(req);
-    const username = String(body.username || '').trim();
+    const email = String(body.email || body.username || '').trim();
     const password = String(body.password || '');
-    if (!username || !password) {
-      return send(res, 400, { ok: false, error: 'Username and password required.' });
+    if (!email || !password) {
+      return send(res, 400, { ok: false, error: 'Email and password required.' });
     }
-    const raw = await kv('HGET', 'dtz:admin:users', username);
-    if (!raw) return send(res, 401, { ok: false, error: 'Invalid credentials.' });
-    let user;
-    try {
-      user = JSON.parse(raw);
-    } catch {
-      return send(res, 401, { ok: false, error: 'Invalid credentials.' });
-    }
-    if (!verifyPassword(password, user.password_hash)) {
-      return send(res, 401, { ok: false, error: 'Invalid credentials.' });
-    }
-    const token = issueToken(username);
-    return send(res, 200, { ok: true, token, username });
+    const session = await signIn(email, password);
+    // Throws 403 when the account is not in the admins collection.
+    await verifyIdToken(session.idToken);
+    return send(res, 200, {
+      ok: true,
+      token: session.idToken,
+      refreshToken: session.refreshToken,
+      expiresIn: session.expiresIn,
+      username: session.email,
+      uid: session.uid,
+    });
   } catch (err) {
     return handleError(res, err);
   }

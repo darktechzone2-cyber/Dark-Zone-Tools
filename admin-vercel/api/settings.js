@@ -1,26 +1,29 @@
-// /api/settings — Site Settings (auth required).
+// /api/settings — Site Settings (Firebase admin auth required).
 //   GET -> { ok, settings: { toolkit_name, channel_link } }
 //   PUT { toolkit_name, channel_link } -> saves them
-// Data lives in KV hash "dtz:admin:settings".
+// Data lives in Firestore doc admin_settings/main.
 'use strict';
 
-const { kv, hashToObject } = require('../lib/kv');
+const { getDoc, setDoc } = require('../lib/firestore');
 const { requireAuth } = require('../lib/auth');
 const { send, getBody, handleError } = require('../lib/http');
 
-const SETTINGS_KEY = 'dtz:admin:settings';
+const COLLECTION = 'admin_settings';
+const DOC_ID = 'main';
 const DEFAULTS = {
   toolkit_name: 'Dark Zone Toolkit',
-  channel_link: 'https://whatsapp.com/channel/0029VbCgB63LCoX5aiV5qp1t',
+  channel_link: 'https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z',
 };
 
 module.exports = async (req, res) => {
   try {
-    requireAuth(req);
+    const auth = await requireAuth(req);
+    const idToken = auth.idToken;
 
     if (req.method === 'GET') {
-      const stored = hashToObject(await kv('HGETALL', SETTINGS_KEY));
-      return send(res, 200, { ok: true, settings: { ...DEFAULTS, ...stored } });
+      const stored = await getDoc(idToken, COLLECTION, DOC_ID);
+      const settings = stored ? { ...DEFAULTS, toolkit_name: stored.toolkit_name, channel_link: stored.channel_link } : DEFAULTS;
+      return send(res, 200, { ok: true, settings });
     }
 
     if (req.method === 'PUT') {
@@ -30,7 +33,7 @@ module.exports = async (req, res) => {
       if (!toolkitName || !channelLink) {
         return send(res, 400, { ok: false, error: 'Toolkit name and channel link are required.' });
       }
-      await kv('HSET', SETTINGS_KEY, 'toolkit_name', toolkitName, 'channel_link', channelLink);
+      await setDoc(idToken, COLLECTION, DOC_ID, { toolkit_name: toolkitName, channel_link: channelLink });
       return send(res, 200, { ok: true, settings: { toolkit_name: toolkitName, channel_link: channelLink } });
     }
 

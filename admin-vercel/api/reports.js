@@ -1,36 +1,32 @@
-// /api/reports — User Reports (auth required).
+// /api/reports — User Reports (Firebase admin auth required).
 //   GET    -> { ok, reports: [...] }   (newest first)
 //   DELETE ?id=123 -> clears a report
-// Data lives in KV as one JSON document: key "dtz:admin:reports".
-// (The static hub feedback form currently sends mail, so this list stays
-//  empty until something writes reports into KV — see README.)
+// Data lives in Firestore collection "admin_reports" (one doc per report).
 'use strict';
 
-const { kvGetJson, kvSetJson } = require('../lib/kv');
+const { listDocs, getDoc, deleteDoc } = require('../lib/firestore');
 const { requireAuth } = require('../lib/auth');
 const { send, getQuery, handleError } = require('../lib/http');
 
-const REPORTS_KEY = 'dtz:admin:reports';
+const COLLECTION = 'admin_reports';
 
 module.exports = async (req, res) => {
   try {
-    requireAuth(req);
+    const auth = await requireAuth(req);
+    const idToken = auth.idToken;
 
     if (req.method === 'GET') {
-      const reports = await kvGetJson(REPORTS_KEY, []);
-      const sorted = [...reports].sort((a, b) => (b.id || 0) - (a.id || 0));
-      return send(res, 200, { ok: true, reports: sorted });
+      const docs = await listDocs(idToken, COLLECTION);
+      const reports = docs.map(({ _id, ...rest }) => rest).sort((a, b) => (b.id || 0) - (a.id || 0));
+      return send(res, 200, { ok: true, reports });
     }
 
     if (req.method === 'DELETE') {
       const id = Number(getQuery(req).get('id'));
       if (!id) return send(res, 400, { ok: false, error: 'Report id required.' });
-      const reports = await kvGetJson(REPORTS_KEY, []);
-      const next = reports.filter((r) => Number(r.id) !== id);
-      if (next.length === reports.length) {
-        return send(res, 404, { ok: false, error: 'Report not found.' });
-      }
-      await kvSetJson(REPORTS_KEY, next);
+      const existing = await getDoc(idToken, COLLECTION, String(id));
+      if (!existing) return send(res, 404, { ok: false, error: 'Report not found.' });
+      await deleteDoc(idToken, COLLECTION, String(id));
       return send(res, 200, { ok: true, deleted: id });
     }
 

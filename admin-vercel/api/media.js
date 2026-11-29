@@ -1,24 +1,26 @@
-// /api/media — Uploaded Media index (auth required).
+// /api/media — Uploaded Media index (Firebase admin auth required).
 //   GET    -> { ok, media: [{ name, size, mtime }] }  (newest first)
-//   DELETE ?name=example.png -> removes the entry from the KV index ONLY.
+//   DELETE ?name=example.png -> removes the entry from the index ONLY.
+// Data lives in Firestore collection "admin_media" (one doc per file).
 // The actual media files still live on the old InfinityFree PHP host
-// (M/uploads/media). Deleting here does NOT delete the file there — see README.
+// (M/uploads/media). Deleting here does NOT delete the file there.
 'use strict';
 
-const { kvGetJson, kvSetJson } = require('../lib/kv');
+const { listDocs, getDoc, deleteDoc } = require('../lib/firestore');
 const { requireAuth } = require('../lib/auth');
 const { send, getQuery, handleError } = require('../lib/http');
 
-const MEDIA_KEY = 'dtz:admin:media';
+const COLLECTION = 'admin_media';
 
 module.exports = async (req, res) => {
   try {
-    requireAuth(req);
+    const auth = await requireAuth(req);
+    const idToken = auth.idToken;
 
     if (req.method === 'GET') {
-      const media = await kvGetJson(MEDIA_KEY, []);
-      const sorted = [...media].sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
-      return send(res, 200, { ok: true, media: sorted });
+      const docs = await listDocs(idToken, COLLECTION);
+      const media = docs.map(({ _id, ...rest }) => rest).sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
+      return send(res, 200, { ok: true, media });
     }
 
     if (req.method === 'DELETE') {
@@ -26,12 +28,9 @@ module.exports = async (req, res) => {
       if (!name || name.includes('/') || name.includes('\\') || name === '.' || name === '..') {
         return send(res, 400, { ok: false, error: 'Valid file name required.' });
       }
-      const media = await kvGetJson(MEDIA_KEY, []);
-      const next = media.filter((m) => m.name !== name);
-      if (next.length === media.length) {
-        return send(res, 404, { ok: false, error: 'File not found in the media index.' });
-      }
-      await kvSetJson(MEDIA_KEY, next);
+      const existing = await getDoc(idToken, COLLECTION, name);
+      if (!existing) return send(res, 404, { ok: false, error: 'File not found in the media index.' });
+      await deleteDoc(idToken, COLLECTION, name);
       return send(res, 200, { ok: true, deleted: name });
     }
 

@@ -1,17 +1,19 @@
-// /api/tools — Manage Tools (auth required on every method).
+// /api/tools — Manage Tools (Firebase admin auth required).
 //   GET    -> { ok, tools: [...] }            (newest first)
 //   POST   { name, category, filename, icon, status } -> creates a tool
 //   PUT    { id, name, category, filename, icon, status } -> edits a tool
 //   DELETE ?id=123 -> deletes a tool
-// Data lives in KV as one JSON document: key "dtz:admin:tools".
+// Data lives in Firestore collection "admin_tools" (one doc per tool).
+// First GET on an empty collection auto-imports tools.json (one-time seed).
 'use strict';
 
-const { kvGetJson, kvSetJson, kv } = require('../lib/kv');
+const { listDocs, getDoc, createDoc, setDoc, deleteDoc } = require('../lib/firestore');
 const { requireAuth } = require('../lib/auth');
 const { send, getBody, getQuery, handleError } = require('../lib/http');
 
-const TOOLS_KEY = 'dtz:admin:tools';
-const SEQ_KEY = 'dtz:admin:seq:tool';
+const COLLECTION = 'admin_tools';
+const COUNTERS_COLLECTION = 'admin_settings';
+const COUNTERS_ID = 'counters';
 
 function sortDesc(tools) {
   return [...tools].sort((a, b) => (b.id || 0) - (a.id || 0));
@@ -27,13 +29,41 @@ function cleanToolInput(body) {
   };
 }
 
+function publicTool(doc) {
+  const { _id, ...rest } = doc;
+  return rest;
+}
+
+async function loadTools(idToken) {
+  let docs = await listDocs(idToken, COLLECTION);
+  if (docs.length === 0) {
+    // One-time import from the bundled tools.json.
+    const seedTools = require('../tools.json');
+    for (const t of seedTools) {
+      await createDoc(idToken, COLLECTION, String(t.id), t);
+    }
+    const maxId = seedTools.reduce((m, t) => Math.max(m, Number(t.id) || 0), 0);
+    await setDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID, { toolSeq: maxId, reportSeq: 0 });
+    docs = await listDocs(idToken, COLLECTION);
+  }
+  return docs.map(publicTool);
+}
+
+async function nextToolId(idToken) {
+  const counters = (await getDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID)) || { toolSeq: 0, reportSeq: 0 };
+  const next = (Number(counters.toolSeq) || 0) + 1;
+  await setDoc(idToken, COUNTERS_COLLECTION, COUNTERS_ID, { ...counters, toolSeq: next });
+  return next;
+}
+
 module.exports = async (req, res) => {
   try {
-    requireAuth(req);
+    const auth = await requireAuth(req);
+    const idToken = auth.idToken;
     const method = req.method;
 
     if (method === 'GET') {
-      const tools = await kvGetJson(TOOLS_KEY, []);
+      const tools = await loadTools(idToken);
       return send(res, 200, { ok: true, tools: sortDesc(tools) });
     }
 
@@ -43,11 +73,9 @@ module.exports = async (req, res) => {
       if (!input.name || !input.filename) {
         return send(res, 400, { ok: false, error: 'Name and File URL required.' });
       }
-      const id = Number(await kv('INCR', SEQ_KEY));
-      const tools = await kvGetJson(TOOLS_KEY, []);
+      const id = await nextToolId(idToken);
       const tool = { id, ...input, clicks: 0 };
-      tools.push(tool);
-      await kvSetJson(TOOLS_KEY, tools);
+      await createDoc(idToken, COLLECTION, String(id), tool);
       return send(res, 201, { ok: true, tool });
     }
 
@@ -58,23 +86,19 @@ module.exports = async (req, res) => {
       if (!id || !input.name || !input.filename) {
         return send(res, 400, { ok: false, error: 'Valid id, name and File URL required.' });
       }
-      const tools = await kvGetJson(TOOLS_KEY, []);
-      const idx = tools.findIndex((t) => Number(t.id) === id);
-      if (idx === -1) return send(res, 404, { ok: false, error: 'Tool not found.' });
-      tools[idx] = { ...tools[idx], ...input };
-      await kvSetJson(TOOLS_KEY, tools);
-      return send(res, 200, { ok: true, tool: tools[idx] });
+      const existing = await getDoc(idToken, COLLECTION, String(id));
+      if (!existing) return send(res, 404, { ok: false, error: 'Tool not found.' });
+      const tool = { ...publicTool(existing), ...input };
+      await setDoc(idToken, COLLECTION, String(id), tool);
+      return send(res, 200, { ok: true, tool });
     }
 
     if (method === 'DELETE') {
       const id = Number(getQuery(req).get('id'));
       if (!id) return send(res, 400, { ok: false, error: 'Tool id required.' });
-      const tools = await kvGetJson(TOOLS_KEY, []);
-      const next = tools.filter((t) => Number(t.id) !== id);
-      if (next.length === tools.length) {
-        return send(res, 404, { ok: false, error: 'Tool not found.' });
-      }
-      await kvSetJson(TOOLS_KEY, next);
+      const existing = await getDoc(idToken, COLLECTION, String(id));
+      if (!existing) return send(res, 404, { ok: false, error: 'Tool not found.' });
+      await deleteDoc(idToken, COLLECTION, String(id));
       return send(res, 200, { ok: true, deleted: id });
     }
 

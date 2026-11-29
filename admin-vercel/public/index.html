@@ -95,7 +95,7 @@
         <h2>&#128272; DTZ Secure Admin</h2>
         <div id="loginError" class="msg err hidden"></div>
         <form id="loginForm">
-            <input type="text" id="loginUser" placeholder="Username" required autocomplete="off" />
+            <input type="email" id="loginUser" placeholder="Admin Email" required autocomplete="username" />
             <input type="password" id="loginPass" placeholder="Password" required />
             <button type="submit" class="btn" id="loginBtn">Authenticate</button>
         </form>
@@ -275,11 +275,34 @@
         var res = await fetch(API + path, options);
         var data = null;
         try { data = await res.json(); } catch (e) { data = null; }
-        if (res.status === 401) { logout(); throw new Error('Session expired. Please log in again.'); }
+        if (res.status === 401 && !options._retried) {
+            var refreshed = await tryRefresh();
+            if (refreshed) { options._retried = true; return api(path, options); }
+            logout(); throw new Error('Session expired. Please log in again.');
+        }
         if (!res.ok || !data || data.ok === false) {
             throw new Error((data && data.error) || ('Request failed (HTTP ' + res.status + ')'));
         }
         return data;
+    }
+
+    async function tryRefresh() {
+        var rt = sessionStorage.getItem('dtz_admin_refresh');
+        if (!rt) return false;
+        try {
+            var res = await fetch(API + '/api/refresh', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refreshToken: rt })
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok || !data.token) return false;
+            token = data.token;
+            sessionStorage.setItem('dtz_admin_token', token);
+            if (data.refreshToken) sessionStorage.setItem('dtz_admin_refresh', data.refreshToken);
+            if (data.expiresIn) sessionStorage.setItem('dtz_admin_exp', String(Date.now() + Number(data.expiresIn) * 1000));
+            return true;
+        } catch (e) { return false; }
     }
 
     function showLogin() {
@@ -295,6 +318,8 @@
         username = '';
         sessionStorage.removeItem('dtz_admin_token');
         sessionStorage.removeItem('dtz_admin_user');
+        sessionStorage.removeItem('dtz_admin_refresh');
+        sessionStorage.removeItem('dtz_admin_exp');
         showLogin();
     }
 
@@ -447,12 +472,14 @@
         try {
             var data = await api('/api/login', {
                 method: 'POST',
-                body: JSON.stringify({ username: document.getElementById('loginUser').value.trim(), password: document.getElementById('loginPass').value })
+                body: JSON.stringify({ email: document.getElementById('loginUser').value.trim(), password: document.getElementById('loginPass').value })
             });
             token = data.token;
             username = data.username;
             sessionStorage.setItem('dtz_admin_token', token);
             sessionStorage.setItem('dtz_admin_user', username);
+            if (data.refreshToken) sessionStorage.setItem('dtz_admin_refresh', data.refreshToken);
+            if (data.expiresIn) sessionStorage.setItem('dtz_admin_exp', String(Date.now() + Number(data.expiresIn) * 1000));
             showDash();
             loadAll().catch(function (err) { flash(err.message, true); });
         } catch (err) {
