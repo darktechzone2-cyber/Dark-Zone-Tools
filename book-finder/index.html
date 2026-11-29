@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTZ Book Finder — Search Books, Authors &amp; Reading Lists | Dark Tech Zone</title>
+<meta name="description" content="Search millions of books by title or author, see covers, ratings, editions and full details, browse trending books and subjects, and save your own reading list. Free book finder by Dark Tech Zone, no signup.">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://www.darktechzon.site/book-finder/">
+<style>
+:root{
+  --bg:#070b16; --panel:#0d1424; --panel2:#111b31; --line:#1e2c4d;
+  --text:#eef3ff; --muted:#93a5c9; --cyan:#00e5ff; --pink:#ff2e88; --purple:#9d4dff;
+  --green:#2ee66b; --amber:#ffb020; --red:#ff4d5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.5;padding-bottom:40px;overflow-x:clip}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+header.top{border-bottom:1px solid var(--line);background:#0a1122}
+.top-inner{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.brand h1{font-size:24px;letter-spacing:1px}
+.brand h1 span{color:var(--cyan)}
+.brand p{color:var(--muted);font-size:13px}
+.top-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:999px;font-size:13px}
+.chip-link:hover{border-color:var(--cyan);text-decoration:none}
+.hero{padding:22px 0 6px;text-align:center}
+.hero h2{font-size:30px;line-height:1.2;overflow-wrap:break-word}
+.hero h2 span{color:var(--cyan)}
+.hero p{color:var(--muted);max-width:760px;margin:8px auto 0;font-size:15px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px}
+.badge b{color:var(--text)}
+.searchbox{margin:18px auto 0;max-width:860px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+.searchrow input[type=text]{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:16px}
+.searchrow input[type=text]:focus{border-color:var(--cyan)}
+.searchrow select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 10px;font-size:14px}
+.btn{background:var(--cyan);color:#03222b;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.danger{background:var(--red);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:10px 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--cyan)}
+.chip-label{font-size:12px;color:var(--muted);align-self:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.tab.active{background:var(--cyan);color:#03222b;border-color:var(--cyan)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.status{margin:14px 0;font-size:14px;color:var(--muted);min-height:20px}
+.status.err{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .cover{height:210px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .cover img{max-height:210px;max-width:100%;object-fit:contain}
+.card .cover .nocover{color:var(--muted);font-size:13px;padding:16px;text-align:center}
+.card .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;line-height:1.3;overflow-wrap:break-word}
+.card .author{color:var(--muted);font-size:13px}
+.card .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.card .meta b{color:var(--amber);font-weight:700}
+.card .rowbtns{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.detail{margin:18px 0;background:var(--panel);border:1px solid var(--cyan);border-radius:16px;padding:16px}
+.detail-grid{display:flex;gap:16px;flex-wrap:wrap}
+.detail-cover{width:180px;flex:none}
+.detail-cover img{width:180px;border-radius:10px;border:1px solid var(--line)}
+.detail-main{flex:1;min-width:260px}
+.detail-main h3{font-size:22px;line-height:1.25;overflow-wrap:break-word}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:14px;margin-top:10px}
+.kv dt{color:var(--muted)}
+.kv dd{overflow-wrap:break-word}
+.desc{margin-top:12px;font-size:14px;color:var(--text);white-space:pre-wrap;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2)}
+.subjchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.subj{font-size:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
+.subj:hover{border-color:var(--cyan)}
+.section{margin:22px 0}
+.section h3.sec{font-size:19px;margin-bottom:4px}
+.section p.hint{color:var(--muted);font-size:13px;margin-bottom:10px}
+.listrow{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.listrow img{width:40px;height:56px;object-fit:cover;border-radius:6px}
+.listrow .grow{flex:1;min-width:180px}
+.listrow .grow b{display:block;font-size:15px}
+.listrow .grow span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+footer .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b2b33;color:var(--text);border:1px solid var(--cyan);border-radius:999px;padding:10px 18px;font-size:14px;z-index:99999;display:none;max-width:92vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:520px){.hero h2{font-size:24px}.brand h1{font-size:20px}.kv{grid-template-columns:110px 1fr}.detail-cover{width:130px}.detail-cover img{width:130px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <img class="logo-img" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div class="brand">
+      <h1>Dark <span>Tech</span> Zone</h1>
+      <p>Learn. Build. Secure.</p>
+    </div>
+    <nav class="top-links">
+      <a class="chip-link" href="https://www.darktechzon.site/">All Tools</a>
+      <a class="chip-link" href="https://t.me/DarkTechZone2" target="_blank" rel="noopener">Telegram</a>
+      <a class="chip-link" href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h2>DTZ <span>Book Finder</span></h2>
+    <p>Search millions of books by title or author. See covers, ratings, editions and full details, browse trending books and subjects, and save your own reading list.</p>
+    <div class="badges">
+      <span class="badge"><b>100% Free</b> — no signup</span>
+      <span class="badge">Data: <b>Open Library</b></span>
+      <span class="badge">Reading list saved on your device</span>
+    </div>
+  </section>
+  <section class="searchbox" aria-label="Search books">
+    <div class="searchrow">
+      <input type="text" id="qInput" placeholder="Type a book title or author name..." autocomplete="off">
+      <select id="modeSel" aria-label="Search mode">
+        <option value="books">Books</option>
+        <option value="authors">Authors</option>
+      </select>
+      <select id="langSel" aria-label="Language filter">
+        <option value="">Any language</option>
+        <option value="eng">English</option>
+        <option value="urd">Urdu</option>
+        <option value="ara">Arabic</option>
+        <option value="hin">Hindi</option>
+        <option value="tur">Turkish</option>
+        <option value="spa">Spanish</option>
+        <option value="fre">French</option>
+        <option value="ger">German</option>
+      </select>
+      <select id="sortSel" aria-label="Sort results">
+        <option value="match">Best match</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A-Z</option>
+        <option value="editions">Most editions</option>
+        <option value="rating">Highest rated</option>
+      </select>
+      <button class="btn" id="btnSearch" type="button">Search</button>
+    </div>
+    <div class="searchrow" style="margin-top:8px">
+      <label class="chk"><input type="checkbox" id="coverOnly"> Only books with covers</label>
+      <input type="text" id="filterInput" placeholder="Filter these results by word..." autocomplete="off" style="flex:1;min-width:180px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px">
+    </div>
+    <div class="chips" id="exampleChips"><span class="chip-label">Try:</span></div>
+    <div class="chips" id="recentChips"></div>
+  </section>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" id="tabResults" type="button">Results</button>
+    <button class="tab" id="tabTrending" type="button">Trending Today</button>
+    <button class="tab" id="tabSubjects" type="button">Browse Subjects</button>
+    <button class="tab" id="tabList" type="button">My Reading List (<span id="listCount">0</span>)</button>
+  </nav>
+  <div class="stats">
+    <div class="stat"><b id="statShown">0</b><span>books shown</span></div>
+    <div class="stat"><b id="statTotal">0</b><span>total matches</span></div>
+    <div class="stat"><b id="statCovers">0</b><span>with covers</span></div>
+    <div class="stat"><b id="statSaved">0</b><span>in reading list</span></div>
+  </div>
+  <p class="status" id="statusLine">Loading trending books...</p>
+  <section id="detailBox" class="detail" style="display:none"></section>
+  <section id="resultsSection">
+    <div class="grid" id="resultsGrid"></div>
+    <div class="toolbar" id="moreRow" style="display:none">
+      <button class="btn ghost" id="btnMore" type="button">Load more books</button>
+    </div>
+  </section>
+  <section id="subjectsSection" class="section" style="display:none">
+    <h3 class="sec">Browse by subject</h3>
+    <p class="hint">Tap a subject to see popular books in it.</p>
+    <div class="chips" id="subjectChips"></div>
+  </section>
+  <section id="listSection" class="section" style="display:none">
+    <h3 class="sec">My Reading List</h3>
+    <p class="hint">Saved on this device only. Maximum 30 books.</p>
+    <div class="toolbar">
+      <button class="btn small" id="btnDownloadList" type="button">Download list (.txt)</button>
+      <button class="btn ghost small" id="btnCopyList" type="button">Copy list</button>
+      <button class="btn danger small" id="btnClearList" type="button">Clear list</button>
+    </div>
+    <div id="listBox"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="note">Honest note: this tool shows book information only. To read or borrow a book, open it on Open Library with the button in the book details. Some books can be borrowed free with an Open Library account, others are information only. Book data and covers come from Open Library (openlibrary.org).</div>
+    <p>Dark Tech Zone — Learn. Build. Secure. &nbsp;|&nbsp; <a href="https://www.darktechzon.site/">All free tools</a> &nbsp;|&nbsp; Data: <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var FIELDS = "title,author_name,author_key,first_publish_year,cover_i,key,edition_count,ratings_average,ratings_count,subject,language,isbn,number_of_pages_median,publisher";
+var EXAMPLES = ["Harry Potter", "Atomic Habits", "Rich Dad Poor Dad", "Sherlock Holmes", "Pride and Prejudice", "The Alchemist", "Dune", "1984"];
+var SUBJECTS = [
+  {slug:"fiction", label:"Fiction"}, {slug:"science_fiction", label:"Science Fiction"},
+  {slug:"fantasy", label:"Fantasy"}, {slug:"mystery", label:"Mystery"},
+  {slug:"romance", label:"Romance"}, {slug:"history", label:"History"},
+  {slug:"science", label:"Science"}, {slug:"philosophy", label:"Philosophy"},
+  {slug:"biography", label:"Biography"}, {slug:"business", label:"Business"},
+  {slug:"health", label:"Health"}, {slug:"religion", label:"Religion"},
+  {slug:"poetry", label:"Poetry"}, {slug:"children", label:"Children"}
+];
+var LANG_NAMES = {eng:"English",urd:"Urdu",ara:"Arabic",hin:"Hindi",tur:"Turkish",spa:"Spanish",fre:"French",ger:"German",por:"Portuguese",ita:"Italian",rus:"Russian",chi:"Chinese",jpn:"Japanese",kor:"Korean",dut:"Dutch",pol:"Polish",swe:"Swedish",per:"Persian",pus:"Pashto",ben:"Bengali",pan:"Punjabi",sin:"Sinhala",tam:"Tamil",tel:"Telugu",ind:"Indonesian",may:"Malay",vie:"Vietnamese",tha:"Thai",heb:"Hebrew",lat:"Latin",gre:"Greek",ukr:"Ukrainian",ces:"Czech",dan:"Danish",fin:"Finnish",nor:"Norwegian",hun:"Hungarian",cat:"Catalan",rum:"Romanian",bul:"Bulgarian",hrv:"Croatian",srp:"Serbian",slk:"Slovak",slv:"Slovenian",lit:"Lithuanian",lav:"Latvian",est:"Estonian",ice:"Icelandic",gle:"Irish",wel:"Welsh",sqi:"Albanian",mkd:"Macedonian",bel:"Belarusian",kaz:"Kazakh",uzb:"Uzbek",aze:"Azerbaijani",geo:"Georgian",arm:"Armenian",mon:"Mongolian",nep:"Nepali",sin2:"Sinhala",mar:"Marathi",guj:"Gujarati",kan:"Kannada",mal:"Malayalam",ori:"Odia",asm:"Assamese",kur:"Kurdish",tgk:"Tajik",kir:"Kyrgyz",tuk:"Turkmen",snd:"Sindhi",bal:"Balochi",div:"Divehi",amh:"Amharic",hau:"Hausa",ibo:"Igbo",yor:"Yoruba",swa:"Swahili",som:"Somali",mlt:"Maltese",epo:"Esperanto",glg:"Galician",eus:"Basque",fao:"Faroese",gla:"Scottish Gaelic",bre:"Breton",cos:"Corsican",fry:"Frisian",ltz:"Luxembourgish",roh:"Romansh",sco:"Scots",cym:"Welsh",yid:"Yiddish",lad:"Ladino",pli:"Pali",san:"Sanskrit",ave:"Avestan",egy:"Egyptian",cop:"Coptic",akk:"Akkadian",sux:"Sumerian",hit:"Hittite",phn:"Phoenician",arc:"Aramaic",syr:"Syriac",gez:"Ge'ez",tib:"Tibetan",bur:"Burmese",khm:"Khmer",lao:"Lao",jav:"Javanese",sun:"Sundanese",mad:"Madurese",ban:"Balinese",bug:"Buginese",ace:"Acehnese",min:"Minangkabau",nia:"Nias",gor:"Gorontalo",mak:"Makassarese",tet:"Tetum",ind2:"Indonesian"};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function safeCoverUrl(id,size){
+  var n = Number(id);
+  if(!n || n<=0 || !isFinite(n)) return "";
+  var s = (size==="S"||size==="M"||size==="L") ? size : "M";
+  return "https://covers.openlibrary.org/b/id/" + Math.floor(n) + "-" + s + ".jpg";
+}
+function safeWorkKey(k){
+  var s = String(k||"");
+  var m = s.match(/\/works\/(OL\d+W)/);
+  return m ? "/works/" + m[1] : "";
+}
+function safeAuthorKey(k){
+  var s = String(k||"");
+  var m = s.match(/^(OL\d+A)$/);
+  return m ? m[1] : "";
+}
+function workUrl(key){
+  var k = safeWorkKey(key);
+  return k ? "https://openlibrary.org" + k : "";
+}
+function langName(code){
+  var c = String(code||"").toLowerCase();
+  return LANG_NAMES[c] || c.toUpperCase();
+}
+function ratingText(b){
+  if(b && b.rating!=null && b.rating!==""){ return Number(b.rating).toFixed(1) + " / 5"; }
+  return "No rating";
+}
+function normalizeBook(d){
+  if(!d || typeof d!=="object") return null;
+  var key = safeWorkKey(d.key);
+  var title = String(d.title||"").trim();
+  if(!key || !title) return null;
+  var authors = Array.isArray(d.author_name) ? d.author_name.map(function(a){return String(a||"").trim();}).filter(Boolean) : [];
+  var akeys = Array.isArray(d.author_key) ? d.author_key.map(safeAuthorKey).filter(Boolean) : [];
+  var subjects = Array.isArray(d.subject) ? d.subject.map(function(s){return String(s||"").trim();}).filter(Boolean).slice(0,12) : [];
+  var langs = Array.isArray(d.language) ? d.language.map(function(s){return String(s||"").toLowerCase();}).filter(Boolean) : [];
+  var isbns = Array.isArray(d.isbn) ? d.isbn.map(function(s){return String(s||"").replace(/[^0-9Xx]/g,"");}).filter(function(s){return s.length===10||s.length===13;}) : [];
+  var pubs = Array.isArray(d.publisher) ? d.publisher.map(function(s){return String(s||"").trim();}).filter(Boolean).slice(0,6) : [];
+  var rating = (d.ratings_average==null||d.ratings_average==="") ? null : Number(d.ratings_average);
+  if(rating!=null && !isFinite(rating)) rating = null;
+  return {
+    key:key, title:title, authors:authors, authorKeys:akeys,
+    year:(d.first_publish_year==null?null:Number(d.first_publish_year)),
+    coverId:(d.cover_i==null?(d.cover_id==null?null:Number(d.cover_id)):Number(d.cover_i)),
+    editions:(d.edition_count==null?0:Number(d.edition_count)),
+    rating:rating, ratingCount:(d.ratings_count==null?0:Number(d.ratings_count)),
+    subjects:subjects, languages:langs, isbns:isbns.slice(0,6), publishers:pubs,
+    pages:(d.number_of_pages_median==null?null:Number(d.number_of_pages_median))
+  };
+}
+function normalizeAuthor(d){
+  if(!d || typeof d!=="object") return null;
+  var key = safeAuthorKey(String(d.key||"").replace("/authors/",""));
+  var name = String(d.name||"").trim();
+  if(!key || !name) return null;
+  return {key:key, name:name, workCount:(d.work_count==null?0:Number(d.work_count)), topWork:String(d.top_work||"").trim(), birth:String(d.birth_date||"").trim(), death:String(d.death_date||"").trim()};
+}
+function dedupeBooks(list){
+  var seen={}, out=[];
+  (list||[]).forEach(function(b){ if(b && b.key && !seen[b.key]){ seen[b.key]=1; out.push(b);} });
+  return out;
+}
+function sortBooks(list, mode){
+  var arr = (list||[]).slice();
+  if(mode==="newest") arr.sort(function(a,b){return (b.year||0)-(a.year||0);});
+  else if(mode==="oldest") arr.sort(function(a,b){return (a.year||9999)-(b.year||9999);});
+  else if(mode==="title") arr.sort(function(a,b){return a.title.localeCompare(b.title);});
+  else if(mode==="editions") arr.sort(function(a,b){return (b.editions||0)-(a.editions||0);});
+  else if(mode==="rating") arr.sort(function(a,b){return ((b.rating==null?-1:b.rating)-(a.rating==null?-1:a.rating));});
+  return arr;
+}
+function filterBooks(list, opts){
+  opts = opts||{};
+  var lang = String(opts.lang||"").toLowerCase();
+  var text = String(opts.text||"").trim().toLowerCase();
+  return (list||[]).filter(function(b){
+    if(opts.coverOnly && !b.coverId) return false;
+    if(lang && b.languages.indexOf(lang)<0) return false;
+    if(text){
+      var hay = (b.title+" "+b.authors.join(" ")+" "+b.subjects.join(" ")).toLowerCase();
+      if(hay.indexOf(text)<0) return false;
+    }
+    return true;
+  });
+}
+function buildSearchUrl(q, page, lang){
+  var u = "https://openlibrary.org/search.json?q=" + encodeURIComponent(String(q||"")) + "&limit=24&page=" + Math.max(1, Number(page)||1) + "&fields=" + encodeURIComponent(FIELDS);
+  var l = String(lang||"").toLowerCase();
+  if(l) u += "&language=" + encodeURIComponent(l);
+  return u;
+}
+function buildWorksUrl(key){
+  var k = safeWorkKey(key);
+  return k ? "https://openlibrary.org" + k + ".json" : "";
+}
+function buildSubjectUrl(slug){
+  var s = String(slug||"").toLowerCase().replace(/[^a-z0-9_]/g,"");
+  return s ? "https://openlibrary.org/subjects/" + s + ".json?limit=24" : "";
+}
+function buildTrendingUrl(){
+  return "https://openlibrary.org/trending/daily.json?limit=24";
+}
+function buildAuthorUrl(q){
+  return "https://openlibrary.org/search/authors.json?q=" + encodeURIComponent(String(q||"")) + "&limit=12";
+}
+function descText(worksJson){
+  if(!worksJson || typeof worksJson!=="object") return "";
+  var d = worksJson.description;
+  var t = "";
+  if(typeof d==="string") t = d;
+  else if(d && typeof d==="object" && typeof d.value==="string") t = d.value;
+  t = String(t||"").replace(/\r\n/g,"\n").trim();
+  if(t.length>1800) t = t.slice(0,1800) + "...";
+  return t;
+}
+function bookInfoText(b, desc){
+  var lines = [];
+  lines.push(b.title);
+  if(b.authors.length) lines.push("Author: " + b.authors.join(", "));
+  if(b.year) lines.push("First published: " + b.year);
+  lines.push("Rating: " + ratingText(b) + (b.ratingCount ? " (" + b.ratingCount + " ratings)" : ""));
+  lines.push("Editions: " + b.editions);
+  if(b.pages) lines.push("Pages (typical edition): " + b.pages);
+  if(b.languages.length) lines.push("Languages: " + b.languages.map(langName).join(", "));
+  if(b.publishers.length) lines.push("Publishers: " + b.publishers.join(", "));
+  if(b.isbns.length) lines.push("ISBN: " + b.isbns.join(", "));
+  if(b.subjects.length) lines.push("Subjects: " + b.subjects.join(", "));
+  if(desc) lines.push("", "About this book:", desc);
+  lines.push("", "Open Library: " + workUrl(b.key));
+  lines.push("Found with DTZ Book Finder — https://www.darktechzon.site/book-finder/");
+  return lines.join("\n");
+}
+function listText(list){
+  var lines = ["My Reading List — DTZ Book Finder", "https://www.darktechzon.site/book-finder/", ""];
+  (list||[]).forEach(function(b,i){
+    lines.push((i+1) + ". " + b.title + (b.authors.length ? " — " + b.authors.join(", ") : "") + (b.year ? " (" + b.year + ")" : ""));
+    lines.push("   " + workUrl(b.key));
+  });
+  lines.push("", "Book data from Open Library (openlibrary.org).");
+  return lines.join("\n");
+}
+function sanitizeList(raw){
+  var arr = [];
+  try{ arr = Array.isArray(raw) ? raw : JSON.parse(String(raw||"[]")); }catch(e){ arr = []; }
+  if(!Array.isArray(arr)) arr = [];
+  var out = [], seen = {};
+  arr.forEach(function(x){
+    if(!x || typeof x!=="object") return;
+    var key = safeWorkKey(x.key);
+    var title = String(x.title||"").trim().slice(0,300);
+    if(!key || !title || seen[key]) return;
+    seen[key] = 1;
+    var cid = Number(x.coverId);
+    out.push({key:key, title:title, authors:(Array.isArray(x.authors)?x.authors.map(function(a){return String(a||"").trim().slice(0,120);}).filter(Boolean).slice(0,4):[]), year:(x.year==null?null:Number(x.year)), coverId:(isFinite(cid)&&cid>0?Math.floor(cid):null), editions:(x.editions==null?0:Number(x.editions)||0), rating:(x.rating==null?null:Number(x.rating)), ratingCount:(x.ratingCount==null?0:Number(x.ratingCount)||0), subjects:[], languages:[], isbns:[], publishers:[], pages:null, authorKeys:[]});
+  });
+  return out.slice(0,30);
+}
+function sanitizeRecent(raw){
+  var arr = [];
+  try{ arr = Array.isArray(raw) ? raw : JSON.parse(String(raw||"[]")); }catch(e){ arr = []; }
+  if(!Array.isArray(arr)) arr = [];
+  var out = [], seen = {};
+  arr.forEach(function(x){
+    var s = String(x||"").trim().slice(0,80);
+    if(!s || seen[s.toLowerCase()]) return;
+    seen[s.toLowerCase()] = 1;
+    out.push(s);
+  });
+  return out.slice(0,8);
+}
+function mergeListAdd(list, book){
+  var clean = sanitizeList(list);
+  var one = sanitizeList([book]);
+  if(!one.length) return clean;
+  var exists = clean.some(function(b){return b.key===one[0].key;});
+  if(exists) return clean;
+  clean.unshift(one[0]);
+  return clean.slice(0,30);
+}
+</script>
+<script>
+"use strict";
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {books:[], total:0, page:1, query:"", mode:"books", view:"results", detail:null, clearArmed:false};
+  var LS_LIST = "dtz-book-finder-list-v1", LS_RECENT = "dtz-book-finder-recent-v1";
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; setTimeout(function(){t.style.display="none";},2400); }
+  function setStatus(msg, isErr){ var s=$("statusLine"); s.textContent=msg; s.className="status"+(isErr?" err":""); }
+  function loadList(){ try{ return sanitizeList(localStorage.getItem(LS_LIST)||"[]"); }catch(e){ return []; } }
+  function saveList(l){ try{ localStorage.setItem(LS_LIST, JSON.stringify(sanitizeList(l))); }catch(e){} }
+  function loadRecent(){ try{ return sanitizeRecent(localStorage.getItem(LS_RECENT)||"[]"); }catch(e){ return []; } }
+  function saveRecent(r){ try{ localStorage.setItem(LS_RECENT, JSON.stringify(sanitizeRecent(r))); }catch(e){} }
+  function addRecent(q){ var r=loadRecent(); r.unshift(q); saveRecent(r); renderRecent(); }
+  function renderRecent(){
+    var box=$("recentChips"); var r=loadRecent();
+    if(!r.length){ box.innerHTML=""; return; }
+    box.innerHTML = '<span class="chip-label">Recent:</span>' + r.map(function(x){ return '<button type="button" class="chip" data-recent="'+esc(x)+'">'+esc(x)+'</button>'; }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-recent]"), function(btn){
+      btn.addEventListener("click", function(){ $("qInput").value = btn.getAttribute("data-recent"); doSearch(); });
+    });
+  }
+  function renderExamples(){
+    var box=$("exampleChips");
+    box.innerHTML = '<span class="chip-label">Try:</span>' + EXAMPLES.map(function(x){ return '<button type="button" class="chip" data-ex="'+esc(x)+'">'+esc(x)+'</button>'; }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ex]"), function(btn){
+      btn.addEventListener("click", function(){ $("qInput").value = btn.getAttribute("data-ex"); $("modeSel").value="books"; doSearch(); });
+    });
+  }
+  function renderSubjects(){
+    var box=$("subjectChips");
+    box.innerHTML = SUBJECTS.map(function(s){ return '<button type="button" class="chip" data-subj="'+esc(s.slug)+'">'+esc(s.label)+'</button>'; }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-subj]"), function(btn){
+      btn.addEventListener("click", function(){ loadSubject(btn.getAttribute("data-subj")); });
+    });
+  }
+  function updateStats(shown){
+    var list = loadList();
+    $("statShown").textContent = shown;
+    $("statTotal").textContent = state.total;
+    $("statCovers").textContent = state.books.filter(function(b){return !!b.coverId;}).length;
+    $("statSaved").textContent = list.length;
+    $("listCount").textContent = list.length;
+  }
+  function visibleBooks(){
+    var opts = {lang:$("langSel").value, coverOnly:$("coverOnly").checked, text:$("filterInput").value};
+    return sortBooks(filterBooks(state.books, opts), $("sortSel").value);
+  }
+  function coverHtml(b, size){
+    var u = safeCoverUrl(b.coverId, size||"M");
+    if(u) return '<img src="'+esc(u)+'" alt="Cover of '+esc(b.title)+'" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;nocover&quot;>No cover</div>\'">';
+    return '<div class="nocover">No cover</div>';
+  }
+  function renderBooks(){
+    var vis = visibleBooks();
+    var grid = $("resultsGrid");
+    if(!vis.length){ grid.innerHTML=""; updateStats(0); return; }
+    grid.innerHTML = vis.map(function(b){
+      var meta = "";
+      if(b.year) meta += "<span>"+b.year+"</span>";
+      meta += "<span><b>"+esc(ratingText(b))+"</b></span>";
+      meta += "<span>"+b.editions+" editions</span>";
+      return '<article class="card"><div class="cover">'+coverHtml(b)+'</div><div class="body">'
+        + "<h3>"+esc(b.title)+"</h3>"
+        + '<p class="author">'+esc(b.authors.length?b.authors.join(", "):"Unknown author")+"</p>"
+        + '<div class="meta">'+meta+"</div>"
+        + '<div class="rowbtns"><button type="button" class="btn small" data-detail="'+esc(b.key)+'">Details</button>'
+        + '<button type="button" class="btn ghost small" data-save="'+esc(b.key)+'">Save</button></div>'
+        + "</div></article>";
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-detail]"), function(btn){
+      btn.addEventListener("click", function(){ openDetail(btn.getAttribute("data-detail")); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-save]"), function(btn){
+      btn.addEventListener("click", function(){ saveBook(btn.getAttribute("data-save")); });
+    });
+    updateStats(vis.length);
+  }
+  function renderAuthors(authors){
+    var grid = $("resultsGrid");
+    if(!authors.length){ grid.innerHTML=""; updateStats(0); return; }
+    grid.innerHTML = authors.map(function(a){
+      var years = "";
+      if(a.birth||a.death) years = "<span>"+esc(a.birth||"?")+" - "+esc(a.death||"present")+"</span>";
+      return '<article class="card"><div class="body" style="padding-top:16px">'
+        + "<h3>"+esc(a.name)+"</h3>"
+        + '<p class="author">'+a.workCount+" books on Open Library</p>"
+        + (a.topWork ? '<p class="author">Best known: '+esc(a.topWork)+"</p>" : "")
+        + '<div class="meta">'+years+"</div>"
+        + '<div class="rowbtns"><button type="button" class="btn small" data-authorbooks="'+esc(a.name)+'">See books</button></div>'
+        + "</div></article>";
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-authorbooks]"), function(btn){
+      btn.addEventListener("click", function(){ $("qInput").value = btn.getAttribute("data-authorbooks"); $("modeSel").value="books"; doSearch(); });
+    });
+    updateStats(authors.length);
+  }
+  function findBook(key){
+    for(var i=0;i<state.books.length;i++){ if(state.books[i].key===key) return state.books[i]; }
+    var list = loadList();
+    for(var j=0;j<list.length;j++){ if(list[j].key===key) return list[j]; }
+    return null;
+  }
+  function saveBook(key){
+    var b = findBook(key);
+    if(!b) return;
+    var before = loadList();
+    var after = mergeListAdd(before, b);
+    saveList(after);
+    if(after.length===before.length) toast("Already in your reading list");
+    else toast("Saved to reading list");
+    updateStats(visibleBooks().length);
+    if(state.view==="list") renderList();
+  }
+  function openDetail(key){
+    var b = findBook(key);
+    if(!b) return;
+    state.detail = b;
+    var box = $("detailBox");
+    var cover = safeCoverUrl(b.coverId, "L");
+    var rows = "";
+    rows += "<dt>Author</dt><dd>"+esc(b.authors.length?b.authors.join(", "):"Unknown")+"</dd>";
+    if(b.year) rows += "<dt>First published</dt><dd>"+b.year+"</dd>";
+    rows += "<dt>Rating</dt><dd>"+esc(ratingText(b))+(b.ratingCount?" ("+b.ratingCount+" ratings)":"")+"</dd>";
+    rows += "<dt>Editions</dt><dd>"+b.editions+"</dd>";
+    if(b.pages) rows += "<dt>Pages</dt><dd>"+b.pages+" (typical edition)</dd>";
+    if(b.languages.length) rows += "<dt>Languages</dt><dd>"+esc(b.languages.map(langName).join(", "))+"</dd>";
+    if(b.publishers.length) rows += "<dt>Publishers</dt><dd>"+esc(b.publishers.join(", "))+"</dd>";
+    if(b.isbns.length) rows += "<dt>ISBN</dt><dd>"+esc(b.isbns.join(", "))+"</dd>";
+    var subj = b.subjects.length ? '<div class="subjchips">'+b.subjects.map(function(s){ return '<button type="button" class="subj" data-subjtext="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+"</div>" : "";
+    box.innerHTML = '<div class="detail-grid"><div class="detail-cover">'
+      + (cover ? '<img src="'+esc(cover)+'" alt="Cover of '+esc(b.title)+'">' : '<div class="nocover" style="border:1px solid var(--line);border-radius:10px;padding:30px 10px;text-align:center;color:var(--muted)">No cover</div>')
+      + '</div><div class="detail-main"><h3>'+esc(b.title)+'</h3><dl class="kv">'+rows+"</dl>"+subj
+      + '<div class="desc" id="detailDesc">Loading book description...</div>'
+      + '<div class="toolbar"><a class="btn small" style="display:inline-block" href="'+esc(workUrl(b.key))+'" target="_blank" rel="noopener">Open on Open Library</a>'
+      + '<button type="button" class="btn ghost small" id="btnSaveDetail">Save to list</button>'
+      + '<button type="button" class="btn ghost small" id="btnCopyDetail">Copy book info</button>'
+      + '<button type="button" class="btn ghost small" id="btnCloseDetail">Close</button></div>'
+      + "</div></div>";
+    box.style.display = "block";
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+    $("btnCloseDetail").addEventListener("click", function(){ box.style.display="none"; });
+    $("btnSaveDetail").addEventListener("click", function(){ saveBook(b.key); });
+    $("btnCopyDetail").addEventListener("click", function(){
+      var d = $("detailDesc") ? $("detailDesc").textContent : "";
+      copyText(bookInfoText(b, d && d.indexOf("Loading")!==0 ? d : ""));
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-subjtext]"), function(btn){
+      btn.addEventListener("click", function(){ $("qInput").value = btn.getAttribute("data-subjtext"); $("modeSel").value="books"; doSearch(); });
+    });
+    fetch(buildWorksUrl(b.key)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      var el = $("detailDesc"); if(!el) return;
+      var t = descText(j);
+      el.textContent = t || "No description available for this book on Open Library.";
+    }).catch(function(){
+      var el = $("detailDesc"); if(el) el.textContent = "Description could not be loaded. Open the book on Open Library to read more.";
+    });
+  }
+  function copyText(text){
+    function done(){ toast("Copied"); }
+    function fail(){ toast("Copy failed — select and copy manually"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(fail); }
+    else{
+      var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  }
+  function downloadText(name, text){
+    var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function renderList(){
+    var list = loadList();
+    var box = $("listBox");
+    if(!list.length){ box.innerHTML = '<p class="hint">Your reading list is empty. Search a book and tap Save.</p>'; }
+    else{
+      box.innerHTML = list.map(function(b){
+        var u = safeCoverUrl(b.coverId, "S");
+        return '<div class="listrow">'+(u?'<img src="'+esc(u)+'" alt="">':"")
+          + '<div class="grow"><b>'+esc(b.title)+'</b><span>'+esc(b.authors.join(", "))+(b.year?" ("+b.year+")":"")+"</span></div>"
+          + '<button type="button" class="btn ghost small" data-listdetail="'+esc(b.key)+'">Details</button>'
+          + '<button type="button" class="btn ghost small" data-listremove="'+esc(b.key)+'">Remove</button></div>';
+      }).join("");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-listdetail]"), function(btn){
+        btn.addEventListener("click", function(){ openDetail(btn.getAttribute("data-listdetail")); });
+      });
+      Array.prototype.forEach.call(box.querySelectorAll("[data-listremove]"), function(btn){
+        btn.addEventListener("click", function(){
+          var k = btn.getAttribute("data-listremove");
+          saveList(loadList().filter(function(x){return x.key!==k;}));
+          renderList(); updateStats(visibleBooks().length); toast("Removed");
+        });
+      });
+    }
+    updateStats(visibleBooks().length);
+  }
+  function showView(v){
+    state.view = v;
+    $("tabResults").className = "tab" + (v==="results" ? " active" : "");
+    $("tabTrending").className = "tab" + (v==="trending" ? " active" : "");
+    $("tabSubjects").className = "tab" + (v==="subjects" ? " active" : "");
+    $("tabList").className = "tab" + (v==="list" ? " active" : "");
+    $("resultsSection").style.display = (v==="list"||v==="subjects") ? "none" : "block";
+    $("subjectsSection").style.display = (v==="subjects") ? "block" : "none";
+    $("listSection").style.display = (v==="list") ? "block" : "none";
+    if(v==="list") renderList();
+    if(v==="subjects") renderSubjects();
+  }
+  function fetchJson(url){
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function doSearch(){
+    var q = $("qInput").value.trim();
+    if(!q){ setStatus("Type a book title or author name first.", true); return; }
+    state.query = q; state.page = 1; state.mode = $("modeSel").value;
+    addRecent(q);
+    showView("results");
+    $("detailBox").style.display = "none";
+    if(state.mode==="authors"){
+      setStatus("Searching authors...");
+      fetchJson(buildAuthorUrl(q)).then(function(j){
+        var authors = (j.docs||[]).map(normalizeAuthor).filter(Boolean);
+        state.books = []; state.total = Number(j.numFound||authors.length);
+        renderAuthors(authors);
+        setStatus(authors.length ? ("Found " + state.total + " authors. Showing " + authors.length + ".") : "No authors found. Try another name.", !authors.length);
+        $("moreRow").style.display = "none";
+      }).catch(function(){ setStatus("Author search failed. Check your internet and try again.", true); });
+      return;
+    }
+    setStatus("Searching books...");
+    fetchJson(buildSearchUrl(q, 1, $("langSel").value)).then(function(j){
+      state.books = dedupeBooks((j.docs||[]).map(normalizeBook).filter(Boolean));
+      state.total = Number(j.numFound||state.books.length);
+      renderBooks();
+      setStatus(state.books.length ? ("Found " + state.total + " books. Showing " + visibleBooks().length + ".") : "No books found. Try another title or author.", !state.books.length);
+      $("moreRow").style.display = (state.books.length && state.books.length < state.total) ? "flex" : "none";
+    }).catch(function(){ setStatus("Book search failed. Check your internet and try again.", true); });
+  }
+  function loadMore(){
+    if(state.mode!=="books" || !state.query) return;
+    state.page += 1;
+    setStatus("Loading more books...");
+    fetchJson(buildSearchUrl(state.query, state.page, $("langSel").value)).then(function(j){
+      var more = (j.docs||[]).map(normalizeBook).filter(Boolean);
+      state.books = dedupeBooks(state.books.concat(more));
+      renderBooks();
+      setStatus("Showing " + visibleBooks().length + " of " + state.total + " books.");
+      $("moreRow").style.display = (state.books.length < state.total) ? "flex" : "none";
+    }).catch(function(){ setStatus("Could not load more books. Try again.", true); });
+  }
+  function loadTrending(){
+    showView("trending");
+    $("detailBox").style.display = "none";
+    setStatus("Loading trending books...");
+    fetchJson(buildTrendingUrl()).then(function(j){
+      state.books = dedupeBooks((j.works||[]).map(normalizeBook).filter(Boolean));
+      state.total = state.books.length; state.query = ""; state.mode = "books";
+      renderBooks();
+      setStatus("Trending today on Open Library — " + state.books.length + " books.");
+      $("moreRow").style.display = "none";
+    }).catch(function(){ setStatus("Trending books could not be loaded. Try a search instead.", true); });
+  }
+  function loadSubject(slug){
+    showView("results");
+    $("detailBox").style.display = "none";
+    setStatus("Loading subject books...");
+    fetchJson(buildSubjectUrl(slug)).then(function(j){
+      state.books = dedupeBooks((j.works||[]).map(normalizeBook).filter(Boolean));
+      state.total = Number(j.work_count||state.books.length); state.query = ""; state.mode = "books";
+      renderBooks();
+      setStatus("Subject: " + String(j.name||slug) + " — " + state.total + " books in total. Showing " + state.books.length + ".");
+      $("moreRow").style.display = "none";
+    }).catch(function(){ setStatus("Subject books could not be loaded. Try again.", true); });
+  }
+  $("btnSearch").addEventListener("click", doSearch);
+  $("qInput").addEventListener("keydown", function(e){ if(e.key==="Enter") doSearch(); });
+  $("btnMore").addEventListener("click", loadMore);
+  $("tabResults").addEventListener("click", function(){ showView("results"); });
+  $("tabTrending").addEventListener("click", loadTrending);
+  $("tabSubjects").addEventListener("click", function(){ showView("subjects"); });
+  $("tabList").addEventListener("click", function(){ showView("list"); });
+  ["sortSel","langSel"].forEach(function(id){ $(id).addEventListener("change", function(){ if(state.mode==="books") renderBooks(); }); });
+  $("coverOnly").addEventListener("change", function(){ if(state.mode==="books") renderBooks(); });
+  $("filterInput").addEventListener("input", function(){ if(state.mode==="books") renderBooks(); });
+  $("btnDownloadList").addEventListener("click", function(){
+    var list = loadList();
+    if(!list.length){ toast("Reading list is empty"); return; }
+    downloadText("dtz-reading-list.txt", listText(list));
+    toast("List downloaded");
+  });
+  $("btnCopyList").addEventListener("click", function(){
+    var list = loadList();
+    if(!list.length){ toast("Reading list is empty"); return; }
+    copyText(listText(list));
+  });
+  $("btnClearList").addEventListener("click", function(){
+    var btn = $("btnClearList");
+    if(!state.clearArmed){
+      state.clearArmed = true; btn.textContent = "Tap again to clear";
+      setTimeout(function(){ state.clearArmed=false; btn.textContent="Clear list"; }, 6000);
+      return;
+    }
+    state.clearArmed = false; btn.textContent = "Clear list";
+    saveList([]); renderList(); toast("Reading list cleared");
+  });
+  renderExamples();
+  renderRecent();
+  renderSubjects();
+  updateStats(0);
+  loadTrending();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
