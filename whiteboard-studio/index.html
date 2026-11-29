@@ -334,8 +334,11 @@ function wbHit(el, x, y, tol){
   tol = tol == null ? 8 : tol;
   var b = wbBBox(el);
   if (x < b.x - tol || x > b.x + b.w + tol || y < b.y - tol || y > b.y + b.h + tol) return false;
-  if ((el.t === 'path' || el.t === 'highlight') && el.pts && el.pts.length > 1){
+  if ((el.t === 'path' || el.t === 'highlight') && el.pts && el.pts.length >= 1){
     var lim = Math.max(tol, (el.s || 3) / 2 + 3);
+    if (el.pts.length === 1){
+      return Math.hypot(x - el.pts[0][0], y - el.pts[0][1]) <= lim;
+    }
     for (var i = 1; i < el.pts.length; i++){
       if (wbDistSeg(x, y, el.pts[i-1][0], el.pts[i-1][1], el.pts[i][0], el.pts[i][1]) <= lim) return true;
     }
@@ -403,14 +406,17 @@ function wbSanitizeEl(raw){
   el.s = wbClamp(raw.s == null ? 3 : raw.s, 1, 40);
   el.o = wbClamp(raw.o == null ? 1 : raw.o, 0.05, 1);
   if (raw.t === 'path' || raw.t === 'highlight' || raw.t === 'line' || raw.t === 'arrow'){
-    if (!Array.isArray(raw.pts) || raw.pts.length < 2) return null;
+    if (!Array.isArray(raw.pts) || raw.pts.length < 1) return null;
     el.pts = [];
     for (var i = 0; i < raw.pts.length && i < WB_MAX_POINTS; i++){
       var p = raw.pts[i];
       if (Array.isArray(p) && isFinite(Number(p[0])) && isFinite(Number(p[1]))) el.pts.push([Number(p[0]), Number(p[1])]);
     }
-    if (el.pts.length < 2) return null;
-    if ((raw.t === 'line' || raw.t === 'arrow')) el.pts = [el.pts[0], el.pts[el.pts.length - 1]];
+    if (el.pts.length < 1) return null;
+    if ((raw.t === 'line' || raw.t === 'arrow')){
+      if (el.pts.length < 2) return null;
+      el.pts = [el.pts[0], el.pts[el.pts.length - 1]];
+    }
   } else {
     el.x = wbNum(raw.x); el.y = wbNum(raw.y);
     el.w = wbClamp(Math.abs(wbNum(raw.w, 120)), 4, 20000);
@@ -516,6 +522,7 @@ function wbBuildSVG(board, opts){
     var sw = el.s || 3, op = (el.o == null ? 1 : el.o);
     if (el.t === 'path' || el.t === 'highlight'){
       var d = el.pts.map(function(p, idx){ return (idx === 0 ? 'M' : 'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+      if (el.pts.length === 1) d += ' L' + (el.pts[0][0] + 0.1).toFixed(1) + ' ' + (el.pts[0][1] + 0.1).toFixed(1);
       out.push('<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + op + '"/>');
     } else if (el.t === 'line' || el.t === 'arrow'){
       var a = el.pts[0], b2 = el.pts[el.pts.length - 1];
@@ -567,7 +574,7 @@ function wbTemplate(name, ox, oy){
   function D(x, y, w, h, f){ els.push(wbMk('diamond', {x: ox + x, y: oy + y, w: w, h: h, f: f || 'none'})); }
   function A(x1, y1, x2, y2){ els.push(wbMk('arrow', {pts: [[ox + x1, oy + y1], [ox + x2, oy + y2]]})); }
   function L(x1, y1, x2, y2){ els.push(wbMk('line', {pts: [[ox + x1, oy + y1], [ox + x2, oy + y2]]})); }
-  function T(x, y, txt, fs, c){ els.push(wbMk('text', {x: ox + x, y: oy + y, w: 260, h: 40, txt: txt, fs: fs || 20, c: c || '#1f2937'})); }
+  function T(x, y, txt, fs, c){ var f = fs || 20; els.push(wbMk('text', {x: ox + x, y: oy + y, w: Math.max(260, Math.ceil(txt.length * f * 0.62)), h: 40, txt: txt, fs: f, c: c || '#1f2937'})); }
   function N(x, y, txt, f){ els.push(wbMk('note', {x: ox + x, y: oy + y, w: 170, h: 110, txt: txt, fs: 16, f: f || '#fef08a'})); }
   if (name === 'flowchart'){
     E(120, 0, 160, 60, '#dcfce7'); T(150, 18, 'Start', 20);
@@ -1196,13 +1203,32 @@ document.getElementById('btnResetView').addEventListener('click', function(){ st
 document.getElementById('btnDuplicate').addEventListener('click', duplicateSelected);
 document.getElementById('btnForward').addEventListener('click', forwardSelected);
 document.getElementById('btnDeleteSel').addEventListener('click', deleteSelected);
+function armConfirm(btn, action){
+  if (btn._armed){
+    clearTimeout(btn._armTimer);
+    btn._armed = false;
+    btn.textContent = btn._label;
+    action();
+    return;
+  }
+  btn._label = btn.textContent;
+  btn._armed = true;
+  btn.textContent = 'Tap again to confirm';
+  toast('Tap again to confirm');
+  btn._armTimer = setTimeout(function(){
+    btn._armed = false;
+    btn.textContent = btn._label;
+  }, 3500);
+}
 document.getElementById('btnClear').addEventListener('click', function(){
+  var btn = this;
   if (!state.els.length){ toast('Board is already empty'); return; }
-  if (!confirm('Clear the whole board? You can undo this with Ctrl+Z.')) return;
-  pushUndo();
-  state.els = []; state.selected = null;
-  autosave(); render();
-  setStatus('Board cleared. <b>0</b> items.');
+  armConfirm(btn, function(){
+    pushUndo();
+    state.els = []; state.selected = null;
+    autosave(); render();
+    setStatus('Board cleared. <b>0</b> items. (Undo can bring it back.)');
+  });
 });
 function duplicateSelected(){
   var sel = state.selected ? findEl(state.selected) : null;
@@ -1369,20 +1395,26 @@ document.getElementById('btnSaveBoard').addEventListener('click', function(){
   }
 });
 document.getElementById('btnNewBoard').addEventListener('click', function(){
-  if (state.els.length && !confirm('Start a new empty board? Save the current one first if you need it. (Undo can bring it back.)')) return;
-  pushUndo();
-  state.els = []; state.selected = null; state.name = 'My Board'; state.bg = 'white';
-  document.getElementById('boardName').value = state.name;
-  document.getElementById('boardBg').value = state.bg;
-  state.view = {x: 40, y: 30, k: 1};
-  autosave(); render();
-  setStatus('New empty board. Pick the Pen and start drawing.');
+  var btn = this;
+  var startNew = function(){
+    pushUndo();
+    state.els = []; state.selected = null; state.name = 'My Board'; state.bg = 'white';
+    document.getElementById('boardName').value = state.name;
+    document.getElementById('boardBg').value = state.bg;
+    state.view = {x: 40, y: 30, k: 1};
+    autosave(); render();
+    setStatus('New empty board. Pick the Pen and start drawing.');
+  };
+  if (state.els.length) armConfirm(btn, startNew);
+  else startNew();
 });
 document.getElementById('btnClearSaved').addEventListener('click', function(){
+  var btn = this;
   if (!loadSavedBoards().length){ toast('No saved boards to clear'); return; }
-  if (!confirm('Delete all saved boards on this device?')) return;
-  storeSavedBoards([]); renderSaved();
-  toast('Saved boards cleared');
+  armConfirm(btn, function(){
+    storeSavedBoards([]); renderSaved();
+    toast('Saved boards cleared');
+  });
 });
 document.getElementById('btnShare').addEventListener('click', function(){
   var enc = wbEncodeShare(currentBoard());
