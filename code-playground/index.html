@@ -258,9 +258,7 @@ function buildDocument(state, forDownload) {
       else doc = headAdd + '\n' + doc;
     }
     if (bodyAdd) {
-      if (/<\/body>/i.test(doc)) doc = doc.replace(/<\/body>/i, bodyAdd + '\n
-
-</body>');
+      if (/<\/body>/i.test(doc)) doc = doc.replace(/<\/body>/i, bodyAdd + '\n</body>');
       else doc = doc + '\n' + bodyAdd;
     }
     return doc;
