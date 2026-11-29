@@ -679,7 +679,10 @@ function loadByCategory(cat) {
   $("detailBox").innerHTML = "";
   showLoading("resultsBox", "Loading " + cat + " recipes...");
   fetchJSON(apiCategory(cat)).then(function (data) {
-    state.meals = normalizeList(data, false);
+    state.meals = normalizeList(data, false).map(function (m) {
+      if (!m.category) m.category = cat;
+      return m;
+    });
     state.label = "Category: " + cat;
     renderResults();
   }).catch(function () { showError("resultsBox", "Could not load this category."); });
