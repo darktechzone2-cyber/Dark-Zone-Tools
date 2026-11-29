@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTZ TV Explorer — Find TV Shows, Episode Guides &amp; Cast | Dark Tech Zone</title>
+<meta name="description" content="Search any TV show, see full episode guides by season, cast, ratings and what is airing today. Save a watchlist. Free TV show finder by Dark Tech Zone, no signup.">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://www.darktechzon.site/tv-explorer/">
+<style>
+:root{
+  --bg:#070b16; --panel:#0d1424; --panel2:#111b31; --line:#1e2c4d;
+  --text:#eef3ff; --muted:#93a5c9; --cyan:#00e5ff; --pink:#ff2e88; --purple:#9d4dff;
+  --green:#2ee66b; --amber:#ffb020; --red:#ff4d5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.5;padding-bottom:40px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0a1122,#070b16)}
+.top-inner{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.brand h1{font-size:24px;letter-spacing:1px}
+.brand h1 span{color:var(--cyan)}
+.brand p{color:var(--muted);font-size:13px}
+.top-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:999px;font-size:13px}
+.chip-link:hover{border-color:var(--cyan);text-decoration:none}
+.hero{padding:22px 0 6px;text-align:center}
+.hero h2{font-size:30px;line-height:1.2}
+.hero h2 span{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:760px;margin:8px auto 0;font-size:15px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px}
+.badge b{color:var(--text)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.live-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+.live-pill.on .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input[type=text]{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+.search-row input[type=text]:focus{outline:none;border-color:var(--cyan)}
+.btn{background:linear-gradient(90deg,#0090c8,#7b2ff7);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:600}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn.danger{background:#3a1220;border:1px solid var(--red);color:#ffb3bc}
+.btn:disabled{opacity:.55;cursor:wait}
+.mode-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mode-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.mode-btn.active{background:linear-gradient(90deg,#0090c8,#7b2ff7);color:#fff;border-color:transparent}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--cyan)}
+.chips-label{font-size:12px;color:var(--muted);margin-top:12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.controls label{font-size:12.5px;color:var(--muted)}
+.controls select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px;font-size:13.5px}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tab-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px 12px 0 0;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--panel2);color:var(--text);border-bottom-color:var(--panel2)}
+.tab-count{background:var(--purple);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--text);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px}
+.poster{width:92px;height:128px;border-radius:10px;object-fit:cover;background:var(--panel2);flex:none}
+.poster-fallback{width:92px;height:128px;border-radius:10px;background:linear-gradient(135deg,#123,#2a1450);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:var(--cyan);flex:none;text-align:center;padding:6px}
+.card-main{min-width:0;flex:1}
+.card-title{font-size:16px;font-weight:800;line-height:1.3}
+.card-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:11px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.tag.rating{color:#ffd76b;border-color:#6b5a1e}
+.tag.running{color:#8dffb0;border-color:#1e6b3a}
+.tag.ended{color:#ffb3bc;border-color:#6b1e2c}
+.card-summary{font-size:13px;color:var(--muted);margin-top:7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);margin-top:14px}
+.error-box{border:1px solid var(--red);background:#2a0f16;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;display:none}
+.loading{color:var(--muted);text-align:center;padding:22px;font-size:14px}
+.sched-row{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:9px;flex-wrap:wrap}
+.sched-time{font-weight:800;color:var(--cyan);font-size:14px;min-width:86px}
+.sched-main{flex:1;min-width:200px}
+.sched-show{font-weight:700}
+.sched-ep{font-size:12.5px;color:var(--muted)}
+.detail-head{display:flex;gap:16px;flex-wrap:wrap}
+.detail-poster{width:150px;height:210px;border-radius:12px;object-fit:cover;background:var(--panel2)}
+.detail-main{flex:1;min-width:260px}
+.detail-title{font-size:24px;font-weight:900}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.info-box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.info-box .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.info-box .v{font-size:14px;font-weight:700;margin-top:2px}
+.summary-text{color:var(--muted);font-size:14.5px;margin-top:12px;white-space:pre-wrap}
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.cast-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.cast-card img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--panel)}
+.cast-name{font-weight:700;font-size:13.5px;margin-top:6px}
+.cast-char{font-size:12px;color:var(--muted)}
+.season-block{margin-top:14px}
+.season-title{font-size:15px;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:6px}
+.ep-row{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid #16213f;font-size:13.5px;flex-wrap:wrap;align-items:baseline}
+.ep-code{font-weight:800;color:var(--cyan);min-width:64px}
+.ep-name{flex:1;min-width:160px}
+.ep-meta{color:var(--muted);font-size:12px}
+.watch-row{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:9px;flex-wrap:wrap}
+.watch-row img{width:42px;height:58px;border-radius:6px;object-fit:cover;background:var(--panel)}
+.howto{font-size:14px;color:var(--muted)}
+.howto li{margin:6px 0 6px 18px}
+footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f1d38;border:1px solid var(--cyan);color:var(--text);border-radius:999px;padding:10px 18px;font-size:13.5px;z-index:9999;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:560px){.hero h2{font-size:24px}.card{flex-direction:row}.poster{width:74px;height:104px}.poster-fallback{width:74px;height:104px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <img class="logo-img" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" onerror="this.style.display='none'">
+    <div class="brand">
+      <h1>DTZ <span>TV Explorer</span></h1>
+      <p>Dark Tech Zone — Learn. Build. Secure.</p>
+    </div>
+    <nav class="top-links">
+      <a class="chip-link" href="https://www.darktechzon.site/" target="_blank" rel="noopener">All DTZ Tools</a>
+      <a class="chip-link" href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2>Find Any TV Show. <span>Full Episode Guide.</span></h2>
+    <p>Search any TV series and get its rating, cast, seasons and complete episode list with air dates. See what is airing today and save your own watchlist. Live data, free, no signup.</p>
+    <div class="badges">
+      <span class="live-pill" id="livePill"><span class="dot"></span><span id="liveText">Connecting...</span></span>
+      <span class="badge">Data: <b>TVmaze</b> (free public API)</span>
+      <span class="badge"><b>100% Free</b> — no account</span>
+      <span class="badge">Watchlist saved <b>on your device</b></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Search">
+    <div class="mode-row" role="group" aria-label="Search type">
+      <button class="mode-btn active" id="modeShowsBtn" type="button">TV Shows</button>
+      <button class="mode-btn" id="modePeopleBtn" type="button">Actors / People</button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Type a show name — e.g. Money Heist" autocomplete="off" maxlength="80">
+      <button class="btn" id="searchBtn" type="button">Search</button>
+    </div>
+    <div class="chips-label">Popular searches:</div>
+    <div class="chips" id="exampleChips"></div>
+    <div class="chips-label" id="recentLabel" style="display:none">Recent searches:</div>
+    <div class="chips" id="recentChips"></div>
+    <div class="controls" id="showControls">
+      <label for="sortSelect">Sort</label>
+      <select id="sortSelect">
+        <option value="relevance">Best match</option>
+        <option value="rating">Highest rated</option>
+        <option value="newest">Newest first</option>
+        <option value="name">Name A-Z</option>
+      </select>
+      <label for="statusSelect">Status</label>
+      <select id="statusSelect">
+        <option value="">All</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+      </select>
+      <label for="genreSelect">Genre</label>
+      <select id="genreSelect"><option value="">All genres</option></select>
+      <label for="countrySelect">Airing country</label>
+      <select id="countrySelect">
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+        <option value="IN">India</option>
+        <option value="PK">Pakistan</option>
+      </select>
+    </div>
+    <div class="error-box" id="errorBox"></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tabResultsBtn" type="button">Results<span class="tab-count" id="resultsCount">0</span></button>
+    <button class="tab-btn" id="tabTodayBtn" type="button">Airing Today<span class="tab-count" id="todayCount">0</span></button>
+    <button class="tab-btn" id="tabWatchBtn" type="button">My Watchlist<span class="tab-count" id="watchCount">0</span></button>
+  </div>
+
+  <section id="resultsSection">
+    <div class="stats" id="statsRow"></div>
+    <div id="resultsBox"><div class="loading">Loading shows...</div></div>
+  </section>
+
+  <section id="todaySection" style="display:none">
+    <div class="stats" id="todayStats"></div>
+    <div id="todayBox"><div class="loading">Loading today schedule...</div></div>
+  </section>
+
+  <section id="watchSection" style="display:none">
+    <div class="panel" style="margin-top:0;border-radius:0 16px 16px 16px">
+      <h3>My Watchlist</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small ghost" id="downloadWatchBtn" type="button">Download Watchlist (.txt)</button>
+        <button class="btn small ghost" id="copyWatchBtn" type="button">Copy List</button>
+        <button class="btn small danger" id="clearWatchBtn" type="button">Clear Watchlist</button>
+      </div>
+      <div id="watchBox"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="detailPanel" style="display:none" aria-label="Show details">
+    <div id="detailBox"></div>
+  </section>
+
+  <section class="panel">
+    <h3>How to use</h3>
+    <ul class="howto">
+      <li>Type a show name and press <b>Search</b> — or tap a popular search chip.</li>
+      <li>Tap <b>Full Guide</b> on any show to see cast, seasons and every episode with its air date.</li>
+      <li>Use <b>Airing Today</b> to see which episodes air today (times shown in Pakistan time).</li>
+      <li>Tap <b>Save</b> to add a show to your watchlist, then download or copy the list any time.</li>
+      <li>Switch to <b>Actors / People</b> to search actors by name.</li>
+    </ul>
+    <p class="howto" style="margin-top:10px">Honest note: this tool gives show information only — it does not stream or download episodes. Ratings and schedules come from TVmaze and can change. Your watchlist and recent searches stay in your browser; nothing is uploaded.</p>
+  </section>
+
+  <footer>
+    <p>DTZ TV Explorer by Dark Tech Zone. Show data and images provided by <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a>. Free tool — no signup, no account.</p>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+/*DTZ-HELPERS-START*/
+var DTZ_TV_API = 'https://api.tvmaze.com';
+var DTZ_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+  if(s === null || s === undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function decodeEntities(s){
+  if(s === null || s === undefined) return '';
+  return String(s)
+    .replace(/&#x([0-9a-fA-F]+);/g, function(m,h){ return String.fromCodePoint(parseInt(h,16)); })
+    .replace(/&#(\d+);/g, function(m,d){ return String.fromCodePoint(parseInt(d,10)); })
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#39;/g,"'").replace(/&nbsp;/g,' ');
+}
+function stripHtml(html){
+  if(html === null || html === undefined) return '';
+  var s = String(html);
+  s = s.replace(/<script[\s\S]*?<\/script>/gi,' ');
+  s = s.replace(/<style[\s\S]*?<\/style>/gi,' ');
+  s = s.replace(/<\/p>/gi,'\n\n').replace(/<br\s*\/?>/gi,'\n').replace(/<li[^>]*>/gi,'- ').replace(/<\/li>/gi,'\n\n');
+  s = s.replace(/<[^>]+>/g,'');
+  s = decodeEntities(s);
+  s = s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n');
+  return s.trim();
+}
+function truncateText(s, n){
+  s = String(s || '');
+  if(s.length <= n) return s;
+  return s.slice(0, Math.max(0, n - 1)).trim() + '…';
+}
+function fmtDate(ymd){
+  if(!ymd || typeof ymd !== 'string') return '';
+  var m = ymd.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return '';
+  var mo = parseInt(m[2],10);
+  if(mo < 1 || mo > 12) return '';
+  return parseInt(m[3],10) + ' ' + DTZ_MONTHS[mo-1] + ' ' + m[1];
+}
+function fmtDateTimePKT(iso){
+  if(!iso) return '';
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  try{
+    return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d) + ' PKT';
+  }catch(e){ return d.toISOString(); }
+}
+function fmtTimePKT(iso){
+  if(!iso) return '';
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  try{
+    return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit',hour12:true}).format(d);
+  }catch(e){ return ''; }
+}
+function todayPKT(nowMs){
+  var d = new Date(typeof nowMs === 'number' ? nowMs : Date.now());
+  try{
+    var parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+  }catch(e){}
+  return d.toISOString().slice(0,10);
+}
+function ratingText(r){
+  if(r === null || r === undefined || r === '') return 'No rating';
+  var n = Number(r);
+  if(isNaN(n)) return 'No rating';
+  return n.toFixed(1) + ' / 10';
+}
+function statusInfo(status){
+  var s = String(status || '').trim();
+  if(s === 'Running') return {label:'Running', cls:'running'};
+  if(s === 'Ended') return {label:'Ended', cls:'ended'};
+  if(s === 'To Be Determined') return {label:'To be determined', cls:''};
+  if(s === 'In Development') return {label:'In development', cls:''};
+  return {label: s || 'Unknown', cls:''};
+}
+function episodeCode(season, number){
+  var se = parseInt(season,10), nu = parseInt(number,10);
+  if(isNaN(se)) se = 0;
+  if(isNaN(nu)) return 'S' + String(se).padStart(2,'0') + ' Special';
+  return 'S' + String(se).padStart(2,'0') + 'E' + String(nu).padStart(2,'0');
+}
+function safeImageUrl(u){
+  if(!u || typeof u !== 'string') return '';
+  if(!/^https:\/\/static\.tvmaze\.com\//.test(u)) return '';
+  return u;
+}
+function safeShowUrl(u){
+  if(!u || typeof u !== 'string') return '';
+  if(!/^https:\/\/(www\.)?tvmaze\.com\//.test(u)) return '';
+  return u;
+}
+function networkName(show){
+  if(!show || typeof show !== 'object') return '';
+  if(show.network && show.network.name) return String(show.network.name);
+  if(show.webChannel && show.webChannel.name) return String(show.webChannel.name) + ' (Web)';
+  return '';
+}
+function normalizeShow(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var id = parseInt(raw.id,10);
+  if(isNaN(id) || !raw.name) return null;
+  var img = '';
+  if(raw.image && typeof raw.image === 'object') img = safeImageUrl(raw.image.medium || raw.image.original || '');
+  var rating = null;
+  if(raw.rating && typeof raw.rating === 'object' && raw.rating.average !== null && raw.rating.average !== undefined){
+    var rn = Number(raw.rating.average);
+    if(!isNaN(rn)) rating = rn;
+  }
+  return {
+    id: id,
+    name: String(raw.name),
+    genres: Array.isArray(raw.genres) ? raw.genres.map(String) : [],
+    status: String(raw.status || ''),
+    premiered: raw.premiered || '',
+    ended: raw.ended || '',
+    runtime: (raw.averageRuntime || raw.runtime || null),
+    rating: rating,
+    summaryText: stripHtml(raw.summary || ''),
+    image: img,
+    url: safeShowUrl(raw.url || ''),
+    network: networkName(raw),
+    language: String(raw.language || ''),
+    type: String(raw.type || ''),
+    score: (typeof raw._score === 'number' ? raw._score : null)
+  };
+}
+function normalizeSearchShow(item){
+  if(!item || typeof item !== 'object' || !item.show) return null;
+  var sh = normalizeShow(item.show);
+  if(!sh) return null;
+  if(typeof item.score === 'number') sh.score = item.score;
+  return sh;
+}
+function normalizePerson(item){
+  if(!item || typeof item !== 'object' || !item.person) return null;
+  var p = item.person;
+  var id = parseInt(p.id,10);
+  if(isNaN(id) || !p.name) return null;
+  var img = '';
+  if(p.image && typeof p.image === 'object') img = safeImageUrl(p.image.medium || p.image.original || '');
+  return {
+    id: id,
+    name: String(p.name),
+    birthday: p.birthday || '',
+    deathday: p.deathday || '',
+    gender: String(p.gender || ''),
+    country: (p.country && p.country.name) ? String(p.country.name) : '',
+    image: img,
+    url: safeShowUrl(p.url || ''),
+    score: (typeof item.score === 'number' ? item.score : null)
+  };
+}
+function normalizeEpisode(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var id = parseInt(raw.id,10);
+  if(isNaN(id)) return null;
+  var rating = null;
+  if(raw.rating && typeof raw.rating === 'object' && raw.rating.average !== null && raw.rating.average !== undefined){
+    var rn = Number(raw.rating.average);
+    if(!isNaN(rn)) rating = rn;
+  }
+  return {
+    id: id,
+    name: String(raw.name || 'Untitled episode'),
+    season: (raw.season === null || raw.season === undefined ? 0 : parseInt(raw.season,10) || 0),
+    number: (raw.number === null || raw.number === undefined ? null : parseInt(raw.number,10)),
+    airdate: raw.airdate || '',
+    airstamp: raw.airstamp || '',
+    runtime: (raw.runtime || null),
+    rating: rating,
+    summaryText: stripHtml(raw.summary || ''),
+    url: safeShowUrl(raw.url || '')
+  };
+}
+function normalizeCastItem(raw){
+  if(!raw || typeof raw !== 'object' || !raw.person) return null;
+  var p = raw.person;
+  if(!p.name) return null;
+  var img = '';
+  if(p.image && typeof p.image === 'object') img = safeImageUrl(p.image.medium || p.image.original || '');
+  var ch = (raw.character && raw.character.name) ? String(raw.character.name) : '';
+  return {personName: String(p.name), characterName: ch, image: img, url: safeShowUrl(p.url || '')};
+}
+function normalizeScheduleItem(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var ep = normalizeEpisode(raw);
+  if(!ep) return null;
+  var sh = raw.show ? normalizeShow(raw.show) : null;
+  if(!sh) return null;
+  return {episode: ep, show: sh, airtime: String(raw.airtime || '')};
+}
+function groupEpisodes(episodes){
+  var map = {};
+  (episodes || []).forEach(function(ep){
+    if(!ep) return;
+    var key = String(ep.season);
+    if(!map[key]) map[key] = [];
+    map[key].push(ep);
+  });
+  var seasons = Object.keys(map).map(function(k){ return parseInt(k,10); }).sort(function(a,b){ return a-b; });
+  return seasons.map(function(se){
+    var eps = map[String(se)].slice().sort(function(a,b){
+      var an = (a.number === null ? 9999 : a.number), bn = (b.number === null ? 9999 : b.number);
+      if(an !== bn) return an - bn;
+      return String(a.airdate).localeCompare(String(b.airdate));
+    });
+    return {season: se, episodes: eps};
+  });
+}
+function nextEpisode(episodes, nowIso){
+  var now = nowIso ? Date.parse(nowIso) : Date.now();
+  var future = (episodes || []).filter(function(ep){
+    if(!ep || !ep.airstamp) return false;
+    var t = Date.parse(ep.airstamp);
+    return !isNaN(t) && t >= now;
+  }).sort(function(a,b){ return Date.parse(a.airstamp) - Date.parse(b.airstamp); });
+  return future.length ? future[0] : null;
+}
+function collectGenres(shows){
+  var set = {};
+  (shows || []).forEach(function(sh){ (sh.genres || []).forEach(function(g){ set[g] = true; }); });
+  return Object.keys(set).sort();
+}
+function filterShows(shows, opts){
+  opts = opts || {};
+  return (shows || []).filter(function(sh){
+    if(opts.status && sh.status !== opts.status) return false;
+    if(opts.genre && (sh.genres || []).indexOf(opts.genre) === -1) return false;
+    if(opts.text){
+      var t = String(opts.text).toLowerCase();
+      var hay = (sh.name + ' ' + (sh.genres || []).join(' ') + ' ' + sh.network).toLowerCase();
+      if(hay.indexOf(t) === -1) return false;
+    }
+    return true;
+  });
+}
+function sortShows(shows, mode){
+  var arr = (shows || []).slice();
+  if(mode === 'rating'){
+    arr.sort(function(a,b){ return ((b.rating === null ? -1 : b.rating) - (a.rating === null ? -1 : a.rating)) || a.name.localeCompare(b.name); });
+  }else if(mode === 'newest'){
+    arr.sort(function(a,b){ return String(b.premiered || '').localeCompare(String(a.premiered || '')) || a.name.localeCompare(b.name); });
+  }else if(mode === 'name'){
+    arr.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  }else{
+    arr.sort(function(a,b){ return ((b.score === null ? 0 : b.score) - (a.score === null ? 0 : a.score)) || a.name.localeCompare(b.name); });
+  }
+  return arr;
+}
+function sanitizeWatchlist(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  for(var i = 0; i < arr.length && out.length < 30; i++){
+    var it = arr[i];
+    if(!it || typeof it !== 'object') continue;
+    var id = parseInt(it.id,10);
+    if(isNaN(id) || seen[id] || !it.name) continue;
+    seen[id] = true;
+    var rn = (it.rating === null || it.rating === undefined) ? null : Number(it.rating);
+    out.push({
+      id: id,
+      name: String(it.name).slice(0,120),
+      genres: Array.isArray(it.genres) ? it.genres.map(String).slice(0,6) : [],
+      status: String(it.status || ''),
+      premiered: String(it.premiered || ''),
+      rating: (rn === null || isNaN(rn)) ? null : rn,
+      image: safeImageUrl(it.image || ''),
+      url: safeShowUrl(it.url || ''),
+      network: String(it.network || '')
+    });
+  }
+  return out;
+}
+function buildWatchlistReport(list, dateStr){
+  var lines = [];
+  lines.push('DTZ TV Explorer — My Watchlist');
+  lines.push('Saved on: ' + (dateStr || ''));
+  lines.push('Shows: ' + list.length);
+  lines.push('');
+  list.forEach(function(sh, i){
+    lines.push((i+1) + '. ' + sh.name + ' (' + ratingText(sh.rating) + ')');
+    var meta = [];
+    if(sh.genres && sh.genres.length) meta.push(sh.genres.join(', '));
+    if(sh.status) meta.push(sh.status);
+    if(sh.premiered) meta.push('Premiered ' + fmtDate(sh.premiered));
+    if(sh.network) meta.push(sh.network);
+    if(meta.length) lines.push('   ' + meta.join(' | '));
+    if(sh.url) lines.push('   ' + sh.url);
+    lines.push('');
+  });
+  lines.push('Data: TVmaze (https://www.tvmaze.com)');
+  lines.push('Tool: DTZ TV Explorer — https://www.darktechzon.site/tv-explorer/');
+  return lines.join('\n');
+}
+function buildShowSummaryText(show, castCount, epCount){
+  var lines = [];
+  lines.push(show.name + ' (' + ratingText(show.rating) + ')');
+  var meta = [];
+  if(show.genres && show.genres.length) meta.push(show.genres.join(', '));
+  if(show.status) meta.push(show.status);
+  if(show.premiered) meta.push('Premiered ' + fmtDate(show.premiered));
+  if(show.network) meta.push(show.network);
+  if(meta.length) lines.push(meta.join(' | '));
+  if(typeof epCount === 'number') lines.push('Episodes listed: ' + epCount);
+  if(typeof castCount === 'number') lines.push('Cast listed: ' + castCount);
+  if(show.summaryText) lines.push('', truncateText(show.summaryText, 500));
+  if(show.url) lines.push('', show.url);
+  lines.push('', 'Via DTZ TV Explorer — https://www.darktechzon.site/tv-explorer/');
+  return lines.join('\n');
+}
+function buildSearchUrl(q){ return DTZ_TV_API + '/search/shows?q=' + encodeURIComponent(String(q || '')); }
+function buildPeopleUrl(q){ return DTZ_TV_API + '/search/people?q=' + encodeURIComponent(String(q || '')); }
+function buildShowUrl(id){ return DTZ_TV_API + '/shows/' + parseInt(id,10) + '?embed%5B%5D=cast&embed%5B%5D=episodes&embed%5B%5D=seasons'; }
+function buildScheduleUrl(country, date){
+  var c = /^[A-Z]{2}$/.test(String(country || '')) ? String(country) : 'US';
+  var d = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : todayPKT();
+  return DTZ_TV_API + '/schedule?country=' + c + '&date=' + d;
+}
+function initials(name){
+  var parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return '?';
+  if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+}
+/*DTZ-HELPERS-END*/
+</script>
+<script>
+(function(){
+  var EXAMPLES = ['Breaking Bad','Money Heist','Game of Thrones','Peaky Blinders','The Witcher','Dirilis Ertugrul','Stranger Things','The Office'];
+  var state = {mode:'shows', shows:[], people:[], schedule:[], detail:null, detailCast:[], detailEpisodes:[], detailSeasons:[]};
+  var detailCache = {};
+  function $(id){ return document.getElementById(id); }
+  var searchInput = $('searchInput'), searchBtn = $('searchBtn'), errorBox = $('errorBox');
+  var resultsBox = $('resultsBox'), todayBox = $('todayBox'), watchBox = $('watchBox');
+  var detailPanel = $('detailPanel'), detailBox = $('detailBox');
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.style.display = 'none'; }, 2600);
+  }
+  function showError(msg){
+    if(!msg){ errorBox.style.display = 'none'; errorBox.textContent = ''; return; }
+    errorBox.textContent = msg; errorBox.style.display = 'block';
+  }
+  function setLive(ok, text){
+    $('livePill').className = 'live-pill' + (ok ? ' on' : '');
+    $('liveText').textContent = text;
+  }
+  function lsGet(key, fallback){
+    try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+  }
+  function lsSet(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function getWatchlist(){ return sanitizeWatchlist(lsGet('dtz_tv_watchlist', [])); }
+  function setWatchlist(list){ lsSet('dtz_tv_watchlist', sanitizeWatchlist(list)); renderWatchlist(); }
+  function isSaved(id){ return getWatchlist().some(function(s){ return s.id === id; }); }
+  function toggleSave(show){
+    var list = getWatchlist();
+    var idx = -1;
+    list.forEach(function(s,i){ if(s.id === show.id) idx = i; });
+    if(idx >= 0){ list.splice(idx,1); setWatchlist(list); toast('Removed from watchlist'); }
+    else{
+      if(list.length >= 30){ toast('Watchlist is full (30 shows)'); return; }
+      list.unshift({id:show.id,name:show.name,genres:show.genres,status:show.status,premiered:show.premiered,rating:show.rating,image:show.image,url:show.url,network:show.network});
+      setWatchlist(list); toast('Saved to watchlist');
+    }
+    renderResults(false);
+    if(state.detail && state.detail.id === show.id) renderDetail();
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast(okMsg); }catch(e){ toast('Copy failed — select and copy manually'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    }else fallback();
+  }
+  function downloadText(filename, text){
+    var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 400);
+  }
+  function apiFetch(url){
+    return fetch(url).then(function(res){
+      if(res.status === 429) throw new Error('TVmaze rate limit reached. Wait a few seconds and try again.');
+      if(res.status === 404) throw new Error('Not found on TVmaze.');
+      if(!res.ok) throw new Error('TVmaze returned HTTP ' + res.status + '. Try again.');
+      return res.json();
+    });
+  }
+  function posterHtml(show, cls){
+    if(show.image) return '<img class="' + cls + '" src="' + esc(show.image) + '" alt="' + esc(show.name) + ' poster" loading="lazy" onerror="this.style.display=\'none\'">';
+    return '<div class="poster-fallback">' + esc(initials(show.name)) + '</div>';
+  }
+  function showCardHtml(show){
+    var st = statusInfo(show.status);
+    var tags = '<span class="tag rating">Rating ' + esc(ratingText(show.rating)) + '</span>';
+    tags += '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>';
+    (show.genres || []).slice(0,3).forEach(function(g){ tags += '<span class="tag">' + esc(g) + '</span>'; });
+    var meta = [];
+    if(show.premiered) meta.push(fmtDate(show.premiered));
+    if(show.network) meta.push(show.network);
+    if(show.language) meta.push(show.language);
+    var saved = isSaved(show.id);
+    return '<article class="card">' + posterHtml(show,'poster') +
+      '<div class="card-main"><div class="card-title">' + esc(show.name) + '</div>' +
+      '<div class="card-meta">' + esc(meta.join(' • ')) + '</div>' +
+      '<div class="tags">' + tags + '</div>' +
+      (show.summaryText ? '<div class="card-summary">' + esc(truncateText(show.summaryText, 220)) + '</div>' : '') +
+      '<div class="card-actions">' +
+      '<button class="btn small" type="button" data-detail="' + show.id + '">Full Guide</button>' +
+      '<button class="btn small ghost" type="button" data-save="' + show.id + '">' + (saved ? 'Saved — Remove' : 'Save') + '</button>' +
+      (show.url ? '<a class="btn small ghost" style="display:inline-flex;align-items:center" href="' + esc(show.url) + '" target="_blank" rel="noopener">TVmaze</a>' : '') +
+      '</div></div></article>';
+  }
+  function personCardHtml(p){
+    var img = p.image ? '<img class="poster" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="poster-fallback">' + esc(initials(p.name)) + '</div>';
+    var meta = [];
+    if(p.birthday) meta.push('Born ' + fmtDate(p.birthday));
+    if(p.country) meta.push(p.country);
+    if(p.gender) meta.push(p.gender);
+    return '<article class="card">' + img +
+      '<div class="card-main"><div class="card-title">' + esc(p.name) + '</div>' +
+      '<div class="card-meta">' + esc(meta.join(' • ')) + '</div>' +
+      '<div class="card-actions">' + (p.url ? '<a class="btn small ghost" style="display:inline-flex;align-items:center" href="' + esc(p.url) + '" target="_blank" rel="noopener">View on TVmaze</a>' : '') + '</div></div></article>';
+  }
+  function currentFilteredShows(){
+    var filtered = filterShows(state.shows, {status: $('statusSelect').value, genre: $('genreSelect').value});
+    return sortShows(filtered, $('sortSelect').value);
+  }
+  function renderResults(updateGenres){
+    if(state.mode === 'people'){
+      $('resultsCount').textContent = String(state.people.length);
+      $('statsRow').innerHTML = '<span class="stat"><b>' + state.people.length + '</b> people found</span>';
+      if(!state.people.length){ resultsBox.innerHTML = '<div class="empty">No people found. Try another name.</div>'; return; }
+      resultsBox.innerHTML = '<div class="grid">' + state.people.map(personCardHtml).join('') + '</div>';
+      return;
+    }
+    if(updateGenres){
+      var genres = collectGenres(state.shows);
+      var sel = $('genreSelect'); var cur = sel.value;
+      sel.innerHTML = '<option value="">All genres</option>' + genres.map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
+      sel.value = genres.indexOf(cur) >= 0 ? cur : '';
+    }
+    var list = currentFilteredShows();
+    $('resultsCount').textContent = String(list.length);
+    var running = list.filter(function(s){ return s.status === 'Running'; }).length;
+    $('statsRow').innerHTML =
+      '<span class="stat"><b>' + list.length + '</b> shows</span>' +
+      '<span class="stat"><b>' + running + '</b> running</span>' +
+      '<span class="stat"><b>' + getWatchlist().length + '</b> in watchlist</span>';
+    if(!list.length){ resultsBox.innerHTML = '<div class="empty">No shows match. Try another search or clear the filters.</div>'; return; }
+    resultsBox.innerHTML = '<div class="grid">' + list.map(showCardHtml).join('') + '</div>';
+    bindCardButtons(resultsBox);
+  }
+  function bindCardButtons(root){
+    root.querySelectorAll('[data-detail]').forEach(function(btn){
+      btn.addEventListener('click', function(){ openDetail(parseInt(btn.getAttribute('data-detail'),10)); });
+    });
+    root.querySelectorAll('[data-save]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = parseInt(btn.getAttribute('data-save'),10);
+        var show = state.shows.filter(function(s){ return s.id === id; })[0] || (state.detail && state.detail.id === id ? state.detail : null);
+        if(show) toggleSave(show);
+      });
+    });
+  }
+  function renderSchedule(){
+    $('todayCount').textContent = String(state.schedule.length);
+    $('todayStats').innerHTML = '<span class="stat"><b>' + state.schedule.length + '</b> episodes airing today</span><span class="stat">Date: <b>' + esc(fmtDate(todayPKT())) + '</b> (PKT)</span>';
+    if(!state.schedule.length){ todayBox.innerHTML = '<div class="empty">No episodes listed for today in this country. Try United States or United Kingdom.</div>'; return; }
+    todayBox.innerHTML = state.schedule.map(function(item){
+      var ep = item.episode, sh = item.show;
+      var when = ep.airstamp ? fmtTimePKT(ep.airstamp) : (item.airtime || '');
+      return '<div class="sched-row"><div class="sched-time">' + esc(when || 'TBA') + '</div>' +
+        '<div class="sched-main"><div class="sched-show">' + esc(sh.name) + '</div>' +
+        '<div class="sched-ep">' + esc(episodeCode(ep.season, ep.number)) + ' — ' + esc(ep.name) + (sh.network ? ' • ' + esc(sh.network) : '') + '</div></div>' +
+        '<button class="btn small ghost" type="button" data-detail="' + sh.id + '">Full Guide</button></div>';
+    }).join('');
+    bindCardButtons(todayBox);
+  }
+  function renderWatchlist(){
+    var list = getWatchlist();
+    $('watchCount').textContent = String(list.length);
+    if(!list.length){ watchBox.innerHTML = '<div class="empty">Your watchlist is empty. Search a show and tap Save.</div>'; return; }
+    watchBox.innerHTML = list.map(function(sh){
+      var img = sh.image ? '<img src="' + esc(sh.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+      return '<div class="watch-row">' + img +
+        '<div style="flex:1;min-width:180px"><div style="font-weight:700">' + esc(sh.name) + '</div>' +
+        '<div style="font-size:12.5px;color:var(--muted)">' + esc(ratingText(sh.rating)) + (sh.genres.length ? ' • ' + esc(sh.genres.join(', ')) : '') + (sh.status ? ' • ' + esc(sh.status) : '') + '</div></div>' +
+        '<button class="btn small ghost" type="button" data-detail="' + sh.id + '">Full Guide</button>' +
+        '<button class="btn small danger" type="button" data-remove="' + sh.id + '">Remove</button></div>';
+    }).join('');
+    bindCardButtons(watchBox);
+    watchBox.querySelectorAll('[data-remove]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = parseInt(btn.getAttribute('data-remove'),10);
+        setWatchlist(getWatchlist().filter(function(s){ return s.id !== id; }));
+        toast('Removed from watchlist');
+        renderResults(false);
+      });
+    });
+  }
+  function renderDetail(){
+    var show = state.detail;
+    if(!show) return;
+    var st = statusInfo(show.status);
+    var groups = groupEpisodes(state.detailEpisodes);
+    var nxt = nextEpisode(state.detailEpisodes);
+    var saved = isSaved(show.id);
+    var info = [
+      ['Rating', ratingText(show.rating)],
+      ['Status', st.label],
+      ['Premiered', fmtDate(show.premiered) || 'Unknown'],
+      ['Ended', show.ended ? fmtDate(show.ended) : '—'],
+      ['Network', show.network || 'Unknown'],
+      ['Language', show.language || 'Unknown'],
+      ['Type', show.type || 'Unknown'],
+      ['Runtime', show.runtime ? show.runtime + ' min' : 'Unknown'],
+      ['Seasons', String(state.detailSeasons.length || groups.length)],
+      ['Episodes', String(state.detailEpisodes.length)],
+      ['Next episode', nxt ? episodeCode(nxt.season, nxt.number) + ' — ' + fmtDate(nxt.airdate) : 'None scheduled']
+    ];
+    var html = '<div class="detail-head">' + posterHtml(show,'detail-poster') +
+      '<div class="detail-main"><div class="detail-title">' + esc(show.name) + '</div>' +
+      '<div class="tags">' + (show.genres || []).map(function(g){ return '<span class="tag">' + esc(g) + '</span>'; }).join('') + '</div>' +
+      '<div class="info-grid">' + info.map(function(pair){ return '<div class="info-box"><div class="k">' + esc(pair[0]) + '</div><div class="v">' + esc(pair[1]) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="card-actions" style="margin-top:12px">' +
+      '<button class="btn small" type="button" id="detailSaveBtn">' + (saved ? 'Saved — Remove' : 'Save to Watchlist') + '</button>' +
+      '<button class="btn small ghost" type="button" id="detailCopyBtn">Copy Summary</button>' +
+      '<button class="btn small ghost" type="button" id="detailLinkBtn">Copy Link</button>' +
+      (show.url ? '<a class="btn small ghost" style="display:inline-flex;align-items:center" href="' + esc(show.url) + '" target="_blank" rel="noopener">Open on TVmaze</a>' : '') +
+      '<button class="btn small ghost" type="button" id="detailCloseBtn">Close</button>' +
+      '</div></div></div>';
+    if(show.summaryText) html += '<p class="summary-text">' + esc(show.summaryText) + '</p>';
+    if(state.detailCast.length){
+      html += '<h3 style="margin-top:18px">Cast</h3><div class="cast-grid">' + state.detailCast.slice(0,18).map(function(c){
+        var img = c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.personName) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="poster-fallback" style="width:64px;height:64px;border-radius:50%;font-size:18px;margin:0 auto">' + esc(initials(c.personName)) + '</div>';
+        return '<div class="cast-card">' + img + '<div class="cast-name">' + esc(c.personName) + '</div>' + (c.characterName ? '<div class="cast-char">as ' + esc(c.characterName) + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    html += '<h3 style="margin-top:18px">Episode Guide</h3>';
+    if(!groups.length) html += '<div class="empty">No episodes listed yet for this show.</div>';
+    groups.forEach(function(g){
+      html += '<div class="season-block"><div class="season-title">Season ' + g.season + ' — ' + g.episodes.length + ' episodes</div>' +
+        g.episodes.map(function(ep){
+          var meta = [];
+          if(ep.airdate) meta.push(fmtDate(ep.airdate));
+          if(ep.runtime) meta.push(ep.runtime + ' min');
+          if(ep.rating !== null) meta.push('Rating ' + ep.rating.toFixed(1));
+          return '<div class="ep-row"><span class="ep-code">' + esc(episodeCode(ep.season, ep.number)) + '</span><span class="ep-name">' + esc(ep.name) + '</span><span class="ep-meta">' + esc(meta.join(' • ')) + '</span></div>';
+        }).join('') + '</div>';
+    });
+    detailBox.innerHTML = html;
+    detailPanel.style.display = 'block';
+    $('detailSaveBtn').addEventListener('click', function(){ toggleSave(show); });
+    $('detailCopyBtn').addEventListener('click', function(){ copyText(buildShowSummaryText(show, state.detailCast.length, state.detailEpisodes.length), 'Summary copied'); });
+    $('detailLinkBtn').addEventListener('click', function(){ copyText(show.url || ('https://www.darktechzon.site/tv-explorer/'), 'Link copied'); });
+    $('detailCloseBtn').addEventListener('click', function(){ detailPanel.style.display = 'none'; });
+  }
+  function openDetail(id){
+    if(detailCache[id]){
+      var c = detailCache[id];
+      state.detail = c.show; state.detailCast = c.cast; state.detailEpisodes = c.episodes; state.detailSeasons = c.seasons;
+      renderDetail();
+      detailPanel.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    detailPanel.style.display = 'block';
+    detailBox.innerHTML = '<div class="loading">Loading full guide...</div>';
+    detailPanel.scrollIntoView({behavior:'smooth', block:'start'});
+    apiFetch(buildShowUrl(id)).then(function(raw){
+      var show = normalizeShow(raw);
+      if(!show) throw new Error('Show data could not be read.');
+      var emb = raw._embedded || {};
+      var cast = (emb.cast || []).map(normalizeCastItem).filter(Boolean);
+      var eps = (emb.episodes || []).map(normalizeEpisode).filter(Boolean);
+      var seasons = emb.seasons || [];
+      detailCache[id] = {show:show, cast:cast, episodes:eps, seasons:seasons};
+      state.detail = show; state.detailCast = cast; state.detailEpisodes = eps; state.detailSeasons = seasons;
+      setLive(true, 'Live — TVmaze connected');
+      renderDetail();
+    }).catch(function(err){
+      detailBox.innerHTML = '<div class="empty">' + esc(err.message || 'Could not load this show.') + '</div>';
+    });
+  }
+  function saveRecent(q){
+    var list = lsGet('dtz_tv_recent', []);
+    if(!Array.isArray(list)) list = [];
+    list = list.filter(function(x){ return String(x).toLowerCase() !== q.toLowerCase(); });
+    list.unshift(q);
+    lsSet('dtz_tv_recent', list.slice(0,8));
+    renderRecent();
+  }
+  function renderRecent(){
+    var list = lsGet('dtz_tv_recent', []);
+    if(!Array.isArray(list) || !list.length){ $('recentLabel').style.display = 'none'; $('recentChips').innerHTML = ''; return; }
+    $('recentLabel').style.display = 'block';
+    $('recentChips').innerHTML = list.map(function(q){ return '<button class="chip" type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+    $('recentChips').querySelectorAll('[data-q]').forEach(function(btn){
+      btn.addEventListener('click', function(){ searchInput.value = btn.getAttribute('data-q'); doSearch(); });
+    });
+  }
+  function doSearch(){
+    var q = searchInput.value.trim();
+    showError('');
+    if(q.length < 2){ showError('Type at least 2 letters to search.'); return; }
+    searchBtn.disabled = true; searchBtn.textContent = 'Searching...';
+    resultsBox.innerHTML = '<div class="loading">Searching TVmaze...</div>';
+    var url = state.mode === 'people' ? buildPeopleUrl(q) : buildSearchUrl(q);
+    apiFetch(url).then(function(data){
+      setLive(true, 'Live — TVmaze connected');
+      saveRecent(q);
+      if(state.mode === 'people'){
+        state.people = (Array.isArray(data) ? data : []).map(normalizePerson).filter(Boolean);
+      }else{
+        state.shows = (Array.isArray(data) ? data : []).map(normalizeSearchShow).filter(Boolean);
+      }
+      renderResults(true);
+      switchTab('results');
+    }).catch(function(err){
+      setLive(false, 'Connection problem');
+      showError(err.message || 'Search failed. Check your connection and try again.');
+      resultsBox.innerHTML = '<div class="empty">Search failed. Try again in a few seconds.</div>';
+    }).then(function(){
+      searchBtn.disabled = false; searchBtn.textContent = 'Search';
+    });
+  }
+  function loadSchedule(){
+    todayBox.innerHTML = '<div class="loading">Loading today schedule...</div>';
+    apiFetch(buildScheduleUrl($('countrySelect').value, todayPKT())).then(function(data){
+      state.schedule = (Array.isArray(data) ? data : []).map(normalizeScheduleItem).filter(Boolean);
+      state.schedule.sort(function(a,b){ return String(a.episode.airstamp).localeCompare(String(b.episode.airstamp)); });
+      renderSchedule();
+    }).catch(function(err){
+      todayBox.innerHTML = '<div class="empty">' + esc(err.message || 'Schedule could not be loaded.') + '</div>';
+      $('todayCount').textContent = '0';
+    });
+  }
+  function switchTab(which){
+    $('tabResultsBtn').className = 'tab-btn' + (which === 'results' ? ' active' : '');
+    $('tabTodayBtn').className = 'tab-btn' + (which === 'today' ? ' active' : '');
+    $('tabWatchBtn').className = 'tab-btn' + (which === 'watch' ? ' active' : '');
+    $('resultsSection').style.display = which === 'results' ? 'block' : 'none';
+    $('todaySection').style.display = which === 'today' ? 'block' : 'none';
+    $('watchSection').style.display = which === 'watch' ? 'block' : 'none';
+  }
+  function setMode(mode){
+    state.mode = mode;
+    $('modeShowsBtn').className = 'mode-btn' + (mode === 'shows' ? ' active' : '');
+    $('modePeopleBtn').className = 'mode-btn' + (mode === 'people' ? ' active' : '');
+    searchInput.placeholder = mode === 'people' ? 'Type an actor name — e.g. Bryan Cranston' : 'Type a show name — e.g. Money Heist';
+    $('showControls').style.display = mode === 'people' ? 'none' : 'flex';
+    if(searchInput.value.trim().length >= 2) doSearch();
+    else renderResults(false);
+  }
+  $('exampleChips').innerHTML = EXAMPLES.map(function(q){ return '<button class="chip" type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+  $('exampleChips').querySelectorAll('[data-q]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(state.mode !== 'shows') setMode('shows');
+      searchInput.value = btn.getAttribute('data-q'); doSearch();
+    });
+  });
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+  $('modeShowsBtn').addEventListener('click', function(){ setMode('shows'); });
+  $('modePeopleBtn').addEventListener('click', function(){ setMode('people'); });
+  $('sortSelect').addEventListener('change', function(){ renderResults(false); });
+  $('statusSelect').addEventListener('change', function(){ renderResults(false); });
+  $('genreSelect').addEventListener('change', function(){ renderResults(false); });
+  $('countrySelect').addEventListener('change', loadSchedule);
+  $('tabResultsBtn').addEventListener('click', function(){ switchTab('results'); });
+  $('tabTodayBtn').addEventListener('click', function(){ switchTab('today'); });
+  $('tabWatchBtn').addEventListener('click', function(){ switchTab('watch'); });
+  $('downloadWatchBtn').addEventListener('click', function(){
+    var list = getWatchlist();
+    if(!list.length){ toast('Watchlist is empty'); return; }
+    downloadText('dtz-tv-watchlist.txt', buildWatchlistReport(list, fmtDate(todayPKT())));
+    toast('Watchlist downloaded');
+  });
+  $('copyWatchBtn').addEventListener('click', function(){
+    var list = getWatchlist();
+    if(!list.length){ toast('Watchlist is empty'); return; }
+    copyText(buildWatchlistReport(list, fmtDate(todayPKT())), 'Watchlist copied');
+  });
+  var clearArmed = false, clearTimer = null;
+  $('clearWatchBtn').addEventListener('click', function(){
+    var btn = $('clearWatchBtn');
+    if(!clearArmed){
+      clearArmed = true; btn.textContent = 'Tap again to clear all';
+      clearTimer = setTimeout(function(){ clearArmed = false; btn.textContent = 'Clear Watchlist'; }, 6000);
+      return;
+    }
+    clearTimeout(clearTimer); clearArmed = false; btn.textContent = 'Clear Watchlist';
+    setWatchlist([]); toast('Watchlist cleared'); renderResults(false);
+  });
+  renderRecent();
+  renderWatchlist();
+  searchInput.value = 'Breaking Bad';
+  doSearch();
+  loadSchedule();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
