@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTZ Database Explorer — Dark Tech Zone</title>
+<meta name="description" content="Open any SQLite database file in your browser. Browse tables, run read-only SQL queries, view schema and export CSV or JSON. 100% on-device, free, no sign-up.">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · v2.0.0 · app screen · genre modern-minimal · theme custom DTZ light · stamp: tokens-only, no gradients, focus-visible, reduced-motion safe */
+:root{
+  --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-mono:Consolas,"Courier New",monospace;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --surface-2:#eef2f7;
+  --text:#111827;
+  --muted:#5b6b7f;
+  --border:#d7dfea;
+  --accent:#0e7490;
+  --accent-dark:#155e75;
+  --accent-soft:#e0f2f7;
+  --ok:#15803d;
+  --err:#b91c1c;
+  --warn:#b45309;
+  --radius:10px;
+  --radius-sm:7px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}
+button{font-family:var(--font);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.brand h1{font-size:18px;margin:0;line-height:1.2}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.pill{margin-left:auto;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok);background:var(--surface)}
+.pill.err{color:var(--err);border-color:var(--err);background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 6px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#ffffff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:var(--radius-sm)}
+.btn:hover{background:var(--accent-dark)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn.danger{background:var(--surface);color:var(--err);border-color:var(--err)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 14px;text-align:center;background:var(--surface-2);transition:border-color .15s ease,background .15s ease}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop p{margin:4px 0;font-size:14px}
+.drop .hint{font-size:12px;color:var(--muted)}
+input[type="text"],input[type="search"],textarea,select{font-family:var(--font);font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;width:100%}
+textarea.sql{font-family:var(--font-mono);font-size:13px;min-height:110px;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:5px 11px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tbl-list{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.tbl-item{text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;width:100%}
+.tbl-item:hover{border-color:var(--accent)}
+.tbl-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.tbl-item .tname{font-weight:700;font-family:var(--font-mono);font-size:13px}
+.tbl-item .tmeta{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#ffffff}
+.gridwrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm);max-height:480px}
+table.grid{border-collapse:collapse;width:100%;font-size:13px}
+table.grid th,table.grid td{border-bottom:1px solid var(--border);border-right:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;max-width:320px;overflow-wrap:break-word}
+table.grid th{background:var(--surface-2);position:sticky;top:0;font-size:12px;white-space:nowrap}
+table.grid th.sortable{cursor:pointer}
+table.grid th.sortable:hover{color:var(--accent)}
+table.grid td.num{font-family:var(--font-mono);text-align:right}
+.nullv{color:var(--muted);font-style:italic}
+.blobv{color:var(--warn);font-family:var(--font-mono);font-size:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);padding:8px 12px;min-width:110px}
+.stat .sv{font-size:17px;font-weight:800}
+.stat .sl{font-size:11px;color:var(--muted)}
+.msg{font-size:13px;padding:10px 12px;border-radius:var(--radius-sm);margin:10px 0;border:1px solid var(--border);background:var(--surface-2)}
+.msg.err{color:var(--err);border-color:var(--err)}
+.msg.ok{color:var(--ok);border-color:var(--ok)}
+pre.schema{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;font-family:var(--font-mono);font-size:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word}
+.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.pager .info{color:var(--muted)}
+.recent{display:flex;flex-direction:column;gap:6px}
+.recent-item{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;background:var(--surface)}
+.recent-item .rn{font-weight:600}
+.recent-item .rm{color:var(--muted);font-size:12px}
+.foot{font-size:12px;color:var(--muted);text-align:center;padding:18px 10px 30px}
+.foot a{color:var(--muted)}
+.hidden{display:none!important}
+.progress{height:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress>div{height:100%;background:var(--accent);width:0%}
+@media (prefers-reduced-motion:reduce){.drop{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <img class="logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+    <div class="brand">
+      <h1>DTZ Database Explorer</h1>
+      <p>Open SQLite files in your browser — Dark Tech Zone</p>
+    </div>
+    <span class="pill" id="enginePill">Engine loading…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Open a database file</h2>
+    <p class="sub">Drop any SQLite file (.db, .sqlite, .sqlite3) up to 50 MB — for example a bot database like polite_bot.db. Everything runs on your device. Nothing is uploaded.</p>
+    <div class="drop" id="dropZone">
+      <p><strong>Drop your .db file here</strong></p>
+      <p class="hint">or use the buttons below</p>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn" id="btnPick" type="button">Choose file</button>
+        <button class="btn ghost" id="btnSample" type="button">Open sample database</button>
+        <button class="btn ghost" id="btnSampleDl" type="button">Download sample .db</button>
+      </div>
+      <input type="file" id="fileInput" accept=".db,.sqlite,.sqlite3,.db3" class="hidden">
+      <div class="progress hidden" id="loadProgress"><div id="loadBar"></div></div>
+    </div>
+    <div class="msg hidden" id="openMsg" role="status"></div>
+    <div id="recentBox" class="hidden" style="margin-top:12px">
+      <h2 style="font-size:13px">Recently opened (names only)</h2>
+      <div class="recent" id="recentList"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost small" id="btnClearRecent" type="button">Clear list</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="explorerCard">
+    <h2 id="dbTitle">Database</h2>
+    <p class="sub" id="dbSubtitle"></p>
+    <div class="stats" id="dbStats"></div>
+    <div class="layout">
+      <div>
+        <h2 style="font-size:13px">Tables and views</h2>
+        <input type="search" id="tableSearch" placeholder="Filter tables…" aria-label="Filter tables">
+        <div class="tbl-list" id="tableList" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabBrowse" type="button">Browse rows</button>
+          <button class="tab" id="tabSql" type="button">Run SQL</button>
+          <button class="tab" id="tabSchema" type="button">Schema</button>
+          <button class="tab" id="tabInfo" type="button">Database info</button>
+        </div>
+
+        <div id="paneBrowse">
+          <div class="row">
+            <input type="search" id="rowFilter" placeholder="Filter visible rows (text)…" aria-label="Filter rows" style="flex:1;min-width:180px">
+            <button class="btn ghost small" id="btnExportCsv" type="button">Download CSV</button>
+            <button class="btn ghost small" id="btnExportJson" type="button">Download JSON</button>
+            <button class="btn ghost small" id="btnCopyRows" type="button">Copy rows</button>
+          </div>
+          <p class="sub" id="browseMeta" style="margin-top:8px"></p>
+          <div class="gridwrap" id="browseWrap"><p class="sub" style="padding:12px">Pick a table on the left.</p></div>
+          <div class="pager">
+            <button class="btn ghost small" id="btnPrevPage" type="button">Previous</button>
+            <span class="info" id="pageInfo"></span>
+            <button class="btn ghost small" id="btnNextPage" type="button">Next</button>
+            <label style="font-size:13px">Rows per page
+              <select id="pageSize" style="width:auto;display:inline-block;padding:6px 8px">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="paneSql" class="hidden">
+          <p class="sub">Read-only queries only: SELECT, WITH, PRAGMA and EXPLAIN. Press Ctrl+Enter to run. Your file is never changed.</p>
+          <textarea class="sql" id="sqlInput" spellcheck="false" placeholder="SELECT * FROM customers LIMIT 20;"></textarea>
+          <div class="chips" id="sqlChips"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="btnRunSql" type="button">Run query</button>
+            <button class="btn ghost small" id="btnSqlCsv" type="button">Download result CSV</button>
+            <button class="btn ghost small" id="btnSqlJson" type="button">Download result JSON</button>
+            <button class="btn ghost small" id="btnSqlCopy" type="button">Copy result</button>
+          </div>
+          <div class="msg hidden" id="sqlMsg" role="status"></div>
+          <p class="sub" id="sqlMeta"></p>
+          <div class="gridwrap" id="sqlWrap"><p class="sub" style="padding:12px">Query results will appear here.</p></div>
+        </div>
+
+        <div id="paneSchema" class="hidden">
+          <p class="sub" id="schemaMeta">Pick a table to see its columns and CREATE statement.</p>
+          <div class="gridwrap" id="schemaWrap"></div>
+          <h2 style="font-size:13px;margin-top:12px">CREATE statement</h2>
+          <pre class="schema" id="schemaSql">—</pre>
+          <div class="row" style="margin-top:8px">
+            <button class="btn ghost small" id="btnCopySchema" type="button">Copy schema</button>
+            <button class="btn ghost small" id="btnDlSchema" type="button">Download full schema .sql</button>
+          </div>
+        </div>
+
+        <div id="paneInfo" class="hidden">
+          <div class="gridwrap" id="infoWrap"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ghost small" id="btnCopyInfo" type="button">Copy info</button>
+            <button class="btn ghost small" id="btnDlReport" type="button">Download report .txt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How to use</h2>
+    <p class="sub" style="margin-bottom:0">1. Open your .db file, or tap “Open sample database” to try it instantly. 2. Tap any table to browse its rows, sort by tapping a column name, and filter with the search box. 3. Use Run SQL for your own read-only queries, then download the result as CSV or JSON. This is a viewer only — it never edits or deletes anything in your file, and nothing leaves your device. Very large tables are shown page by page so your phone stays fast. Free forever, no sign-up. Engine: SQLite (sql.js WebAssembly). A Dark Tech Zone tool.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  DTZ Database Explorer · <a href="https://www.darktechzon.site/" target="_blank" rel="noopener">darktechzon.site</a> · <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a><br>
+  100% on-device viewer. Your database file is never uploaded.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+"use strict";
+/* DTZ Database Explorer — Tool #85. Pure helpers first (unit-tested in Node), then UI wiring. */
+var MAX_FILE_BYTES = 50 * 1024 * 1024;
+var MAX_RECENT = 8;
+var RECENT_KEY = "dtz-db-explorer-recent-v1";
+var CANONICAL_URL = "https://www.darktechzon.site/database-explorer/";
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function formatBytes(n){
+  if(n == null || isNaN(n)) return "—";
+  if(n < 1024) return n + " B";
+  if(n < 1024*1024) return (n/1024).toFixed(1) + " KB";
+  return (n/(1024*1024)).toFixed(2) + " MB";
+}
+function isSqliteHeader(bytes){
+  if(!bytes || bytes.length < 16) return false;
+  var magic = "SQLite format 3\u0000";
+  for(var i=0;i<16;i++){ if(bytes[i] !== magic.charCodeAt(i)) return false; }
+  return true;
+}
+function quoteIdent(name){
+  return '"' + String(name).replace(/"/g,'""') + '"';
+}
+function stripSqlNoise(sql){
+  var s = String(sql || "");
+  s = s.replace(/--.*$/gm, " ");
+  s = s.replace(/\/\*[\s\S]*?\*\//g, " ");
+  s = s.replace(/'(?:[^']|'')*'/g, " '' ");
+  s = s.replace(/"(?:[^"]|"")*"/g, ' "" ');
+  return s;
+}
+function isReadOnlySql(sql){
+  var clean = stripSqlNoise(sql).trim();
+  if(!clean) return {ok:false, reason:"Write a query first."};
+  var parts = clean.split(";").map(function(p){return p.trim();}).filter(Boolean);
+  if(parts.length > 1) return {ok:false, reason:"Run one statement at a time."};
+  var first = (parts[0].match(/^[A-Za-z]+/) || [""])[0].toUpperCase();
+  var allowed = {SELECT:1, WITH:1, PRAGMA:1, EXPLAIN:1, VALUES:1};
+  if(!allowed[first]) return {ok:false, reason:"Only SELECT, WITH, PRAGMA, EXPLAIN and VALUES are allowed. This viewer never changes your file."};
+  var upper = " " + parts[0].toUpperCase().replace(/[^A-Z0-9_]+/g," ") + " ";
+  var blocked = ["INSERT","UPDATE","DELETE","DROP","ALTER","CREATE","REPLACE","VACUUM","ATTACH","DETACH","REINDEX","ANALYZE","TRIGGER","GRANT","REVOKE"];
+  for(var i=0;i<blocked.length;i++){
+    if(upper.indexOf(" " + blocked[i] + " ") !== -1){
+      return {ok:false, reason:"Blocked word: " + blocked[i] + ". This viewer is read-only and never changes your file."};
+    }
+  }
+  if(first === "PRAGMA" && /=/.test(parts[0])) return {ok:false, reason:"PRAGMA with = changes settings. Use a read-only PRAGMA like PRAGMA table_info(customers)."};
+  return {ok:true, reason:""};
+}
+function cellText(v){
+  if(v === null || v === undefined) return null;
+  if(ArrayBuffer.isView(v)) return "[BLOB " + v.length + " bytes]";
+  return String(v);
+}
+function csvEscape(v){
+  var t = cellText(v);
+  if(t === null) return "";
+  if(/[",\n\r]/.test(t)) return '"' + t.replace(/"/g,'""') + '"';
+  return t;
+}
+function toCsv(columns, rows){
+  var lines = [columns.map(csvEscape).join(",")];
+  rows.forEach(function(r){ lines.push(r.map(csvEscape).join(",")); });
+  return lines.join("\r\n") + "\r\n";
+}
+function toJsonRows(columns, rows){
+  return rows.map(function(r){
+    var o = {};
+    columns.forEach(function(c, i){
+      var v = r[i];
+      o[c] = (ArrayBuffer.isView(v)) ? cellText(v) : v;
+    });
+    return o;
+  });
+}
+function rowsToText(columns, rows){
+  var lines = [columns.join("\t")];
+  rows.forEach(function(r){
+    lines.push(r.map(function(v){ var t = cellText(v); return t === null ? "NULL" : t; }).join("\t"));
+  });
+  return lines.join("\n");
+}
+function filterRows(rows, query){
+  var q = String(query || "").trim().toLowerCase();
+  if(!q) return rows;
+  return rows.filter(function(r){
+    return r.some(function(v){
+      var t = cellText(v);
+      return t !== null && t.toLowerCase().indexOf(q) !== -1;
+    });
+  });
+}
+function compareVals(a, b){
+  if(a === null || a === undefined) return (b === null || b === undefined) ? 0 : -1;
+  if(b === null || b === undefined) return 1;
+  if(typeof a === "number" && typeof b === "number") return a - b;
+  var sa = cellText(a), sb = cellText(b);
+  var na = Number(sa), nb = Number(sb);
+  if(sa.trim() !== "" && sb.trim() !== "" && !isNaN(na) && !isNaN(nb)) return na - nb;
+  return sa.localeCompare(sb);
+}
+function pageCount(total, size){
+  if(size <= 0) return 1;
+  return Math.max(1, Math.ceil(total / size));
+}
+function clampPage(page, total, size){
+  var max = pageCount(total, size);
+  if(page < 1) return 1;
+  if(page > max) return max;
+  return page;
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  var out = [], seen = {};
+  list.forEach(function(item){
+    if(!item || typeof item.name !== "string" || !item.name.trim()) return;
+    var name = item.name.trim().slice(0, 120);
+    if(seen[name]) return;
+    seen[name] = 1;
+    out.push({
+      name: name,
+      size: (typeof item.size === "number" && item.size >= 0) ? Math.floor(item.size) : 0,
+      when: (typeof item.when === "number" && item.when > 0) ? Math.floor(item.when) : 0,
+      tables: (typeof item.tables === "number" && item.tables >= 0) ? Math.floor(item.tables) : 0
+    });
+  });
+  return out.slice(0, MAX_RECENT);
+}
+function sampleSql(){
+  return [
+    "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, phone TEXT);",
+    "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price_pkr INTEGER, stock INTEGER);",
+    "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER, qty INTEGER, order_date TEXT);",
+    "INSERT INTO customers VALUES (1,'Ali Raza','Karachi','0300-1112233'),(2,'Sara Khan','Lahore','0321-4455667'),(3,'Hassan Ahmed','Islamabad','0333-7788990'),(4,'Fatima Noor','Faisalabad','0345-1122334'),(5,'Bilal Hussain','Multan','0301-9988776'),(6,'Ayesha Tariq','Karachi','0322-3344556'),(7,'Usman Ghani','Peshawar','0334-6677889'),(8,'Maryam Aslam','Quetta','0302-5566778'),(9,'Ahmed Shah','Hyderabad','0346-8899001'),(10,'Zainab Bibi','Rawalpindi','0315-2233445'),(11,'Imran Sheikh','Gujranwala','0308-9900112'),(12,'Hira Fatima','Sialkot','0324-7788991');",
+    "INSERT INTO products VALUES (1,'Wireless Earbuds',3499,42),(2,'Smart Watch',5999,18),(3,'Phone Charger 25W',1299,120),(4,'Bluetooth Speaker',2799,35),(5,'Laptop Stand',1899,27),(6,'USB Cable 1m',449,300),(7,'Power Bank 10000mAh',2499,56),(8,'Gaming Mouse',2199,22),(9,'Keyboard RGB',3299,14),(10,'Phone Case',599,210);",
+    "INSERT INTO orders VALUES (1,1,1,1,'2026-11-02'),(2,2,2,1,'2026-11-03'),(3,1,3,2,'2026-11-04'),(4,3,7,1,'2026-11-05'),(5,4,4,1,'2026-11-06'),(6,5,6,3,'2026-11-07'),(7,6,9,1,'2026-11-08'),(8,2,5,1,'2026-11-09'),(9,7,8,2,'2026-11-10'),(10,8,10,2,'2026-11-11'),(11,9,1,1,'2026-11-12'),(12,10,2,1,'2026-11-13'),(13,11,3,1,'2026-11-14'),(14,12,7,2,'2026-11-15'),(15,3,4,1,'2026-11-16');"
+  ].join("\n");
+}
+function buildReport(meta, tables){
+  var lines = [];
+  lines.push("DTZ Database Explorer — report");
+  lines.push("File: " + meta.name);
+  lines.push("Size: " + formatBytes(meta.size));
+  lines.push("Tables and views: " + tables.length);
+  lines.push("");
+  tables.forEach(function(t){
+    lines.push("- " + t.name + " (" + t.type + ", " + t.rows + " rows)");
+  });
+  lines.push("");
+  lines.push("Opened with DTZ Database Explorer: " + CANONICAL_URL);
+  lines.push("100% on-device viewer by Dark Tech Zone. The file was never uploaded.");
+  return lines.join("\n");
+}
+function safeFileBase(name){
+  var b = String(name || "database").replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+  return b || "database";
+}
+</script>
+<script>
+(function(){
+  var SQL = null, db = null, dbMeta = null, tables = [], currentTable = null;
+  var browseColumns = [], browseRows = [], browseTotal = 0, page = 1, sortCol = -1, sortDir = 1;
+  var sqlColumns = [], sqlRows = [], schemaText = "", infoText = "";
+  function $(id){ return document.getElementById(id); }
+  function showMsg(el, text, kind){
+    el.textContent = text;
+    el.className = "msg" + (kind ? " " + kind : "");
+    el.classList.remove("hidden");
+  }
+  function hideMsg(el){ el.classList.add("hidden"); }
+  function toast(text){
+    var m = $("openMsg");
+    showMsg(m, text, "ok");
+  }
+  function download(name, content, type){
+    var blob = (content instanceof Blob) ? content : new Blob([content], {type: type || "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function copyText(text, doneText){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast(doneText || "Copied."); }
+      catch(e){ toast("Copy failed — select and copy manually."); }
+      ta.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(doneText || "Copied."); }).catch(fallback);
+    } else fallback();
+  }
+  function loadEngine(){
+    if(SQL) return Promise.resolve(SQL);
+    if(typeof initSqlJs !== "function") return Promise.reject(new Error("engine-missing"));
+    return initSqlJs({ locateFile: function(f){ return "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" + f; } })
+      .then(function(s){ SQL = s; return s; });
+  }
+  function setPill(text, kind){
+    var p = $("enginePill");
+    p.textContent = text;
+    p.className = "pill" + (kind ? " " + kind : "");
+  }
+  loadEngine().then(function(){ setPill("Engine ready", "ok"); })
+    .catch(function(){ setPill("Engine failed to load", "err"); showMsg($("openMsg"), "The database engine could not load. Check your internet and reload the page.", "err"); });
+
+  function readRecent(){
+    try{ return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || "[]")); }catch(e){ return []; }
+  }
+  function saveRecent(entry){
+    var list = readRecent().filter(function(r){ return r.name !== entry.name; });
+    list.unshift(entry);
+    try{ localStorage.setItem(RECENT_KEY, JSON.stringify(sanitizeRecent(list))); }catch(e){}
+    renderRecent();
+  }
+  function renderRecent(){
+    var list = readRecent();
+    var box = $("recentBox"), el = $("recentList");
+    if(!list.length){ box.classList.add("hidden"); el.innerHTML = ""; return; }
+    box.classList.remove("hidden");
+    el.innerHTML = list.map(function(r){
+      var when = r.when ? new Date(r.when).toLocaleDateString() : "";
+      return '<div class="recent-item"><span class="rn">' + esc(r.name) + '</span><span class="rm">' +
+        esc(formatBytes(r.size)) + (r.tables ? " · " + r.tables + " tables" : "") + (when ? " · " + esc(when) : "") + '</span></div>';
+    }).join("");
+  }
+  renderRecent();
+
+  function execAll(sql){
+    var res = db.exec(sql);
+    if(!res || !res.length) return {columns: [], values: []};
+    return res[0];
+  }
+  function scalar(sql){
+    var r = execAll(sql);
+    if(!r.values.length) return null;
+    return r.values[0][0];
+  }
+  function refreshTables(){
+    var r = execAll("SELECT name, type, sql FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY name");
+    tables = r.values.map(function(row){
+      var name = String(row[0]);
+      var count = null;
+      try{ count = scalar("SELECT COUNT(*) FROM " + quoteIdent(name)); }catch(e){ count = null; }
+      return {name: name, type: String(row[1]), sql: row[2] ? String(row[2]) : "", rows: (count == null ? "?" : count)};
+    });
+    renderTableList();
+    renderStats();
+  }
+  function renderStats(){
+    var idx = 0;
+    try{ idx = scalar("SELECT COUNT(*) FROM sqlite_master WHERE type='index'") || 0; }catch(e){}
+    var totalRows = tables.reduce(function(s,t){ return s + (typeof t.rows === "number" ? t.rows : 0); }, 0);
+    $("dbStats").innerHTML =
+      '<div class="stat"><div class="sv">' + tables.length + '</div><div class="sl">Tables and views</div></div>' +
+      '<div class="stat"><div class="sv">' + totalRows + '</div><div class="sl">Total rows</div></div>' +
+      '<div class="stat"><div class="sv">' + idx + '</div><div class="sl">Indexes</div></div>' +
+      '<div class="stat"><div class="sv">' + esc(formatBytes(dbMeta ? dbMeta.size : 0)) + '</div><div class="sl">File size</div></div>';
+  }
+  function renderTableList(){
+    var q = $("tableSearch").value.trim().toLowerCase();
+    var list = tables.filter(function(t){ return !q || t.name.toLowerCase().indexOf(q) !== -1; });
+    if(!list.length){ $("tableList").innerHTML = '<p class="sub">No tables match.</p>'; return; }
+    $("tableList").innerHTML = list.map(function(t){
+      var active = currentTable === t.name ? " active" : "";
+      return '<button type="button" class="tbl-item' + active + '" data-table="' + esc(t.name) + '">' +
+        '<span class="tname">' + esc(t.name) + '</span><br><span class="tmeta">' + esc(t.type) + " · " + esc(String(t.rows)) + " rows</span></button>";
+    }).join("");
+    Array.prototype.forEach.call($("tableList").querySelectorAll("[data-table]"), function(btn){
+      btn.addEventListener("click", function(){ openTable(btn.getAttribute("data-table")); });
+    });
+  }
+  function gridHtml(columns, rows, sortable){
+    if(!columns.length) return '<p class="sub" style="padding:12px">No columns.</p>';
+    var h = '<table class="grid"><thead><tr>';
+    columns.forEach(function(c, i){
+      var arrow = "";
+      if(sortable && sortCol === i) arrow = sortDir === 1 ? " ↑" : " ↓";
+      h += '<th' + (sortable ? ' class="sortable" data-col="' + i + '"' : "") + '>' + esc(c) + arrow + '</th>';
+    });
+    h += "</tr></thead><tbody>";
+    if(!rows.length) h += '<tr><td colspan="' + columns.length + '">No rows.</td></tr>';
+    rows.forEach(function(r){
+      h += "<tr>";
+      r.forEach(function(v){
+        if(v === null || v === undefined) h += '<td><span class="nullv">NULL</span></td>';
+        else if(ArrayBuffer.isView(v)) h += '<td><span class="blobv">[BLOB ' + v.length + ' bytes]</span></td>';
+        else if(typeof v === "number") h += '<td class="num">' + esc(String(v)) + "</td>";
+        else h += "<td>" + esc(String(v)) + "</td>";
+      });
+      h += "</tr>";
+    });
+    return h + "</tbody></table>";
+  }
+  function openTable(name){
+    currentTable = name; page = 1; sortCol = -1; sortDir = 1;
+    $("rowFilter").value = "";
+    renderTableList();
+    loadBrowsePage();
+    loadSchema();
+    switchTab("browse");
+  }
+  function loadBrowsePage(){
+    if(!db || !currentTable) return;
+    var size = parseInt($("pageSize").value, 10) || 50;
+    try{ browseTotal = scalar("SELECT COUNT(*) FROM " + quoteIdent(currentTable)) || 0; }catch(e){ browseTotal = 0; }
+    page = clampPage(page, browseTotal, size);
+    var offset = (page - 1) * size;
+    var r = execAll("SELECT * FROM " + quoteIdent(currentTable) + " LIMIT " + size + " OFFSET " + offset);
+    browseColumns = r.columns; browseRows = r.values;
+    renderBrowse();
+  }
+  function renderBrowse(){
+    var filtered = filterRows(browseRows, $("rowFilter").value);
+    var display = filtered.slice();
+    if(sortCol >= 0){
+      display.sort(function(a,b){ return compareVals(a[sortCol], b[sortCol]) * sortDir; });
+    }
+    $("browseWrap").innerHTML = gridHtml(browseColumns, display, true);
+    Array.prototype.forEach.call($("browseWrap").querySelectorAll("th.sortable"), function(th){
+      th.addEventListener("click", function(){
+        var c = parseInt(th.getAttribute("data-col"), 10);
+        if(sortCol === c) sortDir = -sortDir; else { sortCol = c; sortDir = 1; }
+        renderBrowse();
+      });
+    });
+    var size = parseInt($("pageSize").value, 10) || 50;
+    $("browseMeta").textContent = currentTable + " — showing " + display.length + " of " + browseRows.length + " rows on this page (" + browseTotal + " total). Tap a column name to sort this page.";
+    $("pageInfo").textContent = "Page " + page + " of " + pageCount(browseTotal, size);
+    $("btnPrevPage").disabled = page <= 1;
+    $("btnNextPage").disabled = page >= pageCount(browseTotal, size);
+  }
+  function loadSchema(){
+    if(!db || !currentTable) return;
+    var info = execAll("PRAGMA table_info(" + quoteIdent(currentTable) + ")");
+    $("schemaMeta").textContent = "Columns of " + currentTable + " (" + info.values.length + " columns).";
+    $("schemaWrap").innerHTML = gridHtml(info.columns, info.values, false);
+    var t = tables.filter(function(x){ return x.name === currentTable; })[0];
+    schemaText = t && t.sql ? t.sql : "—";
+    $("schemaSql").textContent = schemaText;
+  }
+  function loadInfo(){
+    if(!db) return;
+    var ver = "?", pageSize = "?", pageCountV = "?", encoding = "?";
+    try{ ver = String(scalar("SELECT sqlite_version()") || "?"); }catch(e){}
+    try{ pageSize = String(scalar("PRAGMA page_size") || "?"); }catch(e){}
+    try{ pageCountV = String(scalar("PRAGMA page_count") || "?"); }catch(e){}
+    try{ encoding = String(scalar("PRAGMA encoding") || "?"); }catch(e){}
+    var rows = [
+      ["File name", dbMeta ? dbMeta.name : "—"],
+      ["File size", formatBytes(dbMeta ? dbMeta.size : 0)],
+      ["SQLite version", ver],
+      ["Page size", pageSize],
+      ["Page count", pageCountV],
+      ["Encoding", encoding],
+      ["Tables and views", String(tables.length)]
+    ];
+    $("infoWrap").innerHTML = gridHtml(["Item","Value"], rows, false);
+    infoText = rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
+  }
+  function switchTab(which){
+    var map = {browse:["tabBrowse","paneBrowse"], sql:["tabSql","paneSql"], schema:["tabSchema","paneSchema"], info:["tabInfo","paneInfo"]};
+    Object.keys(map).forEach(function(k){
+      $(map[k][0]).classList.toggle("active", k === which);
+      $(map[k][1]).classList.toggle("hidden", k !== which);
+    });
+    if(which === "schema") loadSchema();
+    if(which === "info") loadInfo();
+  }
+  function openDatabase(bytes, name){
+    return loadEngine().then(function(){
+      if(db){ try{ db.close(); }catch(e){} db = null; }
+      db = new SQL.Database(bytes);
+      dbMeta = {name: name, size: bytes.length};
+      $("explorerCard").classList.remove("hidden");
+      $("dbTitle").textContent = name;
+      $("dbSubtitle").textContent = "Read-only viewer — your file is never changed or uploaded.";
+      refreshTables();
+      saveRecent({name: name, size: bytes.length, when: Date.now(), tables: tables.length});
+      showMsg($("openMsg"), "Opened " + name + " — " + tables.length + " tables and views found.", "ok");
+      if(tables.length) openTable(tables[0].name);
+      $("explorerCard").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
+  function handleFile(file){
+    hideMsg($("openMsg"));
+    if(!file) return;
+    if(file.size > MAX_FILE_BYTES){ showMsg($("openMsg"), "That file is " + formatBytes(file.size) + ". The limit here is 50 MB so phones stay fast.", "err"); return; }
+    if(file.size === 0){ showMsg($("openMsg"), "That file is empty.", "err"); return; }
+    var barWrap = $("loadProgress"), bar = $("loadBar");
+    barWrap.classList.remove("hidden"); bar.style.width = "30%";
+    file.arrayBuffer().then(function(buf){
+      bar.style.width = "70%";
+      var bytes = new Uint8Array(buf);
+      if(!isSqliteHeader(bytes)){
+        barWrap.classList.add("hidden");
+        showMsg($("openMsg"), "That is not a SQLite database file. Pick a .db, .sqlite or .sqlite3 file — or open the sample database to try the tool.", "err");
+        return;
+      }
+      return openDatabase(bytes, file.name).then(function(){ bar.style.width = "100%"; setTimeout(function(){ barWrap.classList.add("hidden"); }, 300); });
+    }).catch(function(err){
+      barWrap.classList.add("hidden");
+      showMsg($("openMsg"), "Could not open that file. It may be damaged or not a real SQLite database. (" + (err && err.message ? err.message : "unknown error") + ")", "err");
+    });
+  }
+  function makeSample(){
+    return loadEngine().then(function(){
+      var fresh = new SQL.Database();
+      fresh.run(sampleSql());
+      var bytes = fresh.export();
+      fresh.close();
+      return bytes;
+    });
+  }
+
+  $("btnPick").addEventListener("click", function(){ $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function(e){ handleFile(e.target.files[0]); e.target.value = ""; });
+  var dz = $("dropZone");
+  ["dragenter","dragover"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove("over"); }); });
+  dz.addEventListener("drop", function(e){ handleFile(e.dataTransfer.files[0]); });
+  $("btnSample").addEventListener("click", function(){
+    makeSample().then(function(bytes){ return openDatabase(bytes, "sample-shop.db"); })
+      .catch(function(err){ showMsg($("openMsg"), "Sample database failed to open. (" + (err && err.message ? err.message : "unknown error") + ")", "err"); });
+  });
+  $("btnSampleDl").addEventListener("click", function(){
+    makeSample().then(function(bytes){ download("sample-shop.db", new Blob([bytes], {type:"application/octet-stream"})); toast("Sample .db downloaded."); })
+      .catch(function(){ showMsg($("openMsg"), "Sample download failed. Reload and try again.", "err"); });
+  });
+  $("btnClearRecent").addEventListener("click", function(){
+    try{ localStorage.removeItem(RECENT_KEY); }catch(e){}
+    renderRecent(); toast("Recent list cleared.");
+  });
+  $("tableSearch").addEventListener("input", renderTableList);
+  $("rowFilter").addEventListener("input", renderBrowse);
+  $("pageSize").addEventListener("change", function(){ page = 1; loadBrowsePage(); });
+  $("btnPrevPage").addEventListener("click", function(){ page -= 1; loadBrowsePage(); });
+  $("btnNextPage").addEventListener("click", function(){ page += 1; loadBrowsePage(); });
+  $("tabBrowse").addEventListener("click", function(){ switchTab("browse"); });
+  $("tabSql").addEventListener("click", function(){ switchTab("sql"); });
+  $("tabSchema").addEventListener("click", function(){ switchTab("schema"); });
+  $("tabInfo").addEventListener("click", function(){ switchTab("info"); });
+  $("btnExportCsv").addEventListener("click", function(){
+    if(!currentTable) return;
+    download(safeFileBase(currentTable) + "-page" + page + ".csv", toCsv(browseColumns, browseRows), "text/csv;charset=utf-8");
+    toast("CSV downloaded (this page). Use Run SQL with SELECT to export a full table.");
+  });
+  $("btnExportJson").addEventListener("click", function(){
+    if(!currentTable) return;
+    download(safeFileBase(currentTable) + "-page" + page + ".json", JSON.stringify(toJsonRows(browseColumns, browseRows), null, 2), "application/json;charset=utf-8");
+    toast("JSON downloaded (this page).");
+  });
+  $("btnCopyRows").addEventListener("click", function(){ copyText(rowsToText(browseColumns, browseRows), "Rows copied."); });
+
+  var examples = [
+    "SELECT * FROM customers LIMIT 20;",
+    "SELECT city, COUNT(*) AS total FROM customers GROUP BY city ORDER BY total DESC;",
+    "SELECT o.id, c.name, p.name AS product, o.qty, o.order_date FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id ORDER BY o.id;",
+    "SELECT name, price_pkr FROM products ORDER BY price_pkr DESC;",
+    "PRAGMA table_info(customers);"
+  ];
+  $("sqlChips").innerHTML = examples.map(function(q, i){
+    return '<button type="button" class="chip" data-q="' + i + '">' + esc(q.length > 52 ? q.slice(0,52) + "…" : q) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("sqlChips").querySelectorAll("[data-q]"), function(btn){
+    btn.addEventListener("click", function(){ $("sqlInput").value = examples[parseInt(btn.getAttribute("data-q"), 10)]; });
+  });
+  function runSql(){
+    hideMsg($("sqlMsg"));
+    if(!db){ showMsg($("sqlMsg"), "Open a database first.", "err"); return; }
+    var sql = $("sqlInput").value;
+    var check = isReadOnlySql(sql);
+    if(!check.ok){ showMsg($("sqlMsg"), check.reason, "err"); return; }
+    var t0 = performance.now();
+    try{
+      var r = execAll(sql);
+      sqlColumns = r.columns; sqlRows = r.values;
+      var ms = Math.max(1, Math.round(performance.now() - t0));
+      $("sqlWrap").innerHTML = gridHtml(sqlColumns, sqlRows, false);
+      $("sqlMeta").textContent = sqlRows.length + " rows · " + sqlColumns.length + " columns · " + ms + " ms";
+      if(!sqlColumns.length) $("sqlMeta").textContent = "Query ran with no result table. " + ms + " ms";
+    }catch(err){
+      sqlColumns = []; sqlRows = [];
+      showMsg($("sqlMsg"), "SQL error: " + (err && err.message ? err.message : "unknown error"), "err");
+      $("sqlMeta").textContent = "";
+    }
+  }
+  $("btnRunSql").addEventListener("click", runSql);
+  $("sqlInput").addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); runSql(); } });
+  $("btnSqlCsv").addEventListener("click", function(){
+    if(!sqlColumns.length){ showMsg($("sqlMsg"), "Run a query first.", "err"); return; }
+    download("query-result.csv", toCsv(sqlColumns, sqlRows), "text/csv;charset=utf-8"); toast("Result CSV downloaded.");
+  });
+  $("btnSqlJson").addEventListener("click", function(){
+    if(!sqlColumns.length){ showMsg($("sqlMsg"), "Run a query first.", "err"); return; }
+    download("query-result.json", JSON.stringify(toJsonRows(sqlColumns, sqlRows), null, 2), "application/json;charset=utf-8"); toast("Result JSON downloaded.");
+  });
+  $("btnSqlCopy").addEventListener("click", function(){
+    if(!sqlColumns.length){ showMsg($("sqlMsg"), "Run a query first.", "err"); return; }
+    copyText(rowsToText(sqlColumns, sqlRows), "Result copied.");
+  });
+  $("btnCopySchema").addEventListener("click", function(){ copyText(schemaText, "Schema copied."); });
+  $("btnDlSchema").addEventListener("click", function(){
+    if(!db) return;
+    var r = execAll("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type, name");
+    var text = r.values.map(function(row){ return String(row[0]) + ";"; }).join("\n\n") + "\n";
+    download(safeFileBase(dbMeta ? dbMeta.name : "database") + "-schema.sql", text, "text/plain;charset=utf-8");
+    toast("Full schema downloaded.");
+  });
+  $("btnCopyInfo").addEventListener("click", function(){ copyText(infoText, "Info copied."); });
+  $("btnDlReport").addEventListener("click", function(){
+    if(!dbMeta) return;
+    download(safeFileBase(dbMeta.name) + "-report.txt", buildReport(dbMeta, tables), "text/plain;charset=utf-8");
+    toast("Report downloaded.");
+  });
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
