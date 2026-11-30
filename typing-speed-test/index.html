@@ -40,7 +40,7 @@ main{max-width:960px;margin:0 auto;padding:24px 16px 60px}
 .stat .k{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 .progresswrap{height:10px;background:#e8edf5;border-radius:6px;margin-top:14px;overflow:hidden}
 .progressbar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .3s linear}
-.textbox{margin-top:16px;background:#fbfdff;border:1px solid var(--border);border-radius:12px;padding:18px;font-size:20px;line-height:1.9;font-family:Consolas,'Courier New',monospace;letter-spacing:.5px;min-height:150px;user-select:none}
+.textbox{margin-top:16px;background:#fbfdff;border:1px solid var(--border);border-radius:12px;padding:18px;font-size:20px;line-height:1.9;font-family:Consolas,'Courier New',monospace;letter-spacing:.5px;height:150px;overflow-y:auto;position:relative;scroll-margin-top:12px;user-select:none}
 .textbox .ch{color:#94a3b8;border-radius:3px}
 .textbox .ch.ok{color:var(--ok)}
 .textbox .ch.bad{color:#fff;background:var(--bad)}
@@ -252,6 +252,11 @@ function renderText(typed){
     html += '<span class="' + cls + '">' + esc(targetText.charAt(i)) + "</span>";
   }
   box.innerHTML = html;
+  var cur = box.querySelector(".cur");
+  if (cur) {
+    var target = cur.offsetTop - (box.clientHeight / 2) + (cur.offsetHeight / 2);
+    box.scrollTop = Math.max(0, target);
+  }
 }
 function updateStats(){
   var typed = $("typeInput").value;
@@ -283,6 +288,7 @@ function startTest(){
   $("resultCard").style.display = "none";
   setStatus("Timer starts on your first keystroke. Type the text above.", "ok");
   $("typeInput").focus();
+  setTimeout(function(){ $("textBox").scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
 }
 function stopTimer(){
   if (timerId) { clearInterval(timerId); timerId = null; }
