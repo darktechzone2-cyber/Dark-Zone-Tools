@@ -14,7 +14,7 @@
 <link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
 :root{
@@ -142,6 +142,27 @@ footer.site{text-align:center;color:var(--mut);font-size:13px;padding:26px 10px 
 footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* urdu + single card */
+.inv.lang-ur{font-family:'Noto Nastaliq Urdu',serif}
+.inv.lang-ur .script,.inv.lang-ur .serif,.inv.lang-ur .venueName,.inv.lang-ur .venueAddr,.inv.lang-ur .hostLine,.inv.lang-ur .cal td,.inv.lang-ur .cd .n{font-family:'Noto Nastaliq Urdu',serif}
+.inv.lang-ur .kicker,.inv.lang-ur .cityLine,.inv.lang-ur .tapHint,.inv.lang-ur .scrollHint,.inv.lang-ur .foot{letter-spacing:0;text-transform:none;font-size:13px}
+.inv.lang-ur .names{font-size:44px;line-height:1.9}
+.inv.lang-ur .dateLine{letter-spacing:0}
+.bismillah{font-size:19px;line-height:2.1;color:var(--iv-acc);margin-bottom:6px}
+.invScroll.noScroll{overflow:hidden}
+.cardPage{justify-content:center;padding:26px 22px}
+.cardPage .mono{width:70px;height:70px;font-size:27px;margin-bottom:10px}
+.cardPage .names{font-size:40px}
+.lang-ur .cardPage .names{font-size:36px;line-height:1.9}
+.cardPage .cd{margin-top:14px}
+.cardPage .cd .b{width:58px;padding:7px 0 6px}
+.cardPage .cd .n{font-size:20px}
+.cardPage .floral{width:180px;height:92px;margin-top:10px}
+.btnRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btnRow .mapBtn,.btnRow .rsvpBtn{margin-top:0}
+.cardPage .hostLine{font-size:14px;margin-top:12px;max-width:320px}
+.cardPage .foot{margin-top:14px}
 </style>
 </head>
 <body>
@@ -181,22 +202,34 @@ footer.site a{color:var(--acc);text-decoration:none}
         <div class="theme th-navy" data-th="navy"><span>Navy</span></div>
       </div>
 
+      <label class="f">Card Language</label>
+      <div class="seg" id="langSeg">
+        <button data-lang="ur" class="sel">Urdu (اردو)</button>
+        <button data-lang="en">English</button>
+      </div>
+
+      <label class="f">Card Style</label>
+      <div class="seg" id="styleSeg">
+        <button data-style="card" class="sel">Single Card (No Scroll)</button>
+        <button data-style="scroll">Scroll Pages</button>
+      </div>
+
       <div class="row2">
-        <div><label class="f" id="lblA">Groom Name</label><input type="text" id="inA" value="Ahmed" maxlength="30"></div>
-        <div><label class="f" id="lblB">Bride Name</label><input type="text" id="inB" value="Fatima" maxlength="30"></div>
+        <div><label class="f" id="lblA">Groom Name</label><input type="text" id="inA" value="احمد" maxlength="30"></div>
+        <div><label class="f" id="lblB">Bride Name</label><input type="text" id="inB" value="فاطمہ" maxlength="30"></div>
       </div>
       <div class="row2">
         <div><label class="f">Date</label><input type="date" id="inDate"></div>
         <div><label class="f">Time</label><input type="time" id="inTime" value="19:00"></div>
       </div>
       <label class="f">Venue Name</label>
-      <input type="text" id="inVenue" value="Grand Marquee" maxlength="60">
+      <input type="text" id="inVenue" value="گرینڈ مارکی" maxlength="60">
       <label class="f">Venue Address / City</label>
-      <input type="text" id="inAddr" value="Main Boulevard, Lahore" maxlength="90">
+      <input type="text" id="inAddr" value="مین بولیوارڈ، لاہور" maxlength="90">
       <label class="f">Google Maps Link (optional)</label>
       <input type="url" id="inMap" placeholder="https://maps.google.com/...">
       <label class="f">Host Line</label>
-      <textarea id="inHost" maxlength="220">Mr. &amp; Mrs. Khan request the honour of your presence</textarea>
+      <textarea id="inHost" maxlength="220">جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں</textarea>
       <label class="f">RSVP WhatsApp Number (optional)</label>
       <input type="tel" id="inRsvp" placeholder="923001234567" maxlength="16">
       <label class="f">Extra Note (optional)</label>
@@ -246,26 +279,37 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
 
 var EV={
-  Wedding:{line:"Are Getting Married",cd:"until we say “I do”",kicker:"Together with their families",la:"Groom Name",lb:"Bride Name",dual:true},
-  Nikah:{line:"Nikah Ceremony",cd:"until the Nikah",kicker:"With the blessings of Allah",la:"Groom Name",lb:"Bride Name",dual:true},
-  Walima:{line:"Walima Reception",cd:"until the Walima",kicker:"Together with their families",la:"Groom Name",lb:"Bride Name",dual:true},
-  Mehndi:{line:"Mehndi Ceremony",cd:"until the Mehndi",kicker:"Join us for colours & music",la:"Groom Name",lb:"Bride Name",dual:true},
-  Engagement:{line:"Are Getting Engaged",cd:"until the engagement",kicker:"Together with their families",la:"His Name",lb:"Her Name",dual:true},
-  Birthday:{line:"Birthday Celebration",cd:"until the party",kicker:"You are invited to celebrate",la:"Birthday Person",lb:"Turning (Age)",dual:false}
+  Wedding:{line:"Are Getting Married",cd:"until we say “I do”",kicker:"Together with their families",la:"Groom Name",lb:"Bride Name",dual:true,lineUr:"شادی کی تقریب",cdUr:"شادی تک باقی وقت",kickerUr:"اہل خانہ کے ساتھ",laUr:"دولہا کا نام",lbUr:"دلہن کا نام"},
+  Nikah:{line:"Nikah Ceremony",cd:"until the Nikah",kicker:"With the blessings of Allah",la:"Groom Name",lb:"Bride Name",dual:true,lineUr:"نکاح کی تقریب",cdUr:"نکاح تک باقی وقت",kickerUr:"اللہ کے فضل و کرم سے",laUr:"دولہا کا نام",lbUr:"دلہن کا نام"},
+  Walima:{line:"Walima Reception",cd:"until the Walima",kicker:"Together with their families",la:"Groom Name",lb:"Bride Name",dual:true,lineUr:"ولیمہ کی تقریب",cdUr:"ولیمہ تک باقی وقت",kickerUr:"اہل خانہ کے ساتھ",laUr:"دولہا کا نام",lbUr:"دلہن کا نام"},
+  Mehndi:{line:"Mehndi Ceremony",cd:"until the Mehndi",kicker:"Join us for colours & music",la:"Groom Name",lb:"Bride Name",dual:true,lineUr:"مہندی کی تقریب",cdUr:"مہندی تک باقی وقت",kickerUr:"رنگوں اور موسیقی کے ساتھ",laUr:"دولہا کا نام",lbUr:"دلہن کا نام"},
+  Engagement:{line:"Are Getting Engaged",cd:"until the engagement",kicker:"Together with their families",la:"His Name",lb:"Her Name",dual:true,lineUr:"منگنی کی تقریب",cdUr:"منگنی تک باقی وقت",kickerUr:"اہل خانہ کے ساتھ",laUr:"لڑکے کا نام",lbUr:"لڑکی کا نام"},
+  Birthday:{line:"Birthday Celebration",cd:"until the party",kicker:"You are invited to celebrate",la:"Birthday Person",lb:"Turning (Age)",dual:false,lineUr:"سالگرہ کی تقریب",cdUr:"تقریب تک باقی وقت",kickerUr:"خوشی میں شامل ہوں",laUr:"سالگرہ والے کا نام",lbUr:"عمر (سال)"}
 };
 
-var state={ev:"Wedding",th:"blush",a:"Ahmed",b:"Fatima",date:"",time:"19:00",venue:"Grand Marquee",addr:"Main Boulevard, Lahore",map:"",host:"Mr. & Mrs. Khan request the honour of your presence",rsvp:"",note:""};
 
-function fmtDate(iso){
+var LBL={
+  en:{invFor:"An Invitation For",youFam:"You & Family",tap:"Tap to Open",kindly:"Kindly",save:"Save the Date",venueK:"All Celebrations At",venueT:"The Venue",maps:"Open in Maps",wa:"Confirm on WhatsApp",days:"Days",hours:"Hours",mins:"Mins",secs:"Secs",love:"With Love",cant:"We Can’t Wait to Celebrate With You",scroll:"Scroll",made:"Made free with",turning:"Turning"},
+  ur:{invFor:"دعوت نامہ برائے",youFam:"آپ اور اہل خانہ",tap:"کھولنے کے لیے ٹیپ کریں",kindly:"براہ کرم",save:"تاریخ یاد رکھیں",venueK:"تمام تقریبات بمقام",venueT:"مقام",maps:"نقشہ دیکھیں",wa:"واٹس ایپ پر تصدیق کریں",days:"دن",hours:"گھنٹے",mins:"منٹ",secs:"سیکنڈ",love:"محبت کے ساتھ",cant:"آپ کی شرکت ہمارے لیے باعثِ خوشی ہوگی",scroll:"نیچے دیکھیں",made:"مفت بنایا گیا",turning:"عمر"}
+};
+var MONTHS_UR=["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
+function L(s,k){return (LBL[s.lang]||LBL.en)[k]||LBL.en[k]}
+function digits(v,lang){v=String(v);if(lang!=="ur")return v;return v.replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[+d]})}
+function evLine(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.lineUr||e.line):e.line}
+function evCd(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.cdUr||e.cd):e.cd}
+function evKicker(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.kickerUr||e.kicker):e.kicker}
+var state={lang:"ur",style:"card",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
+
+function fmtDate(iso,lang){
   if(!iso)return"";
   var p=iso.split("-");if(p.length<3)return iso;
-  return p[2]+" · "+p[1]+" · "+p[0];
+  return digits(p[2]+" · "+p[1]+" · "+p[0],lang);
 }
-function fmtTime(t){
+function fmtTime(t,lang){
   if(!t)return"";
   var p=t.split(":");var h=+p[0],m=p[1]||"00";
-  var ap=h>=12?"PM":"AM";var hh=h%12;if(hh===0)hh=12;
-  return hh+":"+m+" "+ap;
+  var ap=lang==="ur"?(h>=12?"شام":"صبح"):(h>=12?"PM":"AM");var hh=h%12;if(hh===0)hh=12;
+  return digits(hh+":"+m,lang)+" "+ap;
 }
 function initials(s){
   var a=(s.a||"").trim(),b=(s.b||"").trim();
@@ -273,18 +317,18 @@ function initials(s){
   var y=EV[s.ev]&&EV[s.ev].dual&&b?b[0].toUpperCase():"";
   return y?x+" & "+y:x;
 }
-function calHTML(iso){
+function calHTML(iso,lang){
   if(!iso)return"";
   var p=iso.split("-");var y=+p[0],m=+p[1],d=+p[2];
   var first=new Date(y,m-1,1);var start=first.getDay();
   var days=new Date(y,m,0).getDate();
   var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var h='<div class="cal"><div class="m serif">'+months[m-1]+" "+y+'</div><table><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr><tr>';
+  var h='<div class="cal"><div class="m serif">'+(lang==="ur"?MONTHS_UR[m-1]:months[m-1])+" "+digits(y,lang)+'</div><table><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr><tr>';
   for(var i=0;i<start;i++)h+="<td></td>";
   for(var day=1;day<=days;day++){
     var pos=(start+day-1)%7;
     if(day>1&&pos===0)h+="</tr><tr>";
-    h+='<td'+(day===d?' class="today"':"")+">"+day+"</td>";
+    h+='<td'+(day===d?' class="today"':"")+">"+digits(day,lang)+"</td>";
   }
   h+="</tr></table></div>";
   return h;
@@ -306,68 +350,97 @@ function mapHref(s){
 function namesHTML(s){
   var e=EV[s.ev]||EV.Wedding;
   if(e.dual&&s.b)return '<div class="script names">'+esc(s.a)+'<span class="amp">&amp;</span>'+esc(s.b)+'</div>';
-  var extra=(s.ev==="Birthday"&&s.b)?'<div class="serif" style="font-size:20px;margin-top:6px">Turning '+esc(s.b)+'</div>':"";
+  var extra=(s.ev==="Birthday"&&s.b)?'<div class="serif" style="font-size:20px;margin-top:6px">'+esc(L(s,"turning"))+" "+esc(digits(s.b,s.lang))+'</div>':"";
   return '<div class="script names">'+esc(s.a)+'</div>'+extra;
 }
 function render(s){
   var e=EV[s.ev]||EV.Wedding;
   var root=$("invRoot");
-  root.className="inv theme-"+s.th;
+  root.className="inv theme-"+s.th+(s.lang==="ur"?" lang-ur":"");
+  root.setAttribute("dir",s.lang==="ur"?"rtl":"ltr");
+  var sc=$("invScroll");if(sc)sc.classList.toggle("noScroll",s.style==="card");
   var pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
   var wa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
   var rsvpBlock="";
   if(s.rsvp){
     var num=String(s.rsvp).replace(/[^0-9]/g,"");
-    var txt=encodeURIComponent("Assalam o Alaikum! I received the invitation for "+(s.a||"")+(e.dual&&s.b?" & "+s.b:"")+" ("+s.ev+"). I would like to confirm my attendance.");
-    rsvpBlock='<a class="rsvpBtn" href="https://wa.me/'+num+'?text='+txt+'" target="_blank" rel="noopener">'+wa+'Confirm on WhatsApp</a>';
+    var txt=encodeURIComponent(s.lang==="ur"
+      ?"السلام علیکم! مجھے "+(s.a||"")+(e.dual&&s.b?" اور "+s.b:"")+" کی "+evLine(s)+" کا دعوت نامہ ملا۔ میں شرکت کی تصدیق کرتا/کرتی ہوں۔"
+      :"Assalam o Alaikum! I received the invitation for "+(s.a||"")+(e.dual&&s.b?" & "+s.b:"")+" ("+s.ev+"). I would like to confirm my attendance.");
+    rsvpBlock='<a class="rsvpBtn" href="https://wa.me/'+num+'?text='+txt+'" target="_blank" rel="noopener">'+wa+esc(L(s,"wa"))+'</a>';
+  }
+  var cdBlock='<div class="cd"><div class="b"><div class="n" id="cdD">0</div><div class="l">'+esc(L(s,"days"))+'</div></div><div class="b"><div class="n" id="cdH">0</div><div class="l">'+esc(L(s,"hours"))+'</div></div><div class="b"><div class="n" id="cdM">0</div><div class="l">'+esc(L(s,"mins"))+'</div></div><div class="b"><div class="n" id="cdS">0</div><div class="l">'+esc(L(s,"secs"))+'</div></div></div>';
+  var foot='<div class="foot">'+esc(L(s,"made"))+' <a href="https://www.darktechzon.site/invitation-card-maker/" target="_blank" rel="noopener">DTZ Invitation Card Maker</a></div>';
+  if(s.style==="card"){
+    root.innerHTML=
+    '<section class="page cardPage">'
+      +(s.lang==="ur"?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':"")
+      +'<div class="mono">'+esc(initials(s))+'</div>'
+      +'<div class="kicker">'+esc(evKicker(s))+'</div>'
+      +'<div style="height:8px"></div>'
+      +namesHTML(s)
+      +'<div class="kicker" style="margin-top:6px">'+esc(evLine(s))+'</div>'
+      +'<div class="divider"><i></i></div>'
+      +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+(s.time?' &nbsp;·&nbsp; '+esc(fmtTime(s.time,s.lang)):"")+'</div>'
+      +'<div class="venueName" style="font-size:23px;margin-top:8px">'+esc(s.venue)+'</div>'
+      +'<div class="venueAddr" style="font-size:15px">'+esc(s.addr)+'</div>'
+      +(s.note?'<div class="serif" style="font-style:italic;margin-top:6px;color:var(--iv-acc);font-size:14px">'+esc(s.note)+'</div>':"")
+      +cdBlock
+      +'<div class="serif" style="font-style:italic;margin-top:8px;color:var(--iv-acc);font-size:14px">'+esc(evCd(s))+'</div>'
+      +(s.host?'<div class="hostLine">'+esc(s.host)+'</div>':"")
+      +'<div class="btnRow"><a class="mapBtn" href="'+esc(mapHref(s))+'" target="_blank" rel="noopener">'+pin+esc(L(s,"maps"))+'</a>'+rsvpBlock+'</div>'
+      +foot
+    +'</section>';
+    startCountdown(s);return;
   }
   root.innerHTML=
   '<section class="page envPage" id="pgEnv">'
-    +'<div class="kicker">An Invitation For</div>'
-    +'<div class="script" style="font-size:40px;margin-top:8px">You &amp; Family</div>'
+    +'<div class="kicker">'+esc(L(s,"invFor"))+'</div>'
+    +'<div class="script" style="font-size:40px;margin-top:8px">'+esc(L(s,"youFam"))+'</div>'
     +'<div class="envelope" id="envTap" role="button" aria-label="Open invitation"><div class="body"></div><div class="sideL"></div><div class="sideR"></div><div class="flap"></div><div class="seal">'+esc(initials(s))+'</div></div>'
-    +'<div class="tapHint">Tap to Open</div>'
+    +'<div class="tapHint">'+esc(L(s,"tap"))+'</div>'
   +'</section>'
   +'<section class="page" id="pgHero">'
+    +(s.lang==="ur"?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':"")
     +'<div class="mono">'+esc(initials(s))+'</div>'
-    +'<div class="kicker">'+esc(e.kicker)+'</div>'
+    +'<div class="kicker">'+esc(evKicker(s))+'</div>'
     +'<div style="height:14px"></div>'
     +namesHTML(s)
-    +'<div class="kicker" style="margin-top:12px">'+esc(e.line)+'</div>'
+    +'<div class="kicker" style="margin-top:12px">'+esc(evLine(s))+'</div>'
     +'<div class="divider"><i></i></div>'
-    +'<div class="dateLine serif">'+esc(fmtDate(s.date))+'</div>'
+    +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+'</div>'
     +'<div class="cityLine">'+esc(s.addr)+'</div>'
     +'<div style="color:var(--iv-acc)">'+floralSVG()+'</div>'
-    +'<div class="scrollHint">Scroll</div>'
+    +'<div class="scrollHint">'+esc(L(s,"scroll"))+'</div>'
   +'</section>'
   +'<section class="page" id="pgSave">'
-    +'<div class="kicker">Kindly</div>'
-    +'<div class="script" style="font-size:46px;margin-top:6px">Save the Date</div>'
-    +calHTML(s.date)
-    +'<div class="cd"><div class="b"><div class="n" id="cdD">0</div><div class="l">Days</div></div><div class="b"><div class="n" id="cdH">0</div><div class="l">Hours</div></div><div class="b"><div class="n" id="cdM">0</div><div class="l">Mins</div></div><div class="b"><div class="n" id="cdS">0</div><div class="l">Secs</div></div></div>'
-    +'<div class="serif" style="font-style:italic;margin-top:16px;color:var(--iv-acc)">'+esc(e.cd)+'</div>'
+    +'<div class="kicker">'+esc(L(s,"kindly"))+'</div>'
+    +'<div class="script" style="font-size:46px;margin-top:6px">'+esc(L(s,"save"))+'</div>'
+    +calHTML(s.date,s.lang)
+    +cdBlock
+    +'<div class="serif" style="font-style:italic;margin-top:16px;color:var(--iv-acc)">'+esc(evCd(s))+'</div>'
   +'</section>'
   +'<section class="page" id="pgVenue">'
-    +'<div class="kicker">All Celebrations At</div>'
-    +'<div class="script" style="font-size:44px;margin-top:6px">The Venue</div>'
+    +'<div class="kicker">'+esc(L(s,"venueK"))+'</div>'
+    +'<div class="script" style="font-size:44px;margin-top:6px">'+esc(L(s,"venueT"))+'</div>'
     +'<div style="color:var(--iv-acc)">'+floralSVG()+'</div>'
     +'<div class="venueName">'+esc(s.venue)+'</div>'
     +'<div class="venueAddr">'+esc(s.addr)+'</div>'
-    +'<div class="serif" style="margin-top:12px;font-size:17px">'+esc(fmtDate(s.date))+(s.time?' &nbsp;·&nbsp; '+esc(fmtTime(s.time)):"")+'</div>'
+    +'<div class="serif" style="margin-top:12px;font-size:17px">'+esc(fmtDate(s.date,s.lang))+(s.time?' &nbsp;·&nbsp; '+esc(fmtTime(s.time,s.lang)):"")+'</div>'
     +(s.note?'<div class="serif" style="font-style:italic;margin-top:10px;color:var(--iv-acc)">'+esc(s.note)+'</div>':"")
-    +'<a class="mapBtn" href="'+esc(mapHref(s))+'" target="_blank" rel="noopener">'+pin+'Open in Maps</a>'
+    +'<a class="mapBtn" href="'+esc(mapHref(s))+'" target="_blank" rel="noopener">'+pin+esc(L(s,"maps"))+'</a>'
   +'</section>'
   +'<section class="page" id="pgRsvp">'
-    +'<div class="kicker">With Love</div>'
-    +'<div class="script" style="font-size:42px;margin-top:8px">We Can’t Wait to Celebrate With You</div>'
+    +'<div class="kicker">'+esc(L(s,"love"))+'</div>'
+    +'<div class="script" style="font-size:42px;margin-top:8px">'+esc(L(s,"cant"))+'</div>'
     +(s.host?'<div class="hostLine" style="margin-top:18px">'+esc(s.host)+'</div>':"")
     +rsvpBlock
-    +'<div class="foot">Made free with <a href="https://www.darktechzon.site/invitation-card-maker/" target="_blank" rel="noopener">DTZ Invitation Card Maker</a></div>'
+    +foot
   +'</section>';
   var env=$("envTap");
   if(env)env.addEventListener("click",function(){
-    var hero=$("pgHero");var sc=$("invScroll");
-    if(hero&&sc)sc.scrollTo({top:hero.offsetTop,behavior:"smooth"});
+    var hero=$("pgHero");var sc2=$("invScroll");
+    if(hero&&sc2)sc2.scrollTo({top:hero.offsetTop,behavior:"smooth"});
   });
   startCountdown(s);
 }
@@ -380,7 +453,7 @@ function startCountdown(s){
     var target=s.date?new Date(s.date+"T"+(s.time||"19:00")+":00").getTime():0;
     var diff=Math.max(0,target-Date.now());
     var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
-    D.textContent=d;H.textContent=h;M.textContent=m;S.textContent=sec;
+    D.textContent=digits(d,s.lang);H.textContent=digits(h,s.lang);M.textContent=digits(m,s.lang);S.textContent=digits(sec,s.lang);
   }
   tick();cdTimer=setInterval(tick,1000);
 }
@@ -394,7 +467,9 @@ function writeForm(){
   $("inA").value=state.a;$("inB").value=state.b;$("inDate").value=state.date;$("inTime").value=state.time;
   $("inVenue").value=state.venue;$("inAddr").value=state.addr;$("inMap").value=state.map;
   $("inHost").value=state.host;$("inRsvp").value=state.rsvp;$("inNote").value=state.note;
-  var e=EV[state.ev]||EV.Wedding;$("lblA").textContent=e.la;$("lblB").textContent=e.lb;
+  var e=EV[state.ev]||EV.Wedding;$("lblA").textContent=state.lang==="ur"?(e.laUr||e.la):e.la;$("lblB").textContent=state.lang==="ur"?(e.lbUr||e.lb):e.lb;
+  Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"),function(b){b.classList.toggle("sel",b.dataset.lang===state.lang)});
+  Array.prototype.forEach.call(document.querySelectorAll("#styleSeg button"),function(b){b.classList.toggle("sel",b.dataset.style===state.style)});
   Array.prototype.forEach.call(document.querySelectorAll("#evSeg button"),function(b){b.classList.toggle("sel",b.dataset.ev===state.ev)});
   Array.prototype.forEach.call(document.querySelectorAll("#themePick .theme"),function(t){t.classList.toggle("sel",t.dataset.th===state.th)});
 }
@@ -404,6 +479,12 @@ function refresh(){readForm();render(state);try{localStorage.setItem("dtz_invite
 });
 $("evSeg").addEventListener("click",function(ev){
   var b=ev.target.closest("button");if(!b)return;state.ev=b.dataset.ev;writeForm();refresh();
+});
+$("langSeg").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;state.lang=b.dataset.lang;writeForm();refresh();
+});
+$("styleSeg").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;state.style=b.dataset.style;writeForm();refresh();
 });
 $("themePick").addEventListener("click",function(ev){
   var t=ev.target.closest(".theme");if(!t)return;state.th=t.dataset.th;writeForm();refresh();
@@ -438,7 +519,7 @@ $("btnCopy").addEventListener("click",function(){
 });
 $("btnWa").addEventListener("click",function(){
   var u=inviteURL();var e=EV[state.ev]||EV.Wedding;
-  var msg="You are invited! "+(state.a||"")+(e.dual&&state.b?" & "+state.b:"")+" — "+state.ev+" on "+fmtDate(state.date)+" at "+(state.venue||"")+", "+(state.addr||"")+". Open the invitation: "+u;
+  var msg=state.lang==="ur"?("آپ کو دعوت دی جاتی ہے! "+(state.a||"")+(e.dual&&state.b?" اور "+state.b:"")+" — "+evLine(state)+"، "+fmtDate(state.date,state.lang)+"، "+(state.venue||"")+"، "+(state.addr||"")+"۔ دعوت نامہ دیکھیں: "+u):("You are invited! "+(state.a||"")+(e.dual&&state.b?" & "+state.b:"")+" — "+state.ev+" on "+fmtDate(state.date,state.lang)+" at "+(state.venue||"")+", "+(state.addr||"")+". Open the invitation: "+u);
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
 });
 /* ---- PNG card export ---- */
@@ -448,13 +529,13 @@ $("btnPng").addEventListener("click",function(){
   var s=state;var e=EV[s.ev]||EV.Wedding;
   var host=document.createElement("div");
   host.style.cssText="position:fixed;left:-9999px;top:0;width:540px;height:675px";
-  host.innerHTML='<div class="inv theme-'+s.th+'" style="width:540px;height:675px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;border:14px double var(--iv-acc)">'
+  host.innerHTML='<div class="inv theme-'+s.th+(s.lang==="ur"?" lang-ur":"")+'" dir="'+(s.lang==="ur"?"rtl":"ltr")+'" style="width:540px;height:675px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;border:14px double var(--iv-acc)">'
     +'<div class="mono">'+esc(initials(s))+'</div>'
-    +'<div class="kicker">'+esc(e.kicker)+'</div><div style="height:12px"></div>'
+    +'<div class="kicker">'+esc(evKicker(s))+'</div><div style="height:12px"></div>'
     +namesHTML(s)
-    +'<div class="kicker" style="margin-top:10px">'+esc(e.line)+'</div>'
+    +'<div class="kicker" style="margin-top:10px">'+esc(evLine(s))+'</div>'
     +'<div class="divider"><i></i></div>'
-    +'<div class="dateLine serif">'+esc(fmtDate(s.date))+(s.time?" · "+esc(fmtTime(s.time)):"")+'</div>'
+    +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+(s.time?" · "+esc(fmtTime(s.time,s.lang)):"")+'</div>'
     +'<div class="venueName" style="font-size:24px">'+esc(s.venue)+'</div>'
     +'<div class="venueAddr" style="font-size:15px">'+esc(s.addr)+'</div>'
     +(s.host?'<div class="hostLine" style="margin-top:14px;font-size:14px">'+esc(s.host)+'</div>':"")
@@ -474,6 +555,7 @@ function init(){
     try{
       var s=decodeState(m[1]);
       if(s&&typeof s==="object"){
+        if(!s.lang)s.lang="en";if(!s.style)s.style="scroll";
         document.body.classList.add("inviteMode");
         document.title=(s.a||"Invitation")+(s.b?" & "+s.b:"")+" — "+(s.ev||"Invitation");
         render(s);return;
