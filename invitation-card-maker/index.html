@@ -143,7 +143,8 @@ body.inviteMode #dtz-ai-btn,body.inviteMode #dtz-ai-panel{display:none!important
 body.inviteMode{overflow:hidden}
 body.inviteMode .inv{min-height:100dvh}
 .page.cardPage{overflow:hidden}
-.fitInner{transform-origin:top center;width:100%}
+.fitInner{transform-origin:top center;width:100%;display:flex;flex-direction:column;align-items:center}
+body.inviteMode .page{max-width:620px;margin-inline:auto}
 footer.site{text-align:center;color:var(--mut);font-size:13px;padding:26px 10px 40px;border-top:1px solid var(--line)}
 footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
