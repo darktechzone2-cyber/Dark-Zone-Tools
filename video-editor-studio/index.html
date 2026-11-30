@@ -579,6 +579,14 @@ function sanitizeDraft(obj){
     overlays:sanitizeOverlays(d.overlays)
   };
 }
+function pickDuration(metaDur,seekableEnd,knownDur){
+  var cands=[metaDur,seekableEnd,knownDur];
+  for(var i=0;i<cands.length;i++){
+    var n=Number(cands[i]);
+    if(isFinite(n)&&n>0)return n;
+  }
+  return 0;
+}
 function sanitizeRecent(list){
   if(!Array.isArray(list))return [];
   var out=[];
@@ -618,7 +626,8 @@ function sanitizeRecent(list){
   var DRAFT_KEY="dtz-video-editor-draft-v1";
   var RECENT_KEY="dtz-video-editor-recent-v1";
   var state={
-    hasVideo:false,fileName:"",objectUrl:"",duration:0,srcW:0,srcH:0,
+    hasVideo:false,fileName:"",objectUrl:"",duration:0,knownDuration:0,srcW:0,srcH:0,
+    probing:false,probeTimer:0,lastCur:-1,lastAdvanceAt:0,exportFailMsg:"",
     trimStart:0,trimEnd:0,
     speed:1,rot:0,flipH:false,flipV:false,preset:"normal",
     bright:100,contrast:100,sat:100,
@@ -682,7 +691,7 @@ function sanitizeRecent(list){
       var b=document.createElement("button");
       b.type="button";b.className="chip";b.textContent=s+"x";
       b.setAttribute("aria-pressed",state.speed===s?"true":"false");
-      b.addEventListener("click",function(){state.speed=s;videoEl.playbackRate=s;buildChips();updateExportInfo();saveDraft();});
+      b.addEventListener("click",function(){state.speed=s;videoEl.playbackRate=s;buildChips();syncTrimUI();saveDraft();});
       speedChips.appendChild(b);
     });
     rotChips.innerHTML="";
@@ -751,19 +760,22 @@ function sanitizeRecent(list){
     timeLabel.textContent=fmtClock(cur)+" / "+fmtClock(state.duration);
     if(document.activeElement!==seekRange)seekRange.value=cur;
   }
-  function loadVideoBlob(blob,name){
+  function loadVideoBlob(blob,name,knownDur){
     if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);
     state.objectUrl=URL.createObjectURL(blob);
     state.fileName=name||"video";
+    state.knownDuration=Number(knownDur)>0?Number(knownDur):0;
+    state.hasVideo=false;
+    state.duration=0;
     videoEl.src=state.objectUrl;
     videoEl.classList.remove("hidden");
     stageEmpty.classList.add("hidden");
     resultBox.classList.add("hidden");
     showStatus("Loading video…","");
   }
-  function onLoaded(){
+  function setupLoaded(dur){
     state.hasVideo=true;
-    state.duration=isFinite(videoEl.duration)?videoEl.duration:0;
+    state.duration=dur;
     state.srcW=videoEl.videoWidth||0;
     state.srcH=videoEl.videoHeight||0;
     seekRange.max=state.duration;
@@ -775,6 +787,49 @@ function sanitizeRecent(list){
     applyPreview();
     updateTime();
     showStatus("Video loaded. Set your trim and edits, then export.","ok");
+  }
+  function onLoaded(){
+    var seekEnd=0;
+    try{if(videoEl.seekable&&videoEl.seekable.length)seekEnd=videoEl.seekable.end(videoEl.seekable.length-1);}catch(e){}
+    var picked=pickDuration(videoEl.duration,seekEnd,state.knownDuration);
+    if(picked>0){setupLoaded(picked);return;}
+    state.probing=true;
+    showStatus("Reading video length…","");
+    function cleanup(){
+      videoEl.removeEventListener("durationchange",done);
+      videoEl.removeEventListener("timeupdate",done);
+      videoEl.removeEventListener("seeked",done);
+      if(state.probeTimer)clearTimeout(state.probeTimer);
+    }
+    function done(){
+      if(!state.probing)return;
+      var nd=pickDuration(videoEl.duration,0,state.knownDuration);
+      if(nd>0){
+        state.probing=false;
+        cleanup();
+        try{videoEl.currentTime=0;}catch(e){}
+        setupLoaded(nd);
+      }
+    }
+    videoEl.addEventListener("durationchange",done);
+    videoEl.addEventListener("timeupdate",done);
+    videoEl.addEventListener("seeked",done);
+    state.probeTimer=setTimeout(function(){
+      if(!state.probing)return;
+      state.probing=false;
+      cleanup();
+      var nd=pickDuration(videoEl.duration,0,state.knownDuration);
+      if(nd>0){try{videoEl.currentTime=0;}catch(e){}setupLoaded(nd);return;}
+      state.hasVideo=true;
+      state.duration=0;
+      state.srcW=videoEl.videoWidth||0;
+      state.srcH=videoEl.videoHeight||0;
+      fileInfo.textContent=state.fileName+" — this file does not report its length. Trim and export need a length; MP4 files work best.";
+      applyPreview();
+      updateTime();
+      showStatus("This file does not report its length, so trim and export are unavailable. Save frame as PNG still works.","warn");
+    },6000);
+    try{videoEl.currentTime=1e101;}catch(e){try{videoEl.currentTime=Number.MAX_SAFE_INTEGER;}catch(e2){}}
   }
   function renderOverlays(){
     overlayList.innerHTML="";
@@ -885,6 +940,7 @@ function sanitizeRecent(list){
     if(state.exporting)return;
     if(!state.hasVideo){showStatus("Load a video first, then export.","warn");return;}
     if(!canRecord){showStatus("Video export is not supported in this browser. Save frame as PNG still works, or try Chrome.","err");return;}
+    if(selectionLen(state.trimStart,state.trimEnd)<=0){showStatus("Set a trim selection longer than 0 seconds first, then export.","warn");return;}
     var out=outputSize(state.srcW,state.srcH,state.rot,state.aspect,state.quality);
     exportCanvas.width=out.w;exportCanvas.height=out.h;
     var ctx=exportCanvas.getContext("2d");
@@ -921,6 +977,7 @@ function sanitizeRecent(list){
       videoEl.muted=state.prevMuted;
       videoEl.volume=state.prevVolume;
       stopExportUI();
+      if(state.exportFailMsg){showStatus(state.exportFailMsg,"err");state.exportFailMsg="";return;}
       if(state.cancelled){showStatus("Export cancelled. Nothing was saved.","warn");return;}
       var blob=new Blob(chunks,{type:recorderMime});
       if(!blob.size){showStatus("Export produced an empty file. Try again, or save a frame as PNG.","err");return;}
@@ -936,11 +993,17 @@ function sanitizeRecent(list){
     showStatus("Rendering your video. Keep this tab open until it finishes.","");
     videoEl.currentTime=state.trimStart;
     videoEl.playbackRate=state.speed;
+    var playPromise=videoEl.play();
+    if(playPromise&&playPromise.catch)playPromise.catch(function(){});
     var started=false;
+    state.lastCur=-1;
+    state.lastAdvanceAt=performance.now();
     function tick(){
       if(!state.exporting)return;
       drawFrameTo(ctx,out.w,out.h);
       var cur=videoEl.currentTime||0;
+      var now=performance.now();
+      if(cur>state.lastCur+0.01){state.lastCur=cur;state.lastAdvanceAt=now;}
       var len=Math.max(0.1,state.trimEnd-state.trimStart);
       var pct=Math.min(100,Math.max(0,(cur-state.trimStart)/len*100));
       exportProg.style.transform="scaleX("+(pct/100)+")";
@@ -949,20 +1012,22 @@ function sanitizeRecent(list){
         try{if(rec.state!=="inactive")rec.stop();}catch(e){}
         return;
       }
+      if(now-state.lastAdvanceAt>3000){
+        state.exportFailMsg="Playback was blocked, so the export stopped. Tap Play once, then export again.";
+        try{if(rec.state!=="inactive")rec.stop();}catch(e){}
+        return;
+      }
       state.rafId=requestAnimationFrame(tick);
     }
-    videoEl.onseeked=function(){
-      videoEl.onseeked=null;
-      if(started)return;
+    function begin(){
+      if(started||!state.exporting)return;
       started=true;
+      state.lastAdvanceAt=performance.now();
       try{rec.start(250);}catch(e){showStatus("Video export could not start in this browser.","err");stopExportUI();return;}
-      var p=videoEl.play();
-      if(p&&p.catch)p.catch(function(){showStatus("Tap Play once, then export again. The browser blocked auto play.","warn");try{rec.stop();}catch(e){}});
       tick();
-    };
-    if(Math.abs((videoEl.currentTime||0)-state.trimStart)<0.05){
-      videoEl.onseeked();
     }
+    videoEl.onseeked=function(){videoEl.onseeked=null;begin();};
+    setTimeout(begin,400);
   }
   function saveFrame(){
     if(!state.hasVideo){showStatus("Load a video first, then save a frame.","warn");return;}
@@ -1000,7 +1065,7 @@ function sanitizeRecent(list){
       demoBtn.disabled=false;
       var blob=new Blob(chunks,{type:recorderMime});
       if(!blob.size){showStatus("The demo clip came out empty. Choose a video file instead.","err");return;}
-      loadVideoBlob(blob,"dtz-demo-clip."+extForMime(recorderMime));
+      loadVideoBlob(blob,"dtz-demo-clip."+extForMime(recorderMime),5);
     };
     var t0=performance.now();
     function draw(now){
