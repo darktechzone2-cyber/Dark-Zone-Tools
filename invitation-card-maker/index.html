@@ -150,6 +150,47 @@ footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
+/* template picker */
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.tpl{border:2px solid var(--line);border-radius:12px;padding:10px 6px 8px;cursor:pointer;text-align:center;background:#0d1224}
+.tpl.sel{border-color:var(--acc)}
+.tpl .mini{height:44px;margin:0 auto 6px;border:1.5px solid var(--acc);border-radius:4px;position:relative;width:70%}
+.tpl .mini:after{content:"";position:absolute;left:20%;right:20%;top:45%;height:2px;background:var(--acc);opacity:.7}
+.tpl[data-tpl="floral"] .mini{border-style:dashed;border-radius:14px}
+.tpl[data-tpl="minimal"] .mini{border:none;border-top:1px solid var(--acc);border-bottom:1px solid var(--acc)}
+.tpl[data-tpl="desi"] .mini{border-radius:40px 40px 4px 4px}
+.tpl[data-tpl="ribbon"] .mini{border:none;background:linear-gradient(135deg,#c9a227,#e8b86d)}
+.tpl[data-tpl="vintage"] .mini{border-style:double;border-width:3px}
+.tpl span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.tpl.sel span{color:var(--acc)}
+/* templates */
+.inv.tpl-floral .corner{display:none}
+.inv.tpl-floral .mono{border:1.5px dashed var(--iv-acc);box-shadow:0 0 0 7px var(--iv-bg),0 0 0 8.5px var(--iv-acc)}
+.inv.tpl-floral .framed{border-radius:26px}
+.inv.tpl-floral .divider i{border-radius:50%;transform:none;width:7px;height:7px}
+.inv.tpl-minimal .framed{box-shadow:none}
+.inv.tpl-minimal .corner{display:none}
+.inv.tpl-minimal .mono{border-width:1px;width:64px;height:64px;font-size:24px}
+.inv.tpl-minimal .names{font-family:'Playfair Display',serif;font-size:34px;letter-spacing:1px}
+.inv.tpl-minimal .cd .b{border:none;background:transparent}
+.inv.tpl-minimal .cd .n{font-size:30px}
+.inv.tpl-minimal .sealBig{box-shadow:none;background:transparent;border:1.5px solid var(--iv-acc);color:var(--iv-acc)}
+.inv.tpl-desi .framed{border-radius:220px 220px 14px 14px;box-shadow:inset 0 0 0 7px var(--iv-bg),inset 0 0 0 9px var(--iv-acc2)}
+.inv.tpl-desi .corner{display:none}
+.inv.tpl-desi .sealBig{border-radius:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.inv.tpl-desi .mono{border:none;background:var(--iv-soft);border-radius:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.inv.tpl-ribbon .names{background:linear-gradient(135deg,var(--iv-acc),var(--iv-acc2));-webkit-background-clip:border-box;background-clip:border-box;color:#fff;padding:14px 26px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.inv.tpl-ribbon .names .amp{color:#fff}
+.inv.tpl-ribbon .mono{box-shadow:0 0 0 5px var(--iv-bg),0 0 0 6.5px var(--iv-acc)}
+.inv.tpl-ribbon .corner{display:none}
+.inv.tpl-vintage{background-image:radial-gradient(ellipse at center,transparent 55%,rgba(120,90,40,.16)),repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 2px,transparent 2px 4px)}
+.inv.tpl-vintage .names{font-family:'Playfair Display',serif;text-transform:uppercase;letter-spacing:3px;font-size:30px}
+.inv.tpl-vintage .dateLine{border:1.5px solid var(--iv-acc);padding:6px 14px;transform:rotate(-2deg)}
+.inv.tpl-vintage .corner{opacity:.55}
+.inv.tpl-vintage .mono{border-style:double;border-width:3px}
+.inv.lang-ur.tpl-minimal .names,.inv.lang-ur.tpl-vintage .names{font-family:'Noto Nastaliq Urdu',serif;text-transform:none;letter-spacing:0}
+
+
 /* book open + professional frame */
 .inv{background-image:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.07),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.014) 0 2px,transparent 2px 4px)}
 .inv.bookMode{height:100%}
@@ -229,6 +270,16 @@ footer.site a{color:var(--acc);text-decoration:none}
         <button data-ev="Mehndi">Mehndi</button>
         <button data-ev="Engagement">Engagement</button>
         <button data-ev="Birthday">Birthday</button>
+      </div>
+
+      <label class="f">Design Template</label>
+      <div class="tpls" id="tplPick">
+        <div class="tpl sel" data-tpl="royal"><div class="mini"></div><span>Royal</span></div>
+        <div class="tpl" data-tpl="floral"><div class="mini"></div><span>Floral</span></div>
+        <div class="tpl" data-tpl="minimal"><div class="mini"></div><span>Minimal</span></div>
+        <div class="tpl" data-tpl="desi"><div class="mini"></div><span>Desi Arch</span></div>
+        <div class="tpl" data-tpl="ribbon"><div class="mini"></div><span>Ribbon</span></div>
+        <div class="tpl" data-tpl="vintage"><div class="mini"></div><span>Vintage</span></div>
       </div>
 
       <label class="f">Theme</label>
@@ -336,7 +387,7 @@ function digits(v,lang){v=String(v);if(lang!=="ur")return v;return v.replace(/[0
 function evLine(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.lineUr||e.line):e.line}
 function evCd(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.cdUr||e.cd):e.cd}
 function evKicker(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.kickerUr||e.kicker):e.kicker}
-var state={lang:"ur",style:"book",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
+var state={lang:"ur",style:"book",tpl:"royal",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
 
 function fmtDate(iso,lang){
   if(!iso)return"";
@@ -398,7 +449,7 @@ function corners(){
 function render(s){
   var e=EV[s.ev]||EV.Wedding;
   var root=$("invRoot");
-  root.className="inv theme-"+s.th+(s.lang==="ur"?" lang-ur":"");
+  root.className="inv theme-"+s.th+" tpl-"+(s.tpl||"royal")+(s.lang==="ur"?" lang-ur":"");
   root.setAttribute("dir",s.lang==="ur"?"rtl":"ltr");
   var sc=$("invScroll");if(sc)sc.classList.toggle("noScroll",s.style==="card"||s.style==="book");
   root.classList.toggle("bookMode",s.style==="book");
@@ -558,6 +609,7 @@ function writeForm(){
   var cap=$("pvCaption");if(cap)cap.textContent=state.style==="book"?"Live preview — tap the cover to open the book.":(state.style==="card"?"Live preview — single card, no scrolling.":"Live preview — tap the envelope, then scroll inside the phone.");
   Array.prototype.forEach.call(document.querySelectorAll("#evSeg button"),function(b){b.classList.toggle("sel",b.dataset.ev===state.ev)});
   Array.prototype.forEach.call(document.querySelectorAll("#themePick .theme"),function(t){t.classList.toggle("sel",t.dataset.th===state.th)});
+  Array.prototype.forEach.call(document.querySelectorAll("#tplPick .tpl"),function(t){t.classList.toggle("sel",t.dataset.tpl===state.tpl)});
 }
 function refresh(){readForm();render(state);try{localStorage.setItem("dtz_invite_draft",JSON.stringify(state))}catch(e){}}
 ["inA","inB","inDate","inTime","inVenue","inAddr","inMap","inHost","inRsvp","inNote"].forEach(function(id){
@@ -571,6 +623,9 @@ $("langSeg").addEventListener("click",function(ev){
 });
 $("styleSeg").addEventListener("click",function(ev){
   var b=ev.target.closest("button");if(!b)return;state.style=b.dataset.style;writeForm();refresh();
+});
+$("tplPick").addEventListener("click",function(ev){
+  var t=ev.target.closest(".tpl");if(!t)return;state.tpl=t.dataset.tpl;writeForm();refresh();
 });
 $("themePick").addEventListener("click",function(ev){
   var t=ev.target.closest(".theme");if(!t)return;state.th=t.dataset.th;writeForm();refresh();
@@ -615,7 +670,7 @@ $("btnPng").addEventListener("click",function(){
   var s=state;var e=EV[s.ev]||EV.Wedding;
   var host=document.createElement("div");
   host.style.cssText="position:fixed;left:-9999px;top:0;width:540px;height:675px";
-  host.innerHTML='<div class="inv theme-'+s.th+(s.lang==="ur"?" lang-ur":"")+'" dir="'+(s.lang==="ur"?"rtl":"ltr")+'" style="width:540px;height:675px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;border:14px double var(--iv-acc)">'
+  host.innerHTML='<div class="inv theme-'+s.th+" tpl-"+(s.tpl||"royal")+(s.lang==="ur"?" lang-ur":"")+'" dir="'+(s.lang==="ur"?"rtl":"ltr")+'" style="width:540px;height:675px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;border:14px double var(--iv-acc)">'
     +'<div class="mono">'+esc(initials(s))+'</div>'
     +'<div class="kicker">'+esc(evKicker(s))+'</div><div style="height:12px"></div>'
     +namesHTML(s)
@@ -641,7 +696,7 @@ function init(){
     try{
       var s=decodeState(m[1]);
       if(s&&typeof s==="object"){
-        if(!s.lang)s.lang="en";if(!s.style)s.style="scroll";
+        if(!s.lang)s.lang="en";if(!s.style)s.style="scroll";if(!s.tpl)s.tpl="royal";
         document.body.classList.add("inviteMode");
         document.title=(s.a||"Invitation")+(s.b?" & "+s.b:"")+" — "+(s.ev||"Invitation");
         render(s);return;
