@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTZ Caption Studio — Video Caption and Subtitle Maker | Dark Tech Zone</title>
+<meta name="description" content="Make captions and subtitles for any video in your browser: write captions, set timings, preview them live, and download SRT, VTT or TXT files for YouTube, TikTok and Reels. Free, no signup, no upload, no watermark.">
+<link rel="canonical" href="https://www.darktechzon.site/caption-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Caption Studio — Video Caption and Subtitle Maker">
+<meta property="og:description" content="Write video captions, set timings, preview live and download SRT, VTT or TXT subtitle files. Free, no signup, no upload, no watermark.">
+<meta property="og:url" content="https://www.darktechzon.site/caption-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DTZ Caption Studio — Video Caption and Subtitle Maker">
+<meta name="twitter:description" content="Write video captions, set timings, preview live and download SRT, VTT or TXT subtitle files. Free, no signup, no upload, no watermark.">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: atmospheric · theme: custom DTZ light · shape: workbench · nav: edge-aligned · footer: mast · hero: video stage with live caption overlay · signature: live styled caption preview over your own video · critique: tokens-only, no gradients in tool UI, focus-visible instant, reduced-motion honoured */
+:root{
+  --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-mono:Consolas,"Courier New",monospace;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --surface-2:#eef2f7;
+  --text:#111827;
+  --muted:#5b6b7f;
+  --border:#d7dfea;
+  --accent:#0e7490;
+  --accent-dark:#155e75;
+  --accent-soft:#e0f2f7;
+  --ok:#15803d;
+  --err:#b91c1c;
+  --warn:#b45309;
+  --stage-bg:#0b1220;
+  --stage-panel:#111c30;
+  --radius:10px;
+  --radius-sm:7px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}
+button{font-family:var(--font);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.free-badge{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2;overflow-wrap:break-word}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;font-size:14px;font-weight:700}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-danger{background:var(--err);border-color:var(--err);color:var(--surface)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.panel h2{margin:0 0 6px;font-size:18px}
+.panel h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.col-7{grid-column:span 7}
+.col-5{grid-column:span 5}
+.col-12{grid-column:span 12}
+.stage-panel{background:var(--stage-panel);border-color:var(--stage-panel);color:var(--surface)}
+.stage-panel h2{color:var(--surface)}
+.stage-panel .muted{color:var(--surface-2)}
+.video-wrap{position:relative;background:var(--stage-bg);border-radius:var(--radius-sm);overflow:hidden}
+video.player{width:100%;display:block;max-height:420px;background:var(--stage-bg)}
+.caption-overlay{position:absolute;left:50%;transform:translateX(-50%);max-width:92%;text-align:center;pointer-events:none;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:6px;white-space:pre-line;overflow-wrap:break-word}
+.caption-overlay.pos-bottom{bottom:12px}
+.caption-overlay.pos-center{top:50%;transform:translate(-50%,-50%)}
+.caption-overlay.pos-top{top:12px}
+.caption-overlay.size-s{font-size:14px}
+.caption-overlay.size-m{font-size:18px}
+.caption-overlay.size-l{font-size:23px}
+.caption-overlay.size-xl{font-size:29px}
+.caption-overlay.color-white{color:#ffffff}
+.caption-overlay.color-yellow{color:#ffe600}
+.caption-overlay.color-cyan{color:#00e5ff}
+.caption-overlay.outline{text-shadow:2px 0 0 #000000,-2px 0 0 #000000,0 2px 0 #000000,0 -2px 0 #000000,1px 1px 0 #000000,-1px -1px 0 #000000}
+.drop-zone{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:18px;text-align:center;color:var(--muted);background:var(--surface-2);margin-bottom:12px}
+.drop-zone.dragging{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft)}
+.transport{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.transport .time{font-family:var(--font-mono);font-size:13px;color:var(--surface)}
+input[type="range"].seek{flex:1 1 160px;min-width:120px}
+select,input[type="text"],textarea{font-family:var(--font);font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px}
+textarea{width:100%;resize:vertical}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+label.check{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:700}
+.stat .v{font-size:19px;font-weight:800;margin-top:2px;overflow-wrap:break-word}
+.cap-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;max-height:560px;overflow-y:auto;padding-right:2px}
+.cap-row{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;background:var(--surface)}
+.cap-row.active{border-color:var(--accent);background:var(--accent-soft)}
+.cap-row.selected{border-color:var(--accent-dark)}
+.cap-times{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.cap-times input[type="text"]{width:92px;font-family:var(--font-mono);font-size:13px;padding:6px 8px}
+.cap-text{width:100%;min-height:44px}
+.cap-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cap-actions .btn{padding:5px 9px;font-size:12px}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;border:1px solid var(--border);background:var(--surface-2);color:var(--muted)}
+.badge-warn{background:#fef3c7;border-color:#f59e0b;color:var(--warn)}
+.badge-err{background:#fee2e2;border-color:var(--err);color:var(--err)}
+.progress{height:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress-bar{height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.step{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
+.step .n{font-weight:800;color:var(--accent-dark);font-size:13px}
+.footer{max-width:1180px;margin:0 auto;padding:24px 16px 36px;color:var(--muted);font-size:14px}
+.footer .mast{font-weight:800;color:var(--text);font-size:17px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.hidden-file{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){
+  .col-7,.col-5{grid-column:span 12}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero h1{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  .toast{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div class="brand">Dark Tech Zone<small>DTZ Caption Studio</small></div>
+    <span class="free-badge">Free - No signup - No watermark</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Video Caption and Subtitle Maker</h1>
+    <p>Write captions for any video, set the timing for every line, preview them live on your video, then download an SRT, VTT or TXT subtitle file for YouTube, TikTok and Reels. Your video never leaves your device.</p>
+    <div class="row">
+      <button class="btn btn-primary" id="chooseBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Choose Video</button>
+      <button class="btn" id="sampleBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Load Sample Captions</button>
+      <span class="muted small">No video handy? Use Script Mode below to turn a written script into timed captions.</span>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="panel stage-panel col-7" aria-label="Video preview">
+      <h2>Your Video</h2>
+      <p class="muted small">MP4, WebM or MOV. The file is opened in your browser only and is never uploaded.</p>
+      <div class="drop-zone" id="dropZone">Drag and drop your video here, or use the Choose Video button.</div>
+      <input class="hidden-file" type="file" id="videoInput" accept="video/*,.mp4,.webm,.mov,.m4v">
+      <div class="video-wrap">
+        <video class="player" id="videoEl" playsinline preload="metadata"></video>
+        <div class="caption-overlay pos-bottom size-m color-white outline" id="overlayEl" aria-hidden="true"></div>
+      </div>
+      <div class="transport">
+        <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span id="playLabel">Play</span></button>
+        <button class="btn" id="backBtn" type="button">-5s</button>
+        <button class="btn" id="fwdBtn" type="button">+5s</button>
+        <input class="seek" type="range" id="seekRange" min="0" max="1000" value="0" aria-label="Seek">
+        <span class="time" id="timeLabel">0:00.0 / 0:00.0</span>
+        <select id="speedSel" aria-label="Playback speed">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+        <label class="check"><input type="checkbox" id="loopChk"> Loop caption</label>
+      </div>
+      <p class="muted small" id="videoInfo">No video loaded yet. Captions can still be written, imported and exported without a video.</p>
+      <h3 style="margin-top:16px">Caption Style</h3>
+      <div class="row">
+        <label class="field">Size
+          <select id="styleSize">
+            <option value="s">Small</option>
+            <option value="m" selected>Medium</option>
+            <option value="l">Large</option>
+            <option value="xl">Extra large</option>
+          </select>
+        </label>
+        <label class="field">Colour
+          <select id="styleColor">
+            <option value="white" selected>White</option>
+            <option value="yellow">Yellow</option>
+            <option value="cyan">Cyan</option>
+          </select>
+        </label>
+        <label class="field">Position
+          <select id="stylePos">
+            <option value="bottom" selected>Bottom</option>
+            <option value="center">Centre</option>
+            <option value="top">Top</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="styleBg" checked> Background box</label>
+        <label class="field">Box opacity
+          <input type="range" id="styleBgOpacity" min="0" max="100" value="65" aria-label="Background opacity">
+        </label>
+        <label class="check"><input type="checkbox" id="styleOutline" checked> Outline</label>
+      </div>
+      <h3 style="margin-top:16px">Burn Captions Into Video</h3>
+      <p class="muted small" id="burnNote">Export a new video with the captions drawn into the picture (WebM file). Works best in Chrome and Edge. The export plays the video once from start to finish, so keep this tab open.</p>
+      <div class="row">
+        <button class="btn btn-primary" id="burnBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M13 12h4M7 16h7"/></svg>Export Video With Captions</button>
+        <button class="btn" id="burnCancelBtn" type="button" disabled>Cancel Export</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="burnProgress"></div></div>
+    </section>
+    <section class="panel col-5" aria-label="Caption editor">
+      <h2>Captions</h2>
+      <p class="muted small">Tap a caption to select it. Use Set Start and Set End while the video plays to capture exact times.</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Captions</div><div class="v" id="capCount">0</div></div>
+        <div class="stat"><div class="k">Words</div><div class="v" id="capWords">0</div></div>
+        <div class="stat"><div class="k">Covered time</div><div class="v" id="capCovered">0.0s</div></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="addCapBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Caption at Playhead</button>
+        <button class="btn" id="dictateBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="dictateLabel">Dictate</span></button>
+        <button class="btn" id="clearCapsBtn" type="button">Clear All</button>
+      </div>
+      <p class="muted small" id="dictationNote">Dictation uses your browser speech recognition where available and writes into the selected caption.</p>
+      <div class="cap-list" id="capList"></div>
+      <h3 style="margin-top:18px">Download Subtitles</h3>
+      <div class="row">
+        <button class="btn btn-primary" id="dlSrtBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg>Download SRT</button>
+        <button class="btn" id="dlVttBtn" type="button">Download VTT</button>
+        <button class="btn" id="dlTxtBtn" type="button">Download TXT</button>
+        <button class="btn" id="copySrtBtn" type="button">Copy SRT</button>
+      </div>
+      <p class="muted small">SRT works with YouTube, Premiere Pro, CapCut and most players. VTT is for web players. TXT is a plain transcript.</p>
+      <h3 style="margin-top:18px">Import Subtitles</h3>
+      <p class="muted small">Open an existing SRT or VTT file, or paste its text, to fix words and timings.</p>
+      <div class="row">
+        <button class="btn" id="importFileBtn" type="button">Open SRT / VTT File</button>
+        <input class="hidden-file" type="file" id="importFile" accept=".srt,.vtt,text/plain">
+      </div>
+      <label class="field" style="margin-top:10px">Paste subtitle text
+        <textarea id="importText" rows="4" placeholder="Paste SRT or VTT text here"></textarea>
+      </label>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="importReplaceBtn" type="button">Replace Captions</button>
+        <button class="btn" id="importAppendBtn" type="button">Add to Captions</button>
+      </div>
+      <h3 style="margin-top:18px">Script Mode</h3>
+      <p class="muted small">Paste your video script and get timed captions automatically. Adjust the speaking speed, then fine-tune each line above.</p>
+      <label class="field">Your script
+        <textarea id="scriptText" rows="5" placeholder="Paste the words spoken in your video"></textarea>
+      </label>
+      <label class="field" style="margin-top:8px">Speaking speed: <span id="wpmLabel">150 words per minute</span>
+        <input type="range" id="wpmRange" min="90" max="210" step="5" value="150" aria-label="Words per minute">
+      </label>
+      <div class="row" style="margin-top:8px">
+        <button class="btn btn-primary" id="buildScriptBtn" type="button">Build Captions From Script</button>
+        <button class="btn" id="buildScriptAppendBtn" type="button">Add After Current</button>
+      </div>
+      <h3 style="margin-top:18px">Draft</h3>
+      <p class="muted small" id="draftNote">Your captions and style save automatically in this browser. The video file itself cannot be saved, so choose it again after a reload.</p>
+      <button class="btn" id="clearDraftBtn" type="button">Clear Saved Draft</button>
+    </section>
+    <section class="panel col-12" aria-label="How to use">
+      <h2>How to Make Captions</h2>
+      <div class="steps">
+        <div class="step"><div class="n">Step 1</div><p class="small">Choose your video, or paste a script in Script Mode if you have no video file.</p></div>
+        <div class="step"><div class="n">Step 2</div><p class="small">Play the video and add a caption for every line. Use Set Start and Set End to capture exact times.</p></div>
+        <div class="step"><div class="n">Step 3</div><p class="small">Watch the live preview, fix any line that reads too fast, and pick a caption style you like.</p></div>
+        <div class="step"><div class="n">Step 4</div><p class="small">Download the SRT file, or export a video with captions burned in for TikTok and Reels.</p></div>
+      </div>
+      <h3 style="margin-top:16px">Adding the SRT file on YouTube</h3>
+      <p class="small muted">Open YouTube Studio, pick your video, open Subtitles, add a language, then upload the SRT file with timing. In CapCut and Premiere Pro, import the SRT file as a caption track. For TikTok and Reels, the burned-in video export keeps captions visible everywhere.</p>
+      <h3 style="margin-top:16px">Good to know</h3>
+      <p class="small muted">Captions are written by you, so spelling and timing stay under your control. Dictation can help fill a line where your browser supports speech recognition. Nothing is uploaded: the video, captions and exports are all handled on your device. Keep each caption under two short lines so viewers can read comfortably.</p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="mast">Dark Tech Zone</div>
+  <p>Learn. Build. Secure. Free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a> — no signup, no watermark.</p>
+</footer>
+<div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+function esc(s){
+  if(s===null||s===undefined)return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function clampNum(n,min,max,fb){
+  var v=Number(n);
+  if(!isFinite(v))return fb;
+  if(v<min)return min;
+  if(v>max)return max;
+  return v;
+}
+function roundMs(sec){
+  return Math.round(Number(sec)*1000)/1000;
+}
+function pad2(n){
+  n=Math.floor(Math.abs(Number(n))||0);
+  return (n<10?"0":"")+n;
+}
+function pad3(n){
+  n=Math.floor(Math.abs(Number(n))||0);
+  if(n<10)return "00"+n;
+  if(n<100)return "0"+n;
+  return ""+n;
+}
+function fmtClock(sec){
+  var v=Number(sec);
+  if(!isFinite(v)||v<0)v=0;
+  var m=Math.floor(v/60);
+  var s=v-m*60;
+  var whole=Math.floor(s);
+  var tenth=Math.floor((s-whole)*10+0.0001);
+  return m+":"+pad2(whole)+"."+tenth;
+}
+function splitTimeParts(sec){
+  var v=Number(sec);
+  if(!isFinite(v)||v<0)v=0;
+  var totalMs=Math.round(v*1000);
+  var ms=totalMs%1000;
+  var totalSec=Math.floor(totalMs/1000);
+  var s=totalSec%60;
+  var totalMin=Math.floor(totalSec/60);
+  var m=totalMin%60;
+  var h=Math.floor(totalMin/60);
+  return {h:h,m:m,s:s,ms:ms};
+}
+function fmtSRTTime(sec){
+  var p=splitTimeParts(sec);
+  return pad2(p.h)+":"+pad2(p.m)+":"+pad2(p.s)+","+pad3(p.ms);
+}
+function fmtVTTTime(sec){
+  var p=splitTimeParts(sec);
+  return pad2(p.h)+":"+pad2(p.m)+":"+pad2(p.s)+"."+pad3(p.ms);
+}
+function parseTimeToSec(str){
+  if(typeof str==="number"&&isFinite(str))return str<0?null:roundMs(str);
+  if(typeof str!=="string")return null;
+  var t=str.trim().replace(",",".");
+  if(t==="")return null;
+  if(/^\d+(\.\d+)?$/.test(t)){
+    var plain=parseFloat(t);
+    return isFinite(plain)?roundMs(plain):null;
+  }
+  var parts=t.split(":");
+  if(parts.length<2||parts.length>3)return null;
+  for(var i=0;i<parts.length;i++){
+    if(!/^\d+(\.\d+)?$/.test(parts[i].trim()))return null;
+  }
+  var nums=parts.map(function(p){return parseFloat(p);});
+  var sec;
+  if(nums.length===2)sec=nums[0]*60+nums[1];
+  else sec=nums[0]*3600+nums[1]*60+nums[2];
+  return isFinite(sec)?roundMs(sec):null;
+}
+function stripTags(s){
+  return String(s===null||s===undefined?"":s).replace(/<[^>]*>/g,"");
+}
+function cleanCaptionText(s){
+  var t=stripTags(s===null||s===undefined?"":s);
+  t=t.replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var lines=t.split("\n").map(function(line){return line.replace(/\s+$/,"");});
+  while(lines.length&&lines[0].trim()==="")lines.shift();
+  while(lines.length&&lines[lines.length-1].trim()==="")lines.pop();
+  var out=[];
+  var blankRun=0;
+  for(var i=0;i<lines.length;i++){
+    if(lines[i].trim()===""){
+      blankRun++;
+      if(blankRun<=1&&out.length)out.push("");
+    }else{
+      blankRun=0;
+      out.push(lines[i].trim());
+    }
+  }
+  return out.join("\n").slice(0,600);
+}
+function normalizeCaption(c,idx){
+  if(!c||typeof c!=="object")return null;
+  var start=parseTimeToSec(c.start);
+  var end=parseTimeToSec(c.end);
+  if(start===null)start=0;
+  if(end===null)end=start+2;
+  start=roundMs(Math.max(0,start));
+  end=roundMs(Math.max(0,end));
+  if(end<=start)end=roundMs(start+1);
+  var text=cleanCaptionText(c.text);
+  var id=(typeof c.id==="string"&&c.id.trim()!=="")?c.id.trim().slice(0,40):("c"+(idx+1));
+  return {id:id,start:start,end:end,text:text};
+}
+function sortCaptions(list){
+  return list.slice().sort(function(a,b){
+    if(a.start!==b.start)return a.start-b.start;
+    if(a.end!==b.end)return a.end-b.end;
+    return String(a.id)<String(b.id)?-1:(String(a.id)>String(b.id)?1:0);
+  });
+}
+function sanitizeCaptions(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  var seen={};
+  for(var i=0;i<list.length&&out.length<500;i++){
+    var c=normalizeCaption(list[i],i);
+    if(!c)continue;
+    if(seen[c.id])c.id=c.id+"-"+(out.length+1);
+    seen[c.id]=true;
+    out.push(c);
+  }
+  return sortCaptions(out);
+}
+function parseTimingLine(line){
+  var idx=line.indexOf("-->");
+  if(idx<0)return null;
+  var left=line.slice(0,idx).trim();
+  var right=line.slice(idx+3).trim().split(/\s+/)[0];
+  var start=parseTimeToSec(left);
+  var end=parseTimeToSec(right);
+  if(start===null||end===null)return null;
+  return {start:start,end:end};
+}
+function parseSRT(text){
+  if(typeof text!=="string")return [];
+  var clean=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var blocks=clean.split(/\n\s*\n/);
+  var out=[];
+  for(var i=0;i<blocks.length;i++){
+    var lines=blocks[i].split("\n");
+    var timingIdx=-1;
+    var timing=null;
+    for(var j=0;j<lines.length;j++){
+      var t=parseTimingLine(lines[j]);
+      if(t){timing=t;timingIdx=j;break;}
+    }
+    if(!timing)continue;
+    var body=lines.slice(timingIdx+1).join("\n");
+    out.push({id:"c"+(out.length+1),start:timing.start,end:timing.end,text:body});
+  }
+  return sanitizeCaptions(out);
+}
+function parseVTT(text){
+  if(typeof text!=="string")return [];
+  var clean=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var blocks=clean.split(/\n\s*\n/);
+  var out=[];
+  for(var i=0;i<blocks.length;i++){
+    var block=blocks[i];
+    var firstLine=block.split("\n")[0].trim();
+    if(/^WEBVTT/i.test(firstLine))continue;
+    if(/^NOTE(\s|$)/i.test(firstLine))continue;
+    if(/^STYLE(\s|$)/i.test(firstLine))continue;
+    if(/^REGION(\s|$)/i.test(firstLine))continue;
+    var lines=block.split("\n");
+    var timingIdx=-1;
+    var timing=null;
+    for(var j=0;j<lines.length;j++){
+      var t=parseTimingLine(lines[j]);
+      if(t){timing=t;timingIdx=j;break;}
+    }
+    if(!timing)continue;
+    var body=lines.slice(timingIdx+1).join("\n");
+    out.push({id:"c"+(out.length+1),start:timing.start,end:timing.end,text:body});
+  }
+  return sanitizeCaptions(out);
+}
+function detectSubtitleFormat(text){
+  if(typeof text!=="string"||text.trim()==="")return "unknown";
+  if(/^\uFEFF?\s*WEBVTT/i.test(text))return "vtt";
+  if(/-->/.test(text))return "srt";
+  return "unknown";
+}
+function parseSubtitles(text){
+  var fmt=detectSubtitleFormat(text);
+  if(fmt==="vtt")return parseVTT(text);
+  if(fmt==="srt")return parseSRT(text);
+  return [];
+}
+function exportableCaptions(captions){
+  return sanitizeCaptions(captions).filter(function(c){return c.text.trim()!=="";});
+}
+function buildSRT(captions){
+  var list=exportableCaptions(captions);
+  var parts=[];
+  for(var i=0;i<list.length;i++){
+    parts.push((i+1)+"\n"+fmtSRTTime(list[i].start)+" --> "+fmtSRTTime(list[i].end)+"\n"+list[i].text);
+  }
+  return parts.join("\n\n")+(parts.length?"\n":"");
+}
+function buildVTT(captions){
+  var list=exportableCaptions(captions);
+  var parts=["WEBVTT"];
+  for(var i=0;i<list.length;i++){
+    parts.push(fmtVTTTime(list[i].start)+" --> "+fmtVTTTime(list[i].end)+"\n"+list[i].text);
+  }
+  return parts.join("\n\n")+"\n";
+}
+function buildTXT(captions){
+  var list=exportableCaptions(captions);
+  return list.map(function(c){return c.text.replace(/\n/g," ");}).join("\n")+(list.length?"\n":"");
+}
+function activeCaptionAt(captions,t){
+  var time=Number(t);
+  if(!isFinite(time))return null;
+  var list=sanitizeCaptions(captions);
+  for(var i=0;i<list.length;i++){
+    if(time>=list[i].start&&time<list[i].end)return list[i];
+  }
+  return null;
+}
+function findOverlapIds(captions){
+  var list=sanitizeCaptions(captions);
+  var ids=[];
+  for(var i=0;i<list.length-1;i++){
+    if(list[i].end>list[i+1].start){
+      ids.push(list[i].id);
+      ids.push(list[i+1].id);
+    }
+  }
+  return ids;
+}
+function charsPerSec(caption){
+  if(!caption)return 0;
+  var dur=Number(caption.end)-Number(caption.start);
+  if(!isFinite(dur)||dur<=0)return 0;
+  var chars=String(caption.text||"").replace(/\s/g,"").length;
+  return Math.round((chars/dur)*10)/10;
+}
+function wrapCaptionLines(text,maxChars){
+  var limit=Math.max(8,Math.floor(Number(maxChars)||42));
+  var words=String(text||"").replace(/\s+/g," ").trim().split(" ").filter(function(w){return w!=="";});
+  if(!words.length)return [];
+  var lines=[];
+  var line="";
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    if(w.length>limit){
+      if(line){lines.push(line);line="";}
+      while(w.length>limit){lines.push(w.slice(0,limit));w=w.slice(limit);}
+      line=w;
+      continue;
+    }
+    if(line===""){line=w;}
+    else if((line+" "+w).length<=limit){line=line+" "+w;}
+    else{lines.push(line);line=w;}
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function splitScriptToCaptions(script,wpm){
+  var speed=clampNum(wpm,60,300,150);
+  var text=String(script||"").replace(/\s+/g," ").trim();
+  if(text==="")return [];
+  var sentences=text.match(/[^.!?]+[.!?]*\s*/g)||[text];
+  var chunks=[];
+  for(var s=0;s<sentences.length;s++){
+    var sentence=sentences[s].trim();
+    if(sentence==="")continue;
+    var words=sentence.split(" ");
+    var group=[];
+    var groupChars=0;
+    for(var w=0;w<words.length;w++){
+      var word=words[w];
+      var add=group.length?(groupChars+1+word.length):word.length;
+      if(group.length&&add>84){
+        chunks.push(group.join(" "));
+        group=[word];
+        groupChars=word.length;
+      }else{
+        group.push(word);
+        groupChars=add;
+      }
+    }
+    if(group.length)chunks.push(group.join(" "));
+  }
+  var out=[];
+  var cursor=0;
+  for(var i=0;i<chunks.length;i++){
+    var count=chunks[i].split(" ").filter(function(x){return x!=="";}).length;
+    var dur=count*60/speed;
+    if(dur<1)dur=1;
+    if(dur>7)dur=7;
+    dur=roundMs(dur);
+    out.push({id:"c"+(i+1),start:roundMs(cursor),end:roundMs(cursor+dur),text:chunks[i]});
+    cursor=roundMs(cursor+dur);
+  }
+  return sanitizeCaptions(out);
+}
+function captionStats(captions){
+  var list=sanitizeCaptions(captions);
+  var words=0;
+  var covered=0;
+  for(var i=0;i<list.length;i++){
+    var parts=String(list[i].text||"").trim().split(/\s+/).filter(function(x){return x!=="";});
+    words+=parts.length;
+    covered+=Math.max(0,list[i].end-list[i].start);
+  }
+  return {
+    count:list.length,
+    words:words,
+    coveredSec:roundMs(covered),
+    firstStart:list.length?list[0].start:0,
+    lastEnd:list.length?list[list.length-1].end:0
+  };
+}
+function safeBaseName(name,fallback){
+  var fb=(typeof fallback==="string"&&fallback.trim()!=="")?fallback.trim():"dtz-captions";
+  var base=String(name||"").trim();
+  base=base.replace(/\.[A-Za-z0-9]{1,8}$/,"");
+  base=base.replace(/[^A-Za-z0-9 _-]+/g," ").replace(/\s+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+  if(base==="")base=fb;
+  return base.slice(0,60);
+}
+var DEFAULT_STYLE={size:"m",color:"white",bg:true,bgOpacity:0.65,position:"bottom",outline:true};
+function sanitizeStyle(s){
+  var d=DEFAULT_STYLE;
+  if(!s||typeof s!=="object")return {size:d.size,color:d.color,bg:d.bg,bgOpacity:d.bgOpacity,position:d.position,outline:d.outline};
+  var sizes=["s","m","l","xl"];
+  var colors=["white","yellow","cyan"];
+  var positions=["bottom","center","top"];
+  return {
+    size:sizes.indexOf(s.size)>=0?s.size:d.size,
+    color:colors.indexOf(s.color)>=0?s.color:d.color,
+    bg:typeof s.bg==="boolean"?s.bg:d.bg,
+    bgOpacity:clampNum(s.bgOpacity,0,1,d.bgOpacity),
+    position:positions.indexOf(s.position)>=0?s.position:d.position,
+    outline:typeof s.outline==="boolean"?s.outline:d.outline
+  };
+}
+var SAMPLE_CAPTIONS=[
+  {id:"c1",start:0,end:3,text:"Welcome to Dark Tech Zone Caption Studio."},
+  {id:"c2",start:3.2,end:6.5,text:"Add your video, then write captions line by line."},
+  {id:"c3",start:6.7,end:10,text:"Set the start and end time for every caption."},
+  {id:"c4",start:10.2,end:13.5,text:"Download the SRT file for YouTube, TikTok and Reels."},
+  {id:"c5",start:13.7,end:16.5,text:"Everything stays on your device. No upload, no watermark."}
+];
+function pickRecorderMime(isTypeSupported){
+  var candidates=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+  if(typeof isTypeSupported!=="function")return "";
+  for(var i=0;i<candidates.length;i++){
+    try{
+      if(isTypeSupported(candidates[i]))return candidates[i];
+    }catch(e){}
+  }
+  return "";
+}
+function overlayTextFor(caption,maxChars){
+  if(!caption)return "";
+  var lines=wrapCaptionLines(caption.text,maxChars||42);
+  return lines.slice(0,2).join("\n");
+}
+</script>
+<script>
+(function(){
+"use strict";
+var DRAFT_KEY="dtz-caption-studio-draft-v1";
+var state={
+  captions:[],
+  style:sanitizeStyle(null),
+  selectedId:null,
+  videoName:"",
+  videoUrl:null,
+  duration:0,
+  exporting:false,
+  recorder:null,
+  audioCtx:null,
+  audioSource:null,
+  recognizer:null,
+  listening:false
+};
+function el(id){return document.getElementById(id);}
+var videoEl=el("videoEl"),overlayEl=el("overlayEl"),capListEl=el("capList"),toastEl=el("toastEl");
+var toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add("show");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);
+}
+function nextId(){
+  var max=0;
+  state.captions.forEach(function(c){
+    var m=/^c(\d+)$/.exec(c.id);
+    if(m)max=Math.max(max,parseInt(m[1],10));
+  });
+  return "c"+(max+1);
+}
+function selectedCaption(){
+  for(var i=0;i<state.captions.length;i++){
+    if(state.captions[i].id===state.selectedId)return state.captions[i];
+  }
+  return null;
+}
+function saveDraft(){
+  try{
+    var payload={
+      captions:state.captions,
+      style:state.style,
+      script:el("scriptText").value||"",
+      savedAt:new Date().toISOString()
+    };
+    localStorage.setItem(DRAFT_KEY,JSON.stringify(payload));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    var raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw)return false;
+    var data=JSON.parse(raw);
+    state.captions=sanitizeCaptions(data.captions||[]);
+    state.style=sanitizeStyle(data.style||null);
+    if(typeof data.script==="string")el("scriptText").value=data.script;
+    if(state.captions.length)state.selectedId=state.captions[0].id;
+    return state.captions.length>0;
+  }catch(e){return false;}
+}
+function applyStyleToControls(){
+  el("styleSize").value=state.style.size;
+  el("styleColor").value=state.style.color;
+  el("stylePos").value=state.style.position;
+  el("styleBg").checked=state.style.bg;
+  el("styleBgOpacity").value=Math.round(state.style.bgOpacity*100);
+  el("styleOutline").checked=state.style.outline;
+}
+function readStyleFromControls(){
+  state.style=sanitizeStyle({
+    size:el("styleSize").value,
+    color:el("styleColor").value,
+    position:el("stylePos").value,
+    bg:el("styleBg").checked,
+    bgOpacity:Number(el("styleBgOpacity").value)/100,
+    outline:el("styleOutline").checked
+  });
+}
+function styleOverlay(){
+  var s=state.style;
+  overlayEl.className="caption-overlay pos-"+s.position+" size-"+s.size+" color-"+s.color+(s.outline?" outline":"");
+  if(s.bg){
+    overlayEl.style.background="rgba(0,0,0,"+s.bgOpacity+")";
+  }else{
+    overlayEl.style.background="transparent";
+  }
+}
+function currentTime(){
+  return videoEl&&isFinite(videoEl.currentTime)?videoEl.currentTime:0;
+}
+function updateOverlay(){
+  styleOverlay();
+  var active=activeCaptionAt(state.captions,currentTime());
+  overlayEl.textContent=active?overlayTextFor(active,42):"";
+  var rows=capListEl.querySelectorAll(".cap-row");
+  rows.forEach(function(row){
+    var on=active&&row.getAttribute("data-id")===active.id;
+    row.classList.toggle("active",!!on);
+  });
+  if(el("loopChk").checked&&active&&videoEl&&!videoEl.paused){
+    if(currentTime()>=active.end-0.05)videoEl.currentTime=active.start;
+  }
+}
+function updateStats(){
+  var stats=captionStats(state.captions);
+  el("capCount").textContent=String(stats.count);
+  el("capWords").textContent=String(stats.words);
+  el("capCovered").textContent=stats.coveredSec.toFixed(1)+"s";
+}
+function captionRowHtml(c,overlapSet){
+  var cps=charsPerSec(c);
+  var badges="";
+  if(cps>20)badges+=" <span class=\"badge badge-warn\">Reads fast: "+cps+" chars/s</span>";
+  if(overlapSet.indexOf(c.id)>=0)badges+=" <span class=\"badge badge-err\">Overlaps next</span>";
+  var cls="cap-row"+(c.id===state.selectedId?" selected":"");
+  return "<div class=\""+cls+"\" data-id=\""+esc(c.id)+"\">"
+    +"<div class=\"cap-times\">"
+    +"<input type=\"text\" class=\"cap-start\" value=\""+esc(fmtClock(c.start))+"\" aria-label=\"Start time\">"
+    +"<span class=\"muted\">to</span>"
+    +"<input type=\"text\" class=\"cap-end\" value=\""+esc(fmtClock(c.end))+"\" aria-label=\"End time\">"
+    +"<span class=\"badge\">"+esc(fmtClock(c.end-c.start))+"</span>"+badges
+    +"</div>"
+    +"<textarea class=\"cap-text\" rows=\"2\" placeholder=\"Caption text\">"+esc(c.text)+"</textarea>"
+    +"<div class=\"cap-actions\">"
+    +"<button type=\"button\" class=\"btn act-jump\">Jump</button>"
+    +"<button type=\"button\" class=\"btn act-setstart\">Set Start</button>"
+    +"<button type=\"button\" class=\"btn act-setend\">Set End</button>"
+    +"<button type=\"button\" class=\"btn act-back\">-0.5s</button>"
+    +"<button type=\"button\" class=\"btn act-fwd\">+0.5s</button>"
+    +"<button type=\"button\" class=\"btn act-dup\">Duplicate</button>"
+    +"<button type=\"button\" class=\"btn act-del\">Delete</button>"
+    +"</div></div>";
+}
+function renderCaptions(keepFocus){
+  var activeId=document.activeElement&&document.activeElement.closest?null:null;
+  var overlaps=findOverlapIds(state.captions);
+  if(!state.captions.length){
+    capListEl.innerHTML="<p class=\"muted small\">No captions yet. Add one at the playhead, load the sample captions, import an SRT file, or build captions from a script.</p>";
+  }else{
+    capListEl.innerHTML=state.captions.map(function(c){return captionRowHtml(c,overlaps);}).join("");
+  }
+  updateStats();
+  updateOverlay();
+  if(!keepFocus)saveDraft();
+}
+function commitCaptions(list,msg){
+  state.captions=sanitizeCaptions(list);
+  if(!selectedCaption()&&state.captions.length)state.selectedId=state.captions[0].id;
+  renderCaptions(false);
+  if(msg)toast(msg);
+}
+function twoStep(btn,label,action){
+  if(btn.getAttribute("data-armed")==="1"){
+    btn.removeAttribute("data-armed");
+    btn.textContent=label;
+    btn.classList.remove("btn-danger");
+    action();
+  }else{
+    btn.setAttribute("data-armed","1");
+    btn.textContent="Tap again to confirm";
+    btn.classList.add("btn-danger");
+    setTimeout(function(){
+      if(btn.getAttribute("data-armed")==="1"){
+        btn.removeAttribute("data-armed");
+        btn.textContent=label;
+        btn.classList.remove("btn-danger");
+      }
+    },5000);
+  }
+}
+function downloadFile(filename,content,mime){
+  var blob=new Blob([content],{type:mime||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function baseName(){
+  return safeBaseName(state.videoName,"dtz-captions");
+}
+function requireCaptions(){
+  if(!exportableCaptions(state.captions).length){
+    toast("Add at least one caption with text first.");
+    return false;
+  }
+  return true;
+}
+function setVideoFile(file){
+  if(!file)return;
+  if(state.videoUrl)URL.revokeObjectURL(state.videoUrl);
+  state.videoUrl=URL.createObjectURL(file);
+  state.videoName=file.name||"video";
+  videoEl.src=state.videoUrl;
+  videoEl.load();
+  var sizeMb=(file.size/1048576).toFixed(1);
+  el("videoInfo").textContent="Loaded: "+state.videoName+" ("+sizeMb+" MB). It stays on this device.";
+  toast("Video loaded. Add captions while it plays.");
+}
+function updateTimeLabel(){
+  var dur=state.duration||0;
+  el("timeLabel").textContent=fmtClock(currentTime())+" / "+fmtClock(dur);
+  if(dur>0)el("seekRange").value=Math.round(currentTime()/dur*1000);
+}
+function wire(){
+  el("chooseBtn").addEventListener("click",function(){el("videoInput").click();});
+  el("videoInput").addEventListener("change",function(){
+    if(el("videoInput").files&&el("videoInput").files[0])setVideoFile(el("videoInput").files[0]);
+    el("videoInput").value="";
+  });
+  var dz=el("dropZone");
+  ["dragenter","dragover"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("dragging");});
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("dragging");});
+  });
+  dz.addEventListener("drop",function(e){
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(f)setVideoFile(f);
+  });
+  dz.addEventListener("click",function(){el("videoInput").click();});
+  videoEl.addEventListener("loadedmetadata",function(){
+    state.duration=isFinite(videoEl.duration)?videoEl.duration:0;
+    updateTimeLabel();
+    updateOverlay();
+  });
+  videoEl.addEventListener("timeupdate",function(){updateTimeLabel();updateOverlay();});
+  videoEl.addEventListener("seeked",function(){updateTimeLabel();updateOverlay();});
+  videoEl.addEventListener("play",function(){el("playLabel").textContent="Pause";});
+  videoEl.addEventListener("pause",function(){el("playLabel").textContent="Play";});
+  videoEl.addEventListener("ended",function(){el("playLabel").textContent="Play";});
+  el("playBtn").addEventListener("click",function(){
+    if(!videoEl.src){toast("Choose a video first, or write captions without one.");return;}
+    if(videoEl.paused)videoEl.play();else videoEl.pause();
+  });
+  el("backBtn").addEventListener("click",function(){if(videoEl.src)videoEl.currentTime=Math.max(0,currentTime()-5);});
+  el("fwdBtn").addEventListener("click",function(){if(videoEl.src)videoEl.currentTime=Math.min(state.duration||currentTime()+5,currentTime()+5);});
+  el("seekRange").addEventListener("input",function(){
+    if(videoEl.src&&state.duration>0)videoEl.currentTime=Number(el("seekRange").value)/1000*state.duration;
+  });
+  el("speedSel").addEventListener("change",function(){videoEl.playbackRate=Number(el("speedSel").value)||1;});
+  el("loopChk").addEventListener("change",updateOverlay);
+  ["styleSize","styleColor","stylePos","styleBg","styleBgOpacity","styleOutline"].forEach(function(id){
+    el(id).addEventListener("input",function(){readStyleFromControls();styleOverlay();saveDraft();});
+    el(id).addEventListener("change",function(){readStyleFromControls();styleOverlay();saveDraft();});
+  });
+  el("sampleBtn").addEventListener("click",function(){
+    if(state.captions.length){
+      twoStep(el("sampleBtn"),"Load Sample Captions",function(){
+        commitCaptions(JSON.parse(JSON.stringify(SAMPLE_CAPTIONS)),"Sample captions loaded.");
+      });
+    }else{
+      commitCaptions(JSON.parse(JSON.stringify(SAMPLE_CAPTIONS)),"Sample captions loaded.");
+    }
+  });
+  el("addCapBtn").addEventListener("click",function(){
+    var start=roundMs(currentTime());
+    var c={id:nextId(),start:start,end:roundMs(start+3),text:""};
+    state.captions.push(c);
+    state.selectedId=c.id;
+    commitCaptions(state.captions,"Caption added at "+fmtClock(start)+". Type its text.");
+    var ta=capListEl.querySelector("[data-id=\""+c.id+"\"] .cap-text");
+    if(ta)ta.focus();
+  });
+  el("clearCapsBtn").addEventListener("click",function(){
+    if(!state.captions.length){toast("No captions to clear.");return;}
+    twoStep(el("clearCapsBtn"),"Clear All",function(){
+      state.captions=[];
+      state.selectedId=null;
+      renderCaptions(false);
+      toast("All captions cleared.");
+    });
+  });
+  capListEl.addEventListener("click",function(e){
+    var row=e.target.closest?e.target.closest(".cap-row"):null;
+    if(!row)return;
+    var id=row.getAttribute("data-id");
+    state.selectedId=id;
+    var c=selectedCaption();
+    if(!c)return;
+    var btn=e.target.closest?e.target.closest("button"):null;
+    if(!btn){renderCaptions(true);return;}
+    if(btn.classList.contains("act-jump")){
+      if(videoEl.src){videoEl.currentTime=c.start;videoEl.play();}
+      else toast("Caption starts at "+fmtClock(c.start)+".");
+    }else if(btn.classList.contains("act-setstart")){
+      c.start=roundMs(currentTime());
+      if(c.end<=c.start)c.end=roundMs(c.start+1);
+      commitCaptions(state.captions,"Start set to "+fmtClock(c.start)+".");
+    }else if(btn.classList.contains("act-setend")){
+      c.end=roundMs(currentTime());
+      if(c.end<=c.start)c.end=roundMs(c.start+1);
+      commitCaptions(state.captions,"End set to "+fmtClock(c.end)+".");
+    }else if(btn.classList.contains("act-back")){
+      c.start=roundMs(Math.max(0,c.start-0.5));
+      c.end=roundMs(Math.max(c.start+0.1,c.end-0.5));
+      commitCaptions(state.captions,null);
+    }else if(btn.classList.contains("act-fwd")){
+      c.start=roundMs(c.start+0.5);
+      c.end=roundMs(c.end+0.5);
+      commitCaptions(state.captions,null);
+    }else if(btn.classList.contains("act-dup")){
+      var copy={id:nextId(),start:roundMs(c.end+0.2),end:roundMs(c.end+0.2+(c.end-c.start)),text:c.text};
+      state.captions.push(copy);
+      state.selectedId=copy.id;
+      commitCaptions(state.captions,"Caption duplicated after this one.");
+    }else if(btn.classList.contains("act-del")){
+      state.captions=state.captions.filter(function(x){return x.id!==id;});
+      if(state.selectedId===id)state.selectedId=state.captions.length?state.captions[0].id:null;
+      renderCaptions(false);
+      toast("Caption deleted.");
+    }
+  });
+  capListEl.addEventListener("change",function(e){
+    var row=e.target.closest?e.target.closest(".cap-row"):null;
+    if(!row)return;
+    var id=row.getAttribute("data-id");
+    var c=null;
+    state.captions.forEach(function(x){if(x.id===id)c=x;});
+    if(!c)return;
+    if(e.target.classList.contains("cap-start")){
+      var s=parseTimeToSec(e.target.value);
+      if(s===null){toast("Start time not understood. Use minutes:seconds like 1:05.5");renderCaptions(true);return;}
+      c.start=s;
+      if(c.end<=c.start)c.end=roundMs(c.start+1);
+      commitCaptions(state.captions,null);
+    }else if(e.target.classList.contains("cap-end")){
+      var en=parseTimeToSec(e.target.value);
+      if(en===null){toast("End time not understood. Use minutes:seconds like 1:08.0");renderCaptions(true);return;}
+      c.end=en;
+      if(c.end<=c.start)c.end=roundMs(c.start+1);
+      commitCaptions(state.captions,null);
+    }
+  });
+  capListEl.addEventListener("input",function(e){
+    if(!e.target.classList.contains("cap-text"))return;
+    var row=e.target.closest(".cap-row");
+    if(!row)return;
+    var id=row.getAttribute("data-id");
+    state.captions.forEach(function(x){if(x.id===id)x.text=e.target.value;});
+    updateStats();
+    updateOverlay();
+    saveDraft();
+  });
+  el("dlSrtBtn").addEventListener("click",function(){
+    if(!requireCaptions())return;
+    downloadFile(baseName()+".srt",buildSRT(state.captions),"text/plain;charset=utf-8");
+    toast("SRT file downloaded.");
+  });
+  el("dlVttBtn").addEventListener("click",function(){
+    if(!requireCaptions())return;
+    downloadFile(baseName()+".vtt",buildVTT(state.captions),"text/vtt;charset=utf-8");
+    toast("VTT file downloaded.");
+  });
+  el("dlTxtBtn").addEventListener("click",function(){
+    if(!requireCaptions())return;
+    downloadFile(baseName()+".txt",buildTXT(state.captions),"text/plain;charset=utf-8");
+    toast("Transcript downloaded.");
+  });
+  el("copySrtBtn").addEventListener("click",function(){
+    if(!requireCaptions())return;
+    var text=buildSRT(state.captions);
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast("SRT copied to clipboard.");},function(){toast("Copy failed. Use Download SRT instead.");});
+    }else{
+      toast("Clipboard not available here. Use Download SRT instead.");
+    }
+  });
+  el("importFileBtn").addEventListener("click",function(){el("importFile").click();});
+  el("importFile").addEventListener("change",function(){
+    var f=el("importFile").files&&el("importFile").files[0];
+    el("importFile").value="";
+    if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      el("importText").value=String(reader.result||"");
+      toast("Subtitle file loaded. Choose Replace or Add.");
+    };
+    reader.onerror=function(){toast("Could not read that file.");};
+    reader.readAsText(f);
+  });
+  function importFromText(append){
+    var text=el("importText").value||"";
+    var parsed=parseSubtitles(text);
+    if(!parsed.length){toast("No captions found. Paste a valid SRT or VTT file.");return;}
+    if(append){
+      var offset=state.captions.length?captionStats(state.captions).lastEnd+0.2:0;
+      var shifted=parsed.map(function(c){
+        return {id:nextId(),start:roundMs(c.start+offset),end:roundMs(c.end+offset),text:c.text};
+      });
+      commitCaptions(state.captions.concat(shifted),"Added "+parsed.length+" captions.");
+    }else{
+      commitCaptions(parsed,"Imported "+parsed.length+" captions.");
+    }
+  }
+  el("importReplaceBtn").addEventListener("click",function(){
+    if(state.captions.length){
+      twoStep(el("importReplaceBtn"),"Replace Captions",function(){importFromText(false);});
+    }else importFromText(false);
+  });
+  el("importAppendBtn").addEventListener("click",function(){importFromText(true);});
+  el("wpmRange").addEventListener("input",function(){
+    el("wpmLabel").textContent=el("wpmRange").value+" words per minute";
+  });
+  function buildFromScript(append){
+    var built=splitScriptToCaptions(el("scriptText").value||"",Number(el("wpmRange").value)||150);
+    if(!built.length){toast("Paste your script first.");return;}
+    if(append){
+      var offset=state.captions.length?captionStats(state.captions).lastEnd+0.2:0;
+      var shifted=built.map(function(c){
+        return {id:nextId(),start:roundMs(c.start+offset),end:roundMs(c.end+offset),text:c.text};
+      });
+      commitCaptions(state.captions.concat(shifted),"Built "+built.length+" captions from your script.");
+    }else{
+      commitCaptions(built,"Built "+built.length+" captions from your script. Fine-tune each line above.");
+    }
+  }
+  el("buildScriptBtn").addEventListener("click",function(){
+    if(state.captions.length){
+      twoStep(el("buildScriptBtn"),"Build Captions From Script",function(){buildFromScript(false);});
+    }else buildFromScript(false);
+  });
+  el("buildScriptAppendBtn").addEventListener("click",function(){buildFromScript(true);});
+  el("scriptText").addEventListener("input",saveDraft);
+  el("clearDraftBtn").addEventListener("click",function(){
+    twoStep(el("clearDraftBtn"),"Clear Saved Draft",function(){
+      try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+      toast("Saved draft cleared. Current captions stay until you clear them.");
+    });
+  });
+  setupDictation();
+  setupBurnIn();
+}
+function setupDictation(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var btn=el("dictateBtn");
+  if(!SR){
+    btn.disabled=true;
+    el("dictationNote").textContent="Dictation is not supported in this browser. Type captions, or use Chrome or Edge for voice typing.";
+    return;
+  }
+  btn.addEventListener("click",function(){
+    if(state.listening){
+      try{state.recognizer.stop();}catch(e){}
+      return;
+    }
+    var rec=new SR();
+    rec.lang="en-US";
+    rec.interimResults=false;
+    rec.maxAlternatives=1;
+    state.recognizer=rec;
+    rec.onstart=function(){state.listening=true;el("dictateLabel").textContent="Listening - tap to stop";};
+    rec.onend=function(){state.listening=false;el("dictateLabel").textContent="Dictate";};
+    rec.onerror=function(){state.listening=false;el("dictateLabel").textContent="Dictate";toast("Dictation stopped. Check microphone permission.");};
+    rec.onresult=function(ev){
+      var text="";
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        if(ev.results[i].isFinal)text+=ev.results[i][0].transcript;
+      }
+      text=text.trim();
+      if(!text)return;
+      var c=selectedCaption();
+      if(!c){
+        var start=roundMs(currentTime());
+        c={id:nextId(),start:start,end:roundMs(start+3),text:""};
+        state.captions.push(c);
+        state.selectedId=c.id;
+      }
+      c.text=(c.text?c.text+" ":"")+text;
+      commitCaptions(state.captions,"Dictated text added to the selected caption.");
+    };
+    try{rec.start();}catch(e){toast("Dictation could not start in this browser.");}
+  });
+}
+function drawBurnFrame(ctx,canvas){
+  ctx.drawImage(videoEl,0,0,canvas.width,canvas.height);
+  var active=activeCaptionAt(state.captions,currentTime());
+  if(!active)return;
+  var lines=wrapCaptionLines(active.text,42).slice(0,2);
+  if(!lines.length)return;
+  var s=state.style;
+  var scale=canvas.width/640;
+  var sizes={s:20,m:26,l:33,xl:41};
+  var fontPx=Math.max(14,Math.round((sizes[s.size]||26)*scale));
+  ctx.font="800 "+fontPx+"px Arial, sans-serif";
+  ctx.textAlign="center";
+  var lineH=Math.round(fontPx*1.3);
+  var blockH=lineH*lines.length;
+  var y;
+  if(s.position==="top")y=18+fontPx;
+  else if(s.position==="center")y=Math.round(canvas.height/2-blockH/2+fontPx);
+  else y=canvas.height-18-blockH+fontPx;
+  if(s.bg){
+    var maxW=0;
+    lines.forEach(function(line){maxW=Math.max(maxW,ctx.measureText(line).width);});
+    var padX=14,padY=8;
+    ctx.fillStyle="rgba(0,0,0,"+s.bgOpacity+")";
+    var bx=canvas.width/2-maxW/2-padX;
+    var by=y-fontPx-padY+4;
+    ctx.fillRect(bx,by,maxW+padX*2,blockH+padY*2);
+  }
+  var colors={white:"#ffffff",yellow:"#ffe600",cyan:"#00e5ff"};
+  ctx.fillStyle=colors[s.color]||"#ffffff";
+  lines.forEach(function(line,i){
+    var ly=y+i*lineH;
+    if(s.outline){
+      ctx.lineWidth=Math.max(2,Math.round(fontPx/7));
+      ctx.strokeStyle="#000000";
+      ctx.strokeText(line,canvas.width/2,ly);
+    }
+    ctx.fillText(line,canvas.width/2,ly);
+  });
+}
+function setupBurnIn(){
+  var btn=el("burnBtn"),cancelBtn=el("burnCancelBtn"),bar=el("burnProgress");
+  var supported=typeof MediaRecorder!=="undefined"&&typeof HTMLCanvasElement!=="undefined"&&!!HTMLCanvasElement.prototype.captureStream;
+  if(!supported){
+    btn.disabled=true;
+    el("burnNote").textContent="Video export is not supported in this browser. SRT, VTT and TXT downloads still work. Try Chrome or Edge for burned-in video export.";
+    return;
+  }
+  var rafId=null;
+  function stopExport(discard){
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=null;
+    if(state.recorder&&state.recorder.state!=="inactive"){
+      try{state.recorder.stop();}catch(e){}
+    }
+    state.exporting=false;
+    btn.disabled=false;
+    cancelBtn.disabled=true;
+    if(discard){
+      bar.style.transform="scaleX(0)";
+      videoEl.pause();
+      toast("Export cancelled.");
+    }
+  }
+  cancelBtn.addEventListener("click",function(){stopExport(true);});
+  btn.addEventListener("click",function(){
+    if(state.exporting)return;
+    if(!videoEl.src){toast("Choose a video first for burned-in export.");return;}
+    if(!requireCaptions())return;
+    var mime=pickRecorderMime(function(m){return MediaRecorder.isTypeSupported(m);});
+    var canvas=document.createElement("canvas");
+    var vw=videoEl.videoWidth||640;
+    var vh=videoEl.videoHeight||360;
+    var scale=Math.min(1,1280/vw);
+    canvas.width=Math.max(2,Math.round(vw*scale/2)*2);
+    canvas.height=Math.max(2,Math.round(vh*scale/2)*2);
+    var ctx=canvas.getContext("2d");
+    var stream=canvas.captureStream(30);
+    var audioNote="";
+    try{
+      if(typeof videoEl.captureStream==="function"){
+        var vs=videoEl.captureStream();
+        vs.getAudioTracks().forEach(function(t){stream.addTrack(t);});
+        if(!vs.getAudioTracks().length)audioNote=" No audio track was captured, so the export may be silent.";
+      }else{
+        audioNote=" Audio capture is not available in this browser, so the export may be silent.";
+      }
+    }catch(e){
+      audioNote=" Audio capture failed, so the export may be silent.";
+    }
+    var chunks=[];
+    var recorder;
+    try{
+      recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    }catch(e){
+      toast("Video export could not start in this browser.");
+      return;
+    }
+    state.recorder=recorder;
+    recorder.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data);};
+    recorder.onstop=function(){
+      if(rafId)cancelAnimationFrame(rafId);
+      rafId=null;
+      state.exporting=false;
+      btn.disabled=false;
+      cancelBtn.disabled=true;
+      bar.style.transform="scaleX(0)";
+      if(!chunks.length){toast("Export finished with no video data. Try again.");return;}
+      var type=recorder.mimeType||mime||"video/webm";
+      var blob=new Blob(chunks,{type:type});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;
+      a.download=baseName()+"-captioned.webm";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},8000);
+      toast("Captioned video downloaded (WebM)."+audioNote);
+    };
+    function loop(){
+      if(!state.exporting)return;
+      drawBurnFrame(ctx,canvas);
+      if(state.duration>0)bar.style.transform="scaleX("+Math.min(1,currentTime()/state.duration)+")";
+      rafId=requestAnimationFrame(loop);
+    }
+    videoEl.pause();
+    videoEl.currentTime=0;
+    videoEl.playbackRate=1;
+    state.exporting=true;
+    btn.disabled=true;
+    cancelBtn.disabled=false;
+    var started=false;
+    function begin(){
+      if(started)return;
+      started=true;
+      recorder.start(250);
+      loop();
+      videoEl.play();
+      toast("Exporting. Keep this tab open until the video ends.");
+    }
+    videoEl.addEventListener("seeked",begin,{once:true});
+    setTimeout(begin,600);
+    videoEl.addEventListener("ended",function onEnded(){
+      videoEl.removeEventListener("ended",onEnded);
+      if(state.exporting){
+        drawBurnFrame(ctx,canvas);
+        setTimeout(function(){stopExport(false);},300);
+      }
+    });
+  });
+}
+var restored=loadDraft();
+wire();
+applyStyleToControls();
+renderCaptions(true);
+updateTimeLabel();
+if(restored)toast("Draft restored from this browser.");
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
