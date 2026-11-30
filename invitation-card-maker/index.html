@@ -146,6 +146,32 @@ footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
+/* book open + professional frame */
+.inv{background-image:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.07),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.014) 0 2px,transparent 2px 4px)}
+.inv.bookMode{height:100%}
+.bookWrap{position:relative;height:100%;perspective:1700px}
+.bookInside{position:absolute;inset:0}
+.bookInside .page{height:100%}
+.bookCover{position:absolute;inset:0;z-index:6;cursor:pointer;transform-origin:left center;transition:transform 1.35s cubic-bezier(.65,.05,.3,1);transform-style:preserve-3d;box-shadow:18px 0 40px rgba(0,0,0,.35)}
+.bookCover.open{transform:rotateY(-172deg)}
+.coverFront,.coverBack{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coverBack{transform:rotateY(180deg);background:linear-gradient(150deg,var(--iv-soft),var(--iv-bg));display:flex;align-items:center;justify-content:center}
+.coverFront{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background:linear-gradient(165deg,var(--iv-soft),var(--iv-bg) 75%)}
+.framed{box-shadow:inset 0 0 0 7px var(--iv-bg),inset 0 0 0 8px var(--iv-acc)}
+.corner{position:absolute;width:52px;height:52px;color:var(--iv-acc);pointer-events:none;z-index:2}
+.corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px;transform:scaleX(-1)}
+.corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1,-1)}
+.sealBig{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e2a0,#c9a227 55%,#8a6d1f);display:flex;align-items:center;justify-content:center;color:#fff8e6;font-family:'Great Vibes',cursive;font-size:36px;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.4),inset 0 0 0 7px rgba(138,109,31,.35);margin-bottom:20px}
+.lang-ur .sealBig{font-family:'Noto Nastaliq Urdu',serif;font-size:26px}
+.theme-maroon .names,.theme-emerald .names,.theme-navy .names{background:linear-gradient(135deg,#a07d22,#f3d894 38%,#d4af37 58%,#a07d22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.theme-maroon .coverFront .names,.theme-emerald .coverFront .names,.theme-navy .coverFront .names{font-size:44px}
+.coverFront .names{font-size:44px}
+.lang-ur .coverFront .names{font-size:34px;line-height:1.8}
+.openHint{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--iv-acc);font-size:11px;letter-spacing:4px;text-transform:uppercase;animation:pulse 1.8s infinite}
+.lang-ur .openHint{letter-spacing:0;text-transform:none;font-size:13px}
+.openHint svg{width:22px;height:22px}
+
+
 /* urdu + single card */
 .inv.lang-ur{font-family:'Noto Nastaliq Urdu',serif}
 .inv.lang-ur .script,.inv.lang-ur .serif,.inv.lang-ur .venueName,.inv.lang-ur .venueAddr,.inv.lang-ur .hostLine,.inv.lang-ur .cal td,.inv.lang-ur .cd .n{font-family:'Noto Nastaliq Urdu',serif}
@@ -217,7 +243,8 @@ footer.site a{color:var(--acc);text-decoration:none}
 
       <label class="f">Card Style</label>
       <div class="seg" id="styleSeg">
-        <button data-style="card" class="sel">Single Card (No Scroll)</button>
+        <button data-style="book" class="sel">Book (Tap to Open)</button>
+        <button data-style="card">Single Card</button>
         <button data-style="scroll">Scroll Pages</button>
       </div>
 
@@ -305,7 +332,7 @@ function digits(v,lang){v=String(v);if(lang!=="ur")return v;return v.replace(/[0
 function evLine(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.lineUr||e.line):e.line}
 function evCd(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.cdUr||e.cd):e.cd}
 function evKicker(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.kickerUr||e.kicker):e.kicker}
-var state={lang:"ur",style:"card",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
+var state={lang:"ur",style:"book",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
 
 function fmtDate(iso,lang){
   if(!iso)return"";
@@ -360,12 +387,17 @@ function namesHTML(s){
   var extra=(s.ev==="Birthday"&&s.b)?'<div class="serif" style="font-size:20px;margin-top:6px">'+esc(L(s,"turning"))+" "+esc(digits(s.b,s.lang))+'</div>':"";
   return '<div class="script names">'+esc(s.a)+'</div>'+extra;
 }
+function corners(){
+  var c='<svg viewBox="0 0 60 60" fill="none"><path d="M4 56 V16 Q4 4 16 4 H56" stroke="currentColor" stroke-width="1.6"/><path d="M11 49 V21 Q11 11 21 11 H49" stroke="currentColor" stroke-width="1"/><circle cx="17" cy="17" r="2.4" fill="currentColor"/></svg>';
+  return '<span class="corner tl">'+c+'</span><span class="corner tr">'+c+'</span><span class="corner bl">'+c+'</span><span class="corner br">'+c+'</span>';
+}
 function render(s){
   var e=EV[s.ev]||EV.Wedding;
   var root=$("invRoot");
   root.className="inv theme-"+s.th+(s.lang==="ur"?" lang-ur":"");
   root.setAttribute("dir",s.lang==="ur"?"rtl":"ltr");
-  var sc=$("invScroll");if(sc)sc.classList.toggle("noScroll",s.style==="card");
+  var sc=$("invScroll");if(sc)sc.classList.toggle("noScroll",s.style==="card"||s.style==="book");
+  root.classList.toggle("bookMode",s.style==="book");
   var pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
   var wa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
   var rsvpBlock="";
@@ -378,10 +410,8 @@ function render(s){
   }
   var cdBlock='<div class="cd"><div class="b"><div class="n" id="cdD">0</div><div class="l">'+esc(L(s,"days"))+'</div></div><div class="b"><div class="n" id="cdH">0</div><div class="l">'+esc(L(s,"hours"))+'</div></div><div class="b"><div class="n" id="cdM">0</div><div class="l">'+esc(L(s,"mins"))+'</div></div><div class="b"><div class="n" id="cdS">0</div><div class="l">'+esc(L(s,"secs"))+'</div></div></div>';
   var foot='<div class="foot">'+esc(L(s,"made"))+' <a href="https://www.darktechzon.site/invitation-card-maker/" target="_blank" rel="noopener">DTZ Invitation Card Maker</a></div>';
-  if(s.style==="card"){
-    root.innerHTML=
-    '<section class="page cardPage">'
-      +(s.lang==="ur"?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':"")
+  var cardInner=
+      (s.lang==="ur"?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':"")
       +'<div class="mono">'+esc(initials(s))+'</div>'
       +'<div class="kicker">'+esc(evKicker(s))+'</div>'
       +'<div style="height:8px"></div>'
@@ -396,8 +426,34 @@ function render(s){
       +'<div class="serif" style="font-style:italic;margin-top:8px;color:var(--iv-acc);font-size:14px">'+esc(evCd(s))+'</div>'
       +(s.host?'<div class="hostLine">'+esc(s.host)+'</div>':"")
       +'<div class="btnRow"><a class="mapBtn" href="'+esc(mapHref(s))+'" target="_blank" rel="noopener">'+pin+esc(L(s,"maps"))+'</a>'+rsvpBlock+'</div>'
-      +foot
-    +'</section>';
+      +foot;
+  if(s.style==="card"){
+    root.innerHTML='<section class="page cardPage framed">'+corners()+cardInner+'</section>';
+    startCountdown(s);return;
+  }
+  if(s.style==="book"){
+    var chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+    root.innerHTML=
+    '<div class="bookWrap">'
+      +'<div class="bookInside"><section class="page cardPage framed">'+corners()+cardInner+'</section></div>'
+      +'<div class="bookCover" id="bookCover" role="button" aria-label="Open invitation">'
+        +'<div class="coverFront framed">'+corners()
+          +'<div class="kicker">'+esc(L(s,"invFor"))+'</div>'
+          +'<div class="sealBig">'+esc(initials(s))+'</div>'
+          +namesHTML(s)
+          +'<div class="kicker" style="margin-top:10px">'+esc(evLine(s))+'</div>'
+          +'<div class="divider"><i></i></div>'
+          +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+'</div>'
+          +'<div class="openHint">'+esc(L(s,"tap"))+chev+'</div>'
+        +'</div>'
+        +'<div class="coverBack"><div class="mono">'+esc(initials(s))+'</div></div>'
+      +'</div>'
+    +'</div>';
+    var bc=$("bookCover");
+    if(bc)bc.addEventListener("click",function(){
+      bc.classList.add("open");
+      setTimeout(function(){bc.style.display="none"},1450);
+    });
     startCountdown(s);return;
   }
   root.innerHTML=
@@ -478,7 +534,7 @@ function writeForm(){
   Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"),function(b){b.classList.toggle("sel",b.dataset.lang===state.lang)});
   Array.prototype.forEach.call(document.querySelectorAll("#styleSeg button"),function(b){b.classList.toggle("sel",b.dataset.style===state.style)});
   ["inA","inB","inVenue","inAddr","inHost","inNote"].forEach(function(id){$(id).setAttribute("dir",state.lang==="ur"?"rtl":"ltr");$(id).style.textAlign=state.lang==="ur"?"right":"left"});
-  var cap=$("pvCaption");if(cap)cap.textContent=state.style==="card"?"Live preview — single card, no scrolling.":"Live preview — tap the envelope, then scroll inside the phone.";
+  var cap=$("pvCaption");if(cap)cap.textContent=state.style==="book"?"Live preview — tap the cover to open the book.":(state.style==="card"?"Live preview — single card, no scrolling.":"Live preview — tap the envelope, then scroll inside the phone.");
   Array.prototype.forEach.call(document.querySelectorAll("#evSeg button"),function(b){b.classList.toggle("sel",b.dataset.ev===state.ev)});
   Array.prototype.forEach.call(document.querySelectorAll("#themePick .theme"),function(t){t.classList.toggle("sel",t.dataset.th===state.th)});
 }
