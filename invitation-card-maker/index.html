@@ -138,6 +138,9 @@ body.inviteMode .grid{display:block;margin:0}
 body.inviteMode .phone{width:100vw;height:100dvh;max-height:none;border:none;border-radius:0;box-shadow:none}
 body.inviteMode .phone .notch{display:none}
 body.inviteMode .phoneWrap{gap:0}
+body.inviteMode .phoneWrap p.note{display:none}
+body.inviteMode #dtz-ai-btn,body.inviteMode #dtz-ai-panel{display:none!important}
+body.inviteMode{overflow:hidden}
 footer.site{text-align:center;color:var(--mut);font-size:13px;padding:26px 10px 40px;border-top:1px solid var(--line)}
 footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
@@ -149,20 +152,24 @@ footer.site a{color:var(--acc);text-decoration:none}
 .inv.lang-ur .kicker,.inv.lang-ur .cityLine,.inv.lang-ur .tapHint,.inv.lang-ur .scrollHint,.inv.lang-ur .foot{letter-spacing:0;text-transform:none;font-size:13px}
 .inv.lang-ur .names{font-size:44px;line-height:1.9}
 .inv.lang-ur .dateLine{letter-spacing:0}
-.bismillah{font-size:19px;line-height:2.1;color:var(--iv-acc);margin-bottom:6px}
+.bismillah{font-size:16px;line-height:1.9;color:var(--iv-acc);margin-bottom:2px}
 .invScroll.noScroll{overflow:hidden}
-.cardPage{justify-content:center;padding:26px 22px}
-.cardPage .mono{width:70px;height:70px;font-size:27px;margin-bottom:10px}
-.cardPage .names{font-size:40px}
-.lang-ur .cardPage .names{font-size:36px;line-height:1.9}
-.cardPage .cd{margin-top:14px}
-.cardPage .cd .b{width:58px;padding:7px 0 6px}
-.cardPage .cd .n{font-size:20px}
+.cardPage{justify-content:center;padding:16px 20px}
+.cardPage .mono{width:56px;height:56px;font-size:21px;margin-bottom:6px}
+.cardPage .names{font-size:33px}
+.lang-ur .cardPage .names{font-size:29px;line-height:1.65}
+.cardPage .cd{margin-top:9px}
+.cardPage .cd .b{width:54px;padding:5px 0 4px}
+.cardPage .cd .n{font-size:18px}
 .cardPage .floral{width:180px;height:92px;margin-top:10px}
-.btnRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btnRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.cardPage .divider{margin:9px auto}
+.cardPage .dateLine{margin-top:2px}
+.inv.lang-ur .cd .l{font-size:11px;line-height:1.9;letter-spacing:0}
+.inv.lang-ur .cd .b{padding-bottom:6px}
 .btnRow .mapBtn,.btnRow .rsvpBtn{margin-top:0}
-.cardPage .hostLine{font-size:14px;margin-top:12px;max-width:320px}
-.cardPage .foot{margin-top:14px}
+.cardPage .hostLine{font-size:13px;margin-top:7px;max-width:320px;line-height:1.9}
+.cardPage .foot{margin-top:9px}
 </style>
 </head>
 <body>
@@ -264,7 +271,7 @@ footer.site a{color:var(--acc);text-decoration:none}
           <div class="inv theme-blush" id="invRoot"></div>
         </div>
       </div>
-      <p class="note" style="text-align:center">Live preview — tap the envelope, then scroll inside the phone.</p>
+      <p class="note" id="pvCaption" style="text-align:center">Live preview — single card, no scrolling.</p>
     </div>
   </div>
 </div>
@@ -315,7 +322,7 @@ function initials(s){
   var a=(s.a||"").trim(),b=(s.b||"").trim();
   var x=a?a[0].toUpperCase():"";
   var y=EV[s.ev]&&EV[s.ev].dual&&b?b[0].toUpperCase():"";
-  return y?x+" & "+y:x;
+  return y?x+(s.lang==="ur"?" و ":" & ")+y:x;
 }
 function calHTML(iso,lang){
   if(!iso)return"";
@@ -470,6 +477,8 @@ function writeForm(){
   var e=EV[state.ev]||EV.Wedding;$("lblA").textContent=state.lang==="ur"?(e.laUr||e.la):e.la;$("lblB").textContent=state.lang==="ur"?(e.lbUr||e.lb):e.lb;
   Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"),function(b){b.classList.toggle("sel",b.dataset.lang===state.lang)});
   Array.prototype.forEach.call(document.querySelectorAll("#styleSeg button"),function(b){b.classList.toggle("sel",b.dataset.style===state.style)});
+  ["inA","inB","inVenue","inAddr","inHost","inNote"].forEach(function(id){$(id).setAttribute("dir",state.lang==="ur"?"rtl":"ltr");$(id).style.textAlign=state.lang==="ur"?"right":"left"});
+  var cap=$("pvCaption");if(cap)cap.textContent=state.style==="card"?"Live preview — single card, no scrolling.":"Live preview — tap the envelope, then scroll inside the phone.";
   Array.prototype.forEach.call(document.querySelectorAll("#evSeg button"),function(b){b.classList.toggle("sel",b.dataset.ev===state.ev)});
   Array.prototype.forEach.call(document.querySelectorAll("#themePick .theme"),function(t){t.classList.toggle("sel",t.dataset.th===state.th)});
 }
