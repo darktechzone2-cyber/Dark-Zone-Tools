@@ -141,6 +141,9 @@ body.inviteMode .phoneWrap{gap:0}
 body.inviteMode .phoneWrap p.note{display:none}
 body.inviteMode #dtz-ai-btn,body.inviteMode #dtz-ai-panel{display:none!important}
 body.inviteMode{overflow:hidden}
+body.inviteMode .inv{min-height:100dvh}
+.page.cardPage{overflow:hidden}
+.fitInner{transform-origin:top center;width:100%}
 footer.site{text-align:center;color:var(--mut);font-size:13px;padding:26px 10px 40px;border-top:1px solid var(--line)}
 footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
@@ -428,23 +431,23 @@ function render(s){
       +'<div class="btnRow"><a class="mapBtn" href="'+esc(mapHref(s))+'" target="_blank" rel="noopener">'+pin+esc(L(s,"maps"))+'</a>'+rsvpBlock+'</div>'
       +foot;
   if(s.style==="card"){
-    root.innerHTML='<section class="page cardPage framed">'+corners()+cardInner+'</section>';
-    startCountdown(s);return;
+    root.innerHTML='<section class="page cardPage framed">'+corners()+'<div class="fitInner">'+cardInner+'</div></section>';
+    startCountdown(s);requestAnimationFrame(fitCards);return;
   }
   if(s.style==="book"){
     var chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
     root.innerHTML=
     '<div class="bookWrap">'
-      +'<div class="bookInside"><section class="page cardPage framed">'+corners()+cardInner+'</section></div>'
+      +'<div class="bookInside"><section class="page cardPage framed">'+corners()+'<div class="fitInner">'+cardInner+'</div></section></div>'
       +'<div class="bookCover" id="bookCover" role="button" aria-label="Open invitation">'
-        +'<div class="coverFront framed">'+corners()
+        +'<div class="coverFront framed">'+corners()+'<div class="fitInner">'
           +'<div class="kicker">'+esc(L(s,"invFor"))+'</div>'
           +'<div class="sealBig">'+esc(initials(s))+'</div>'
           +namesHTML(s)
           +'<div class="kicker" style="margin-top:10px">'+esc(evLine(s))+'</div>'
           +'<div class="divider"><i></i></div>'
           +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+'</div>'
-          +'<div class="openHint">'+esc(L(s,"tap"))+chev+'</div>'
+          +'<div class="openHint">'+esc(L(s,"tap"))+chev+'</div></div>'
         +'</div>'
         +'<div class="coverBack"><div class="mono">'+esc(initials(s))+'</div></div>'
       +'</div>'
@@ -454,7 +457,7 @@ function render(s){
       bc.classList.add("open");
       setTimeout(function(){bc.style.display="none"},1450);
     });
-    startCountdown(s);return;
+    startCountdown(s);requestAnimationFrame(fitCards);return;
   }
   root.innerHTML=
   '<section class="page envPage" id="pgEnv">'
@@ -506,7 +509,24 @@ function render(s){
     if(hero&&sc2)sc2.scrollTo({top:hero.offsetTop,behavior:"smooth"});
   });
   startCountdown(s);
+  requestAnimationFrame(fitCards);
 }
+function fitCards(){
+  var els=document.querySelectorAll(".fitInner");
+  Array.prototype.forEach.call(els,function(el){
+    el.style.transform="";el.style.marginBottom="";
+    var page=el.parentElement;if(!page)return;
+    var avail=page.clientHeight-28;
+    var need=el.scrollHeight;
+    if(need>avail&&avail>0){
+      var sc=avail/need;
+      el.style.transform="scale("+sc+")";
+      el.style.marginBottom=((need*sc)-need)+"px";
+    }
+  });
+}
+window.addEventListener("resize",fitCards);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitCards()});
 var cdTimer=null;
 function startCountdown(s){
   if(cdTimer)clearInterval(cdTimer);
