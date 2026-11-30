@@ -150,6 +150,18 @@ footer.site a{color:var(--acc);text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2440;border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;transition:.3s;opacity:0}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
+/* logo + icons */
+.dtzLogo{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--iv-acc);object-fit:cover}
+.dtzLogoSm{width:26px;height:26px;border-radius:50%;border:1px solid var(--iv-acc);object-fit:cover;vertical-align:middle}
+.iconRow{display:flex;align-items:center;gap:8px;justify-content:center}
+.iconRow svg{width:17px;height:17px;color:var(--iv-acc);flex:none}
+.ringsRow{display:flex;justify-content:center;color:var(--iv-acc);margin:2px 0}
+.ringsRow svg{width:34px;height:22px}
+.coverLogo{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.coverLogo .cl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--iv-acc)}
+.lang-ur .coverLogo .cl{letter-spacing:0;text-transform:none;font-size:11px}
+
+
 /* template picker */
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 .tpl{border:2px solid var(--line);border-radius:12px;padding:10px 6px 8px;cursor:pointer;text-align:center;background:#0d1224}
@@ -303,6 +315,12 @@ footer.site a{color:var(--acc);text-decoration:none}
         <button data-style="scroll">Scroll Pages</button>
       </div>
 
+      <label class="f">DTZ Logo & Icons</label>
+      <div class="seg" id="logoSeg">
+        <button data-logo="1" class="sel">Logo + Icons On</button>
+        <button data-logo="0">Off</button>
+      </div>
+
       <div class="row2">
         <div><label class="f" id="lblA">Groom Name</label><input type="text" id="inA" value="احمد" maxlength="30"></div>
         <div><label class="f" id="lblB">Bride Name</label><input type="text" id="inB" value="فاطمہ" maxlength="30"></div>
@@ -387,7 +405,7 @@ function digits(v,lang){v=String(v);if(lang!=="ur")return v;return v.replace(/[0
 function evLine(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.lineUr||e.line):e.line}
 function evCd(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.cdUr||e.cd):e.cd}
 function evKicker(s){var e=EV[s.ev]||EV.Wedding;return s.lang==="ur"?(e.kickerUr||e.kicker):e.kicker}
-var state={lang:"ur",style:"book",tpl:"royal",ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
+var state={lang:"ur",style:"book",tpl:"royal",logo:true,ev:"Wedding",th:"blush",a:"احمد",b:"فاطمہ",date:"",time:"19:00",venue:"گرینڈ مارکی",addr:"مین بولیوارڈ، لاہور",map:"",host:"جناب خان صاحب و اہلیہ آپ کو شرکت کی دعوت دیتے ہیں",rsvp:"",note:""};
 
 function fmtDate(iso,lang){
   if(!iso)return"";
@@ -446,6 +464,13 @@ function corners(){
   var c='<svg viewBox="0 0 60 60" fill="none"><path d="M4 56 V16 Q4 4 16 4 H56" stroke="currentColor" stroke-width="1.6"/><path d="M11 49 V21 Q11 11 21 11 H49" stroke="currentColor" stroke-width="1"/><circle cx="17" cy="17" r="2.4" fill="currentColor"/></svg>';
   return '<span class="corner tl">'+c+'</span><span class="corner tr">'+c+'</span><span class="corner bl">'+c+'</span><span class="corner br">'+c+'</span>';
 }
+var ICONS={
+  rings:'<svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="13" cy="14" r="8"/><circle cx="23" cy="14" r="8"/><path d="M13 3l2.5 3h-5z" fill="currentColor" stroke="none"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  flower:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.8 2.2 1.8 5 0 7.2C10.2 7 10.2 4.2 12 2zM12 22c-1.8-2.2-1.8-5 0-7.2 1.8 2.2 1.8 5 0 7.2zM2 12c2.2-1.8 5-1.8 7.2 0C7 13.8 4.2 13.8 2 12zM22 12c-2.2 1.8-5 1.8-7.2 0 2.2-1.8 5-1.8 7.2 0z"/><circle cx="12" cy="12" r="2"/></svg>'
+};
 function render(s){
   var e=EV[s.ev]||EV.Wedding;
   var root=$("invRoot");
@@ -464,17 +489,18 @@ function render(s){
     rsvpBlock='<a class="rsvpBtn" href="https://wa.me/'+num+'?text='+txt+'" target="_blank" rel="noopener">'+wa+esc(L(s,"wa"))+'</a>';
   }
   var cdBlock='<div class="cd"><div class="b"><div class="n" id="cdD">0</div><div class="l">'+esc(L(s,"days"))+'</div></div><div class="b"><div class="n" id="cdH">0</div><div class="l">'+esc(L(s,"hours"))+'</div></div><div class="b"><div class="n" id="cdM">0</div><div class="l">'+esc(L(s,"mins"))+'</div></div><div class="b"><div class="n" id="cdS">0</div><div class="l">'+esc(L(s,"secs"))+'</div></div></div>';
-  var foot='<div class="foot">'+esc(L(s,"made"))+' <a href="https://www.darktechzon.site/invitation-card-maker/" target="_blank" rel="noopener">DTZ Invitation Card Maker</a></div>';
+  var foot='<div class="foot">'+(s.logo?'<img class="dtzLogoSm" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="DTZ"> ':"")+esc(L(s,"made"))+' <a href="https://www.darktechzon.site/invitation-card-maker/" target="_blank" rel="noopener">DTZ Invitation Card Maker</a></div>';
   var cardInner=
       (s.lang==="ur"?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':"")
       +'<div class="mono">'+esc(initials(s))+'</div>'
       +'<div class="kicker">'+esc(evKicker(s))+'</div>'
       +'<div style="height:8px"></div>'
+      +(s.logo?'<div class="ringsRow">'+ICONS.rings+'</div>':"")
       +namesHTML(s)
       +'<div class="kicker" style="margin-top:6px">'+esc(evLine(s))+'</div>'
       +'<div class="divider"><i></i></div>'
-      +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+(s.time?' &nbsp;·&nbsp; '+esc(fmtTime(s.time,s.lang)):"")+'</div>'
-      +'<div class="venueName" style="font-size:23px;margin-top:8px">'+esc(s.venue)+'</div>'
+      +'<div class="iconRow dateLine serif">'+(s.logo?ICONS.cal:"")+esc(fmtDate(s.date,s.lang))+(s.time?' &nbsp;·&nbsp; '+(s.logo?ICONS.clock:"")+esc(fmtTime(s.time,s.lang)):"")+'</div>'
+      +'<div class="iconRow venueName" style="font-size:23px;margin-top:8px">'+(s.logo?ICONS.pin:"")+esc(s.venue)+'</div>'
       +'<div class="venueAddr" style="font-size:15px">'+esc(s.addr)+'</div>'
       +(s.note?'<div class="serif" style="font-style:italic;margin-top:6px;color:var(--iv-acc);font-size:14px">'+esc(s.note)+'</div>':"")
       +cdBlock
@@ -498,7 +524,8 @@ function render(s){
           +namesHTML(s)
           +'<div class="kicker" style="margin-top:10px">'+esc(evLine(s))+'</div>'
           +'<div class="divider"><i></i></div>'
-          +'<div class="dateLine serif">'+esc(fmtDate(s.date,s.lang))+'</div>'
+          +'<div class="iconRow dateLine serif">'+(s.logo?ICONS.cal:"")+esc(fmtDate(s.date,s.lang))+'</div>'
+          +(s.logo?'<div class="coverLogo"><img class="dtzLogo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone"><div class="cl">Dark Tech Zone</div></div>':"")
           +'<div class="openHint">'+esc(L(s,"tap"))+chev+'</div></div>'
         +'</div>'
         +'<div class="coverBack"><div class="mono">'+esc(initials(s))+'</div></div>'
@@ -610,6 +637,7 @@ function writeForm(){
   Array.prototype.forEach.call(document.querySelectorAll("#evSeg button"),function(b){b.classList.toggle("sel",b.dataset.ev===state.ev)});
   Array.prototype.forEach.call(document.querySelectorAll("#themePick .theme"),function(t){t.classList.toggle("sel",t.dataset.th===state.th)});
   Array.prototype.forEach.call(document.querySelectorAll("#tplPick .tpl"),function(t){t.classList.toggle("sel",t.dataset.tpl===state.tpl)});
+  Array.prototype.forEach.call(document.querySelectorAll("#logoSeg button"),function(b){b.classList.toggle("sel",(b.dataset.logo==="1")===!!state.logo)});
 }
 function refresh(){readForm();render(state);try{localStorage.setItem("dtz_invite_draft",JSON.stringify(state))}catch(e){}}
 ["inA","inB","inDate","inTime","inVenue","inAddr","inMap","inHost","inRsvp","inNote"].forEach(function(id){
@@ -623,6 +651,9 @@ $("langSeg").addEventListener("click",function(ev){
 });
 $("styleSeg").addEventListener("click",function(ev){
   var b=ev.target.closest("button");if(!b)return;state.style=b.dataset.style;writeForm();refresh();
+});
+$("logoSeg").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;state.logo=b.dataset.logo==="1";writeForm();refresh();
 });
 $("tplPick").addEventListener("click",function(ev){
   var t=ev.target.closest(".tpl");if(!t)return;state.tpl=t.dataset.tpl;writeForm();refresh();
@@ -696,7 +727,7 @@ function init(){
     try{
       var s=decodeState(m[1]);
       if(s&&typeof s==="object"){
-        if(!s.lang)s.lang="en";if(!s.style)s.style="scroll";if(!s.tpl)s.tpl="royal";
+        if(!s.lang)s.lang="en";if(!s.style)s.style="scroll";if(!s.tpl)s.tpl="royal";if(s.logo===undefined)s.logo=true;
         document.body.classList.add("inviteMode");
         document.title=(s.a||"Invitation")+(s.b?" & "+s.b:"")+" — "+(s.ev||"Invitation");
         render(s);return;
