@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTZ ISS Tracker — Live Space Station Tracking | Dark Tech Zone</title>
+<meta name="description" content="Track the International Space Station live: position, altitude, speed, world map, distance from your city, next passes over Pakistan and latest space news. Free, no signup.">
+<link rel="canonical" href="https://www.darktechzon.site/iss-tracker/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: atmospheric · theme: custom DTZ light · shape: workbench · nav: edge-aligned · footer: mast · hero: live map stage · signature: live ISS map with next-pass finder · critique: tokens-only, no gradients in tool UI, focus-visible instant, reduced-motion honoured */
+:root{
+  --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-mono:Consolas,"Courier New",monospace;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --surface-2:#eef2f7;
+  --text:#111827;
+  --muted:#5b6b7f;
+  --border:#d7dfea;
+  --accent:#0e7490;
+  --accent-dark:#155e75;
+  --accent-soft:#e0f2f7;
+  --ok:#15803d;
+  --err:#b91c1c;
+  --warn:#b45309;
+  --map-bg:#07142b;
+  --map-panel:#0b1e3d;
+  --radius:10px;
+  --radius-sm:7px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}
+button{font-family:var(--font);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.live-badge{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2;overflow-wrap:break-word}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;font-size:14px;font-weight:700}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.panel h2{margin:0 0 6px;font-size:18px}
+.panel h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.map-panel{grid-column:span 12;background:var(--map-panel);border-color:var(--map-panel);color:var(--surface)}
+.map-panel h2{color:var(--surface)}
+.map-panel .muted{color:var(--surface-2)}
+canvas.map{width:100%;height:auto;display:block;border-radius:var(--radius-sm);background:var(--map-bg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--surface-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+.map-controls{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--surface)}
+.map-controls label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.stats{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:700}
+.stat .v{font-size:20px;font-weight:800;margin-top:2px;overflow-wrap:break-word}
+.stat .s{font-size:13px;color:var(--muted)}
+.col-7{grid-column:span 7}
+.col-5{grid-column:span 5}
+.col-12{grid-column:span 12}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--text)}
+.chip:hover{background:var(--accent-soft)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+input[type="search"],input[type="text"]{font-family:var(--font);font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);width:100%}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-width:0}
+.results{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.results li{border-top:1px solid var(--border)}
+.results li:first-child{border-top:none}
+.results button{width:100%;text-align:left;background:var(--surface);border:none;padding:10px 12px;font-size:14px;color:var(--text)}
+.results button:hover{background:var(--surface-2)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.kv .box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
+.kv .k{font-size:12px;color:var(--muted);font-weight:700}
+.kv .v{font-size:18px;font-weight:800;margin-top:2px}
+.passes{list-style:none;margin:12px 0 0;padding:0}
+.passes li{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-top:8px;background:var(--surface)}
+.passes .t{font-weight:800}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:8px}
+.tag-warn{background:var(--surface-2);color:var(--warn)}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.news-card{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.news-card img{width:100%;height:150px;object-fit:cover;display:block;background:var(--surface-2)}
+.news-card .body{padding:12px}
+.news-card .t{font-weight:800;font-size:15px;margin:0 0 6px}
+.news-card .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.news-card p{margin:0 0 10px;font-size:14px;color:var(--text)}
+pre.tle{font-family:var(--font-mono);font-size:13px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.err{color:var(--err);font-weight:700}
+.footer{max-width:1180px;margin:0 auto;padding:22px 16px 34px;color:var(--muted);font-size:13px}
+.footer .mast{font-weight:800;color:var(--text);font-size:16px;margin-bottom:6px}
+@media (max-width:900px){
+  .col-7,.col-5{grid-column:span 12}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news-grid{grid-template-columns:minmax(0,1fr)}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  .toast{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" onerror="this.style.display='none'">
+    <div class="brand">DTZ ISS Tracker<small>Dark Tech Zone · Learn. Build. Secure.</small></div>
+    <span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span id="liveStatus">Connecting…</span></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Where is the Space Station right now?</h1>
+    <p>Live position of the International Space Station on a world map, distance from your city, and the next passes over Pakistan. Free, no signup, no key.</p>
+    <div class="row">
+      <button class="btn btn-primary" id="refreshBtn" type="button">Refresh now</button>
+      <button class="btn" id="locateBtn" type="button">Use my location</button>
+      <label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="autoToggle" checked> Auto-refresh every 5 seconds</label>
+    </div>
+    <p class="small muted" id="updatedLine" style="margin-top:10px">Waiting for first position…</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel map-panel" aria-label="Live world map">
+      <h2>Live map</h2>
+      <p class="muted small" style="margin:0 0 10px">Schematic world map. The bright dot is the ISS. The circle shows the ground area that can see it. Shaded half is night.</p>
+      <canvas class="map" id="mapCanvas" width="1080" height="540" aria-label="World map showing the current ISS position"></canvas>
+      <div class="legend" aria-hidden="true">
+        <span><span class="sw" style="background:#ffffff;border:2px solid #00e5ff"></span> ISS</span>
+        <span><span class="sw" style="background:#ffd54a"></span> Sun point</span>
+        <span><span class="sw" style="background:#4ade80"></span> Your location</span>
+        <span><span class="sw" style="background:#7dd3fc"></span> Pakistan cities</span>
+        <span>Line: orbit path, past 45 min to next 45 min</span>
+      </div>
+      <div class="map-controls">
+        <label><input type="checkbox" id="orbitToggle" checked> Orbit path</label>
+        <label><input type="checkbox" id="nightToggle" checked> Day / night shading</label>
+        <label><input type="checkbox" id="citiesToggle" checked> Pakistan cities</label>
+        <label><input type="checkbox" id="footToggle" checked> Visibility circle</label>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Current ISS numbers">
+      <div class="stat"><div class="k">Currently over</div><div class="v" id="stOver">—</div><div class="s" id="stOverSub">Place below the station</div></div>
+      <div class="stat"><div class="k">Latitude / Longitude</div><div class="v" id="stLatLon">—</div><div class="s">Degrees, live</div></div>
+      <div class="stat"><div class="k">Altitude</div><div class="v" id="stAlt">—</div><div class="s">Above Earth surface</div></div>
+      <div class="stat"><div class="k">Speed</div><div class="v" id="stVel">—</div><div class="s" id="stVelSub">Kilometres per hour</div></div>
+      <div class="stat"><div class="k">Visibility circle</div><div class="v" id="stFoot">—</div><div class="s">Ground diameter that can see it</div></div>
+      <div class="stat"><div class="k">Sunlight</div><div class="v" id="stVis">—</div><div class="s" id="stVisSub">Sunlit or in Earth shadow</div></div>
+      <div class="stat"><div class="k">Nearest Pakistan city</div><div class="v" id="stNearest">—</div><div class="s" id="stNearestSub">From the list below</div></div>
+      <div class="stat"><div class="k">Orbits per day</div><div class="v">About 15.5</div><div class="s">One orbit every 92–93 minutes</div></div>
+    </section>
+
+    <section class="panel col-7" aria-label="Your location and next passes">
+      <h2>Your location and next passes</h2>
+      <p class="muted small" style="margin:0">Pick a city to see how far the ISS is right now, and when it will next pass near you in the next 24 hours. Times are in Pakistan Time.</p>
+      <div class="chips" id="cityChips" role="group" aria-label="Pakistan cities"></div>
+      <div class="search-row">
+        <input type="search" id="citySearch" placeholder="Search any city in the world…" aria-label="Search any city in the world">
+        <button class="btn" id="citySearchBtn" type="button">Search</button>
+      </div>
+      <ul class="results" id="cityResults" hidden></ul>
+      <p class="small" id="locLine" style="margin-top:12px">Location: <strong id="locName">Karachi, Pakistan</strong> <span class="muted" id="locCoords"></span></p>
+      <div class="kv">
+        <div class="box"><div class="k">Distance right now</div><div class="v" id="kvDist">—</div></div>
+        <div class="box"><div class="k">Direction from you</div><div class="v" id="kvBearing">—</div></div>
+        <div class="box"><div class="k">Height in your sky</div><div class="v" id="kvElev">—</div></div>
+      </div>
+      <p class="small muted" id="horizonLine" style="margin-top:10px"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="passesBtn" type="button">Find next passes (24 hours)</button>
+        <button class="btn" id="savePlaceBtn" type="button">Save this place</button>
+      </div>
+      <p class="small" id="passesStatus" style="margin-top:10px"></p>
+      <ul class="passes" id="passesList"></ul>
+      <h3 style="margin-top:18px">Saved places</h3>
+      <div class="chips" id="savedChips"></div>
+      <p class="small muted" id="savedEmpty">No saved places yet. Saved places stay in this browser only.</p>
+      <div class="row">
+        <button class="btn" id="clearSavedBtn" type="button">Clear saved places</button>
+      </div>
+    </section>
+
+    <section class="panel col-5" aria-label="Share and orbit data">
+      <h2>Share and orbit data</h2>
+      <p class="muted small" style="margin:0 0 10px">Copy a short live summary for WhatsApp or Telegram, or download a full text report.</p>
+      <div class="row">
+        <button class="btn" id="copySummaryBtn" type="button">Copy summary</button>
+        <button class="btn" id="downloadReportBtn" type="button">Download report (.txt)</button>
+        <a class="btn" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=0,0" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <h3 style="margin-top:18px">Orbit data (TLE)</h3>
+      <p class="muted small" style="margin:0">Two-line element set used by tracking software. Updated by the data source.</p>
+      <pre class="tle" id="tleBox">Loading…</pre>
+      <div class="row">
+        <button class="btn" id="copyTleBtn" type="button">Copy TLE</button>
+        <button class="btn" id="reloadTleBtn" type="button">Reload TLE</button>
+      </div>
+      <h3 style="margin-top:18px">How to spot the ISS</h3>
+      <p class="small" style="margin:0">The ISS is visible with the naked eye as a bright, fast-moving star. Best chances are just after sunset or just before sunrise, when your sky is dark but the station is still in sunlight. Use Find next passes above, pick a pass marked Sunlit, go outside 5 minutes early, and look in the direction shown. It crosses the sky in about 6 minutes. No telescope needed.</p>
+    </section>
+
+    <section class="panel col-12" aria-label="Latest space news">
+      <h2>Latest space news</h2>
+      <p class="muted small" style="margin:0">Headlines from the Spaceflight News API. Tap a headline to read the full story on the original site.</p>
+      <div class="search-row" style="margin-top:12px">
+        <input type="search" id="newsSearch" placeholder="Search space news, for example: Pakistan, Moon, SpaceX…" aria-label="Search space news">
+        <button class="btn" id="newsSearchBtn" type="button">Search</button>
+      </div>
+      <p class="small" id="newsStatus" style="margin-top:10px">Loading news…</p>
+      <div class="news-grid" id="newsGrid"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="newsMoreBtn" type="button">Load more news</button>
+      </div>
+    </section>
+
+    <section class="panel col-12" aria-label="About this data">
+      <h2>About this data</h2>
+      <p class="small" style="margin:0 0 8px">ISS position, orbit path and TLE come from the free <a href="https://wheretheiss.at" target="_blank" rel="noopener">Where the ISS at?</a> API. Place names below the station come from <a href="https://www.bigdatacloud.com" target="_blank" rel="noopener">BigDataCloud</a>. City search uses <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> geocoding. News comes from the <a href="https://api.spaceflightnewsapi.net" target="_blank" rel="noopener">Spaceflight News API</a>. Distances, directions and sky height are calculated in your browser. Nothing you type is uploaded by this page.</p>
+      <p class="small muted" style="margin:0">Honest note: next-pass times are calculated from predicted positions every 5 minutes, so the closest minute can shift slightly. A pass is only visible if your sky is dark and the station is sunlit at that time. Cloudy weather will hide it.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="mast">Dark Tech Zone</div>
+  <div>DTZ ISS Tracker · Tool #86 · Free for everyone · <a href="https://www.darktechzon.site/">All DTZ tools</a> · <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z" target="_blank" rel="noopener">WhatsApp Channel</a></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var EARTH_R_KM = 6371;
+var ISS_ID = 25544;
+var CANONICAL = "https://www.darktechzon.site/iss-tracker/";
+var PK_CITIES = [
+  { name: "Karachi", lat: 24.8608, lon: 67.0104, region: "Sindh" },
+  { name: "Lahore", lat: 31.558, lon: 74.35071, region: "Punjab" },
+  { name: "Islamabad", lat: 33.72148, lon: 73.04329, region: "Islamabad" },
+  { name: "Faisalabad", lat: 31.41554, lon: 73.08969, region: "Punjab" },
+  { name: "Rawalpindi", lat: 33.59733, lon: 73.0479, region: "Punjab" },
+  { name: "Multan", lat: 30.19679, lon: 71.47824, region: "Punjab" },
+  { name: "Peshawar", lat: 34.008, lon: 71.57849, region: "Khyber Pakhtunkhwa" },
+  { name: "Quetta", lat: 30.18414, lon: 67.00141, region: "Balochistan" },
+  { name: "Hyderabad", lat: 25.39689, lon: 68.37718, region: "Sindh" },
+  { name: "Gujranwala", lat: 32.15567, lon: 74.18705, region: "Punjab" }
+];
+
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function isNum(n) { return typeof n === "number" && isFinite(n); }
+function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+function deg2rad(d) { return d * Math.PI / 180; }
+function rad2deg(r) { return r * 180 / Math.PI; }
+function fmtInt(n) {
+  if (!isNum(n)) return "—";
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function fmt1(n) {
+  if (!isNum(n)) return "—";
+  return (Math.round(n * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+function fmtLat(lat) {
+  if (!isNum(lat)) return "—";
+  return Math.abs(lat).toFixed(2) + "° " + (lat >= 0 ? "N" : "S");
+}
+function fmtLon(lon) {
+  if (!isNum(lon)) return "—";
+  return Math.abs(lon).toFixed(2) + "° " + (lon >= 0 ? "E" : "W");
+}
+function fmtLatLon(lat, lon) { return fmtLat(lat) + ", " + fmtLon(lon); }
+function normLon(lon) {
+  var x = ((lon + 540) % 360) - 180;
+  return x;
+}
+function haversineKm(lat1, lon1, lat2, lon2) {
+  if (!isNum(lat1) || !isNum(lon1) || !isNum(lat2) || !isNum(lon2)) return null;
+  var dLat = deg2rad(lat2 - lat1);
+  var dLon = deg2rad(normLon(lon2 - lon1));
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return EARTH_R_KM * c;
+}
+function centralAngleRad(lat1, lon1, lat2, lon2) {
+  var d = haversineKm(lat1, lon1, lat2, lon2);
+  if (d === null) return null;
+  return d / EARTH_R_KM;
+}
+function bearingDeg(lat1, lon1, lat2, lon2) {
+  if (!isNum(lat1) || !isNum(lon1) || !isNum(lat2) || !isNum(lon2)) return null;
+  var dLon = deg2rad(normLon(lon2 - lon1));
+  var y = Math.sin(dLon) * Math.cos(deg2rad(lat2));
+  var x = Math.cos(deg2rad(lat1)) * Math.sin(deg2rad(lat2)) - Math.sin(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * Math.cos(dLon);
+  return (rad2deg(Math.atan2(y, x)) + 360) % 360;
+}
+function compass16(deg) {
+  if (!isNum(deg)) return "—";
+  var dirs = ["North", "North-northeast", "Northeast", "East-northeast", "East", "East-southeast", "Southeast", "South-southeast", "South", "South-southwest", "Southwest", "West-southwest", "West", "West-northwest", "Northwest", "North-northwest"];
+  return dirs[Math.round(deg / 22.5) % 16];
+}
+function slantRangeKm(lat1, lon1, lat2, lon2, altKm) {
+  var g = centralAngleRad(lat1, lon1, lat2, lon2);
+  if (g === null || !isNum(altKm)) return null;
+  var r = EARTH_R_KM + altKm;
+  return Math.sqrt(EARTH_R_KM * EARTH_R_KM + r * r - 2 * EARTH_R_KM * r * Math.cos(g));
+}
+function elevationDeg(lat1, lon1, lat2, lon2, altKm) {
+  var g = centralAngleRad(lat1, lon1, lat2, lon2);
+  if (g === null || !isNum(altKm)) return null;
+  if (g < 1e-9) return 90;
+  var ratio = EARTH_R_KM / (EARTH_R_KM + altKm);
+  return rad2deg(Math.atan((Math.cos(g) - ratio) / Math.sin(g)));
+}
+function isDaylightAt(lat, lon, solarLat, solarLon) {
+  if (!isNum(lat) || !isNum(lon) || !isNum(solarLat) || !isNum(solarLon)) return null;
+  var cosZ = Math.sin(deg2rad(lat)) * Math.sin(deg2rad(solarLat)) + Math.cos(deg2rad(lat)) * Math.cos(deg2rad(solarLat)) * Math.cos(deg2rad(normLon(lon - solarLon)));
+  return cosZ > 0;
+}
+function footprintRadiusDeg(footprintKm) {
+  if (!isNum(footprintKm) || footprintKm <= 0) return null;
+  return (footprintKm / 2) / (2 * Math.PI * EARTH_R_KM / 360);
+}
+function projectXY(lat, lon, w, h) {
+  return { x: (normLon(lon) + 180) / 360 * w, y: (90 - clamp(lat, -90, 90)) / 180 * h };
+}
+function splitOrbitSegments(points) {
+  var segs = [];
+  var cur = [];
+  for (var i = 0; i < points.length; i++) {
+    var p = points[i];
+    if (cur.length && Math.abs(p.lon - cur[cur.length - 1].lon) > 180) {
+      segs.push(cur);
+      cur = [];
+    }
+    cur.push(p);
+  }
+  if (cur.length) segs.push(cur);
+  return segs;
+}
+function nearestCity(lat, lon, cities) {
+  var list = cities || PK_CITIES;
+  var best = null;
+  for (var i = 0; i < list.length; i++) {
+    var d = haversineKm(lat, lon, list[i].lat, list[i].lon);
+    if (d !== null && (best === null || d < best.km)) best = { name: list[i].name, km: d, lat: list[i].lat, lon: list[i].lon };
+  }
+  return best;
+}
+function normalizeIss(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  if (!isNum(raw.latitude) || !isNum(raw.longitude)) return null;
+  return {
+    lat: raw.latitude,
+    lon: raw.longitude,
+    altKm: isNum(raw.altitude) ? raw.altitude : null,
+    velKmh: isNum(raw.velocity) ? raw.velocity : null,
+    footprintKm: isNum(raw.footprint) ? raw.footprint : null,
+    visibility: (raw.visibility === "eclipsed" || raw.visibility === "daylight") ? raw.visibility : null,
+    timestamp: isNum(raw.timestamp) ? raw.timestamp : null,
+    solarLat: isNum(raw.solar_lat) ? raw.solar_lat : null,
+    solarLon: isNum(raw.solar_lon) ? raw.solar_lon : null
+  };
+}
+function normalizePositions(raw) {
+  if (!Array.isArray(raw)) return [];
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var n = normalizeIss(raw[i]);
+    if (n) out.push(n);
+  }
+  out.sort(function (a, b) { return (a.timestamp || 0) - (b.timestamp || 0); });
+  return out;
+}
+function normalizePlace(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  var city = typeof raw.city === "string" ? raw.city.trim() : "";
+  var locality = typeof raw.locality === "string" ? raw.locality.trim() : "";
+  var country = typeof raw.countryName === "string" ? raw.countryName.trim() : "";
+  var region = typeof raw.principalSubdivision === "string" ? raw.principalSubdivision.trim() : "";
+  var continent = typeof raw.continent === "string" ? raw.continent.trim() : "";
+  var name = city || locality || country || continent;
+  if (!name) return null;
+  var sub = "";
+  if (city && country) sub = (region ? region + ", " : "") + country;
+  else if (!country && locality) sub = "Open water / no country below";
+  else sub = country || continent;
+  return { name: name, sub: sub, city: city, country: country, region: region, isOcean: !country && !!locality };
+}
+function safeHttpsUrl(u) {
+  if (typeof u !== "string") return null;
+  var t = u.trim();
+  if (t.indexOf("https://") !== 0) return null;
+  if (t.length < 10 || t.length > 2000) return null;
+  if (/[\s"'<>]/.test(t)) return null;
+  return t;
+}
+function normalizeNewsItem(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  var title = typeof raw.title === "string" ? raw.title.trim() : "";
+  var url = safeHttpsUrl(raw.url);
+  if (!title || !url) return null;
+  return {
+    id: isNum(raw.id) ? raw.id : null,
+    title: title.slice(0, 300),
+    url: url,
+    image: safeHttpsUrl(raw.image_url),
+    site: typeof raw.news_site === "string" ? raw.news_site.trim().slice(0, 80) : "",
+    summary: typeof raw.summary === "string" ? raw.summary.trim().slice(0, 600) : "",
+    publishedAt: typeof raw.published_at === "string" ? raw.published_at : ""
+  };
+}
+function buildIssUrl() { return "https://api.wheretheiss.at/v1/satellites/" + ISS_ID; }
+function buildPositionsUrl(timestamps) {
+  return "https://api.wheretheiss.at/v1/satellites/" + ISS_ID + "/positions?timestamps=" + timestamps.join(",") + "&units=kilometers";
+}
+function buildTleUrl() { return "https://api.wheretheiss.at/v1/satellites/" + ISS_ID + "/tles"; }
+function buildReverseUrl(lat, lon) {
+  return "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) + "&localityLanguage=en";
+}
+function buildGeocodeUrl(q) {
+  return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=6&language=en&format=json";
+}
+function buildNewsUrl(limit, offset, search) {
+  var u = "https://api.spaceflightnewsapi.net/v4/articles/?limit=" + limit + "&offset=" + offset;
+  if (search) u += "&search=" + encodeURIComponent(search);
+  return u;
+}
+function chunkTimestamps(startSec, endSec, stepSec, chunkSize) {
+  var all = [];
+  for (var t = startSec; t <= endSec; t += stepSec) all.push(t);
+  var chunks = [];
+  for (var i = 0; i < all.length; i += chunkSize) chunks.push(all.slice(i, i + chunkSize));
+  return chunks;
+}
+function findPasses(samples, userLat, userLon, thresholdKm) {
+  var th = isNum(thresholdKm) ? thresholdKm : 3000;
+  var pts = [];
+  for (var i = 0; i < samples.length; i++) {
+    var s = samples[i];
+    var d = haversineKm(userLat, userLon, s.lat, s.lon);
+    if (d === null || !isNum(s.timestamp)) continue;
+    pts.push({ t: s.timestamp, lat: s.lat, lon: s.lon, km: d, visibility: s.visibility });
+  }
+  pts.sort(function (a, b) { return a.t - b.t; });
+  var passes = [];
+  var group = [];
+  function flush() {
+    if (!group.length) return;
+    var best = group[0];
+    for (var j = 1; j < group.length; j++) if (group[j].km < best.km) best = group[j];
+    passes.push({
+      time: best.t,
+      minKm: best.km,
+      lat: best.lat,
+      lon: best.lon,
+      visibility: best.visibility,
+      bearing: bearingDeg(userLat, userLon, best.lat, best.lon),
+      startTime: group[0].t,
+      endTime: group[group.length - 1].t,
+      samples: group.length
+    });
+    group = [];
+  }
+  for (var k = 0; k < pts.length; k++) {
+    if (pts[k].km <= th) group.push(pts[k]);
+    else flush();
+  }
+  flush();
+  return passes;
+}
+function fmtPkt(tsSec) {
+  if (!isNum(tsSec)) return "—";
+  try {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: true }).format(new Date(tsSec * 1000)) + " PKT";
+  } catch (e) {
+    return new Date(tsSec * 1000).toISOString();
+  }
+}
+function fmtPktTime(tsSec) {
+  if (!isNum(tsSec)) return "—";
+  try {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date(tsSec * 1000)) + " PKT";
+  } catch (e) {
+    return new Date(tsSec * 1000).toISOString();
+  }
+}
+function sanitizeSaved(raw) {
+  if (!Array.isArray(raw)) return [];
+  var out = [];
+  var seen = {};
+  for (var i = 0; i < raw.length && out.length < 8; i++) {
+    var r = raw[i];
+    if (!r || typeof r !== "object") continue;
+    var name = typeof r.name === "string" ? r.name.trim().slice(0, 60) : "";
+    if (!name || !isNum(r.lat) || !isNum(r.lon)) continue;
+    if (r.lat < -90 || r.lat > 90 || r.lon < -180 || r.lon > 180) continue;
+    var key = name.toLowerCase() + "|" + r.lat.toFixed(3) + "|" + r.lon.toFixed(3);
+    if (seen[key]) continue;
+    seen[key] = true;
+    out.push({ name: name, lat: r.lat, lon: r.lon });
+  }
+  return out;
+}
+function visibilityLabel(v) {
+  if (v === "daylight") return "Sunlit";
+  if (v === "eclipsed") return "In Earth shadow";
+  return "Unknown";
+}
+function buildSummary(iss, place, user, distKm, bearing, elev) {
+  var lines = [];
+  lines.push("ISS live — " + fmtPktTime(iss.timestamp));
+  lines.push("Over: " + (place ? place.name + (place.sub && place.sub !== place.name ? " (" + place.sub + ")" : "") : "—"));
+  lines.push("Position: " + fmtLatLon(iss.lat, iss.lon) + " · Altitude " + fmt1(iss.altKm) + " km · Speed " + fmtInt(iss.velKmh) + " km/h");
+  if (user && isNum(distKm)) {
+    lines.push("From " + user.name + ": " + fmtInt(distKm) + " km away, " + compass16(bearing) + (isNum(elev) ? ", " + fmt1(elev) + "° in the sky" : ""));
+  }
+  lines.push("Track it live: " + CANONICAL);
+  return lines.join("\n");
+}
+function buildReport(iss, place, user, distKm, bearing, elev, passes) {
+  var lines = [];
+  lines.push("DTZ ISS Tracker — Live Report");
+  lines.push("Generated: " + fmtPkt(iss.timestamp) + " (" + fmtPktTime(iss.timestamp) + ")");
+  lines.push("");
+  lines.push("ISS NOW");
+  lines.push("Over: " + (place ? place.name + (place.sub ? " — " + place.sub : "") : "—"));
+  lines.push("Latitude: " + fmtLat(iss.lat));
+  lines.push("Longitude: " + fmtLon(iss.lon));
+  lines.push("Altitude: " + fmt1(iss.altKm) + " km");
+  lines.push("Speed: " + fmtInt(iss.velKmh) + " km/h (" + fmt1(isNum(iss.velKmh) ? iss.velKmh / 3600 : null) + " km/s)");
+  lines.push("Visibility circle: " + fmtInt(iss.footprintKm) + " km wide");
+  lines.push("Sunlight: " + visibilityLabel(iss.visibility));
+  if (user) {
+    lines.push("");
+    lines.push("FROM " + user.name.toUpperCase());
+    lines.push("Your position: " + fmtLatLon(user.lat, user.lon));
+    lines.push("Ground distance: " + fmtInt(distKm) + " km");
+    lines.push("Direction: " + compass16(bearing) + " (" + (isNum(bearing) ? Math.round(bearing) + "°" : "—") + ")");
+    lines.push("Height in sky: " + fmt1(elev) + "°" + (isNum(elev) ? (elev > 0 ? " (above horizon)" : " (below horizon)") : ""));
+  }
+  if (passes && passes.length) {
+    lines.push("");
+    lines.push("NEXT PASSES (24 HOURS, CLOSEST POINT)");
+    for (var i = 0; i < passes.length; i++) {
+      var p = passes[i];
+      lines.push((i + 1) + ". " + fmtPkt(p.time) + " — " + fmtInt(p.minKm) + " km away, " + compass16(p.bearing) + ", " + visibilityLabel(p.visibility));
+    }
+    lines.push("Note: visible only if your sky is dark and the station is sunlit.");
+  }
+  lines.push("");
+  lines.push("Live tracker: " + CANONICAL);
+  lines.push("Data: Where the ISS at? (wheretheiss.at), BigDataCloud, Open-Meteo, Spaceflight News API.");
+  return lines.join("\n");
+}
+</script>
+<script>
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    iss: null,
+    place: null,
+    placeLat: null,
+    placeLon: null,
+    placeAt: 0,
+    user: { name: "Karachi, Pakistan", lat: 24.8608, lon: 67.0104 },
+    orbit: [],
+    passes: [],
+    newsOffset: 0,
+    newsQuery: "",
+    tleText: "",
+    saved: [],
+    clearArmed: false,
+    clearTimer: null,
+    fetching: false,
+    orbitFetching: false,
+    passesFetching: false
+  };
+  var LS_SAVED = "dtz-iss-saved";
+  var LS_USER = "dtz-iss-user";
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg || "Copied"); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed — select and copy manually"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function fetchJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function loadSaved() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LS_SAVED) || "[]");
+      state.saved = sanitizeSaved(raw);
+    } catch (e) { state.saved = []; }
+    renderSaved();
+  }
+  function persistSaved() {
+    try { localStorage.setItem(LS_SAVED, JSON.stringify(state.saved)); } catch (e) {}
+  }
+  function renderSaved() {
+    var box = $("savedChips");
+    box.innerHTML = "";
+    $("savedEmpty").style.display = state.saved.length ? "none" : "";
+    state.saved.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = p.name;
+      b.addEventListener("click", function () { setUser(p.name, p.lat, p.lon); });
+      box.appendChild(b);
+    });
+  }
+  function setUser(name, lat, lon) {
+    state.user = { name: name, lat: lat, lon: lon };
+    try { localStorage.setItem(LS_USER, JSON.stringify(state.user)); } catch (e) {}
+    $("locName").textContent = name;
+    $("locCoords").textContent = "(" + fmtLatLon(lat, lon) + ")";
+    document.querySelectorAll("#cityChips .chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-name") === name ? "true" : "false");
+    });
+    state.passes = [];
+    $("passesList").innerHTML = "";
+    $("passesStatus").textContent = "";
+    renderNumbers();
+    drawMap();
+  }
+
+  function renderCityChips() {
+    var box = $("cityChips");
+    box.innerHTML = "";
+    PK_CITIES.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = c.name;
+      b.setAttribute("data-name", c.name + ", Pakistan");
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { setUser(c.name + ", Pakistan", c.lat, c.lon); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderNumbers() {
+    var iss = state.iss;
+    if (!iss) return;
+    $("stLatLon").textContent = fmtLatLon(iss.lat, iss.lon);
+    $("stAlt").textContent = fmt1(iss.altKm) + " km";
+    $("stVel").textContent = fmtInt(iss.velKmh) + " km/h";
+    $("stVelSub").textContent = fmt1(isNum(iss.velKmh) ? iss.velKmh / 3600 : null) + " km per second";
+    $("stFoot").textContent = fmtInt(iss.footprintKm) + " km";
+    $("stVis").textContent = visibilityLabel(iss.visibility);
+    $("stVisSub").textContent = iss.visibility === "daylight" ? "In sunlight — can shine at night" : (iss.visibility === "eclipsed" ? "In shadow — not visible now" : "—");
+    if (state.place) {
+      $("stOver").textContent = state.place.name;
+      $("stOverSub").textContent = state.place.sub || "Place below the station";
+    }
+    var near = nearestCity(iss.lat, iss.lon);
+    if (near) {
+      $("stNearest").textContent = near.name;
+      $("stNearestSub").textContent = fmtInt(near.km) + " km from the station";
+    }
+    var dist = haversineKm(state.user.lat, state.user.lon, iss.lat, iss.lon);
+    var brg = bearingDeg(state.user.lat, state.user.lon, iss.lat, iss.lon);
+    var elev = elevationDeg(state.user.lat, state.user.lon, iss.lat, iss.lon, iss.altKm);
+    $("kvDist").textContent = isNum(dist) ? fmtInt(dist) + " km" : "—";
+    $("kvBearing").textContent = isNum(brg) ? compass16(brg) + " " + Math.round(brg) + "°" : "—";
+    $("kvElev").textContent = isNum(elev) ? fmt1(elev) + "°" : "—";
+    if (isNum(elev)) {
+      $("horizonLine").textContent = elev > 0
+        ? "The ISS is above your horizon right now (" + fmt1(elev) + "° up, toward the " + compass16(brg) + "). It is only visible if your sky is dark and the station is sunlit."
+        : "The ISS is below your horizon right now. Use Find next passes to see when it comes near " + state.user.name + ".";
+    }
+    $("mapsLink").href = "https://www.google.com/maps/search/?api=1&query=" + iss.lat + "," + iss.lon;
+    $("updatedLine").textContent = "Last updated: " + fmtPkt(iss.timestamp) + " · " + fmtPktTime(iss.timestamp) + " · Position " + fmtLatLon(iss.lat, iss.lon);
+    $("liveStatus").textContent = "Live";
+  }
+
+  function drawMap() {
+    var canvas = $("mapCanvas");
+    if (!canvas || !canvas.getContext) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cssW = canvas.clientWidth || 1080;
+    var cssH = Math.round(cssW / 2);
+    if (canvas.width !== Math.round(cssW * dpr)) {
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+    }
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#07142b";
+    ctx.fillRect(0, 0, w, h);
+    var iss = state.iss;
+    var showNight = $("nightToggle").checked;
+    if (showNight && iss && isNum(iss.solarLat) && isNum(iss.solarLon)) {
+      var cols = 72, rows = 36;
+      var cw = w / cols, ch = h / rows;
+      ctx.fillStyle = "rgba(0,0,0,0.42)";
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var lat = 90 - (r + 0.5) * (180 / rows);
+          var lon = -180 + (c + 0.5) * (360 / cols);
+          if (isDaylightAt(lat, lon, iss.solarLat, iss.solarLon) === false) {
+            ctx.fillRect(Math.floor(c * cw), Math.floor(r * ch), Math.ceil(cw), Math.ceil(ch));
+          }
+        }
+      }
+    }
+    ctx.strokeStyle = "rgba(125,211,252,0.28)";
+    ctx.lineWidth = Math.max(1, dpr * 0.7);
+    ctx.fillStyle = "rgba(224,242,254,0.75)";
+    ctx.font = (11 * dpr) + "px Segoe UI, Arial, sans-serif";
+    for (var lon = -180; lon <= 180; lon += 30) {
+      var p = projectXY(0, lon, w, h);
+      ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, h); ctx.stroke();
+    }
+    for (var lat = -60; lat <= 60; lat += 30) {
+      var q = projectXY(lat, 0, w, h);
+      ctx.beginPath(); ctx.moveTo(0, q.y); ctx.lineTo(w, q.y); ctx.stroke();
+      ctx.fillText(lat === 0 ? "Equator" : (Math.abs(lat) + (lat > 0 ? "N" : "S")), 6 * dpr, q.y - 4 * dpr);
+    }
+    ctx.strokeStyle = "rgba(255,213,74,0.55)";
+    var eq = projectXY(0, 0, w, h);
+    ctx.beginPath(); ctx.moveTo(0, eq.y); ctx.lineTo(w, eq.y); ctx.stroke();
+    if ($("citiesToggle").checked) {
+      PK_CITIES.forEach(function (city) {
+        var cp = projectXY(city.lat, city.lon, w, h);
+        ctx.fillStyle = "#7dd3fc";
+        ctx.beginPath(); ctx.arc(cp.x, cp.y, 3 * dpr, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    if (iss && isNum(iss.solarLat) && isNum(iss.solarLon)) {
+      var sp = projectXY(iss.solarLat, iss.solarLon, w, h);
+      ctx.fillStyle = "#ffd54a";
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, 6 * dpr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,213,74,0.9)";
+      ctx.fillText("Sun", sp.x + 9 * dpr, sp.y + 4 * dpr);
+    }
+    if ($("orbitToggle").checked && state.orbit.length > 1 && iss) {
+      var segs = splitOrbitSegments(state.orbit.map(function (o) { return { lat: o.lat, lon: o.lon, t: o.timestamp }; }));
+      segs.forEach(function (seg) {
+        if (seg.length < 2) return;
+        ctx.beginPath();
+        seg.forEach(function (pt, idx) {
+          var pp = projectXY(pt.lat, pt.lon, w, h);
+          if (idx === 0) ctx.moveTo(pp.x, pp.y); else ctx.lineTo(pp.x, pp.y);
+        });
+        ctx.strokeStyle = "rgba(0,229,255,0.85)";
+        ctx.lineWidth = Math.max(1.2, dpr * 1.4);
+        ctx.stroke();
+      });
+    }
+    var up = projectXY(state.user.lat, state.user.lon, w, h);
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath(); ctx.arc(up.x, up.y, 5 * dpr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#dcfce7";
+    ctx.font = "bold " + (11 * dpr) + "px Segoe UI, Arial, sans-serif";
+    ctx.fillText("You", up.x + 8 * dpr, up.y + 4 * dpr);
+    if (iss) {
+      var ip = projectXY(iss.lat, iss.lon, w, h);
+      ctx.strokeStyle = "rgba(74,222,128,0.5)";
+      ctx.setLineDash([5 * dpr, 5 * dpr]);
+      ctx.beginPath(); ctx.moveTo(up.x, up.y); ctx.lineTo(ip.x, ip.y); ctx.stroke();
+      ctx.setLineDash([]);
+      if ($("footToggle").checked) {
+        var radDeg = footprintRadiusDeg(iss.footprintKm);
+        if (isNum(radDeg)) {
+          var rx = radDeg / 360 * w;
+          var ry = radDeg / 180 * h;
+          ctx.strokeStyle = "rgba(0,229,255,0.7)";
+          ctx.lineWidth = Math.max(1, dpr);
+          ctx.beginPath(); ctx.ellipse(ip.x, ip.y, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(0,229,255,0.25)";
+      ctx.beginPath(); ctx.arc(ip.x, ip.y, 13 * dpr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#00e5ff";
+      ctx.lineWidth = Math.max(1.5, dpr * 1.8);
+      ctx.beginPath(); ctx.arc(ip.x, ip.y, 6 * dpr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold " + (13 * dpr) + "px Segoe UI, Arial, sans-serif";
+      ctx.fillText("ISS", ip.x + 10 * dpr, ip.y - 8 * dpr);
+    }
+  }
+
+  function maybeReverse(iss) {
+    var now = Date.now();
+    var moved = state.placeLat === null || haversineKm(state.placeLat, state.placeLon, iss.lat, iss.lon) > 250;
+    if (!moved && now - state.placeAt < 45000) return;
+    state.placeLat = iss.lat; state.placeLon = iss.lon; state.placeAt = now;
+    fetchJson(buildReverseUrl(iss.lat, iss.lon)).then(function (raw) {
+      var place = normalizePlace(raw);
+      if (place) {
+        state.place = place;
+        renderNumbers();
+      }
+    }).catch(function () {});
+  }
+
+  function refreshIss() {
+    if (state.fetching) return;
+    state.fetching = true;
+    fetchJson(buildIssUrl()).then(function (raw) {
+      var iss = normalizeIss(raw);
+      if (!iss) throw new Error("Bad data");
+      state.iss = iss;
+      renderNumbers();
+      drawMap();
+      maybeReverse(iss);
+    }).catch(function () {
+      $("liveStatus").textContent = "Reconnecting…";
+      $("updatedLine").textContent = "Could not reach the ISS data source. Retrying automatically — check your internet connection.";
+    }).then(function () { state.fetching = false; });
+  }
+
+  function refreshOrbit() {
+    if (state.orbitFetching) return;
+    state.orbitFetching = true;
+    var now = Math.floor(Date.now() / 1000);
+    var chunks = chunkTimestamps(now - 2700, now + 2700, 120, 10);
+    var jobs = chunks.map(function (ch) {
+      return fetchJson(buildPositionsUrl(ch)).catch(function () { return []; });
+    });
+    Promise.all(jobs).then(function (results) {
+      var all = [];
+      results.forEach(function (r) { all = all.concat(normalizePositions(r)); });
+      all.sort(function (a, b) { return (a.timestamp || 0) - (b.timestamp || 0); });
+      if (all.length) { state.orbit = all; drawMap(); }
+    }).catch(function () {}).then(function () { state.orbitFetching = false; });
+  }
+
+  function findNextPasses() {
+    if (state.passesFetching) return;
+    state.passesFetching = true;
+    $("passesBtn").disabled = true;
+    $("passesList").innerHTML = "";
+    var now = Math.floor(Date.now() / 1000);
+    var chunks = chunkTimestamps(now, now + 86400, 300, 10);
+    var done = 0;
+    $("passesStatus").textContent = "Checking the next 24 hours… 0 of " + chunks.length + " steps";
+    var all = [];
+    var idx = 0;
+    function nextBatch() {
+      if (idx >= chunks.length) {
+        all.sort(function (a, b) { return (a.timestamp || 0) - (b.timestamp || 0); });
+        state.passes = findPasses(all, state.user.lat, state.user.lon, 3000).slice(0, 6);
+        renderPasses();
+        $("passesBtn").disabled = false;
+        state.passesFetching = false;
+        return;
+      }
+      var batch = chunks.slice(idx, idx + 4);
+      idx += batch.length;
+      Promise.all(batch.map(function (ch) {
+        return fetchJson(buildPositionsUrl(ch)).catch(function () { return []; });
+      })).then(function (results) {
+        results.forEach(function (r) { all = all.concat(normalizePositions(r)); });
+        done += batch.length;
+        $("passesStatus").textContent = "Checking the next 24 hours… " + done + " of " + chunks.length + " steps";
+        nextBatch();
+      });
+    }
+    nextBatch();
+  }
+
+  function renderPasses() {
+    var list = $("passesList");
+    list.innerHTML = "";
+    if (!state.passes.length) {
+      $("passesStatus").textContent = "No close pass (within 3,000 km) found in the next 24 hours for " + state.user.name + ". The ISS orbit shifts every day — try again tomorrow.";
+      return;
+    }
+    $("passesStatus").textContent = "Next passes near " + state.user.name + " (closest point, Pakistan Time). A pass is visible only if your sky is dark and the station is sunlit.";
+    state.passes.forEach(function (p) {
+      var li = document.createElement("li");
+      var sunlit = p.visibility === "daylight";
+      li.innerHTML = "<span class=\"t\">" + esc(fmtPkt(p.time)) + "</span>" +
+        "<span class=\"tag" + (sunlit ? "" : " tag-warn") + "\">" + esc(visibilityLabel(p.visibility)) + "</span>" +
+        "<div class=\"small\" style=\"margin-top:4px\">Closest: " + esc(fmtInt(p.minKm)) + " km away · Look toward the " + esc(compass16(p.bearing)) + " (" + (isNum(p.bearing) ? Math.round(p.bearing) + "°" : "—") + ") · Pass window about " + esc(fmtPktTime(p.startTime)) + " to " + esc(fmtPktTime(p.endTime)) + "</div>";
+      list.appendChild(li);
+    });
+  }
+
+  function loadTle() {
+    $("tleBox").textContent = "Loading…";
+    fetchJson(buildTleUrl()).then(function (raw) {
+      var text = [raw.header || "ISS (ZARYA)", raw.line1 || "", raw.line2 || ""].join("\n");
+      state.tleText = text;
+      $("tleBox").textContent = text;
+    }).catch(function () {
+      $("tleBox").textContent = "Could not load TLE right now. Tap Reload TLE to try again.";
+    });
+  }
+
+  function renderNews(items, append) {
+    var grid = $("newsGrid");
+    if (!append) grid.innerHTML = "";
+    items.forEach(function (n) {
+      var card = document.createElement("article");
+      card.className = "news-card";
+      var imgHtml = n.image ? "<img src=\"" + esc(n.image) + "\" alt=\"\" loading=\"lazy\" onerror=\"this.style.display='none'\">" : "";
+      var dateTxt = "";
+      if (n.publishedAt) {
+        var ts = Math.floor(Date.parse(n.publishedAt) / 1000);
+        if (isNum(ts)) dateTxt = fmtPkt(ts);
+      }
+      card.innerHTML = imgHtml + "<div class=\"body\"><p class=\"t\">" + esc(n.title) + "</p>" +
+        "<div class=\"meta\">" + esc(n.site) + (dateTxt ? " · " + esc(dateTxt) : "") + "</div>" +
+        "<p>" + esc(n.summary) + "</p>" +
+        "<a class=\"btn\" href=\"" + esc(n.url) + "\" target=\"_blank\" rel=\"noopener\">Read full story</a></div>";
+      grid.appendChild(card);
+    });
+  }
+
+  function loadNews(append) {
+    $("newsStatus").textContent = "Loading news…";
+    var limit = 6;
+    fetchJson(buildNewsUrl(limit, state.newsOffset, state.newsQuery)).then(function (raw) {
+      var items = (raw.results || []).map(normalizeNewsItem).filter(function (x) { return !!x; });
+      renderNews(items, append);
+      state.newsOffset += limit;
+      $("newsStatus").textContent = items.length
+        ? (state.newsQuery ? "Results for “" + state.newsQuery + "”" : "Latest space headlines") + " · " + fmtInt(raw.count) + " stories in the database"
+        : "No stories found. Try another search word.";
+      $("newsMoreBtn").disabled = items.length < limit;
+    }).catch(function () {
+      $("newsStatus").textContent = "Could not load space news right now. Check your connection and try again.";
+    });
+  }
+
+  function searchCity() {
+    var q = $("citySearch").value.trim();
+    var box = $("cityResults");
+    if (!q) { toast("Type a city name first"); return; }
+    box.hidden = false;
+    box.innerHTML = "<li><button type=\"button\" disabled>Searching…</button></li>";
+    fetchJson(buildGeocodeUrl(q)).then(function (raw) {
+      var results = raw.results || [];
+      box.innerHTML = "";
+      if (!results.length) {
+        box.innerHTML = "<li><button type=\"button\" disabled>No city found. Check the spelling and try again.</button></li>";
+        return;
+      }
+      results.forEach(function (r) {
+        if (!isNum(r.latitude) || !isNum(r.longitude)) return;
+        var label = r.name + (r.admin1 ? ", " + r.admin1 : "") + (r.country ? ", " + r.country : "");
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label + " (" + fmtLatLon(r.latitude, r.longitude) + ")";
+        b.addEventListener("click", function () {
+          setUser(label, r.latitude, r.longitude);
+          box.hidden = true;
+          toast("Location set: " + r.name);
+        });
+        li.appendChild(b);
+        box.appendChild(li);
+      });
+    }).catch(function () {
+      box.innerHTML = "<li><button type=\"button\" disabled>Search failed. Check your connection and try again.</button></li>";
+    });
+  }
+
+  function currentDerived() {
+    var iss = state.iss;
+    if (!iss) return null;
+    return {
+      dist: haversineKm(state.user.lat, state.user.lon, iss.lat, iss.lon),
+      bearing: bearingDeg(state.user.lat, state.user.lon, iss.lat, iss.lon),
+      elev: elevationDeg(state.user.lat, state.user.lon, iss.lat, iss.lon, iss.altKm)
+    };
+  }
+
+  function init() {
+    renderCityChips();
+    loadSaved();
+    try {
+      var savedUser = JSON.parse(localStorage.getItem(LS_USER) || "null");
+      if (savedUser && typeof savedUser.name === "string" && isNum(savedUser.lat) && isNum(savedUser.lon)) {
+        state.user = savedUser;
+      }
+    } catch (e) {}
+    $("locName").textContent = state.user.name;
+    $("locCoords").textContent = "(" + fmtLatLon(state.user.lat, state.user.lon) + ")";
+    document.querySelectorAll("#cityChips .chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-name") === state.user.name ? "true" : "false");
+    });
+
+    $("refreshBtn").addEventListener("click", function () { refreshIss(); refreshOrbit(); toast("Refreshing…"); });
+    $("locateBtn").addEventListener("click", function () {
+      if (!navigator.geolocation) { toast("Location is not supported in this browser"); return; }
+      toast("Finding your location…");
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        setUser("My location", pos.coords.latitude, pos.coords.longitude);
+        toast("Location set to your current position");
+      }, function () {
+        toast("Could not get your location. Pick a city instead.");
+      }, { timeout: 12000 });
+    });
+    ["orbitToggle", "nightToggle", "citiesToggle", "footToggle"].forEach(function (id) {
+      $(id).addEventListener("change", drawMap);
+    });
+    $("passesBtn").addEventListener("click", findNextPasses);
+    $("savePlaceBtn").addEventListener("click", function () {
+      var entry = { name: state.user.name, lat: state.user.lat, lon: state.user.lon };
+      var next = sanitizeSaved([entry].concat(state.saved));
+      state.saved = next;
+      persistSaved();
+      renderSaved();
+      toast("Saved: " + entry.name);
+    });
+    $("clearSavedBtn").addEventListener("click", function () {
+      if (!state.clearArmed) {
+        state.clearArmed = true;
+        $("clearSavedBtn").textContent = "Tap again to clear all";
+        state.clearTimer = setTimeout(function () {
+          state.clearArmed = false;
+          $("clearSavedBtn").textContent = "Clear saved places";
+        }, 6000);
+        return;
+      }
+      clearTimeout(state.clearTimer);
+      state.clearArmed = false;
+      $("clearSavedBtn").textContent = "Clear saved places";
+      state.saved = [];
+      persistSaved();
+      renderSaved();
+      toast("Saved places cleared");
+    });
+    $("copySummaryBtn").addEventListener("click", function () {
+      if (!state.iss) { toast("Wait for the first live position"); return; }
+      var d = currentDerived();
+      copyText(buildSummary(state.iss, state.place, state.user, d.dist, d.bearing, d.elev), "Summary copied — paste it anywhere");
+    });
+    $("downloadReportBtn").addEventListener("click", function () {
+      if (!state.iss) { toast("Wait for the first live position"); return; }
+      var d = currentDerived();
+      downloadText("dtz-iss-report.txt", buildReport(state.iss, state.place, state.user, d.dist, d.bearing, d.elev, state.passes));
+      toast("Report downloaded");
+    });
+    $("copyTleBtn").addEventListener("click", function () {
+      if (!state.tleText) { toast("TLE is still loading"); return; }
+      copyText(state.tleText, "TLE copied");
+    });
+    $("reloadTleBtn").addEventListener("click", loadTle);
+    $("citySearchBtn").addEventListener("click", searchCity);
+    $("citySearch").addEventListener("keydown", function (e) { if (e.key === "Enter") searchCity(); });
+    $("newsSearchBtn").addEventListener("click", function () {
+      state.newsQuery = $("newsSearch").value.trim();
+      state.newsOffset = 0;
+      loadNews(false);
+    });
+    $("newsSearch").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        state.newsQuery = $("newsSearch").value.trim();
+        state.newsOffset = 0;
+        loadNews(false);
+      }
+    });
+    $("newsMoreBtn").addEventListener("click", function () { loadNews(true); });
+    window.addEventListener("resize", drawMap);
+
+    refreshIss();
+    refreshOrbit();
+    loadTle();
+    loadNews(false);
+    drawMap();
+    setInterval(function () {
+      if (document.hidden) return;
+      if ($("autoToggle").checked) refreshIss();
+    }, 5000);
+    setInterval(function () {
+      if (document.hidden) return;
+      refreshOrbit();
+    }, 60000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
