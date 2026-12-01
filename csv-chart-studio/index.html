@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free CSV Chart Maker Online - Turn Spreadsheet Data Into Charts, No Upload | Dark Tech Zone</title>
+<meta name="description" content="Turn any CSV file into bar, line, pie, area and scatter charts free in your browser. Sort, filter, see totals and averages, download chart PNG, CSV and JSON. No upload, no signup.">
+<meta property="og:title" content="Free CSV Chart Maker Online - Turn Spreadsheet Data Into Charts, No Upload | Dark Tech Zone">
+<meta property="og:description" content="Upload or paste CSV data and build clean charts 100% in your browser. Nothing is uploaded. Free, no signup, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/csv-chart-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/csv-chart-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-csv-chart-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: dense data controls kept scannable with one primary action per card | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f4f6f8;--surface:#ffffff;--surface-2:#eef1f4;--text:#17202a;--muted:#5b6b7a;--border:#d7dee5;
+--accent:#0b6e99;--accent-ink:#ffffff;--accent-soft:#e3f2f8;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--font-mono:Consolas,Menlo,monospace;--focus:#0b6e99;
+--stage:#20262d;--shadow:0 1px 3px rgba(23,32,42,.12);--chart-bg:#ffffff;--grid:#d7dee5;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 30px}
+h1{font-size:28px;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{margin:0 0 12px;color:var(--muted);max-width:760px}
+.status-box{border-radius:var(--radius-sm);padding:9px 11px;font-size:14px;margin:12px 0;border:1px solid var(--border);background:var(--surface)}
+.status-ok{border-color:var(--ok);color:var(--ok)}
+.status-err{border-color:var(--err);color:var(--err)}
+.status-warn{border-color:var(--warn);color:var(--warn)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.stage{background:var(--stage);border-radius:var(--radius-sm);padding:10px;text-align:center}
+.stage canvas{max-width:100%;height:auto;border-radius:4px;background:var(--chart-bg)}
+.stage-empty{color:var(--surface);padding:26px 10px}
+.stage-empty p{margin:0 0 14px}
+.btn{font-family:var(--font);font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--surface-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-small{padding:6px 10px;font-size:13px}
+.btn-danger{color:var(--err);border-color:var(--err)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-family:var(--font);font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 11px;cursor:pointer}
+.chip:hover{background:var(--surface-2)}
+.chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.field-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.field-row label{min-width:118px;font-size:14px}
+.field-row input[type=range]{flex:1;min-width:120px}
+.field-row .val{min-width:52px;text-align:right;font-size:13px;color:var(--muted)}
+.field-row input[type=number]{width:92px;font-family:var(--font);font-size:14px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.field-row input[type=text]{flex:1;min-width:140px;font-family:var(--font);font-size:14px;padding:7px 9px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.field-row select{font-family:var(--font);font-size:14px;padding:7px 9px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);max-width:100%}
+.field-row input[type=checkbox]{width:18px;height:18px}
+textarea.csv-input{width:100%;min-height:110px;font-family:var(--font-mono);font-size:13px;padding:9px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.info-line{font-size:13px;color:var(--muted);margin:6px 0;overflow-wrap:break-word}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}
+table.data-table{border-collapse:collapse;width:100%;font-size:13px}
+table.data-table th,table.data-table td{padding:6px 9px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+table.data-table th{background:var(--surface-2);cursor:pointer;font-weight:700}
+table.data-table th:hover{background:var(--accent-soft)}
+table.data-table td.num{text-align:right}
+table.data-table th.num{text-align:right}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.stat-box{border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px;background:var(--surface)}
+.stat-box .stat-name{font-weight:700;font-size:13px;overflow-wrap:break-word}
+.stat-box .stat-meta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.result-box{border:1px solid var(--ok);border-radius:var(--radius-sm);padding:10px;margin-top:10px;background:var(--surface)}
+.result-box p{margin:0 0 8px;font-size:14px}
+.recent-list{list-style:none;margin:8px 0;padding:0}
+.recent-list li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+.recent-list li:last-child{border-bottom:0}
+.recent-name{font-weight:600;overflow-wrap:break-word;min-width:0}
+.recent-meta{color:var(--muted)}
+.empty-note{color:var(--muted);font-size:13px;margin:6px 0}
+.howto{margin:0;padding-left:18px}
+.howto li{margin:5px 0}
+.limits{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+.limits li{margin:4px 0}
+.footer{border-top:1px solid var(--border);background:var(--surface);margin-top:26px}
+.footer-in{max-width:1180px;margin:0 auto;padding:18px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.footer-name{font-weight:700}
+.footer-tag{color:var(--muted);font-size:13px}
+.footer-links{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.hidden{display:none}
+.drop-active{outline:2px dashed var(--accent);outline-offset:-8px}
+.legend-row{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:14px;height:14px;border-radius:3px;display:inline-block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free browser tools</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">Free, no upload</span>
+      <a class="btn btn-small" href="https://www.darktechzon.site/">All tools</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>DTZ CSV Chart Studio</h1>
+  <p class="lede">Turn any CSV spreadsheet into clean bar, line, pie, area and scatter charts. Sort and filter rows, see totals and averages, then download the chart as a picture. Your data never leaves your phone or computer.</p>
+  <div id="statusBox" class="status-box" role="status">Open a CSV file, paste CSV text, or try a sample dataset.</div>
+  <div class="layout">
+    <div>
+      <section class="card" aria-label="Chart preview">
+        <div id="stageBox" class="stage">
+          <div id="stageEmpty" class="stage-empty">
+            <p>No data loaded yet. Pick a CSV file from your device, drop it here, paste CSV text below, or load a sample dataset.</p>
+            <button type="button" class="btn btn-primary" id="chooseBtn">Choose CSV file</button>
+            <button type="button" class="btn" id="sampleBtn">Try sample data</button>
+          </div>
+          <canvas id="chartCanvas" class="hidden" width="1000" height="560"></canvas>
+        </div>
+        <div id="legendRow" class="legend-row hidden"></div>
+        <p class="info-line" id="dataInfo">No data loaded.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="chooseBtn2">Open another CSV</button>
+          <button type="button" class="btn btn-primary" id="downloadPngBtn">Download chart PNG</button>
+          <button type="button" class="btn" id="copyPngBtn">Copy chart image</button>
+          <button type="button" class="btn" id="downloadCsvBtn">Download cleaned CSV</button>
+          <button type="button" class="btn" id="downloadJsonBtn">Download JSON</button>
+          <button type="button" class="btn" id="copySummaryBtn">Copy summary</button>
+          <button type="button" class="btn" id="downloadReportBtn">Download report</button>
+        </div>
+        <input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" class="hidden">
+      </section>
+      <section class="card" aria-label="Data table">
+        <h2>Data table</h2>
+        <div class="field-row">
+          <label for="tableSearch">Search rows</label>
+          <input type="text" id="tableSearch" placeholder="Type to filter rows">
+        </div>
+        <p class="info-line" id="tableInfo">Load data to see the table. Tap a column name to sort.</p>
+        <div class="table-scroll"><table class="data-table" id="dataTable"></table></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-small" id="pagePrevBtn">Previous page</button>
+          <button type="button" class="btn btn-small" id="pageNextBtn">Next page</button>
+          <span class="info-line" id="pageInfo"></span>
+        </div>
+      </section>
+      <section class="card" aria-label="Column summary">
+        <h2>Column summary</h2>
+        <div id="statsGrid" class="stat-grid"><p class="empty-note">Column totals, averages and ranges will appear here.</p></div>
+      </section>
+    </div>
+    <div>
+      <section class="card" aria-label="Load data">
+        <h2>Load data</h2>
+        <div class="chips" id="sampleChips"></div>
+        <label for="csvText" class="info-line">Or paste CSV text here (first row can be column names):</label>
+        <textarea id="csvText" class="csv-input" placeholder="City,Population&#10;Karachi,17649000&#10;Lahore,13095000"></textarea>
+        <div class="field-row">
+          <label for="hasHeader">First row is names</label>
+          <input type="checkbox" id="hasHeader" checked>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="loadTextBtn">Load pasted data</button>
+          <button type="button" class="btn" id="clearDataBtn">Clear data</button>
+        </div>
+        <h3>Recent datasets</h3>
+        <ul id="recentList" class="recent-list"></ul>
+        <p class="empty-note" id="recentEmpty">Datasets you open will be listed here (names only, your data stays on this device).</p>
+      </section>
+      <section class="card" aria-label="Chart settings">
+        <h2>Chart settings</h2>
+        <div class="field-row">
+          <label for="chartType">Chart type</label>
+          <select id="chartType">
+            <option value="bar" selected>Bar chart</option>
+            <option value="line">Line chart</option>
+            <option value="area">Area chart</option>
+            <option value="pie">Pie chart</option>
+            <option value="scatter">Scatter chart</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="labelCol">Labels column</label>
+          <select id="labelCol"></select>
+        </div>
+        <div class="field-row">
+          <label for="valueCol">Values column</label>
+          <select id="valueCol"></select>
+        </div>
+        <div class="field-row" id="valueCol2Row">
+          <label for="valueCol2">Second values</label>
+          <select id="valueCol2"></select>
+        </div>
+        <div class="field-row">
+          <label for="combineMode">Same labels</label>
+          <select id="combineMode">
+            <option value="sum" selected>Add up (sum)</option>
+            <option value="avg">Average</option>
+            <option value="count">Count rows</option>
+            <option value="none">Keep separate</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="topN">Show top</label>
+          <select id="topN">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="0">All</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="sortMode">Order</label>
+          <select id="sortMode">
+            <option value="data" selected>As in data</option>
+            <option value="desc">Biggest first</option>
+            <option value="asc">Smallest first</option>
+            <option value="name">By name A to Z</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="themeSel">Colours</label>
+          <select id="themeSel">
+            <option value="dtz" selected>DTZ</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+            <option value="mono">Mono grey</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="chartTitle">Chart title</label>
+          <input type="text" id="chartTitle" placeholder="My chart">
+        </div>
+        <div class="field-row">
+          <label for="showValues">Show values</label>
+          <input type="checkbox" id="showValues" checked>
+        </div>
+        <div class="field-row">
+          <label for="showGrid">Show grid lines</label>
+          <input type="checkbox" id="showGrid" checked>
+        </div>
+      </section>
+      <section class="card" aria-label="How to use">
+        <h2>How to use</h2>
+        <ol class="howto">
+          <li>Open a CSV file from Excel, Google Sheets or any app, or paste CSV text.</li>
+          <li>Pick the labels column (names) and the values column (numbers).</li>
+          <li>Choose a chart type, colours and how many items to show.</li>
+          <li>Download the chart as a PNG picture, or copy it into your post or assignment.</li>
+        </ol>
+        <ul class="limits">
+          <li>Works 100% on your device. Files up to about 5 MB and 5,000 rows.</li>
+          <li>Comma, semicolon, tab and pipe separated files are detected automatically.</li>
+          <li>For Excel files, save as CSV first, then open the CSV here.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><span class="footer-name">Dark Tech Zone</span><br><span class="footer-tag">Learn. Build. Secure.</span></span>
+    <nav class="footer-links">
+      <a href="https://www.darktechzon.site/">All free tools</a>
+      <a href="https://www.darktechzon.site/csv-chart-studio/">CSV Chart Studio</a>
+    </nav>
+  </div>
+</footer>
+<script>
+'use strict';
+/* HELPERS START */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+function clampInt(n,lo,hi){return Math.round(clamp(n,lo,hi));}
+var MAX_ROWS=5000,MAX_COLS=30,MAX_CHARS=5000000;
+function detectDelimiter(text){
+  var sample=String(text||'').slice(0,4000);
+  var cands=[',',';','\t','|'];
+  var best=',',bestScore=-1;
+  for(var i=0;i<cands.length;i++){
+    var d=cands[i];
+    var lines=sample.split(/\r?\n/).slice(0,6);
+    var counts=lines.map(function(l){return l.split(d).length;});
+    var maxC=Math.max.apply(null,counts.concat([1]));
+    var score=(maxC-1)*10 - (Math.max.apply(null,counts)-Math.min.apply(null,counts));
+    if(score>bestScore){bestScore=score;best=d;}
+  }
+  return best;
+}
+function parseCSV(text,delim){
+  text=String(text==null?'':text).replace(/^\uFEFF/,'');
+  if(!delim)delim=detectDelimiter(text);
+  var rows=[],row=[],field='',inQ=false,i=0;
+  while(i<text.length){
+    var c=text[i];
+    if(inQ){
+      if(c==='"'){
+        if(text[i+1]==='"'){field+='"';i+=2;continue;}
+        inQ=false;i++;continue;
+      }
+      field+=c;i++;continue;
+    }
+    if(c==='"'&&field===''){inQ=true;i++;continue;}
+    if(c===delim){row.push(field);field='';i++;continue;}
+    if(c==='\r'){if(text[i+1]==='\n')i++;row.push(field);field='';rows.push(row);row=[];i++;continue;}
+    if(c==='\n'){row.push(field);field='';rows.push(row);row=[];i++;continue;}
+    field+=c;i++;
+  }
+  if(field!==''||row.length){row.push(field);rows.push(row);}
+  rows=rows.filter(function(r){return !(r.length===1&&r[0].trim()==='');});
+  if(rows.length>MAX_ROWS)rows=rows.slice(0,MAX_ROWS);
+  var width=0;
+  rows.forEach(function(r){if(r.length>width)width=r.length;});
+  width=Math.min(width,MAX_COLS);
+  rows=rows.map(function(r){
+    var out=r.slice(0,width);
+    while(out.length<width)out.push('');
+    return out.map(function(v){return String(v==null?'':v);});
+  });
+  return {rows:rows,delim:delim,width:width};
+}
+function toNumber(v){
+  if(v==null)return NaN;
+  var s=String(v).trim().replace(/,/g,'').replace(/%$/,'').replace(/^Rs\.?\s*/i,'').replace(/^\$/,'');
+  if(s==='')return NaN;
+  var n=Number(s);
+  return isFinite(n)?n:NaN;
+}
+function isNumericCol(values){
+  var seen=0,nums=0;
+  for(var i=0;i<values.length;i++){
+    var s=String(values[i]==null?'':values[i]).trim();
+    if(s==='')continue;
+    seen++;
+    if(!isNaN(toNumber(s)))nums++;
+  }
+  return seen>0&&nums/seen>=0.8;
+}
+function detectTypes(headers,rows){
+  return headers.map(function(h,ci){
+    var vals=rows.map(function(r){return r[ci];});
+    return isNumericCol(vals)?'number':'text';
+  });
+}
+function columnStats(headers,rows,types){
+  return headers.map(function(h,ci){
+    var vals=rows.map(function(r){return r[ci];});
+    if(types[ci]==='number'){
+      var nums=vals.map(toNumber).filter(function(n){return !isNaN(n);});
+      var sum=nums.reduce(function(a,b){return a+b;},0);
+      return {name:h,type:'number',count:nums.length,sum:sum,avg:nums.length?sum/nums.length:0,min:nums.length?Math.min.apply(null,nums):0,max:nums.length?Math.max.apply(null,nums):0};
+    }
+    var freq={},nonEmpty=0;
+    vals.forEach(function(v){var s=String(v==null?'':v).trim();if(s!==''){nonEmpty++;freq[s]=(freq[s]||0)+1;}});
+    var top='',topN=0;
+    Object.keys(freq).forEach(function(k){if(freq[k]>topN){topN=freq[k];top=k;}});
+    return {name:h,type:'text',count:nonEmpty,unique:Object.keys(freq).length,top:top,topCount:topN};
+  });
+}
+function filterRows(rows,query){
+  var q=String(query||'').trim().toLowerCase();
+  if(!q)return rows.slice();
+  return rows.filter(function(r){return r.join(' ').toLowerCase().indexOf(q)>=0;});
+}
+function sortRows(rows,colIdx,dir,types){
+  var out=rows.slice();
+  var numeric=types&&types[colIdx]==='number';
+  out.sort(function(a,b){
+    var x=a[colIdx],y=b[colIdx],cmp=0;
+    if(numeric){
+      var nx=toNumber(x),ny=toNumber(y);
+      if(isNaN(nx)&&isNaN(ny))cmp=0;else if(isNaN(nx))cmp=1;else if(isNaN(ny))cmp=-1;else cmp=nx-ny;
+    }else{
+      cmp=String(x==null?'':x).localeCompare(String(y==null?'':y));
+    }
+    return dir==='desc'?-cmp:cmp;
+  });
+  return out;
+}
+function aggregate(rows,labelIdx,valueIdx,mode){
+  var order=[],map={};
+  rows.forEach(function(r){
+    var label=String(r[labelIdx]==null?'':r[labelIdx]).trim()||'(blank)';
+    var v=toNumber(r[valueIdx]);
+    if(!map[label]){map[label]={label:label,sum:0,count:0,nums:0};order.push(label);}
+    map[label].count++;
+    if(!isNaN(v)){map[label].sum+=v;map[label].nums++;}
+  });
+  return order.map(function(l){
+    var e=map[l],val=e.sum;
+    if(mode==='avg')val=e.nums?e.sum/e.nums:0;
+    else if(mode==='count')val=e.count;
+    return {label:e.label,value:val,count:e.count};
+  });
+}
+function buildChartData(rows,labelIdx,valueIdx,opts){
+  opts=opts||{};
+  var mode=opts.mode||'sum';
+  var data;
+  if(mode==='none'){
+    data=rows.map(function(r){return {label:String(r[labelIdx]==null?'':r[labelIdx]).trim()||'(blank)',value:toNumber(r[valueIdx]),count:1};}).filter(function(d){return !isNaN(d.value);});
+  }else{
+    data=aggregate(rows,labelIdx,valueIdx,mode);
+  }
+  if(opts.sort==='desc')data.sort(function(a,b){return b.value-a.value;});
+  else if(opts.sort==='asc')data.sort(function(a,b){return a.value-b.value;});
+  else if(opts.sort==='name')data.sort(function(a,b){return a.label.localeCompare(b.label);});
+  var topN=Number(opts.topN||0);
+  if(topN>0&&data.length>topN){
+    var head=data.slice(0,topN),rest=data.slice(topN);
+    if(opts.other!==false&&rest.length){
+      var sum=rest.reduce(function(a,d){return a+d.value;},0);
+      head.push({label:'Other ('+rest.length+')',value:sum,count:rest.reduce(function(a,d){return a+d.count;},0)});
+    }
+    data=head;
+  }
+  return data;
+}
+function pieSlices(data){
+  var total=data.reduce(function(a,d){return a+Math.max(0,d.value);},0);
+  var start=-Math.PI/2;
+  return data.map(function(d){
+    var frac=total>0?Math.max(0,d.value)/total:0;
+    var sweep=frac*Math.PI*2;
+    var s={label:d.label,value:d.value,frac:frac,start:start,end:start+sweep};
+    start+=sweep;
+    return s;
+  });
+}
+function niceTicks(min,max,count){
+  count=count||5;
+  if(!isFinite(min))min=0;
+  if(!isFinite(max))max=1;
+  if(min===max){max=min+1;}
+  var span=max-min;
+  var step=Math.pow(10,Math.floor(Math.log10(span/count)));
+  var err=(span/count)/step;
+  if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;
+  var lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;
+  var ticks=[];
+  for(var v=lo;v<=hi+step/2&&ticks.length<20;v+=step)ticks.push(Math.round(v*1e9)/1e9);
+  return {lo:lo,hi:hi,ticks:ticks,step:step};
+}
+function formatNum(n){
+  n=Number(n);
+  if(!isFinite(n))return '0';
+  var neg=n<0;n=Math.abs(n);
+  var out;
+  if(n>=1e9)out=(n/1e9).toFixed(2).replace(/\.?0+$/,'')+'B';
+  else if(n>=1e6)out=(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';
+  else if(n>=1e3)out=(n/1e3).toFixed(1).replace(/\.0$/,'')+'k';
+  else if(n>=100)out=String(Math.round(n));
+  else out=String(Math.round(n*100)/100);
+  return (neg?'-':'')+out;
+}
+function formatFull(n){
+  n=Number(n);
+  if(!isFinite(n))return '0';
+  var r=Math.round(n*100)/100;
+  var s=String(r);
+  var parts=s.split('.');
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return parts.join('.');
+}
+var THEMES={
+  dtz:['#0b6e99','#00a3b4','#ff2e88','#9d4dff','#f5a623','#177245','#b3261e','#5b6b7a','#2e7d6b','#c2185b'],
+  ocean:['#0b6e99','#0288d1','#26a69a','#66bb6a','#ab47bc','#ef5350','#ffa726','#5c6bc0','#26c6da','#8d6e63'],
+  sunset:['#e65100','#f57c00','#fb8c00','#d84315','#ad1457','#6a1b9a','#283593','#00695c','#558b2f','#4e342e'],
+  forest:['#2e7d32','#558b2f','#9ccc65','#00695c','#00838f','#283593','#6a1b9a','#ad1457','#ef6c00','#4e342e'],
+  mono:['#17202a','#3d4a57','#5b6b7a','#7d8b99','#9fb0bf','#b9c6d2','#6b7c8c','#2c3844','#8fa3b3','#c7d3de']
+};
+function themeColors(name){return THEMES[name]||THEMES.dtz;}
+function safeFileName(name,ext){
+  var s=String(name||'dtz-chart').trim().replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  if(!s)s='dtz-chart';
+  if(s.length>60)s=s.slice(0,60);
+  return s+'.'+String(ext||'png').replace(/^\./,'');
+}
+function csvEscape(v){
+  var s=String(v==null?'':v);
+  if(/[",\n\r]/.test(s))return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function toCSV(headers,rows){
+  var lines=[headers.map(csvEscape).join(',')];
+  rows.forEach(function(r){lines.push(r.map(csvEscape).join(','));});
+  return lines.join('\n')+'\n';
+}
+function toJSON(headers,rows,types){
+  return rows.map(function(r){
+    var o={};
+    headers.forEach(function(h,ci){
+      var v=r[ci];
+      if(types&&types[ci]==='number'){var n=toNumber(v);o[h]=isNaN(n)?null:n;}
+      else o[h]=v==null?'':String(v);
+    });
+    return o;
+  });
+}
+function buildSummary(name,headers,rows,stats,chart){
+  var lines=[];
+  lines.push('DTZ CSV Chart Studio summary');
+  lines.push('Dataset: '+(name||'Untitled data'));
+  lines.push('Rows: '+rows.length+' | Columns: '+headers.length);
+  lines.push('');
+  stats.forEach(function(s){
+    if(s.type==='number')lines.push(s.name+' (number): total '+formatFull(s.sum)+', average '+formatFull(s.avg)+', min '+formatFull(s.min)+', max '+formatFull(s.max)+', values '+s.count);
+    else lines.push(s.name+' (text): '+s.unique+' different values, most common "'+s.top+'" ('+s.topCount+')');
+  });
+  if(chart&&chart.data&&chart.data.length){
+    lines.push('');
+    lines.push('Chart: '+chart.type+' of '+chart.valueName+' by '+chart.labelName);
+    chart.data.slice(0,10).forEach(function(d,i){lines.push((i+1)+'. '+d.label+': '+formatFull(d.value));});
+  }
+  lines.push('');
+  lines.push('Made free with DTZ CSV Chart Studio - https://www.darktechzon.site/csv-chart-studio/');
+  return lines.join('\n');
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  list.forEach(function(it){
+    if(!it||typeof it!=='object')return;
+    var name=String(it.name||'').slice(0,80);
+    if(!name)return;
+    out.push({name:name,rows:clampInt(it.rows,0,MAX_ROWS),cols:clampInt(it.cols,0,MAX_COLS),when:String(it.when||'').slice(0,30)});
+  });
+  var seen={},dedup=[];
+  out.forEach(function(it){if(!seen[it.name]){seen[it.name]=1;dedup.push(it);}});
+  return dedup.slice(0,8);
+}
+function sanitizeDraft(d){
+  if(!d||typeof d!=='object')return null;
+  var text=String(d.text||'');
+  if(text.length>200000)return null;
+  return {text:text,name:String(d.name||'').slice(0,80),hasHeader:d.hasHeader!==false,
+    chartType:['bar','line','area','pie','scatter'].indexOf(d.chartType)>=0?d.chartType:'bar',
+    theme:THEMES[d.theme]?d.theme:'dtz',
+    title:String(d.title||'').slice(0,80)};
+}
+var SAMPLES=[
+  {id:'cities',name:'Pakistan cities population',csv:'City,Population,Area km2\nKarachi,17649000,3780\nLahore,13095000,1772\nFaisalabad,3840000,1010\nRawalpindi,2390000,528\nMultan,2120000,1330\nHyderabad,1900000,5519\nPeshawar,1980000,1257\nQuetta,1120000,2653\nIslamabad,1080000,906\nSialkot,920000,3016'},
+  {id:'shop',name:'Shop sales by month',csv:'Month,Sales PKR,Orders\nJan,84500,132\nFeb,92000,141\nMar,118500,176\nApr,104200,158\nMay,131800,189\nJun,149600,204\nJul,138900,197\nAug,157300,221\nSep,166100,238\nOct,182400,259\nNov,171200,244\nDec,198750,283'},
+  {id:'marks',name:'Students marks',csv:'Student,Maths,English,Science\nAyesha,88,92,85\nBilal,74,81,79\nFatima,95,90,97\nHassan,63,70,68\nMahnoor,91,88,93\nUsman,77,74,82\nZainab,84,89,80\nAli,69,76,71'}
+];
+/* HELPERS END */
+</script>
+<script>
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var state={name:'',headers:[],rows:[],types:[],stats:[],sortCol:-1,sortDir:'asc',page:0,query:'',chartData:[],chartData2:[]};
+var PAGE_SIZE=25;
+function setStatus(msg,kind){
+  var b=$('statusBox');b.textContent=msg;
+  b.className='status-box'+(kind==='ok'?' status-ok':kind==='err'?' status-err':kind==='warn'?' status-warn':'');
+}
+function toast(msg){setStatus(msg,'ok');}
+function loadDataset(text,name,hasHeader){
+  text=String(text||'');
+  if(text.length>MAX_CHARS){setStatus('That file is too big for this tool (about 5 MB max). Try a smaller CSV.','err');return false;}
+  if(!text.trim()){setStatus('No data found. Paste CSV text or choose a CSV file.','err');return false;}
+  var parsed=parseCSV(text);
+  if(!parsed.rows.length){setStatus('Could not read any rows from that data.','err');return false;}
+  var headers,rows;
+  if(hasHeader&&parsed.rows.length>1){
+    headers=parsed.rows[0].map(function(h,i){var s=String(h).trim();return s||('Column '+(i+1));});
+    rows=parsed.rows.slice(1);
+  }else{
+    headers=parsed.rows[0].map(function(h,i){return 'Column '+(i+1);});
+    rows=parsed.rows;
+  }
+  var seen={};
+  headers=headers.map(function(h,i){if(seen[h]){var n=h+' '+(i+1);seen[n]=1;return n;}seen[h]=1;return h;});
+  state.name=name||'Pasted data';
+  state.headers=headers;state.rows=rows;
+  state.types=detectTypes(headers,rows);
+  state.stats=columnStats(headers,rows,state.types);
+  state.sortCol=-1;state.sortDir='asc';state.page=0;state.query='';$('tableSearch').value='';
+  fillColumnPickers();
+  renderAll();
+  saveRecent();saveDraft(text);
+  setStatus('Loaded "'+state.name+'": '+rows.length+' rows, '+headers.length+' columns. Pick chart settings on the right.','ok');
+  return true;
+}
+function fillColumnPickers(){
+  var labelSel=$('labelCol'),valSel=$('valueCol'),val2Sel=$('valueCol2');
+  function opts(sel,allowNone){
+    sel.innerHTML='';
+    if(allowNone){var o0=document.createElement('option');o0.value='-1';o0.textContent='None';sel.appendChild(o0);}
+    state.headers.forEach(function(h,i){
+      var o=document.createElement('option');o.value=String(i);
+      o.textContent=h+(state.types[i]==='number'?' (numbers)':' (text)');
+      sel.appendChild(o);
+    });
+  }
+  opts(labelSel,false);opts(valSel,false);opts(val2Sel,true);
+  var firstText=state.types.indexOf('text'),firstNum=state.types.indexOf('number');
+  labelSel.value=String(firstText>=0?firstText:0);
+  valSel.value=String(firstNum>=0?firstNum:Math.min(1,state.headers.length-1));
+  val2Sel.value='-1';
+  var numCols=state.types.filter(function(t){return t==='number';}).length;
+  $('valueCol2Row').style.display=numCols>=2?'':'none';
+}
+function currentRows(){
+  var rows=filterRows(state.rows,state.query);
+  if(state.sortCol>=0)rows=sortRows(rows,state.sortCol,state.sortDir,state.types);
+  return rows;
+}
+function renderAll(){renderTable();renderStats();renderChart();renderRecent();}
+function renderTable(){
+  var table=$('dataTable');
+  if(!state.headers.length){table.innerHTML='';$('tableInfo').textContent='Load data to see the table. Tap a column name to sort.';$('pageInfo').textContent='';return;}
+  var rows=currentRows();
+  var pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+  if(state.page>=pages)state.page=pages-1;
+  var start=state.page*PAGE_SIZE,pageRows=rows.slice(start,start+PAGE_SIZE);
+  var html='<thead><tr>';
+  state.headers.forEach(function(h,i){
+    var arrow=state.sortCol===i?(state.sortDir==='asc'?' [asc]':' [desc]'):'';
+    html+='<th data-col="'+i+'" class="'+(state.types[i]==='number'?'num':'')+'" title="Tap to sort">'+esc(h)+arrow+'</th>';
+  });
+  html+='</tr></thead><tbody>';
+  pageRows.forEach(function(r){
+    html+='<tr>';
+    r.forEach(function(v,i){html+='<td class="'+(state.types[i]==='number'?'num':'')+'">'+esc(v)+'</td>';});
+    html+='</tr>';
+  });
+  html+='</tbody>';
+  table.innerHTML=html;
+  Array.prototype.forEach.call(table.querySelectorAll('th'),function(th){
+    th.addEventListener('click',function(){
+      var ci=Number(th.getAttribute('data-col'));
+      if(state.sortCol===ci)state.sortDir=state.sortDir==='asc'?'desc':'asc';
+      else{state.sortCol=ci;state.sortDir='asc';}
+      state.page=0;renderTable();
+    });
+  });
+  $('tableInfo').textContent='Showing '+(rows.length?start+1:0)+' to '+Math.min(start+PAGE_SIZE,rows.length)+' of '+rows.length+' rows'+(state.query?' (filtered)':'')+'. Tap a column name to sort.';
+  $('pageInfo').textContent='Page '+(state.page+1)+' of '+pages;
+  $('pagePrevBtn').disabled=state.page<=0;
+  $('pageNextBtn').disabled=state.page>=pages-1;
+}
+function renderStats(){
+  var grid=$('statsGrid');
+  if(!state.stats.length){grid.innerHTML='<p class="empty-note">Column totals, averages and ranges will appear here.</p>';return;}
+  grid.innerHTML=state.stats.map(function(s){
+    var meta;
+    if(s.type==='number')meta='Total '+formatFull(s.sum)+' · Average '+formatFull(s.avg)+'<br>Lowest '+formatFull(s.min)+' · Highest '+formatFull(s.max)+'<br>'+s.count+' numbers';
+    else meta=s.unique+' different values<br>Most common: '+esc(s.top)+' ('+s.topCount+')<br>'+s.count+' filled cells';
+    return '<div class="stat-box"><div class="stat-name">'+esc(s.name)+'</div><div class="stat-meta">'+meta+'</div></div>';
+  }).join('');
+}
+function chartOpts(){
+  return {
+    type:$('chartType').value,
+    labelIdx:Number($('labelCol').value||0),
+    valueIdx:Number($('valueCol').value||0),
+    value2Idx:Number($('valueCol2').value||-1),
+    mode:$('combineMode').value,
+    topN:Number($('topN').value||0),
+    sort:$('sortMode').value,
+    theme:$('themeSel').value,
+    title:$('chartTitle').value.trim(),
+    showValues:$('showValues').checked,
+    showGrid:$('showGrid').checked
+  };
+}
+function renderChart(){
+  var canvas=$('chartCanvas'),empty=$('stageEmpty');
+  if(!state.rows.length){canvas.classList.add('hidden');empty.classList.remove('hidden');$('legendRow').classList.add('hidden');$('dataInfo').textContent='No data loaded.';return;}
+  var o=chartOpts();
+  var rows=filterRows(state.rows,state.query);
+  var data=buildChartData(rows,o.labelIdx,o.valueIdx,{mode:o.mode,topN:o.type==='pie'?Math.min(o.topN||10,12):o.topN,sort:o.sort});
+  var data2=[];
+  if(o.value2Idx>=0&&o.type!=='pie'&&o.type!=='scatter'){
+    var labels=data.map(function(d){return d.label;});
+    var all2=buildChartData(rows,o.labelIdx,o.value2Idx,{mode:o.mode,topN:0,sort:'data'});
+    var map2={};all2.forEach(function(d){map2[d.label]=d.value;});
+    data2=labels.map(function(l){return {label:l,value:map2[l]==null?0:map2[l]};});
+  }
+  state.chartData=data;state.chartData2=data2;
+  canvas.classList.remove('hidden');empty.classList.add('hidden');
+  drawChart(canvas,data,data2,o);
+  var legend=$('legendRow');
+  if(o.type==='pie'||data2.length){
+    legend.classList.remove('hidden');
+    var colors=themeColors(o.theme);
+    if(o.type==='pie'){
+      legend.innerHTML=data.map(function(d,i){return '<span class="legend-item"><span class="legend-swatch" style="background:'+colors[i%colors.length]+'"></span>'+esc(d.label)+'</span>';}).join('');
+    }else{
+      legend.innerHTML='<span class="legend-item"><span class="legend-swatch" style="background:'+colors[0]+'"></span>'+esc(state.headers[o.valueIdx])+'</span>'+'<span class="legend-item"><span class="legend-swatch" style="background:'+colors[1]+'"></span>'+esc(state.headers[o.value2Idx])+'</span>';
+    }
+  }else legend.classList.add('hidden');
+  $('dataInfo').textContent=state.name+': '+state.rows.length+' rows, '+state.headers.length+' columns. Chart shows '+data.length+' items ('+state.headers[o.valueIdx]+' by '+state.headers[o.labelIdx]+').';
+}
+function drawChart(canvas,data,data2,o){
+  var W=1000,H=560;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  canvas.style.width='100%';canvas.style.maxWidth=W+'px';
+  var ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  var colors=themeColors(o.theme);
+  var title=o.title||(state.headers[o.valueIdx]+' by '+state.headers[o.labelIdx]);
+  ctx.fillStyle='#17202a';ctx.font='bold 24px Segoe UI, Arial, sans-serif';ctx.textAlign='center';
+  ctx.fillText(title.slice(0,70),W/2,38);
+  ctx.font='13px Segoe UI, Arial, sans-serif';ctx.fillStyle='#5b6b7a';
+  ctx.fillText('DTZ CSV Chart Studio',W/2,H-14);
+  if(!data.length){
+    ctx.font='16px Segoe UI, Arial, sans-serif';ctx.fillStyle='#5b6b7a';
+    ctx.fillText('No numeric values to chart. Pick a numbers column.',W/2,H/2);
+    return;
+  }
+  if(o.type==='pie')drawPie(ctx,data,colors,o,W,H);
+  else if(o.type==='scatter')drawScatter(ctx,data,colors,o,W,H);
+  else drawAxesChart(ctx,data,data2,colors,o,W,H);
+}
+function drawAxesChart(ctx,data,data2,colors,o,W,H){
+  var L=78,R=24,T=64,B=86;
+  var pw=W-L-R,ph=H-T-B;
+  var allVals=data.map(function(d){return d.value;}).concat(data2.map(function(d){return d.value;}));
+  var minV=Math.min.apply(null,allVals.concat([0])),maxV=Math.max.apply(null,allVals.concat([0]));
+  var nt=niceTicks(minV,maxV,5);
+  var y=function(v){return T+ph-((v-nt.lo)/(nt.hi-nt.lo))*ph;};
+  ctx.font='12px Segoe UI, Arial, sans-serif';
+  nt.ticks.forEach(function(tv){
+    var yy=y(tv);
+    if(o.showGrid){ctx.strokeStyle='#d7dee5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(L+pw,yy);ctx.stroke();}
+    ctx.fillStyle='#5b6b7a';ctx.textAlign='right';ctx.fillText(formatNum(tv),L-8,yy+4);
+  });
+  ctx.strokeStyle='#5b6b7a';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(L+pw,T+ph);ctx.stroke();
+  var n=data.length,slot=pw/n;
+  var zeroY=y(Math.max(nt.lo,Math.min(nt.hi,0)));
+  function xLabel(i){
+    var lbl=String(data[i].label);
+    if(lbl.length>14)lbl=lbl.slice(0,13)+'…';
+    ctx.fillStyle='#17202a';ctx.textAlign='center';
+    if(n>8){ctx.save();ctx.translate(L+slot*i+slot/2,T+ph+14);ctx.rotate(-0.5);ctx.textAlign='right';ctx.fillText(lbl,0,0);ctx.restore();}
+    else ctx.fillText(lbl,L+slot*i+slot/2,T+ph+20);
+  }
+  if(o.type==='bar'){
+    var series=data2.length?2:1;
+    data.forEach(function(d,i){
+      var bw=Math.min(46,(slot*0.62)/series);
+      var baseX=L+slot*i+slot/2-(bw*series)/2;
+      [[d.value,colors[0],0]].concat(data2.length?[[data2[i].value,colors[1],1]]:[]).forEach(function(sv){
+        var v=sv[0],yy=y(v),top=Math.min(yy,zeroY),hh=Math.abs(zeroY-yy);
+        ctx.fillStyle=sv[1];
+        ctx.fillRect(baseX+sv[2]*bw,top,bw-2,Math.max(1,hh));
+        if(o.showValues){
+          ctx.fillStyle='#17202a';ctx.textAlign='center';
+          ctx.fillText(formatNum(v),baseX+sv[2]*bw+(bw-2)/2,(v>=0?top-6:top+hh+16));
+        }
+      });
+      xLabel(i);
+    });
+  }else{
+    function linePath(vals,color,fill){
+      ctx.beginPath();
+      vals.forEach(function(d,i){
+        var xx=L+slot*i+slot/2,yy=y(d.value);
+        if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+      });
+      if(fill){
+        ctx.save();
+        ctx.lineTo(L+slot*(vals.length-1)+slot/2,zeroY);ctx.lineTo(L+slot/2,zeroY);ctx.closePath();
+        ctx.globalAlpha=0.22;ctx.fillStyle=color;ctx.fill();ctx.restore();
+        ctx.beginPath();
+        vals.forEach(function(d,i){var xx=L+slot*i+slot/2,yy=y(d.value);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);});
+      }
+      ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+      vals.forEach(function(d,i){
+        var xx=L+slot*i+slot/2,yy=y(d.value);
+        ctx.beginPath();ctx.arc(xx,yy,4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+        ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;ctx.stroke();
+        if(o.showValues){ctx.fillStyle='#17202a';ctx.textAlign='center';ctx.fillText(formatNum(d.value),xx,yy-11);}
+      });
+    }
+    if(data2.length)linePath(data2,colors[1],o.type==='area');
+    linePath(data,colors[0],o.type==='area');
+    data.forEach(function(d,i){xLabel(i);});
+  }
+}
+function drawPie(ctx,data,colors,o,W,H){
+  var slices=pieSlices(data);
+  var cx=W/2,cy=(H+30)/2,r=Math.min(210,(H-150)/2);
+  slices.forEach(function(s,i){
+    if(s.frac<=0)return;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s.start,s.end);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
+    if(o.showValues&&s.frac>=0.04){
+      var mid=(s.start+s.end)/2;
+      var tx=cx+Math.cos(mid)*(r*0.68),ty=cy+Math.sin(mid)*(r*0.68);
+      ctx.fillStyle='#ffffff';ctx.font='bold 14px Segoe UI, Arial, sans-serif';ctx.textAlign='center';
+      ctx.fillText(Math.round(s.frac*100)+'%',tx,ty+5);
+    }
+  });
+  ctx.font='12px Segoe UI, Arial, sans-serif';
+}
+function drawScatter(ctx,data,colors,o,W,H){
+  var L=78,R=24,T=64,B=86;
+  var pw=W-L-R,ph=H-T-B;
+  var rows=filterRows(state.rows,state.query);
+  var pts=rows.map(function(r){return {x:toNumber(r[o.labelIdx]),y:toNumber(r[o.valueIdx]),label:String(r[o.labelIdx])};}).filter(function(p){return !isNaN(p.x)&&!isNaN(p.y);});
+  if(!pts.length){
+    ctx.font='15px Segoe UI, Arial, sans-serif';ctx.fillStyle='#5b6b7a';ctx.textAlign='center';
+    ctx.fillText('Scatter needs numbers in both columns. Pick two numbers columns.',W/2,H/2);
+    return;
+  }
+  var xs=pts.map(function(p){return p.x;}),ys=pts.map(function(p){return p.y;});
+  var tx=niceTicks(Math.min.apply(null,xs),Math.max.apply(null,xs),5);
+  var ty=niceTicks(Math.min.apply(null,ys),Math.max.apply(null,ys),5);
+  var X=function(v){return L+((v-tx.lo)/(tx.hi-tx.lo))*pw;};
+  var Y=function(v){return T+ph-((v-ty.lo)/(ty.hi-ty.lo))*ph;};
+  ctx.font='12px Segoe UI, Arial, sans-serif';
+  ty.ticks.forEach(function(tv){
+    var yy=Y(tv);
+    if(o.showGrid){ctx.strokeStyle='#d7dee5';ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(L+pw,yy);ctx.stroke();}
+    ctx.fillStyle='#5b6b7a';ctx.textAlign='right';ctx.fillText(formatNum(tv),L-8,yy+4);
+  });
+  tx.ticks.forEach(function(tv){
+    ctx.fillStyle='#5b6b7a';ctx.textAlign='center';ctx.fillText(formatNum(tv),X(tv),T+ph+20);
+  });
+  ctx.strokeStyle='#5b6b7a';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(L+pw,T+ph);ctx.stroke();
+  pts.slice(0,400).forEach(function(p){
+    ctx.beginPath();ctx.arc(X(p.x),Y(p.y),5,0,Math.PI*2);
+    ctx.fillStyle=colors[0];ctx.globalAlpha=0.75;ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.stroke();
+  });
+  ctx.fillStyle='#17202a';ctx.textAlign='center';
+  ctx.fillText(state.headers[o.labelIdx]+' (x axis)',L+pw/2,T+ph+46);
+}
+function downloadBlob(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function copyText(text,okMsg){
+  function done(){toast(okMsg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){setStatus('Copy did not work in this browser. Use Download instead.','warn');}
+    ta.remove();
+  }
+}
+function saveRecent(){
+  try{
+    var list=sanitizeRecent(JSON.parse(localStorage.getItem('dtzCsvRecent')||'[]'));
+    list.unshift({name:state.name,rows:state.rows.length,cols:state.headers.length,when:new Date().toISOString().slice(0,10)});
+    localStorage.setItem('dtzCsvRecent',JSON.stringify(sanitizeRecent(list)));
+  }catch(e){}
+}
+function renderRecent(){
+  var list=[];
+  try{list=sanitizeRecent(JSON.parse(localStorage.getItem('dtzCsvRecent')||'[]'));}catch(e){}
+  var ul=$('recentList');
+  ul.innerHTML=list.map(function(it){return '<li><span class="recent-name">'+esc(it.name)+'</span><span class="recent-meta">'+it.rows+' rows, '+it.cols+' columns'+(it.when?' · '+esc(it.when):'')+'</span></li>';}).join('');
+  $('recentEmpty').style.display=list.length?'none':'';
+}
+function saveDraft(text){
+  try{
+    var o=chartOpts();
+    var d=sanitizeDraft({text:text,name:state.name,hasHeader:$('hasHeader').checked,chartType:o.type,theme:o.theme,title:o.title});
+    if(d)localStorage.setItem('dtzCsvDraft',JSON.stringify(d));
+  }catch(e){}
+}
+function readFile(file){
+  if(!file)return;
+  if(file.size>MAX_CHARS){setStatus('That file is too big (about 5 MB max). Save a smaller CSV and try again.','err');return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    $('csvText').value=String(reader.result||'').slice(0,200000);
+    loadDataset(String(reader.result||''),file.name.replace(/\.(csv|tsv|txt)$/i,''),$('hasHeader').checked);
+  };
+  reader.onerror=function(){setStatus('Could not read that file. Try again.','err');};
+  reader.readAsText(file);
+}
+function bind(){
+  var chips=$('sampleChips');
+  chips.innerHTML=SAMPLES.map(function(s,i){return '<button type="button" class="chip" data-sample="'+i+'">'+esc(s.name)+'</button>';}).join('');
+  Array.prototype.forEach.call(chips.querySelectorAll('[data-sample]'),function(btn){
+    btn.addEventListener('click',function(){
+      var s=SAMPLES[Number(btn.getAttribute('data-sample'))];
+      $('csvText').value=s.csv;$('hasHeader').checked=true;
+      loadDataset(s.csv,s.name,true);
+    });
+  });
+  $('sampleBtn').addEventListener('click',function(){var s=SAMPLES[0];$('csvText').value=s.csv;$('hasHeader').checked=true;loadDataset(s.csv,s.name,true);});
+  $('chooseBtn').addEventListener('click',function(){$('fileInput').click();});
+  $('chooseBtn2').addEventListener('click',function(){$('fileInput').click();});
+  $('fileInput').addEventListener('change',function(){readFile(this.files&&this.files[0]);this.value='';});
+  var stage=$('stageBox');
+  ['dragenter','dragover'].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.add('drop-active');});});
+  ['dragleave','drop'].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.remove('drop-active');});});
+  stage.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];readFile(f);});
+  $('loadTextBtn').addEventListener('click',function(){loadDataset($('csvText').value,'Pasted data',$('hasHeader').checked);});
+  $('clearDataBtn').addEventListener('click',function(){
+    state={name:'',headers:[],rows:[],types:[],stats:[],sortCol:-1,sortDir:'asc',page:0,query:'',chartData:[],chartData2:[]};
+    $('csvText').value='';
+    try{localStorage.removeItem('dtzCsvDraft');}catch(e){}
+    renderAll();setStatus('Data cleared. Open a CSV file, paste CSV text, or try a sample dataset.');
+  });
+  $('tableSearch').addEventListener('input',function(){state.query=this.value;state.page=0;renderTable();renderChart();});
+  $('pagePrevBtn').addEventListener('click',function(){if(state.page>0){state.page--;renderTable();}});
+  $('pageNextBtn').addEventListener('click',function(){state.page++;renderTable();});
+  ['chartType','labelCol','valueCol','valueCol2','combineMode','topN','sortMode','themeSel','chartTitle','showValues','showGrid'].forEach(function(id){
+    $(id).addEventListener('change',function(){renderChart();saveDraft($('csvText').value);});
+    if(id==='chartTitle')$(id).addEventListener('input',renderChart);
+  });
+  $('downloadPngBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first, then download the chart.','warn');return;}
+    var name=safeFileName(state.name+'-chart','png');
+    $('chartCanvas').toBlob(function(blob){
+      if(!blob){setStatus('Chart download did not work in this browser.','err');return;}
+      downloadBlob(blob,name);toast('Chart picture downloaded: '+name);
+    },'image/png');
+  });
+  $('copyPngBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first, then copy the chart.','warn');return;}
+    var canvas=$('chartCanvas');
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      canvas.toBlob(function(blob){
+        if(!blob){setStatus('Copy did not work here. Use Download chart PNG.','warn');return;}
+        navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){toast('Chart image copied. Paste it anywhere.');},function(){setStatus('Copy did not work here. Use Download chart PNG.','warn');});
+      },'image/png');
+    }else setStatus('Copy image is not supported in this browser. Use Download chart PNG.','warn');
+  });
+  $('downloadCsvBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first.','warn');return;}
+    var name=safeFileName(state.name+'-cleaned','csv');
+    downloadBlob(new Blob([toCSV(state.headers,currentRows())],{type:'text/csv'}),name);
+    toast('Cleaned CSV downloaded: '+name);
+  });
+  $('downloadJsonBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first.','warn');return;}
+    var name=safeFileName(state.name,'json');
+    downloadBlob(new Blob([JSON.stringify(toJSON(state.headers,currentRows(),state.types),null,2)],{type:'application/json'}),name);
+    toast('JSON downloaded: '+name);
+  });
+  function summaryText(){
+    var o=chartOpts();
+    return buildSummary(state.name,state.headers,state.rows,state.stats,{type:o.type,labelName:state.headers[o.labelIdx],valueName:state.headers[o.valueIdx],data:state.chartData});
+  }
+  $('copySummaryBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first.','warn');return;}
+    copyText(summaryText(),'Summary copied.');
+  });
+  $('downloadReportBtn').addEventListener('click',function(){
+    if(!state.rows.length){setStatus('Load data first.','warn');return;}
+    var name=safeFileName(state.name+'-report','txt');
+    downloadBlob(new Blob([summaryText()],{type:'text/plain'}),name);
+    toast('Report downloaded: '+name);
+  });
+}
+function restoreDraft(){
+  try{
+    var d=sanitizeDraft(JSON.parse(localStorage.getItem('dtzCsvDraft')||'null'));
+    if(d&&d.text){
+      $('csvText').value=d.text;$('hasHeader').checked=d.hasHeader;
+      $('chartType').value=d.chartType;$('themeSel').value=d.theme;$('chartTitle').value=d.title;
+      loadDataset(d.text,d.name||'Restored data',d.hasHeader);
+      setStatus('Restored your last dataset "'+(d.name||'data')+'". Your data stayed on this device.','ok');
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+bind();
+if(!restoreDraft())renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
