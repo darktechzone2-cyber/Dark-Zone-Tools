@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Audio Editor Online - Trim, Join, Fade and Export Audio, No Upload | Dark Tech Zone</title>
+<meta name="description" content="Edit MP3, WAV and voice recordings free in your browser. Trim, cut, join clips, add fades, change speed and volume, reverse and export WAV. No upload, no signup, no watermark.">
+<meta property="og:title" content="Free Audio Editor Online - Trim, Join, Fade and Export Audio, No Upload | Dark Tech Zone">
+<meta property="og:description" content="Trim, join, fade and clean up audio 100% in your browser. Nothing is uploaded. Free, no signup, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/audio-editor-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/audio-editor-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-audio-editor-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: waveform stays the hero, one primary action per card, phone-first stacking | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f4f6f8;--surface:#ffffff;--surface-2:#eef1f4;--text:#17202a;--muted:#5b6b7a;--border:#d7dee5;
+--accent:#0b6e99;--accent-ink:#ffffff;--accent-soft:#e3f2f8;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--font-mono:Consolas,Menlo,monospace;--focus:#0b6e99;
+--stage:#20262d;--shadow:0 1px 3px rgba(23,32,42,.12);--wave:#7fd4f2;--wave-sel:#ffb84d;--playhead:#ff2e88;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 30px}
+h1{font-size:28px;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{margin:0 0 12px;color:var(--muted);max-width:760px}
+.status-box{border-radius:var(--radius-sm);padding:9px 11px;font-size:14px;margin:12px 0;border:1px solid var(--border);background:var(--surface)}
+.status-ok{border-color:var(--ok);color:var(--ok)}
+.status-err{border-color:var(--err);color:var(--err)}
+.status-warn{border-color:var(--warn);color:var(--warn)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.stage{background:var(--stage);border-radius:var(--radius-sm);padding:10px;text-align:center}
+.stage canvas{max-width:100%;display:block;margin:0 auto;border-radius:6px;touch-action:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:8px 12px;font-size:14px;cursor:pointer;font-family:var(--font)}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn-primary:hover{background:var(--accent);opacity:.92}
+.btn-danger{border-color:var(--err);color:var(--err)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{appearance:none;border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:var(--font);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+input[type="text"],input[type="number"],select,textarea{border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:14px;font-family:var(--font);background:var(--surface);color:var(--text)}
+input[type="range"]{accent-color:var(--accent)}
+label{font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--font-mono);font-size:13px}
+.dropzone{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 14px;text-align:center;background:var(--surface-2);cursor:pointer}
+.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone p{margin:4px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px}
+.kv b{display:block;font-size:15px}
+.kv span{font-size:12px;color:var(--muted)}
+.clip-list{list-style:none;margin:8px 0;padding:0}
+.clip-list li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 10px;margin-bottom:6px;background:var(--surface)}
+.clip-list .nm{font-size:14px;overflow-wrap:anywhere;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left}
+th{background:var(--surface-2);font-weight:600}
+.footer{max-width:1180px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;max-width:92vw;text-align:center}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free tools, no signup</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% free</span>
+      <a class="btn" href="https://www.darktechzon.site/">All tools</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Audio Editor Studio</h1>
+  <p class="lede">Trim, cut, join, fade and clean up audio right in your browser. Your files never leave this device. No upload, no account, no watermark.</p>
+  <div id="statusBox" class="status-box" role="status">Open an audio file to start, or try the demo sound.</div>
+  <div class="layout">
+    <div>
+      <section class="card" aria-label="Open audio">
+        <h2>1. Open audio</h2>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Open audio files">
+          <p><strong>Tap here or drop audio files</strong></p>
+          <p class="small">MP3, WAV, OGG, M4A, WebM and most phone recordings. Up to 40 MB per file, up to 10 clips.</p>
+        </div>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" multiple class="hidden">
+        <div class="row">
+          <button id="demoBtn" class="btn" type="button">Try demo sound</button>
+          <button id="clearBtn" class="btn btn-danger" type="button">Clear all</button>
+        </div>
+        <p class="small">Everything runs on this device with the Web Audio API. Long files may take a few seconds to open on phones.</p>
+        <h3>Clips</h3>
+        <ul id="clipList" class="clip-list"></ul>
+        <p id="clipEmpty" class="small">No clips yet.</p>
+        <div class="row">
+          <button id="joinBtn" class="btn btn-primary" type="button" disabled>Join all clips into one</button>
+        </div>
+        <p class="small">Join puts the clips end to end in list order and makes one track you can edit and export.</p>
+      </section>
+      <section class="card" aria-label="Waveform and player">
+        <h2>2. Listen and select</h2>
+        <div class="stage"><canvas id="waveCanvas" width="900" height="220" aria-label="Audio waveform. Drag to select a part."></canvas></div>
+        <div class="kv" id="infoGrid">
+          <div><b id="infoName">-</b><span>Track</span></div>
+          <div><b id="infoDur">0:00</b><span>Length</span></div>
+          <div><b id="infoSel">Full track</b><span>Selection</span></div>
+          <div><b id="infoPos">0:00</b><span>Position</span></div>
+        </div>
+        <div class="row">
+          <button id="playBtn" class="btn btn-primary" type="button" disabled>Play</button>
+          <button id="playSelBtn" class="btn" type="button" disabled>Play selection</button>
+          <button id="stopBtn" class="btn" type="button" disabled>Stop</button>
+          <label>Volume <input id="volRange" type="range" min="0" max="100" value="90"></label>
+          <label><input id="loopCheck" type="checkbox"> Loop selection</label>
+        </div>
+        <div class="row">
+          <label>Start <input id="selStart" type="text" size="8" value="0:00.0" aria-label="Selection start time"></label>
+          <label>End <input id="selEnd" type="text" size="8" value="0:00.0" aria-label="Selection end time"></label>
+          <button id="applySelBtn" class="btn" type="button" disabled>Set selection</button>
+          <button id="fullSelBtn" class="btn" type="button" disabled>Select all</button>
+        </div>
+        <p class="small">Drag on the waveform to select a part. Tap once to move the play position. Times look like 1:23.4.</p>
+      </section>
+      <section class="card" aria-label="Edit">
+        <h2>3. Edit</h2>
+        <div class="row">
+          <button id="keepBtn" class="btn btn-primary" type="button" disabled>Keep selection only</button>
+          <button id="cutBtn" class="btn" type="button" disabled>Delete selection</button>
+          <button id="undoBtn" class="btn" type="button" disabled>Undo</button>
+          <button id="redoBtn" class="btn" type="button" disabled>Redo</button>
+        </div>
+        <h3>Fades and loudness</h3>
+        <div class="row">
+          <label>Fade in <input id="fadeInRange" type="range" min="0" max="5" step="0.1" value="0"> <span id="fadeInVal">0.0s</span></label>
+          <label>Fade out <input id="fadeOutRange" type="range" min="0" max="5" step="0.1" value="0"> <span id="fadeOutVal">0.0s</span></label>
+          <button id="fadeBtn" class="btn" type="button" disabled>Apply fades</button>
+        </div>
+        <div class="row">
+          <label>Volume change <input id="gainRange" type="range" min="0" max="200" step="5" value="100"> <span id="gainVal">100%</span></label>
+          <button id="gainBtn" class="btn" type="button" disabled>Apply volume</button>
+          <button id="normBtn" class="btn" type="button" disabled>Make loudest part full</button>
+        </div>
+        <h3>Speed and reverse</h3>
+        <div class="row" id="speedChips" role="group" aria-label="Speed">
+          <button class="chip" type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button class="chip" type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
+          <button class="chip" type="button" data-speed="1" aria-pressed="true">1x</button>
+          <button class="chip" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
+          <button class="chip" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button class="chip" type="button" data-speed="2" aria-pressed="false">2x</button>
+          <button id="speedBtn" class="btn" type="button" disabled>Apply speed</button>
+          <button id="reverseBtn" class="btn" type="button" disabled>Reverse audio</button>
+        </div>
+        <p class="small">Speed changes pitch too, like speeding up a tape. Undo can take back any edit (last 10 edits).</p>
+      </section>
+    </div>
+    <div>
+      <section class="card" aria-label="Export">
+        <h2>4. Export</h2>
+        <div class="row">
+          <label>File name <input id="exportName" type="text" value="dtz-edited-audio" size="20"></label>
+        </div>
+        <div class="row">
+          <button id="exportBtn" class="btn btn-primary" type="button" disabled>Download WAV</button>
+          <button id="exportSelBtn" class="btn" type="button" disabled>Download selection WAV</button>
+        </div>
+        <p class="small">WAV is full quality and plays everywhere. A 3 minute song is about 30 MB as WAV. For sharing on WhatsApp, export then send as a file.</p>
+        <div class="kv">
+          <div><b id="expDur">-</b><span>Export length</span></div>
+          <div><b id="expSize">-</b><span>Approx size</span></div>
+          <div><b id="expRate">-</b><span>Sample rate</span></div>
+          <div><b id="expChan">-</b><span>Channels</span></div>
+        </div>
+        <h3>Recent exports</h3>
+        <ul id="recentList" class="clip-list"></ul>
+        <p id="recentEmpty" class="small">Nothing exported yet.</p>
+      </section>
+      <section class="card" aria-label="How to use">
+        <h2>How to use</h2>
+        <ol>
+          <li>Open one or more audio files, or tap Try demo sound.</li>
+          <li>Drag on the waveform to select the part you want.</li>
+          <li>Keep selection only trims the track. Delete selection removes the middle.</li>
+          <li>Add fades, fix volume, change speed, or join several clips into one.</li>
+          <li>Download WAV and share or save the file.</li>
+        </ol>
+        <p class="small">Private by design: decoding, editing and WAV writing all happen in this browser tab. Closing the tab removes the audio from memory.</p>
+      </section>
+      <section class="card" aria-label="Good for">
+        <h2>Good for</h2>
+        <ul>
+          <li>Cutting a ringtone from a song</li>
+          <li>Trimming voice notes and lectures</li>
+          <li>Joining podcast or class parts</li>
+          <li>Fixing quiet recordings</li>
+          <li>Making slow or fast versions for practice</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <p>Dark Tech Zone - Learn. Build. Secure. Free browser tools with no signup. Audio editing uses the Web Audio API on your device.</p>
+  <p><a href="https://www.darktechzon.site/">All free tools</a> - <a href="https://www.darktechzon.site/terms.html">Terms</a></p>
+</footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+/* HELPERS START */
+function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))return lo;if(v<lo)return lo;if(v>hi)return hi;return v;}
+function clampInt(v,lo,hi){return Math.round(clamp(v,lo,hi));}
+function fmtTime(sec){sec=Math.max(0,Number(sec)||0);var m=Math.floor(sec/60);var s=sec-m*60;var whole=Math.floor(s);var tenth=Math.floor((s-whole)*10+1e-9);return m+':'+(whole<10?'0':'')+whole+'.'+tenth;}
+function fmtClock(sec){sec=Math.max(0,Math.floor(Number(sec)||0));var m=Math.floor(sec/60);var s=sec-m*60;return m+':'+(s<10?'0':'')+s;}
+function parseTime(str){if(str===null||str===undefined)return null;str=String(str).trim();if(!str)return null;var parts=str.split(':');if(parts.length>3)return null;var total=0;for(var i=0;i<parts.length;i++){var n=Number(parts[i]);if(!isFinite(n)||n<0)return null;total=total*60+n;}return total;}
+function formatBytes(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/(1024*1024)).toFixed(1)+' MB';}
+function safeFileName(name,fallback){var s=String(name||'').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[^a-zA-Z0-9 _-]+/g,' ').replace(/\s+/g,' ').trim().replace(/ /g,'-');if(!s)s=fallback||'dtz-audio';if(s.length>60)s=s.slice(0,60);return s;}
+function dataDuration(d){if(!d||!d.channels||!d.channels.length||!d.sampleRate)return 0;return d.channels[0].length/d.sampleRate;}
+function peakOf(d){var p=0;if(!d)return 0;for(var c=0;c<d.channels.length;c++){var ch=d.channels[c];for(var i=0;i<ch.length;i++){var a=Math.abs(ch[i]);if(a>p)p=a;}}return p;}
+function cloneData(d){var chs=[];for(var c=0;c<d.channels.length;c++)chs.push(new Float32Array(d.channels[c]));return {sampleRate:d.sampleRate,channels:chs};}
+function sliceData(d,startSec,endSec){var dur=dataDuration(d);var s=clamp(startSec,0,dur);var e=clamp(endSec,s,dur);var si=Math.floor(s*d.sampleRate);var ei=Math.max(si,Math.floor(e*d.sampleRate));var chs=[];for(var c=0;c<d.channels.length;c++)chs.push(d.channels[c].slice(si,ei));return {sampleRate:d.sampleRate,channels:chs};}
+function cutData(d,startSec,endSec){var dur=dataDuration(d);var s=clamp(startSec,0,dur);var e=clamp(endSec,s,dur);var si=Math.floor(s*d.sampleRate);var ei=Math.max(si,Math.floor(e*d.sampleRate));var chs=[];for(var c=0;c<d.channels.length;c++){var ch=d.channels[c];var out=new Float32Array(ch.length-(ei-si));out.set(ch.subarray(0,si),0);out.set(ch.subarray(ei),si);chs.push(out);}return {sampleRate:d.sampleRate,channels:chs};}
+function applyGain(d,gain){gain=clamp(gain,0,4);var chs=[];for(var c=0;c<d.channels.length;c++){var ch=d.channels[c];var out=new Float32Array(ch.length);for(var i=0;i<ch.length;i++){var v=ch[i]*gain;out[i]=v>1?1:(v<-1?-1:v);}chs.push(out);}return {sampleRate:d.sampleRate,channels:chs};}
+function normalizeData(d,target){target=clamp(target===undefined?0.99:target,0.01,1);var p=peakOf(d);if(p<=0)return cloneData(d);return applyGain(d,target/p);}
+function applyFades(d,fadeInSec,fadeOutSec){var dur=dataDuration(d);var fi=clamp(fadeInSec,0,dur);var fo=clamp(fadeOutSec,0,dur);var out=cloneData(d);var n=out.channels.length?out.channels[0].length:0;var fiN=Math.floor(fi*d.sampleRate);var foN=Math.floor(fo*d.sampleRate);for(var c=0;c<out.channels.length;c++){var ch=out.channels[c];for(var i=0;i<fiN&&i<n;i++)ch[i]*=(fiN<=1?1:i/(fiN-1));for(var j=0;j<foN&&j<n;j++){var idx=n-1-j;ch[idx]*=(foN<=1?1:j/(foN-1));}}return out;}
+function reverseData(d){var chs=[];for(var c=0;c<d.channels.length;c++){var ch=d.channels[c];var out=new Float32Array(ch.length);for(var i=0;i<ch.length;i++)out[i]=ch[ch.length-1-i];chs.push(out);}return {sampleRate:d.sampleRate,channels:chs};}
+function resampleLinear(d,newRate){newRate=Math.max(1,Math.round(Number(newRate)||d.sampleRate));if(newRate===d.sampleRate)return cloneData(d);var ratio=newRate/d.sampleRate;var chs=[];for(var c=0;c<d.channels.length;c++){var ch=d.channels[c];var outLen=Math.max(1,Math.round(ch.length*ratio));var out=new Float32Array(outLen);for(var i=0;i<outLen;i++){var pos=i/ratio;var i0=Math.floor(pos);var i1=Math.min(ch.length-1,i0+1);var frac=pos-i0;out[i]=ch[i0]*(1-frac)+ch[i1]*frac;}chs.push(out);}return {sampleRate:newRate,channels:chs};}
+function speedData(d,factor){factor=clamp(factor,0.25,4);if(factor===1)return cloneData(d);var out=resampleLinear(d,Math.round(d.sampleRate/factor));out.sampleRate=d.sampleRate;return out;}
+function joinData(list){if(!list||!list.length)return null;var rate=list[0].sampleRate;var nch=list[0].channels.length;var norm=[];for(var k=0;k<list.length;k++){var d=list[k];if(d.sampleRate!==rate)d=resampleLinear(d,rate);if(d.channels.length!==nch){var chs=[];for(var c=0;c<nch;c++)chs.push(d.channels[Math.min(c,d.channels.length-1)]||new Float32Array(d.channels[0].length));d={sampleRate:rate,channels:chs};}norm.push(d);}var total=0;for(var a=0;a<norm.length;a++)total+=norm[a].channels[0].length;var out=[];for(var c2=0;c2<nch;c2++){var buf=new Float32Array(total);var off=0;for(var b=0;b<norm.length;b++){buf.set(norm[b].channels[c2],off);off+=norm[b].channels[c2].length;}out.push(buf);}return {sampleRate:rate,channels:out};}
+function computePeaks(channel,buckets){buckets=clampInt(buckets,1,4000);var n=channel.length;var peaks=[];if(n===0){for(var z=0;z<buckets;z++)peaks.push({min:0,max:0});return peaks;}for(var i=0;i<buckets;i++){var start=Math.floor(i*n/buckets);var end=Math.max(start+1,Math.floor((i+1)*n/buckets));var mn=Infinity,mx=-Infinity;for(var j=start;j<end&&j<n;j++){var v=channel[j];if(v<mn)mn=v;if(v>mx)mx=v;}if(!isFinite(mn)){mn=0;mx=0;}peaks.push({min:mn,max:mx});}return peaks;}
+function clampSelection(start,end,duration){duration=Math.max(0,Number(duration)||0);var s=clamp(start,0,duration);var e=clamp(end,0,duration);if(e<s){var t=s;s=e;e=t;}return {start:s,end:e};}
+function encodeWAV(d){var nch=d.channels.length;var rate=d.sampleRate;var len=d.channels[0].length;var bytesPerSample=2;var blockAlign=nch*bytesPerSample;var dataSize=len*blockAlign;var buffer=new ArrayBuffer(44+dataSize);var view=new DataView(buffer);function wstr(off,s){for(var i=0;i<s.length;i++)view.setUint8(off+i,s.charCodeAt(i));}wstr(0,'RIFF');view.setUint32(4,36+dataSize,true);wstr(8,'WAVE');wstr(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,nch,true);view.setUint32(24,rate,true);view.setUint32(28,rate*blockAlign,true);view.setUint16(32,blockAlign,true);view.setUint16(34,16,true);wstr(36,'data');view.setUint32(40,dataSize,true);var off=44;for(var i=0;i<len;i++){for(var c=0;c<nch;c++){var v=clamp(d.channels[c][i],-1,1);view.setInt16(off,Math.round(v<0?v*32768:v*32767),true);off+=2;}}return new Uint8Array(buffer);}
+function wavSize(d){if(!d)return 0;return 44+d.channels[0].length*d.channels.length*2;}
+function demoMelody(rate){rate=rate||44100;var notes=[[261.63,0.35],[329.63,0.35],[392.0,0.35],[523.25,0.5],[392.0,0.35],[329.63,0.35],[261.63,0.6],[0,0.15],[293.66,0.35],[349.23,0.35],[440.0,0.5],[392.0,0.35],[329.63,0.35],[261.63,0.8]];var total=0;for(var i=0;i<notes.length;i++)total+=notes[i][1];var len=Math.floor(total*rate);var ch=new Float32Array(len);var pos=0;for(var n=0;n<notes.length;n++){var freq=notes[n][0];var dur=notes[n][1];var count=Math.floor(dur*rate);for(var j=0;j<count&&pos<len;j++){var t=j/rate;var env=Math.min(1,j/(0.02*rate))*Math.min(1,(count-j)/(0.05*rate));ch[pos]=freq>0?0.5*env*Math.sin(2*Math.PI*freq*t):0;pos++;}}return {sampleRate:rate,channels:[ch]};}
+function sanitizeRecent(arr){if(!Array.isArray(arr))return [];var out=[];for(var i=0;i<arr.length&&out.length<8;i++){var r=arr[i];if(!r||typeof r!=='object')continue;var name=String(r.name||'').slice(0,80);if(!name)continue;out.push({name:name,size:clampInt(r.size,0,500000000),dur:clamp(r.dur,0,86400)});}return out;}
+function sanitizeDraft(obj){var d={fadeIn:0,fadeOut:0,gain:100,speed:1,vol:90,loop:false,exportName:'dtz-edited-audio'};if(!obj||typeof obj!=='object')return d;d.fadeIn=clamp(obj.fadeIn,0,5);d.fadeOut=clamp(obj.fadeOut,0,5);d.gain=clampInt(obj.gain,0,200);d.speed=clamp(obj.speed,0.5,2);d.vol=clampInt(obj.vol,0,100);d.loop=!!obj.loop;var nm=String(obj.exportName||'').slice(0,60);if(nm)d.exportName=nm;return d;}
+var MAX_FILE_BYTES=40*1024*1024;
+var MAX_CLIPS=10;
+var MAX_UNDO=10;
+/* HELPERS END */
+</script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var statusBox=$('statusBox'),dropzone=$('dropzone'),fileInput=$('fileInput'),demoBtn=$('demoBtn'),clearBtn=$('clearBtn');
+var clipList=$('clipList'),clipEmpty=$('clipEmpty'),joinBtn=$('joinBtn'),waveCanvas=$('waveCanvas');
+var infoName=$('infoName'),infoDur=$('infoDur'),infoSel=$('infoSel'),infoPos=$('infoPos');
+var playBtn=$('playBtn'),playSelBtn=$('playSelBtn'),stopBtn=$('stopBtn'),volRange=$('volRange'),loopCheck=$('loopCheck');
+var selStart=$('selStart'),selEnd=$('selEnd'),applySelBtn=$('applySelBtn'),fullSelBtn=$('fullSelBtn');
+var keepBtn=$('keepBtn'),cutBtn=$('cutBtn'),undoBtn=$('undoBtn'),redoBtn=$('redoBtn');
+var fadeInRange=$('fadeInRange'),fadeInVal=$('fadeInVal'),fadeOutRange=$('fadeOutRange'),fadeOutVal=$('fadeOutVal'),fadeBtn=$('fadeBtn');
+var gainRange=$('gainRange'),gainVal=$('gainVal'),gainBtn=$('gainBtn'),normBtn=$('normBtn');
+var speedChips=$('speedChips'),speedBtn=$('speedBtn'),reverseBtn=$('reverseBtn');
+var exportName=$('exportName'),exportBtn=$('exportBtn'),exportSelBtn=$('exportSelBtn');
+var expDur=$('expDur'),expSize=$('expSize'),expRate=$('expRate'),expChan=$('expChan');
+var recentList=$('recentList'),recentEmpty=$('recentEmpty'),toast=$('toast');
+var toastTimer=null;
+function showToast(msg){toast.textContent=msg;toast.classList.remove('hidden');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.add('hidden');},2600);}
+function setStatus(msg,kind){statusBox.textContent=msg;statusBox.className='status-box'+(kind==='ok'?' status-ok':kind==='err'?' status-err':kind==='warn'?' status-warn':'');}
+var actx=null;
+function ensureCtx(){if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=new AC();}if(actx.state==='suspended')actx.resume();return actx;}
+var clips=[];var current=null;var currentName='';var sel={start:0,end:0};var playPos=0;
+var undoStack=[];var redoStack=[];
+var srcNode=null;var gainNode=null;var playStartedAt=0;var playOffset=0;var playing=false;var playMode='full';var rafId=null;
+var chosenSpeed=1;
+function bufferToData(buf){var chs=[];for(var c=0;c<buf.numberOfChannels;c++)chs.push(new Float32Array(buf.getChannelData(c)));return {sampleRate:buf.sampleRate,channels:chs};}
+function dataToBuffer(d){var ctx=ensureCtx();var buf=ctx.createBuffer(d.channels.length,d.channels[0].length,d.sampleRate);for(var c=0;c<d.channels.length;c++)buf.getChannelData(c).set(d.channels[c]);return buf;}
+function dur(){return current?dataDuration(current):0;}
+function hasSel(){return current&&sel.end>sel.start+0.01&&!(sel.start<=0.001&&Math.abs(sel.end-dur())<0.01);}
+function pushUndo(){if(!current)return;undoStack.push(cloneData(current));if(undoStack.length>MAX_UNDO)undoStack.shift();redoStack=[];refreshButtons();}
+function setCurrent(d,name,keepSel){stopPlayback();current=d;currentName=name||'Track';var dd=dur();if(!keepSel){sel={start:0,end:dd};playPos=0;}else{sel=clampSelection(sel.start,sel.end,dd);playPos=clamp(playPos,0,dd);}drawWave();refreshInfo();refreshButtons();saveDraft();}
+function refreshInfo(){infoName.textContent=current?currentName:'-';infoDur.textContent=fmtClock(dur());infoPos.textContent=fmtTime(playPos);if(!current){infoSel.textContent='Full track';}else if(hasSel()){infoSel.textContent=fmtTime(sel.start)+' to '+fmtTime(sel.end);}else{infoSel.textContent='Full track';}selStart.value=fmtTime(sel.start);selEnd.value=fmtTime(sel.end);if(current){expDur.textContent=fmtClock(dur());expSize.textContent=formatBytes(wavSize(current));expRate.textContent=current.sampleRate+' Hz';expChan.textContent=current.channels.length===1?'Mono':'Stereo ('+current.channels.length+')';}else{expDur.textContent='-';expSize.textContent='-';expRate.textContent='-';expChan.textContent='-';}}
+function refreshButtons(){var has=!!current;playBtn.disabled=!has;playSelBtn.disabled=!has;stopBtn.disabled=!playing;applySelBtn.disabled=!has;fullSelBtn.disabled=!has;keepBtn.disabled=!has;cutBtn.disabled=!has;fadeBtn.disabled=!has;gainBtn.disabled=!has;normBtn.disabled=!has;speedBtn.disabled=!has;reverseBtn.disabled=!has;exportBtn.disabled=!has;exportSelBtn.disabled=!has;undoBtn.disabled=!undoStack.length;redoBtn.disabled=!redoStack.length;joinBtn.disabled=clips.length<2;playBtn.textContent=playing?'Pause':'Play';}
+function drawWave(){var ctx2=waveCanvas.getContext('2d');var W=waveCanvas.width,H=waveCanvas.height;var styles=getComputedStyle(document.documentElement);var waveCol=styles.getPropertyValue('--wave').trim()||'#7fd4f2';var selCol=styles.getPropertyValue('--wave-sel').trim()||'#ffb84d';var headCol=styles.getPropertyValue('--playhead').trim()||'#ff2e88';ctx2.clearRect(0,0,W,H);ctx2.fillStyle='#20262d';ctx2.fillRect(0,0,W,H);if(!current||!current.channels[0].length){ctx2.fillStyle='#8fa3b3';ctx2.font='16px sans-serif';ctx2.textAlign='center';ctx2.fillText('No audio loaded',W/2,H/2);return;}var peaks=computePeaks(current.channels[0],W);var mid=H/2;var dd=dur();var sx0=dd>0?sel.start/dd*W:0;var sx1=dd>0?sel.end/dd*W:W;for(var x=0;x<W;x++){var p=peaks[x];var y1=mid-p.max*mid*0.92;var y2=mid-p.min*mid*0.92;if(y2-y1<1){y1=mid-0.5;y2=mid+0.5;}ctx2.fillStyle=(x>=sx0&&x<=sx1&&hasSel())?selCol:waveCol;ctx2.fillRect(x,y1,1,y2-y1);}if(hasSel()){ctx2.strokeStyle=selCol;ctx2.lineWidth=2;ctx2.strokeRect(sx0,2,Math.max(1,sx1-sx0),H-4);}var px=dd>0?playPos/dd*W:0;ctx2.strokeStyle=headCol;ctx2.lineWidth=2;ctx2.beginPath();ctx2.moveTo(px,0);ctx2.lineTo(px,H);ctx2.stroke();}
+function renderClips(){clipList.innerHTML='';clipEmpty.style.display=clips.length?'none':'block';clips.forEach(function(clip,i){var li=document.createElement('li');var nm=document.createElement('span');nm.className='nm';nm.textContent=(i+1)+'. '+clip.name+' ('+fmtClock(dataDuration(clip.data))+')';var btns=document.createElement('span');var openBtn=document.createElement('button');openBtn.className='btn';openBtn.type='button';openBtn.textContent='Open';openBtn.addEventListener('click',function(){undoStack=[];redoStack=[];setCurrent(cloneData(clip.data),clip.name);setStatus('Now editing: '+clip.name,'ok');});var delBtn=document.createElement('button');delBtn.className='btn btn-danger';delBtn.type='button';delBtn.textContent='Remove';delBtn.addEventListener('click',function(){clips.splice(i,1);renderClips();refreshButtons();});btns.appendChild(openBtn);btns.appendChild(document.createTextNode(' '));btns.appendChild(delBtn);li.appendChild(nm);li.appendChild(btns);clipList.appendChild(li);});refreshButtons();}
+function stopPlayback(){if(srcNode){try{srcNode.onended=null;srcNode.stop();}catch(e){}try{srcNode.disconnect();}catch(e){}srcNode=null;}playing=false;if(rafId){cancelAnimationFrame(rafId);rafId=null;}refreshButtons();}
+function tickPlay(){if(!playing)return;var ctx=actx;playPos=playOffset+(ctx.currentTime-playStartedAt);var dd=dur();if(playMode==='sel'&&playPos>=sel.end){if(loopCheck.checked){startPlayback('sel');return;}playPos=sel.end;stopPlayback();drawWave();refreshInfo();return;}if(playPos>=dd){playPos=dd;stopPlayback();drawWave();refreshInfo();return;}drawWave();infoPos.textContent=fmtTime(playPos);rafId=requestAnimationFrame(tickPlay);}
+function startPlayback(mode){var ctx=ensureCtx();if(!ctx||!current){setStatus('This browser does not support Web Audio playback.','err');return;}stopPlayback();playMode=mode;var buf=dataToBuffer(current);srcNode=ctx.createBufferSource();srcNode.buffer=buf;gainNode=ctx.createGain();gainNode.gain.value=clamp(volRange.value,0,100)/100;srcNode.connect(gainNode);gainNode.connect(ctx.destination);var from=mode==='sel'?sel.start:playPos;if(from>=dur()-0.05)from=mode==='sel'?sel.start:0;playOffset=from;playStartedAt=ctx.currentTime;var remain=mode==='sel'?(sel.end-from):(dur()-from);srcNode.start(0,from,Math.max(0.05,remain));playing=true;srcNode.onended=function(){if(playing){playing=false;if(rafId)cancelAnimationFrame(rafId);rafId=null;drawWave();refreshInfo();refreshButtons();}};refreshButtons();tickPlay();}
+playBtn.addEventListener('click',function(){if(playing){playPos=playOffset+(actx.currentTime-playStartedAt);stopPlayback();drawWave();refreshInfo();}else{startPlayback('full');}});
+playSelBtn.addEventListener('click',function(){if(!hasSel()){setStatus('Select a part on the waveform first, then play the selection.','warn');return;}startPlayback('sel');});
+stopBtn.addEventListener('click',function(){stopPlayback();playPos=0;drawWave();refreshInfo();});
+volRange.addEventListener('input',function(){if(gainNode)gainNode.gain.value=clamp(volRange.value,0,100)/100;saveDraft();});
+loopCheck.addEventListener('change',saveDraft);
+var dragStartX=null;var dragMoved=false;
+function canvasTime(ev){var rect=waveCanvas.getBoundingClientRect();var x=(ev.clientX-rect.left)/rect.width;return clamp(x,0,1)*dur();}
+waveCanvas.addEventListener('pointerdown',function(ev){if(!current)return;waveCanvas.setPointerCapture(ev.pointerId);dragStartX=canvasTime(ev);dragMoved=false;});
+waveCanvas.addEventListener('pointermove',function(ev){if(dragStartX===null||!current)return;var t=canvasTime(ev);if(Math.abs(t-dragStartX)>0.05)dragMoved=true;if(dragMoved){sel=clampSelection(dragStartX,t,dur());drawWave();refreshInfo();}});
+waveCanvas.addEventListener('pointerup',function(ev){if(dragStartX===null)return;var t=canvasTime(ev);if(!dragMoved){playPos=t;if(playing)startPlayback('full');}else{sel=clampSelection(dragStartX,t,dur());}dragStartX=null;dragMoved=false;drawWave();refreshInfo();});
+applySelBtn.addEventListener('click',function(){var s=parseTime(selStart.value);var e=parseTime(selEnd.value);if(s===null||e===null){setStatus('Times must look like 0:12.5 or 1:23.','err');return;}sel=clampSelection(s,e,dur());drawWave();refreshInfo();setStatus('Selection set: '+fmtTime(sel.start)+' to '+fmtTime(sel.end),'ok');});
+fullSelBtn.addEventListener('click',function(){sel={start:0,end:dur()};drawWave();refreshInfo();});
+keepBtn.addEventListener('click',function(){if(!hasSel()){setStatus('Select the part to keep first (drag on the waveform).','warn');return;}pushUndo();var d=sliceData(current,sel.start,sel.end);setCurrent(d,currentName);setStatus('Trimmed to selection. New length '+fmtClock(dur())+'.','ok');showToast('Trimmed to selection');});
+cutBtn.addEventListener('click',function(){if(!hasSel()){setStatus('Select the part to delete first (drag on the waveform).','warn');return;}pushUndo();var d=cutData(current,sel.start,sel.end);setCurrent(d,currentName);setStatus('Selection deleted. New length '+fmtClock(dur())+'.','ok');showToast('Selection deleted');});
+undoBtn.addEventListener('click',function(){if(!undoStack.length)return;redoStack.push(cloneData(current));var d=undoStack.pop();setCurrent(d,currentName,true);setStatus('Undo done.','ok');});
+redoBtn.addEventListener('click',function(){if(!redoStack.length)return;undoStack.push(cloneData(current));var d=redoStack.pop();setCurrent(d,currentName,true);setStatus('Redo done.','ok');});
+function syncFadeLabels(){fadeInVal.textContent=Number(fadeInRange.value).toFixed(1)+'s';fadeOutVal.textContent=Number(fadeOutRange.value).toFixed(1)+'s';gainVal.textContent=gainRange.value+'%';}
+fadeInRange.addEventListener('input',function(){syncFadeLabels();saveDraft();});
+fadeOutRange.addEventListener('input',function(){syncFadeLabels();saveDraft();});
+gainRange.addEventListener('input',function(){syncFadeLabels();saveDraft();});
+fadeBtn.addEventListener('click',function(){pushUndo();setCurrent(applyFades(current,Number(fadeInRange.value),Number(fadeOutRange.value)),currentName,true);setStatus('Fades applied: in '+Number(fadeInRange.value).toFixed(1)+'s, out '+Number(fadeOutRange.value).toFixed(1)+'s.','ok');showToast('Fades applied');});
+gainBtn.addEventListener('click',function(){pushUndo();setCurrent(applyGain(current,Number(gainRange.value)/100),currentName,true);setStatus('Volume changed to '+gainRange.value+'%.','ok');showToast('Volume applied');});
+normBtn.addEventListener('click',function(){pushUndo();setCurrent(normalizeData(current,0.99),currentName,true);setStatus('Loudest part is now at full level.','ok');showToast('Normalized');});
+speedChips.addEventListener('click',function(ev){var b=ev.target.closest('[data-speed]');if(!b)return;chosenSpeed=Number(b.getAttribute('data-speed'));var chips=speedChips.querySelectorAll('[data-speed]');chips.forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});saveDraft();});
+speedBtn.addEventListener('click',function(){if(chosenSpeed===1){setStatus('Pick a speed other than 1x first.','warn');return;}pushUndo();setCurrent(speedData(current,chosenSpeed),currentName);setStatus('Speed changed to '+chosenSpeed+'x. New length '+fmtClock(dur())+'.','ok');showToast('Speed applied');});
+reverseBtn.addEventListener('click',function(){pushUndo();setCurrent(reverseData(current),currentName,true);setStatus('Audio reversed.','ok');showToast('Reversed');});
+joinBtn.addEventListener('click',function(){if(clips.length<2)return;var list=clips.map(function(c){return c.data;});var joined=joinData(list);undoStack=[];redoStack=[];setCurrent(joined,'Joined track ('+clips.length+' clips)');setStatus('Joined '+clips.length+' clips. Total length '+fmtClock(dur())+'.','ok');showToast('Clips joined');});
+function downloadBlob(blob,name){var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);}
+function addRecent(name,size,dd){var rec=[];try{rec=sanitizeRecent(JSON.parse(localStorage.getItem('dtz-audio-editor-recent')||'[]'));}catch(e){rec=[];}rec.unshift({name:name,size:size,dur:dd});rec=sanitizeRecent(rec);try{localStorage.setItem('dtz-audio-editor-recent',JSON.stringify(rec));}catch(e){}renderRecent(rec);}
+function renderRecent(rec){if(!rec){try{rec=sanitizeRecent(JSON.parse(localStorage.getItem('dtz-audio-editor-recent')||'[]'));}catch(e){rec=[];}}recentList.innerHTML='';recentEmpty.style.display=rec.length?'none':'block';rec.forEach(function(r){var li=document.createElement('li');var nm=document.createElement('span');nm.className='nm';nm.textContent=r.name;var meta=document.createElement('span');meta.className='small';meta.textContent=formatBytes(r.size)+' - '+fmtClock(r.dur);li.appendChild(nm);li.appendChild(meta);recentList.appendChild(li);});}
+exportBtn.addEventListener('click',function(){if(!current)return;var name=safeFileName(exportName.value,'dtz-edited-audio')+'.wav';var bytes=encodeWAV(current);downloadBlob(new Blob([bytes],{type:'audio/wav'}),name);addRecent(name,bytes.length,dur());setStatus('Downloaded '+name+' ('+formatBytes(bytes.length)+').','ok');showToast('Downloaded '+name);});
+exportSelBtn.addEventListener('click',function(){if(!current)return;if(!hasSel()){setStatus('Select a part first, or use Download WAV for the full track.','warn');return;}var part=sliceData(current,sel.start,sel.end);var name=safeFileName(exportName.value,'dtz-edited-audio')+'-part.wav';var bytes=encodeWAV(part);downloadBlob(new Blob([bytes],{type:'audio/wav'}),name);addRecent(name,bytes.length,dataDuration(part));setStatus('Downloaded selection '+name+' ('+formatBytes(bytes.length)+').','ok');showToast('Downloaded '+name);});
+exportName.addEventListener('input',saveDraft);
+function saveDraft(){try{localStorage.setItem('dtz-audio-editor-draft',JSON.stringify({fadeIn:Number(fadeInRange.value),fadeOut:Number(fadeOutRange.value),gain:Number(gainRange.value),speed:chosenSpeed,vol:Number(volRange.value),loop:loopCheck.checked,exportName:exportName.value}));}catch(e){}}
+function loadDraft(){var d=null;try{d=sanitizeDraft(JSON.parse(localStorage.getItem('dtz-audio-editor-draft')||'null'));}catch(e){d=sanitizeDraft(null);}fadeInRange.value=d.fadeIn;fadeOutRange.value=d.fadeOut;gainRange.value=d.gain;volRange.value=d.vol;loopCheck.checked=d.loop;exportName.value=d.exportName;chosenSpeed=d.speed;var chips=speedChips.querySelectorAll('[data-speed]');chips.forEach(function(c){c.setAttribute('aria-pressed',Number(c.getAttribute('data-speed'))===d.speed?'true':'false');});syncFadeLabels();}
+function decodeFile(file){return file.arrayBuffer().then(function(ab){var ctx=ensureCtx();if(!ctx)throw new Error('Web Audio not supported');return ctx.decodeAudioData(ab);}).then(function(buf){return bufferToData(buf);});}
+function addFiles(files){var list=Array.prototype.slice.call(files||[]);if(!list.length)return;var room=MAX_CLIPS-clips.length;if(room<=0){setStatus('Clip list is full (max '+MAX_CLIPS+'). Remove a clip first.','warn');return;}list=list.slice(0,room);setStatus('Opening '+list.length+' file(s)...','warn');var chain=Promise.resolve();var added=0;var failed=[];list.forEach(function(file){chain=chain.then(function(){if(file.size>MAX_FILE_BYTES){failed.push(file.name+' (over 40 MB)');return null;}return decodeFile(file).then(function(data){clips.push({name:file.name,data:data});added++;if(!current){setCurrent(cloneData(data),file.name);}renderClips();}).catch(function(){failed.push(file.name);});});});chain.then(function(){renderClips();if(added){setStatus('Opened '+added+' clip(s). '+(failed.length?'Could not open: '+failed.join(', '):''),failed.length?'warn':'ok');}else{setStatus('Could not open those files. Try MP3, WAV, OGG or M4A audio.','err');}});}
+dropzone.addEventListener('click',function(){fileInput.click();});
+dropzone.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();fileInput.click();}});
+fileInput.addEventListener('change',function(){addFiles(fileInput.files);fileInput.value='';});
+['dragenter','dragover'].forEach(function(n){dropzone.addEventListener(n,function(ev){ev.preventDefault();dropzone.classList.add('drag');});});
+['dragleave','drop'].forEach(function(n){dropzone.addEventListener(n,function(ev){ev.preventDefault();dropzone.classList.remove('drag');});});
+dropzone.addEventListener('drop',function(ev){addFiles(ev.dataTransfer.files);});
+demoBtn.addEventListener('click',function(){var ctx=ensureCtx();var rate=ctx?ctx.sampleRate:44100;var d=demoMelody(rate);clips.push({name:'Demo melody (made on device)',data:d});if(clips.length>MAX_CLIPS)clips.shift();undoStack=[];redoStack=[];setCurrent(cloneData(d),'Demo melody');renderClips();setStatus('Demo sound ready. Drag on the waveform, trim it, then download WAV.','ok');});
+clearBtn.addEventListener('click',function(){stopPlayback();clips=[];current=null;currentName='';sel={start:0,end:0};playPos=0;undoStack=[];redoStack=[];renderClips();drawWave();refreshInfo();refreshButtons();setStatus('Cleared. Open an audio file to start, or try the demo sound.','ok');});
+window.addEventListener('resize',drawWave);
+loadDraft();renderRecent();drawWave();refreshInfo();refreshButtons();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
