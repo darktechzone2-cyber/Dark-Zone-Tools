@@ -340,6 +340,14 @@ function cropFromPercents(w,h,leftPct,topPct,widthPct,heightPct){
   var cy=Math.round(h*clamp(Number(topPct)||0,0,90)/100);
   return clampCrop({x:cx,y:cy,w:cw,h:ch},w,h);
 }
+function resolveCrop(w,h,crop,cropPx){
+  w=Math.max(10,Math.round(Number(w)||10));h=Math.max(10,Math.round(Number(h)||10));
+  if(cropPx&&typeof cropPx==='object'&&cropPx.w&&cropPx.h){
+    return clampCrop(cropPx,w,h);
+  }
+  crop=(crop&&typeof crop==='object')?crop:{};
+  return cropFromPercents(w,h,crop.left,crop.top,crop.width,crop.height);
+}
 function isHexColor(s){return /^#[0-9a-fA-F]{6}$/.test(String(s||''));}
 function sanitizeTextLayers(arr){
   if(!Array.isArray(arr))return [];
@@ -448,7 +456,7 @@ var fileInput=$('fileInput'),imageInfo=$('imageInfo');
 var state={
   base:null,baseW:0,baseH:0,srcName:'photo',srcSize:0,isDemo:false,
   adj:sanitizeAdj({}),fineAngle:0,texts:[],strokes:[],frame:sanitizeFrame({}),
-  crop:{left:0,top:0,width:100,height:100},showOriginal:false,drawMode:false,
+  crop:{left:0,top:0,width:100,height:100},cropPx:null,showOriginal:false,drawMode:false,
   history:[],future:[],lastExportUrl:''
 };
 var MAX_SIDE=4096;
@@ -553,7 +561,7 @@ function setBaseFromCanvas(srcCanvas,name,size,isDemo){
   c.getContext('2d').drawImage(srcCanvas,0,0,fitted.w,fitted.h);
   state.base=c;state.baseW=c.width;state.baseH=c.height;
   state.srcName=name||'photo';state.srcSize=size||0;state.isDemo=!!isDemo;
-  state.crop={left:0,top:0,width:100,height:100};
+  state.crop={left:0,top:0,width:100,height:100};state.cropPx=null;
   stageEmpty.classList.add('hidden');canvas.classList.remove('hidden');
   syncControlsFromState();render();syncUndoButtons();
   var scaled=(fitted.w!==srcCanvas.width||fitted.h!==srcCanvas.height);
@@ -627,8 +635,8 @@ function drawScene(g,W,H,forExport){
     });
   }
   g.restore();
-  if(!forExport&&state.base&&(state.crop.left>0||state.crop.top>0||state.crop.width<100||state.crop.height<100)){
-    var r=cropFromPercents(state.baseW,state.baseH,state.crop.left,state.crop.top,state.crop.width,state.crop.height);
+  if(!forExport&&state.base&&(state.cropPx||state.crop.left>0||state.crop.top>0||state.crop.width<100||state.crop.height<100)){
+    var r=resolveCrop(state.baseW,state.baseH,state.crop,state.cropPx);
     var sx=W/state.baseW,sy=H/state.baseH;
     g.save();
     g.strokeStyle='#ff2e88';g.lineWidth=3;g.setLineDash([10,6]);
@@ -651,7 +659,7 @@ function render(){
 }
 function updateCropInfo(){
   if(!state.base){$('cropInfo').textContent='Load a photo to crop it.';return;}
-  var r=cropFromPercents(state.baseW,state.baseH,state.crop.left,state.crop.top,state.crop.width,state.crop.height);
+  var r=resolveCrop(state.baseW,state.baseH,state.crop,state.cropPx);
   $('cropInfo').textContent='Crop box: '+r.w+' x '+r.h+' px at left '+r.x+', top '+r.y+'. Tap Apply crop to cut.';
 }
 function syncAdjLabels(){
@@ -744,6 +752,7 @@ function buildChips(){
     b.addEventListener('click',function(){
       if(!state.base){setStatus('Load a photo first, then choose a crop shape.','warn');return;}
       var r=cropRectForAspect(state.baseW,state.baseH,s.ratio);
+      state.cropPx=r;
       state.crop={
         left:Math.round(r.x/state.baseW*100),top:Math.round(r.y/state.baseH*100),
         width:Math.round(r.w/state.baseW*100),height:Math.round(r.h/state.baseH*100)
@@ -775,7 +784,7 @@ function transformBase(drawFn,newW,newH,msg){
   var g=c.getContext('2d');drawFn(g);
   state.base=c;state.baseW=newW;state.baseH=newH;
   state.strokes=[];
-  state.crop={left:0,top:0,width:100,height:100};
+  state.crop={left:0,top:0,width:100,height:100};state.cropPx=null;
   syncControlsFromState();render();saveDraft();
   setStatus(msg,'ok');
 }
@@ -870,15 +879,16 @@ function wire(){
   });
   [['cropLeft','left','valCropLeft'],['cropTop','top','valCropTop'],['cropWidth','width','valCropWidth'],['cropHeight','height','valCropHeight']].forEach(function(t){
     $(t[0]).addEventListener('input',function(){
+      state.cropPx=null;
       state.crop[t[1]]=Number(this.value);$(t[2]).textContent=this.value+'%';render();
     });
   });
   $('cropResetBtn').addEventListener('click',function(){
-    state.crop={left:0,top:0,width:100,height:100};syncControlsFromState();render();
+    state.crop={left:0,top:0,width:100,height:100};state.cropPx=null;syncControlsFromState();render();
   });
   $('applyCropBtn').addEventListener('click',function(){
     if(!requireBase())return;
-    var r=cropFromPercents(state.baseW,state.baseH,state.crop.left,state.crop.top,state.crop.width,state.crop.height);
+    var r=resolveCrop(state.baseW,state.baseH,state.crop,state.cropPx);
     if(r.x===0&&r.y===0&&r.w===state.baseW&&r.h===state.baseH){setStatus('Crop box already covers the whole photo. Shrink it first.','warn');return;}
     transformBase(function(g){g.drawImage(state.base,r.x,r.y,r.w,r.h,0,0,r.w,r.h);},r.w,r.h,'Crop applied: '+r.w+' x '+r.h+' px.');
   });
@@ -985,7 +995,7 @@ function wire(){
     if(!requireBase())return;
     pushHistory();
     state.adj=sanitizeAdj({});state.fineAngle=0;state.texts=[];state.strokes=[];state.frame=sanitizeFrame({});
-    state.crop={left:0,top:0,width:100,height:100};
+    state.crop={left:0,top:0,width:100,height:100};state.cropPx=null;
     syncControlsFromState();render();saveDraft();
     setStatus('All edits reset. The photo itself is unchanged.','ok');
   });
