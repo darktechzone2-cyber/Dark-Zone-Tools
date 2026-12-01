@@ -707,13 +707,13 @@ if (typeof document !== 'undefined') {
     $('sourceInfo').textContent = q ? ('Found "' + q + '" ' + n + ' time(s) in the source.') : 'Type text to find in the source.';
   });
   $('copySummaryBtn').addEventListener('click', function () { if (current) copyText(buildSummary(current), 'Summary copied'); });
-  $('downloadReportBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'report.txt'), buildReport(current)); });
-  $('downloadLinksBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'links.csv'), linksCsv(current), 'text/csv;charset=utf-8'); });
-  $('downloadImagesBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'images.csv'), imagesCsv(current), 'text/csv;charset=utf-8'); });
-  $('downloadSourceBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'source.html'), currentHtml, 'text/html;charset=utf-8'); });
+  $('downloadReportBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'report.txt'), buildReport(current)); toast('Report downloaded'); });
+  $('downloadLinksBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'links.csv'), linksCsv(current), 'text/csv;charset=utf-8'); toast('Links CSV downloaded'); });
+  $('downloadImagesBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'images.csv'), imagesCsv(current), 'text/csv;charset=utf-8'); toast('Images CSV downloaded'); });
+  $('downloadSourceBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'source.html'), currentHtml, 'text/html;charset=utf-8'); toast('Source HTML downloaded'); });
   $('copySourceBtn').addEventListener('click', function () { copyText(currentHtml, 'Source copied'); });
   $('copyTextBtn').addEventListener('click', function () { if (current) copyText(current.text, 'Text copied'); });
-  $('downloadTextBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'text.txt'), current.text); });
+  $('downloadTextBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'text.txt'), current.text); toast('Text downloaded'); });
   renderRecent();
 }
 
