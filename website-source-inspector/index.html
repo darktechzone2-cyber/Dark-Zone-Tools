@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Website Source Inspector - View Source, Extract Links, Images and SEO Tags | Dark Tech Zone</title>
+<meta name="description" content="Inspect any public website free in your browser. View page source, extract all links and images, read meta and Open Graph tags, check headings and run a quick SEO check. No signup, no install.">
+<meta property="og:title" content="Free Website Source Inspector - View Source, Extract Links, Images and SEO Tags | Dark Tech Zone">
+<meta property="og:description" content="Paste a website address and see its source code, links, images, meta tags and SEO checks in seconds. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/website-source-inspector/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/website-source-inspector/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-website-source-inspector | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: URL box stays the hero, one primary action, results in tabs | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f4f6f8;--surface:#ffffff;--surface-2:#eef1f4;--text:#17202a;--muted:#5b6b7a;--border:#d7dee5;
+--accent:#0b6e99;--accent-ink:#ffffff;--accent-soft:#e3f2f8;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--font-mono:Consolas,Menlo,monospace;--focus:#0b6e99;
+--shadow:0 1px 3px rgba(23,32,42,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.hero h1{font-size:30px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 10px}
+.card h3{font-size:16px;margin:14px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row > *{min-width:0}
+.grow{flex:1 1 260px}
+input[type="text"],input[type="search"],textarea,select{font-family:var(--font);font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;width:100%}
+textarea{font-family:var(--font-mono);font-size:13px;line-height:1.45}
+button{font-family:var(--font);font-size:15px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);padding:10px 14px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn-primary:hover{background:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border-radius:999px;padding:6px 12px;font-size:14px}
+.status{margin-top:10px;font-size:15px;min-height:22px}
+.status-err{color:var(--err)}
+.status-ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.tab{border-radius:999px;padding:7px 13px;font-size:14px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.panel{margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--surface-2)}
+.kv{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:6px 14px;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:15px}
+.check:last-child{border-bottom:none}
+.pill{flex:0 0 auto;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1px solid var(--border)}
+.pill-pass{background:var(--accent-soft);color:var(--ok);border-color:var(--ok)}
+.pill-warn{color:var(--warn);border-color:var(--warn)}
+.pill-fail{color:var(--err);border-color:var(--err)}
+pre.source{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;overflow:auto;max-height:520px;font-family:var(--font-mono);font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.listbox{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.note{font-size:14px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);background:var(--surface)}
+.footer-in{max-width:1180px;margin:0 auto;padding:16px;font-size:14px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;z-index:50;display:none;max-width:92vw;text-align:center}
+.toast.show{display:block}
+.hidden{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free tools, no signup</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% Free</span>
+      <a href="https://www.darktechzon.site/">All tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Website Source Inspector</h1>
+    <p>Paste any public website address to see its page source, all links and images, meta tags, headings and a quick SEO check.</p>
+  </section>
+
+  <section class="card" aria-label="Inspect a website">
+    <h2>Inspect a website</h2>
+    <div class="row">
+      <div class="grow">
+        <label for="urlInput">Website address</label>
+        <input type="text" id="urlInput" placeholder="example.com or https://example.com/page" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="btn-primary" id="inspectBtn">Inspect Website</button>
+    </div>
+    <div class="chips" aria-label="Examples">
+      <button type="button" class="chip" data-example="https://example.com/">example.com</button>
+      <button type="button" class="chip" data-example="https://www.darktechzon.site/">darktechzon.site</button>
+      <button type="button" class="chip" data-example="https://en.wikipedia.org/wiki/CORS">Wikipedia: CORS</button>
+    </div>
+    <div class="chips" id="recentChips" aria-label="Recent websites"></div>
+    <p class="status" id="statusLine" role="status"></p>
+    <p class="note">Public pages only. Pages that need a login, or content loaded later by scripts, may not appear in the source. Nothing you type is saved on a server.</p>
+  </section>
+
+  <section class="card hidden" id="resultsCard" aria-label="Results">
+    <h2 id="resultsTitle">Results</h2>
+    <p class="note" id="resultsMeta"></p>
+    <div class="stats" id="statsGrid"></div>
+    <div class="row" aria-label="Export">
+      <button type="button" id="copySummaryBtn">Copy Summary</button>
+      <button type="button" id="downloadReportBtn">Download Report</button>
+      <button type="button" id="downloadLinksBtn">Download Links CSV</button>
+      <button type="button" id="downloadImagesBtn">Download Images CSV</button>
+      <button type="button" id="downloadSourceBtn">Download Source HTML</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Result tabs">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-tab="overview" id="tab-overview">Overview</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="seo" id="tab-seo">SEO Checks</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="links" id="tab-links">Links</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="images" id="tab-images">Images</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="headings" id="tab-headings">Headings</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="source" id="tab-source">Page Source</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="text" id="tab-text">Readable Text</button>
+    </div>
+
+    <div class="panel" id="panel-overview">
+      <dl class="kv" id="overviewKv"></dl>
+      <h3>Meta tags</h3>
+      <div class="listbox"><table id="metaTable"><thead><tr><th>Name</th><th>Content</th></tr></thead><tbody></tbody></table></div>
+      <h3>Scripts and stylesheets</h3>
+      <div class="listbox"><table id="assetsTable"><thead><tr><th>Type</th><th>Address</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="panel hidden" id="panel-seo">
+      <p class="note">Quick checks on the page source. A warning does not always mean a problem, but it is worth a look.</p>
+      <div id="seoList"></div>
+    </div>
+
+    <div class="panel hidden" id="panel-links">
+      <div class="row">
+        <div class="grow"><label for="linkFilter">Filter links</label><input type="search" id="linkFilter" placeholder="Type to filter"></div>
+        <label><input type="checkbox" id="externalOnly"> External only</label>
+      </div>
+      <p class="note" id="linksCount"></p>
+      <div class="listbox"><table id="linksTable"><thead><tr><th>Link text</th><th>Address</th><th>Kind</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="panel hidden" id="panel-images">
+      <p class="note" id="imagesCount"></p>
+      <div class="listbox"><table id="imagesTable"><thead><tr><th>Image address</th><th>Alt text</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="panel hidden" id="panel-headings">
+      <div class="listbox"><table id="headingsTable"><thead><tr><th>Level</th><th>Text</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="panel hidden" id="panel-source">
+      <div class="row">
+        <div class="grow"><label for="sourceFind">Find in source</label><input type="search" id="sourceFind" placeholder="Type text to find"></div>
+        <button type="button" id="findBtn">Find</button>
+        <button type="button" id="copySourceBtn">Copy Source</button>
+      </div>
+      <p class="note" id="sourceInfo"></p>
+      <pre class="source" id="sourcePre"></pre>
+    </div>
+
+    <div class="panel hidden" id="panel-text">
+      <p class="note">Readable text taken from the page. Scripts and styles are removed.</p>
+      <div class="row"><button type="button" id="copyTextBtn">Copy Text</button><button type="button" id="downloadTextBtn">Download Text</button></div>
+      <pre class="source" id="textPre"></pre>
+    </div>
+  </section>
+
+  <section class="card" aria-label="How it works">
+    <h2>How it works</h2>
+    <p>Your browser asks a free public fetch service for the page HTML, then this tool reads the title, meta tags, headings, links, images and scripts from that HTML. The readable text view uses the same HTML with scripts and styles removed.</p>
+    <p class="note">Honest limits: this reads the HTML the server sends. Content that a page builds later with JavaScript, and pages behind a login, will not show here. Always respect the website owner's terms when you reuse anything you find.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>Dark Tech Zone — Learn. Build. Secure.</span>
+    <a href="https://www.darktechzon.site/">All free tools</a>
+    <span>Page fetching uses the free proxy.cors.dev service. Thank you to its team.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+/* DTZ Website Source Inspector - pure helpers (also used by Node tests) */
+var DTZ_CANONICAL = 'https://www.darktechzon.site/website-source-inspector/';
+var DTZ_CREDIT = 'Dark Tech Zone - Website Source Inspector';
+var MAX_LINKS = 2000;
+var MAX_IMAGES = 1000;
+var MAX_HEADINGS = 500;
+var MAX_RECENT = 8;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function normalizeUrl(input) {
+  var s = String(input || '').trim();
+  if (!s) return null;
+  if (/\s/.test(s)) return null;
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  try {
+    var u = new URL(s);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+    if (!u.hostname || u.hostname.indexOf('.') === -1) return null;
+    return u.href;
+  } catch (e) { return null; }
+}
+function hostOf(url) {
+  try { return new URL(url).hostname; } catch (e) { return ''; }
+}
+function proxyHtmlUrl(target) {
+  return 'https://proxy.cors.dev/' + target;
+}
+function decodeEntities(s) {
+  return String(s == null ? '' : s)
+    .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'").replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, function (m, n) { var c = parseInt(n, 10); return (c > 0 && c < 1114112) ? String.fromCodePoint(c) : m; })
+    .replace(/&#x([0-9a-f]+);/gi, function (m, h) { var c = parseInt(h, 16); return (c > 0 && c < 1114112) ? String.fromCodePoint(c) : m; });
+}
+function cleanText(s) {
+  return decodeEntities(String(s == null ? '' : s).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+function attrValue(tag, name) {
+  var re = new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i');
+  var m = re.exec(tag);
+  if (!m) return '';
+  return decodeEntities(m[1] != null ? m[1] : (m[2] != null ? m[2] : (m[3] || '')));
+}
+function resolveUrl(href, base) {
+  var h = String(href || '').trim();
+  if (!h) return '';
+  if (/^(javascript:|mailto:|tel:|data:|#)/i.test(h)) return h;
+  try { return new URL(h, base).href; } catch (e) { return h; }
+}
+function extractTitle(html) {
+  var m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(String(html || ''));
+  return m ? cleanText(m[1]) : '';
+}
+function extractLang(html) {
+  var m = /<html[^>]*\blang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(String(html || ''));
+  return m ? (m[1] || m[2] || m[3] || '') : '';
+}
+function extractMeta(html) {
+  var out = [];
+  var re = /<meta\b[^>]*>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null) {
+    var tag = m[0];
+    var name = attrValue(tag, 'name') || attrValue(tag, 'property') || attrValue(tag, 'http-equiv');
+    var content = attrValue(tag, 'content');
+    var charset = attrValue(tag, 'charset');
+    if (charset) { out.push({ name: 'charset', content: charset }); continue; }
+    if (name) out.push({ name: name, content: content });
+  }
+  return out;
+}
+function metaContent(meta, name) {
+  var want = String(name || '').toLowerCase();
+  for (var i = 0; i < meta.length; i++) {
+    if (String(meta[i].name).toLowerCase() === want) return meta[i].content || '';
+  }
+  return '';
+}
+function extractCanonical(html, base) {
+  var re = /<link\b[^>]*>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null) {
+    if (/rel\s*=\s*(?:"canonical"|'canonical'|canonical)/i.test(m[0])) {
+      return resolveUrl(attrValue(m[0], 'href'), base);
+    }
+  }
+  return '';
+}
+function extractFavicon(html, base) {
+  var re = /<link\b[^>]*>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null) {
+    if (/rel\s*=\s*(?:"[^"]*icon[^"]*"|'[^']*icon[^']*')/i.test(m[0])) {
+      return resolveUrl(attrValue(m[0], 'href'), base);
+    }
+  }
+  return '';
+}
+function extractHeadings(html) {
+  var out = [];
+  var re = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null && out.length < MAX_HEADINGS) {
+    var text = cleanText(m[2]);
+    if (text) out.push({ level: parseInt(m[1], 10), text: text });
+  }
+  return out;
+}
+function extractLinks(html, base) {
+  var out = [];
+  var seen = {};
+  var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  var m;
+  var baseHost = hostOf(base);
+  while ((m = re.exec(String(html || ''))) !== null && out.length < MAX_LINKS) {
+    var href = attrValue('<a' + m[1] + '>', 'href');
+    if (!href) continue;
+    var url = resolveUrl(href, base);
+    var key = url + '\n' + cleanText(m[2]);
+    if (seen[key]) continue;
+    seen[key] = 1;
+    var kind = 'internal';
+    if (/^(mailto:|tel:)/i.test(url)) kind = 'contact';
+    else if (/^javascript:/i.test(url)) kind = 'script';
+    else if (/^#/.test(url)) kind = 'anchor';
+    else if (hostOf(url) && hostOf(url) !== baseHost) kind = 'external';
+    out.push({ text: cleanText(m[2]) || '(no text)', url: url, kind: kind });
+  }
+  return out;
+}
+function extractImages(html, base) {
+  var out = [];
+  var re = /<img\b[^>]*>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null && out.length < MAX_IMAGES) {
+    var src = attrValue(m[0], 'src') || attrValue(m[0], 'data-src');
+    if (!src) continue;
+    out.push({ src: resolveUrl(src, base), alt: attrValue(m[0], 'alt') });
+  }
+  return out;
+}
+function extractAssets(html, base) {
+  var out = [];
+  var re = /<script\b[^>]*>/gi;
+  var m;
+  while ((m = re.exec(String(html || ''))) !== null) {
+    var src = attrValue(m[0], 'src');
+    if (src) out.push({ type: 'Script', url: resolveUrl(src, base) });
+  }
+  var re2 = /<link\b[^>]*>/gi;
+  while ((m = re2.exec(String(html || ''))) !== null) {
+    if (/rel\s*=\s*(?:"stylesheet"|'stylesheet'|stylesheet)/i.test(m[0])) {
+      var href = attrValue(m[0], 'href');
+      if (href) out.push({ type: 'Stylesheet', url: resolveUrl(href, base) });
+    }
+  }
+  return out;
+}
+function stripToText(html) {
+  var s = String(html || '');
+  s = s.replace(/<script[\s\S]*?<\/script>/gi, ' ');
+  s = s.replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  s = s.replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ');
+  s = s.replace(/<!--[\s\S]*?-->/g, ' ');
+  s = s.replace(/<\/(p|div|li|h[1-6]|tr|section|article|header|footer|br)>/gi, '\n');
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<[^>]*>/g, ' ');
+  s = decodeEntities(s);
+  s = s.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').replace(/^\s+|\s+$/g, '');
+  return s;
+}
+function wordCount(text) {
+  var t = String(text || '').trim();
+  if (!t) return 0;
+  return t.split(/\s+/).length;
+}
+function countForms(html) {
+  var m = String(html || '').match(/<form\b/gi);
+  return m ? m.length : 0;
+}
+function seoChecks(data) {
+  var checks = [];
+  function add(status, label, detail) { checks.push({ status: status, label: label, detail: detail }); }
+  var title = data.title || '';
+  if (!title) add('fail', 'Page title', 'No title found. Every page needs a clear title.');
+  else if (title.length < 15) add('warn', 'Page title', 'Title is short (' + title.length + ' characters): ' + title);
+  else if (title.length > 65) add('warn', 'Page title', 'Title is long (' + title.length + ' characters). Search results may cut it off.');
+  else add('pass', 'Page title', title.length + ' characters: ' + title);
+  var desc = data.description || '';
+  if (!desc) add('fail', 'Meta description', 'No meta description found.');
+  else if (desc.length < 50) add('warn', 'Meta description', 'Description is short (' + desc.length + ' characters).');
+  else if (desc.length > 170) add('warn', 'Meta description', 'Description is long (' + desc.length + ' characters). Search results may cut it off.');
+  else add('pass', 'Meta description', desc.length + ' characters.');
+  var h1s = data.headings.filter(function (h) { return h.level === 1; });
+  if (h1s.length === 0) add('fail', 'Main heading (H1)', 'No H1 heading found.');
+  else if (h1s.length > 1) add('warn', 'Main heading (H1)', h1s.length + ' H1 headings found. One clear H1 is usually best.');
+  else add('pass', 'Main heading (H1)', h1s[0].text);
+  if (data.canonical) add('pass', 'Canonical address', data.canonical);
+  else add('warn', 'Canonical address', 'No canonical link found. It helps search engines pick the main address.');
+  if (data.ogTitle || data.ogDescription || data.ogImage) add('pass', 'Social share tags (Open Graph)', 'Open Graph tags found, so shared links can show a title, text and picture.');
+  else add('warn', 'Social share tags (Open Graph)', 'No Open Graph tags found. Shared links may look plain.');
+  if (data.viewport) add('pass', 'Mobile viewport', data.viewport);
+  else add('fail', 'Mobile viewport', 'No viewport meta tag. The page may not fit phone screens well.');
+  if (data.lang) add('pass', 'Page language', data.lang);
+  else add('warn', 'Page language', 'No language set on the page tag.');
+  if (data.favicon) add('pass', 'Favicon', data.favicon);
+  else add('warn', 'Favicon', 'No favicon link found in the source.');
+  var missingAlt = data.images.filter(function (im) { return !im.alt; }).length;
+  if (data.images.length === 0) add('pass', 'Image alt text', 'No images on this page.');
+  else if (missingAlt > 0) add('warn', 'Image alt text', missingAlt + ' of ' + data.images.length + ' images have no alt text.');
+  else add('pass', 'Image alt text', 'All ' + data.images.length + ' images have alt text.');
+  if (data.words >= 100) add('pass', 'Readable words', data.words + ' words of readable text.');
+  else add('warn', 'Readable words', 'Only ' + data.words + ' words of readable text in the source. Content may load later with scripts.');
+  return checks;
+}
+function analyze(html, url) {
+  var meta = extractMeta(html);
+  var text = stripToText(html);
+  var data = {
+    url: url,
+    title: extractTitle(html),
+    lang: extractLang(html),
+    meta: meta,
+    description: metaContent(meta, 'description'),
+    ogTitle: metaContent(meta, 'og:title'),
+    ogDescription: metaContent(meta, 'og:description'),
+    ogImage: metaContent(meta, 'og:image'),
+    viewport: metaContent(meta, 'viewport'),
+    canonical: extractCanonical(html, url),
+    favicon: extractFavicon(html, url),
+    headings: extractHeadings(html),
+    links: extractLinks(html, url),
+    images: extractImages(html, url),
+    assets: extractAssets(html, url),
+    forms: countForms(html),
+    text: text,
+    words: wordCount(text),
+    bytes: String(html || '').length
+  };
+  data.checks = seoChecks(data);
+  return data;
+}
+function csvCell(v) {
+  var s = String(v == null ? '' : v);
+  if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function linksCsv(data) {
+  var lines = ['Link text,Address,Kind'];
+  data.links.forEach(function (l) { lines.push([csvCell(l.text), csvCell(l.url), csvCell(l.kind)].join(',')); });
+  return lines.join('\n');
+}
+function imagesCsv(data) {
+  var lines = ['Image address,Alt text'];
+  data.images.forEach(function (im) { lines.push([csvCell(im.src), csvCell(im.alt)].join(',')); });
+  return lines.join('\n');
+}
+function buildSummary(data) {
+  var lines = [];
+  lines.push(DTZ_CREDIT);
+  lines.push('Website: ' + data.url);
+  lines.push('Title: ' + (data.title || '(none)'));
+  lines.push('Description: ' + (data.description || '(none)'));
+  lines.push('Links: ' + data.links.length + ' | Images: ' + data.images.length + ' | Headings: ' + data.headings.length + ' | Words: ' + data.words);
+  lines.push('Tool: ' + DTZ_CANONICAL);
+  return lines.join('\n');
+}
+function buildReport(data) {
+  var lines = [];
+  lines.push(DTZ_CREDIT);
+  lines.push('Website: ' + data.url);
+  lines.push('Title: ' + (data.title || '(none)'));
+  lines.push('Description: ' + (data.description || '(none)'));
+  lines.push('Language: ' + (data.lang || '(not set)'));
+  lines.push('Canonical: ' + (data.canonical || '(none)'));
+  lines.push('Favicon: ' + (data.favicon || '(none)'));
+  lines.push('Page source size: ' + data.bytes + ' characters');
+  lines.push('Readable words: ' + data.words);
+  lines.push('Forms: ' + data.forms);
+  lines.push('');
+  lines.push('SEO checks:');
+  data.checks.forEach(function (c) { lines.push('- [' + c.status.toUpperCase() + '] ' + c.label + ': ' + c.detail); });
+  lines.push('');
+  lines.push('Headings (' + data.headings.length + '):');
+  data.headings.forEach(function (h) { lines.push('- H' + h.level + ': ' + h.text); });
+  lines.push('');
+  lines.push('Links (' + data.links.length + '):');
+  data.links.forEach(function (l) { lines.push('- [' + l.kind + '] ' + l.text + ' -> ' + l.url); });
+  lines.push('');
+  lines.push('Images (' + data.images.length + '):');
+  data.images.forEach(function (im) { lines.push('- ' + im.src + ' | alt: ' + (im.alt || '(missing)')); });
+  lines.push('');
+  lines.push('Made with ' + DTZ_CREDIT + ' - ' + DTZ_CANONICAL);
+  return lines.join('\n');
+}
+function safeFileName(url, suffix) {
+  var host = hostOf(url) || 'website';
+  var base = host.replace(/[^a-z0-9.-]+/gi, '-').replace(/^-+|-+$/g, '') || 'website';
+  return base + '-' + suffix;
+}
+function sanitizeRecent(list) {
+  var out = [];
+  var seen = {};
+  (Array.isArray(list) ? list : []).forEach(function (item) {
+    var u = normalizeUrl(item);
+    if (u && !seen[u] && out.length < MAX_RECENT) { seen[u] = 1; out.push(u); }
+  });
+  return out;
+}
+function countMatches(haystack, needle) {
+  var h = String(haystack || '').toLowerCase();
+  var n = String(needle || '').toLowerCase();
+  if (!n) return 0;
+  var count = 0;
+  var i = 0;
+  while (true) {
+    i = h.indexOf(n, i);
+    if (i === -1) break;
+    count++;
+    i += n.length;
+  }
+  return count;
+}
+
+/* Browser UI (skipped in Node tests) */
+if (typeof document !== 'undefined') {
+  var current = null;
+  var currentHtml = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg, kind) {
+    var el = $('statusLine');
+    el.textContent = msg || '';
+    el.className = 'status' + (kind === 'err' ? ' status-err' : kind === 'ok' ? ' status-ok' : '');
+  }
+  function loadRecent() {
+    try { return sanitizeRecent(JSON.parse(localStorage.getItem('dtz-wsi-recent') || '[]')); } catch (e) { return []; }
+  }
+  function saveRecent(url) {
+    var list = sanitizeRecent([url].concat(loadRecent()));
+    try { localStorage.setItem('dtz-wsi-recent', JSON.stringify(list)); } catch (e) {}
+    renderRecent();
+  }
+  function renderRecent() {
+    var box = $('recentChips');
+    var list = loadRecent();
+    box.innerHTML = '';
+    list.forEach(function (u) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = hostOf(u);
+      b.addEventListener('click', function () { $('urlInput').value = u; inspect(); });
+      box.appendChild(b);
+    });
+  }
+  function downloadText(name, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { toast('Copy failed. Select the text and copy it by hand.'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Copy failed. Select the text and copy it by hand.'); }
+      ta.remove();
+    }
+  }
+  function statCard(value, label) {
+    return '<div class="stat"><b>' + esc(value) + '</b><span>' + esc(label) + '</span></div>';
+  }
+  function render(data) {
+    current = data;
+    $('resultsCard').classList.remove('hidden');
+    $('resultsTitle').textContent = data.title || hostOf(data.url);
+    $('resultsMeta').textContent = data.url + ' - source ' + data.bytes + ' characters';
+    var external = data.links.filter(function (l) { return l.kind === 'external'; }).length;
+    $('statsGrid').innerHTML =
+      statCard(data.links.length, 'Links (' + external + ' external)') +
+      statCard(data.images.length, 'Images') +
+      statCard(data.headings.length, 'Headings') +
+      statCard(data.words, 'Readable words') +
+      statCard(data.assets.length, 'Scripts + styles') +
+      statCard(data.forms, 'Forms');
+    var rows = [
+      ['Website', data.url],
+      ['Title', data.title || '(none)'],
+      ['Description', data.description || '(none)'],
+      ['Language', data.lang || '(not set)'],
+      ['Canonical', data.canonical || '(none)'],
+      ['Favicon', data.favicon || '(none)'],
+      ['Social title', data.ogTitle || '(none)'],
+      ['Social image', data.ogImage || '(none)']
+    ];
+    $('overviewKv').innerHTML = rows.map(function (r) {
+      return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>';
+    }).join('');
+    $('metaTable').querySelector('tbody').innerHTML = data.meta.length
+      ? data.meta.map(function (m) { return '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.content) + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2">No meta tags found.</td></tr>';
+    $('assetsTable').querySelector('tbody').innerHTML = data.assets.length
+      ? data.assets.map(function (a) { return '<tr><td>' + esc(a.type) + '</td><td>' + esc(a.url) + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2">No external scripts or stylesheets found.</td></tr>';
+    $('seoList').innerHTML = data.checks.map(function (c) {
+      var cls = c.status === 'pass' ? 'pill-pass' : c.status === 'warn' ? 'pill-warn' : 'pill-fail';
+      var word = c.status === 'pass' ? 'Good' : c.status === 'warn' ? 'Check' : 'Fix';
+      return '<div class="check"><span class="pill ' + cls + '">' + word + '</span><span><strong>' + esc(c.label) + '.</strong> ' + esc(c.detail) + '</span></div>';
+    }).join('');
+    renderLinks();
+    $('imagesCount').textContent = data.images.length + ' images found.';
+    $('imagesTable').querySelector('tbody').innerHTML = data.images.length
+      ? data.images.map(function (im) { return '<tr><td>' + esc(im.src) + '</td><td>' + esc(im.alt || '(missing)') + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2">No images found.</td></tr>';
+    $('headingsTable').querySelector('tbody').innerHTML = data.headings.length
+      ? data.headings.map(function (h) { return '<tr><td>H' + h.level + '</td><td>' + esc(h.text) + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2">No headings found.</td></tr>';
+    $('sourcePre').textContent = currentHtml;
+    $('sourceInfo').textContent = 'Source length: ' + currentHtml.length + ' characters.';
+    $('textPre').textContent = data.text || '(No readable text found in the source.)';
+  }
+  function renderLinks() {
+    if (!current) return;
+    var q = String($('linkFilter').value || '').toLowerCase();
+    var extOnly = $('externalOnly').checked;
+    var list = current.links.filter(function (l) {
+      if (extOnly && l.kind !== 'external') return false;
+      if (q && (l.text + ' ' + l.url).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    $('linksCount').textContent = 'Showing ' + list.length + ' of ' + current.links.length + ' links.';
+    $('linksTable').querySelector('tbody').innerHTML = list.length
+      ? list.map(function (l) { return '<tr><td>' + esc(l.text) + '</td><td>' + esc(l.url) + '</td><td>' + esc(l.kind) + '</td></tr>'; }).join('')
+      : '<tr><td colspan="3">No links match.</td></tr>';
+  }
+  function inspect() {
+    var url = normalizeUrl($('urlInput').value);
+    if (!url) { setStatus('Please type a valid website address, like example.com', 'err'); return; }
+    $('inspectBtn').disabled = true;
+    setStatus('Fetching ' + url + ' ...');
+    fetch(proxyHtmlUrl(url)).then(function (res) {
+      if (!res.ok) throw new Error('The fetch service answered ' + res.status + '. The site may block fetch services, or the address may be wrong.');
+      return res.text();
+    }).then(function (html) {
+      if (!html || html.length < 20) throw new Error('The page came back empty. It may need a login or block fetch services.');
+      currentHtml = html;
+      var data = analyze(html, url);
+      render(data);
+      saveRecent(url);
+      setStatus('Done. Found ' + data.links.length + ' links, ' + data.images.length + ' images and ' + data.headings.length + ' headings.', 'ok');
+    }).catch(function (err) {
+      setStatus('Could not fetch that page. ' + (err && err.message ? err.message : 'Please check the address and try again.'), 'err');
+    }).finally(function () {
+      $('inspectBtn').disabled = false;
+    });
+  }
+  document.querySelectorAll('[data-example]').forEach(function (b) {
+    b.addEventListener('click', function () { $('urlInput').value = b.getAttribute('data-example'); inspect(); });
+  });
+  $('inspectBtn').addEventListener('click', inspect);
+  $('urlInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') inspect(); });
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
+      ['overview', 'seo', 'links', 'images', 'headings', 'source', 'text'].forEach(function (name) {
+        $('panel-' + name).classList.toggle('hidden', name !== tab.getAttribute('data-tab'));
+      });
+    });
+  });
+  $('linkFilter').addEventListener('input', renderLinks);
+  $('externalOnly').addEventListener('change', renderLinks);
+  $('findBtn').addEventListener('click', function () {
+    var q = $('sourceFind').value;
+    var n = countMatches(currentHtml, q);
+    $('sourceInfo').textContent = q ? ('Found "' + q + '" ' + n + ' time(s) in the source.') : 'Type text to find in the source.';
+  });
+  $('copySummaryBtn').addEventListener('click', function () { if (current) copyText(buildSummary(current), 'Summary copied'); });
+  $('downloadReportBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'report.txt'), buildReport(current)); });
+  $('downloadLinksBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'links.csv'), linksCsv(current), 'text/csv;charset=utf-8'); });
+  $('downloadImagesBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'images.csv'), imagesCsv(current), 'text/csv;charset=utf-8'); });
+  $('downloadSourceBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'source.html'), currentHtml, 'text/html;charset=utf-8'); });
+  $('copySourceBtn').addEventListener('click', function () { copyText(currentHtml, 'Source copied'); });
+  $('copyTextBtn').addEventListener('click', function () { if (current) copyText(current.text, 'Text copied'); });
+  $('downloadTextBtn').addEventListener('click', function () { if (current) downloadText(safeFileName(current.url, 'text.txt'), current.text); });
+  renderRecent();
+}
+
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
