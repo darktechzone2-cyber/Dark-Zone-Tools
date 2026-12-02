@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Mind Map Maker Online - Turn Notes into Mind Maps | Dark Tech Zone</title>
+<meta name="description" content="Free online mind map maker. Type or paste a simple outline and get a clean interactive mind map instantly. Add branches, zoom, search, save maps and download PNG, SVG or Markdown. No signup, no install, works on phone.">
+<meta property="og:title" content="Free Mind Map Maker Online - Turn Notes into Mind Maps | Dark Tech Zone">
+<meta property="og:description" content="Turn any outline into a mind map in your browser. Free, no signup, download PNG or SVG.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/mind-map-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/mind-map-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-mind-map-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the map stage is the hero, outline editor feeds it live, one primary action (Download PNG) | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+--map-bg:#ffffff;--map-bg-dark:#141a21;--node-fill:#ffffff;--node-stroke:#b9c7d3;--edge:#9db4c6;--root-fill:#0b5cad;--root-ink:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-danger{border-color:var(--err);color:var(--err)}
+.btn-danger.armed{background:var(--err);color:var(--surface)}
+.btn-small{padding:6px 10px;min-height:38px;font-size:14px}
+.chip{border-radius:999px;padding:7px 13px;min-height:40px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+input[type="text"],input[type="search"],select,textarea{font-family:var(--font);font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+textarea{width:100%;font-family:var(--mono);font-size:14px;line-height:1.55;resize:vertical}
+label{font-size:14px;color:var(--muted)}
+.stats{font-size:14px;color:var(--muted)}
+.stats strong{color:var(--text)}
+.stage-shell{position:relative;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--map-bg)}
+.stage-shell.dark{background:var(--map-bg-dark)}
+#mapSvg{display:block;width:100%;height:520px;touch-action:none;cursor:grab}
+#mapSvg.dragging{cursor:grabbing}
+.stage-tools{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.stage-tools button{min-height:40px;padding:7px 11px;font-size:14px;background:var(--surface)}
+.stage-hint{position:absolute;left:10px;bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 10px;font-size:13px;color:var(--muted)}
+.node-box{cursor:pointer}
+.node-box rect{fill:var(--node-fill);stroke:var(--node-stroke);stroke-width:1.5}
+.node-box text{fill:var(--text);font-family:var(--font);font-size:14px}
+.node-box.selected rect{stroke:var(--accent);stroke-width:3}
+.node-box.match rect{stroke:var(--warn);stroke-width:3}
+.node-root rect{fill:var(--root-fill);stroke:var(--root-fill)}
+.node-root text{fill:var(--root-ink);font-weight:700}
+.edge{fill:none;stroke:var(--edge);stroke-width:2}
+.collapse-badge{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.collapse-count{fill:var(--accent-ink);font-size:11px;font-weight:700;font-family:var(--font)}
+.lib-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lib-item{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;flex-wrap:wrap}
+.lib-item .lib-name{font-weight:600}
+.lib-item .lib-meta{color:var(--muted);font-size:13px}
+.lib-item .spacer{flex:1}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:11px 18px;border-radius:var(--radius-sm);font-size:15px;box-shadow:var(--shadow);z-index:60;max-width:min(92vw,560px);text-align:center}
+.howto ol{margin:0;padding-left:22px}
+.howto li{margin-bottom:7px}
+.footer{color:var(--muted);font-size:14px;text-align:center;padding:8px 16px 30px}
+.kbd{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:13px}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid-2{grid-template-columns:minmax(0,1fr)}#mapSvg{height:440px}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free tools, no signup</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% Free</span>
+      <a href="https://www.darktechzon.site/">All tools</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Free Mind Map Maker</h1>
+  <p class="lede">Type a simple outline and watch it become a mind map. Plan a video, revise for exams, or break down any idea. Everything runs in your browser, nothing is uploaded.</p>
+
+  <section class="card" aria-label="Mind map">
+    <div class="row">
+      <button type="button" class="chip" id="layoutRightBtn" aria-pressed="true">Layout: Right</button>
+      <button type="button" class="chip" id="layoutBalancedBtn" aria-pressed="false">Layout: Balanced</button>
+      <button type="button" class="chip" id="darkBtn" aria-pressed="false">Dark map</button>
+      <button type="button" class="chip" id="colorBtn" aria-pressed="true">Branch colors</button>
+      <span class="stats" id="mapStats"></span>
+    </div>
+    <div class="row">
+      <label for="searchInput">Find a branch</label>
+      <input type="search" id="searchInput" placeholder="Type a word, for example Script" style="flex:1;min-width:180px">
+      <span class="stats" id="searchStats"></span>
+    </div>
+    <div class="stage-shell" id="stageShell">
+      <svg id="mapSvg" role="img" aria-label="Mind map preview"></svg>
+      <div class="stage-tools">
+        <button type="button" id="zoomOutBtn" aria-label="Zoom out">-</button>
+        <button type="button" id="zoomInBtn" aria-label="Zoom in">+</button>
+        <button type="button" id="fitBtn">Fit</button>
+        <button type="button" id="expandAllBtn">Expand all</button>
+        <button type="button" id="collapseAllBtn">Collapse all</button>
+        <button type="button" id="fullBtn">Fullscreen</button>
+      </div>
+      <div class="stage-hint">Drag to move. Scroll or pinch to zoom. Tap a branch to select it.</div>
+    </div>
+    <div class="row" aria-label="Selected branch tools">
+      <span class="stats" id="selectedInfo">No branch selected. Tap any box on the map.</span>
+    </div>
+    <div class="row">
+      <input type="text" id="renameInput" placeholder="Branch name" maxlength="120" style="flex:1;min-width:160px" aria-label="Branch name">
+      <button type="button" id="renameBtn">Rename</button>
+      <button type="button" id="addChildBtn">Add child</button>
+      <button type="button" id="addSiblingBtn">Add next to it</button>
+      <button type="button" id="toggleBtn">Fold / Unfold</button>
+      <button type="button" id="deleteBtn" class="btn-danger">Delete branch</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="downloadPngBtn">Download PNG</button>
+      <button type="button" id="downloadSvgBtn">Download SVG</button>
+      <button type="button" id="downloadMdBtn">Download outline (.md)</button>
+      <button type="button" id="downloadJsonBtn">Download map (.json)</button>
+      <button type="button" id="copyOutlineBtn">Copy outline</button>
+      <button type="button" id="copyLinkBtn">Copy share link</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Outline editor">
+    <h2>Your outline</h2>
+    <p class="stats">Write one idea per line. Start a line with <span class="kbd">#</span> for the main topic, <span class="kbd">##</span> for big branches, and <span class="kbd">-</span> with spaces before it for smaller points. The map updates as you type.</p>
+    <div class="row" id="sampleRow" aria-label="Sample maps"></div>
+    <textarea id="outlineInput" rows="14" spellcheck="false" aria-label="Outline text"></textarea>
+    <div class="row">
+      <span class="stats" id="outlineStats"></span>
+    </div>
+    <div class="row">
+      <button type="button" id="importBtn">Open a file (.md or .json)</button>
+      <input type="file" id="fileInput" accept=".md,.markdown,.txt,.json" hidden>
+      <button type="button" id="saveMapBtn">Save this map</button>
+      <button type="button" id="clearBtn" class="btn-danger">Start fresh</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Saved maps">
+    <h2>Saved maps</h2>
+    <p class="empty-note" id="libEmpty">No saved maps yet. Save a map and it stays in this browser.</p>
+    <ul class="lib-list" id="libList"></ul>
+  </section>
+
+  <section class="card howto" aria-label="How to use">
+    <h2>How to use</h2>
+    <ol>
+      <li>Pick a sample above, or write your own outline. The first <span class="kbd">#</span> line becomes the center of the map.</li>
+      <li>Add branches with <span class="kbd">##</span> lines, and points under them with <span class="kbd">-</span> lines. Add two spaces before a <span class="kbd">-</span> to go one level deeper.</li>
+      <li>Tap any box on the map, then use Rename, Add child, or Fold to tidy a big branch away. Double-tap a box to fold or unfold it.</li>
+      <li>Press <strong>Download PNG</strong> to save a picture for your notes, class, or video plan. Use Copy share link to send the map to someone.</li>
+    </ol>
+    <p class="stats">Your maps are saved only in this browser on this device. Download the outline or JSON file to keep a backup.</p>
+  </section>
+</main>
+<footer class="footer">Dark Tech Zone free tools. Learn. Build. Secure.</footer>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+"use strict";
+var MAX_NODES = 300;
+var MAX_DEPTH = 8;
+var MAX_TEXT = 120;
+var MAX_LIBRARY = 8;
+var NODE_H = 40;
+var ROW_GAP = 16;
+var LEVEL_W = 230;
+var BRANCH_COLORS = ["#0b5cad", "#c2185b", "#177245", "#e65100", "#6a1b9a", "#00838f", "#ad1457", "#4e342e"];
+
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function clampNum(v, lo, hi, dflt) {
+  var n = Number(v);
+  if (!isFinite(n)) return dflt;
+  if (n < lo) return lo;
+  if (n > hi) return hi;
+  return n;
+}
+function cleanText(s) {
+  var t = String(s === null || s === undefined ? "" : s).replace(/\s+/g, " ").trim();
+  if (t.length > MAX_TEXT) t = t.slice(0, MAX_TEXT).trim();
+  return t;
+}
+function wordCount(s) {
+  var t = String(s || "").trim();
+  if (!t) return 0;
+  return t.split(/\s+/).length;
+}
+function countNodes(node) {
+  if (!node) return 0;
+  var n = 1;
+  var kids = node.children || [];
+  for (var i = 0; i < kids.length; i++) n += countNodes(kids[i]);
+  return n;
+}
+function treeDepth(node) {
+  if (!node) return 0;
+  var kids = node.children || [];
+  if (!kids.length) return 1;
+  var best = 0;
+  for (var i = 0; i < kids.length; i++) best = Math.max(best, treeDepth(kids[i]));
+  return best + 1;
+}
+function treeWords(node) {
+  if (!node) return 0;
+  var n = wordCount(node.text);
+  var kids = node.children || [];
+  for (var i = 0; i < kids.length; i++) n += treeWords(kids[i]);
+  return n;
+}
+function sanitizeTree(node, depth, budget) {
+  depth = depth || 0;
+  budget = budget || { left: MAX_NODES };
+  if (!node || typeof node !== "object" || budget.left <= 0) return null;
+  var text = cleanText(node.text);
+  if (!text) text = depth === 0 ? "My Mind Map" : "Branch";
+  budget.left -= 1;
+  var out = { text: text, children: [] };
+  if (depth < MAX_DEPTH && Array.isArray(node.children)) {
+    for (var i = 0; i < node.children.length; i++) {
+      if (budget.left <= 0) break;
+      var c = sanitizeTree(node.children[i], depth + 1, budget);
+      if (c) out.children.push(c);
+    }
+  }
+  return out;
+}
+function parseOutline(src) {
+  var lines = String(src || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  var root = null;
+  var stack = [];
+  function ensureRoot() {
+    if (!root) { root = { text: "My Mind Map", children: [] }; stack = [{ node: root, level: 0 }]; }
+    return root;
+  }
+  function addNode(text, level) {
+    text = cleanText(text);
+    if (!text) return;
+    level = clampNum(level, 1, MAX_DEPTH, 1);
+    ensureRoot();
+    while (stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop();
+    var parent = stack[stack.length - 1].node;
+    var node = { text: text, children: [] };
+    parent.children.push(node);
+    stack.push({ node: node, level: level });
+  }
+  var baseIndent = null;
+  var listBase = 1;
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i];
+    var trimmed = raw.trim();
+    if (!trimmed) continue;
+    var heading = trimmed.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      var hLevel = heading[1].length;
+      if (hLevel === 1 && !root) {
+        root = { text: cleanText(heading[2]) || "My Mind Map", children: [] };
+        stack = [{ node: root, level: 0 }];
+        listBase = 1;
+      } else if (hLevel === 1) {
+        addNode(heading[2], 1);
+        listBase = 2;
+      } else {
+        addNode(heading[2], hLevel - 1);
+        listBase = hLevel;
+      }
+      baseIndent = null;
+      continue;
+    }
+    var indent = raw.match(/^[\t ]*/)[0].replace(/\t/g, "  ").length;
+    var item = trimmed.match(/^(?:[-*+]|\d+[.)])\s+(.*)$/);
+    var text = item ? item[1] : trimmed;
+    if (baseIndent === null) baseIndent = indent;
+    var rel = Math.max(0, indent - baseIndent);
+    var level = listBase + Math.floor(rel / 2);
+    if (!item && !root) {
+      root = { text: cleanText(text) || "My Mind Map", children: [] };
+      stack = [{ node: root, level: 0 }];
+      continue;
+    }
+    if (!item && indent === baseIndent && stack.length <= 1) {
+      addNode(text, 1);
+      continue;
+    }
+    addNode(text, level);
+  }
+  ensureRoot();
+  return sanitizeTree(root, 0, { left: MAX_NODES });
+}
+function treeToMarkdown(node, depth, lines) {
+  depth = depth || 0;
+  lines = lines || [];
+  if (!node) return "";
+  if (depth === 0) {
+    lines.push("# " + node.text);
+    var kids = node.children || [];
+    for (var i = 0; i < kids.length; i++) treeToMarkdown(kids[i], 1, lines);
+    return lines.join("\n");
+  }
+  if (depth === 1) lines.push("## " + node.text);
+  else lines.push(new Array((depth - 2) * 2 + 1).join(" ") + "- " + node.text);
+  var ch = node.children || [];
+  for (var j = 0; j < ch.length; j++) treeToMarkdown(ch[j], depth + 1, lines);
+  return lines.join("\n");
+}
+function treeToText(node, depth, lines) {
+  depth = depth || 0;
+  lines = lines || [];
+  if (!node) return "";
+  lines.push(new Array(depth * 2 + 1).join(" ") + node.text);
+  var kids = node.children || [];
+  for (var i = 0; i < kids.length; i++) treeToText(kids[i], depth + 1, lines);
+  return lines.join("\n");
+}
+function nodeWidth(text) {
+  var len = String(text || "").length;
+  var w = 36 + len * 7.4;
+  if (w < 96) w = 96;
+  if (w > 250) w = 250;
+  return Math.round(w);
+}
+function layoutTree(root, opts) {
+  opts = opts || {};
+  var layout = opts.layout === "balanced" ? "balanced" : "right";
+  var collapsed = opts.collapsed || {};
+  var nodes = [];
+  var edges = [];
+  if (!root) return { nodes: nodes, edges: edges, width: 0, height: 0, minX: 0, minY: 0, maxX: 0, maxY: 0 };
+  var rootW = nodeWidth(root.text);
+  var rootNode = { id: "0", text: root.text, depth: 0, x: 0, y: 0, w: rootW, h: NODE_H, side: 0, colorIdx: -1, childCount: (root.children || []).length, collapsed: false, isRoot: true };
+  nodes.push(rootNode);
+  var kids = root.children || [];
+  var rightKids = kids;
+  var leftKids = [];
+  if (layout === "balanced" && kids.length > 1) {
+    var half = Math.ceil(kids.length / 2);
+    rightKids = kids.slice(0, half);
+    leftKids = kids.slice(half);
+  }
+  function subtreeRows(node, path) {
+    if (collapsed[path] && (node.children || []).length) return 1;
+    var ch = node.children || [];
+    if (!ch.length) return 1;
+    var sum = 0;
+    for (var i = 0; i < ch.length; i++) sum += subtreeRows(ch[i], path + "." + i);
+    return sum;
+  }
+  function place(node, path, depth, side, colorIdx, topRow) {
+    var w = nodeWidth(node.text);
+    var rows = subtreeRows(node, path);
+    var cy = (topRow + rows / 2) * (NODE_H + ROW_GAP);
+    var x = side * depth * LEVEL_W;
+    var isCollapsed = !!collapsed[path] && (node.children || []).length > 0;
+    var rec = { id: path, text: node.text, depth: depth, x: x, y: cy, w: w, h: NODE_H, side: side, colorIdx: colorIdx, childCount: (node.children || []).length, collapsed: isCollapsed, isRoot: false };
+    nodes.push(rec);
+    if (!isCollapsed) {
+      var ch = node.children || [];
+      var cursor = topRow;
+      for (var i = 0; i < ch.length; i++) {
+        var childPath = path + "." + i;
+        var childRows = subtreeRows(ch[i], childPath);
+        var childRec = place(ch[i], childPath, depth + 1, side, colorIdx, cursor);
+        edges.push({ from: rec, to: childRec, colorIdx: colorIdx });
+        cursor += childRows;
+      }
+    }
+    return rec;
+  }
+  var rightRows = 0;
+  var i;
+  for (i = 0; i < rightKids.length; i++) rightRows += subtreeRows(rightKids[i], "0." + i);
+  var leftRows = 0;
+  for (i = 0; i < leftKids.length; i++) leftRows += subtreeRows(leftKids[i], "0." + (rightKids.length + i));
+  var totalRows = Math.max(rightRows, leftRows, 1);
+  rootNode.y = (totalRows / 2) * (NODE_H + ROW_GAP);
+  var cursorR = (totalRows - rightRows) / 2;
+  for (i = 0; i < rightKids.length; i++) {
+    var pR = "0." + i;
+    var recR = place(rightKids[i], pR, 1, 1, i % BRANCH_COLORS.length, cursorR);
+    edges.push({ from: rootNode, to: recR, colorIdx: i % BRANCH_COLORS.length });
+    cursorR += subtreeRows(rightKids[i], pR);
+  }
+  var cursorL = (totalRows - leftRows) / 2;
+  for (i = 0; i < leftKids.length; i++) {
+    var idx = rightKids.length + i;
+    var pL = "0." + idx;
+    var recL = place(leftKids[i], pL, 1, -1, idx % BRANCH_COLORS.length, cursorL);
+    edges.push({ from: rootNode, to: recL, colorIdx: idx % BRANCH_COLORS.length });
+    cursorL += subtreeRows(leftKids[i], pL);
+  }
+  var minX = 0, maxX = 0, minY = 0, maxY = 0;
+  nodes.forEach(function (n) {
+    var left = n.side < 0 ? n.x - n.w : n.x;
+    var right = n.side < 0 ? n.x : n.x + n.w;
+    if (n.isRoot) { left = n.x - n.w / 2; right = n.x + n.w / 2; }
+    minX = Math.min(minX, left); maxX = Math.max(maxX, right);
+    minY = Math.min(minY, n.y - n.h / 2); maxY = Math.max(maxY, n.y + n.h / 2);
+  });
+  return { nodes: nodes, edges: edges, width: maxX - minX, height: maxY - minY, minX: minX, minY: minY, maxX: maxX, maxY: maxY };
+}
+function nodeBox(n) {
+  if (n.isRoot) return { x: n.x - n.w / 2, y: n.y - n.h / 2 };
+  if (n.side < 0) return { x: n.x - n.w, y: n.y - n.h / 2 };
+  return { x: n.x, y: n.y - n.h / 2 };
+}
+function edgePath(from, to) {
+  var fb = nodeBox(from);
+  var tb = nodeBox(to);
+  var x1 = to.side < 0 ? fb.x : fb.x + from.w;
+  var y1 = from.y;
+  var x2 = to.side < 0 ? tb.x + to.w : tb.x;
+  var y2 = to.y;
+  var mid = Math.max(30, Math.abs(x2 - x1) / 2);
+  var dir = to.side < 0 ? -1 : 1;
+  return "M " + x1 + " " + y1 + " C " + (x1 + dir * mid) + " " + y1 + ", " + (x2 - dir * mid) + " " + y2 + ", " + x2 + " " + y2;
+}
+function buildSvg(layout, opts) {
+  opts = opts || {};
+  var dark = !!opts.dark;
+  var colors = opts.colors !== false;
+  var pad = 30;
+  var w = Math.ceil(layout.width + pad * 2);
+  var h = Math.ceil(layout.height + pad * 2);
+  var ox = -layout.minX + pad;
+  var oy = -layout.minY + pad;
+  var bg = dark ? "#141a21" : "#ffffff";
+  var nodeFill = dark ? "#1f2933" : "#ffffff";
+  var nodeStroke = dark ? "#3d4c5c" : "#b9c7d3";
+  var textFill = dark ? "#e8eef4" : "#182028";
+  var parts = [];
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">');
+  parts.push('<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="' + bg + '"/>');
+  layout.edges.forEach(function (e) {
+    var stroke = colors && e.colorIdx >= 0 ? BRANCH_COLORS[e.colorIdx % BRANCH_COLORS.length] : (dark ? "#5b7186" : "#9db4c6");
+    parts.push('<path d="' + edgePath(e.from, e.to) + '" transform="translate(' + ox + " " + oy + ')" fill="none" stroke="' + stroke + '" stroke-width="2"/>');
+  });
+  layout.nodes.forEach(function (n) {
+    var b = nodeBox(n);
+    var fill = n.isRoot ? "#0b5cad" : nodeFill;
+    var stroke = n.isRoot ? "#0b5cad" : (colors && n.colorIdx >= 0 ? BRANCH_COLORS[n.colorIdx % BRANCH_COLORS.length] : nodeStroke);
+    var tf = n.isRoot ? "#ffffff" : textFill;
+    var weight = n.isRoot || n.depth === 1 ? "700" : "400";
+    parts.push('<g transform="translate(' + ox + " " + oy + ')">');
+    parts.push('<rect x="' + b.x + '" y="' + b.y + '" width="' + n.w + '" height="' + n.h + '" rx="9" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>');
+    parts.push('<text x="' + (b.x + n.w / 2) + '" y="' + (n.y + 5) + '" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="' + weight + '" fill="' + tf + '">' + esc(n.text) + "</text>");
+    if (n.collapsed && n.childCount > 0) {
+      var bx = n.side < 0 ? b.x : b.x + n.w;
+      parts.push('<circle cx="' + bx + '" cy="' + n.y + '" r="10" fill="#0b5cad" stroke="#ffffff" stroke-width="1.5"/>');
+      parts.push('<text x="' + bx + '" y="' + (n.y + 4) + '" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">+' + n.childCount + "</text>");
+    }
+    parts.push("</g>");
+  });
+  parts.push("</svg>");
+  return parts.join("\n");
+}
+function safeFilename(name) {
+  var t = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  if (!t) t = "dtz-mind-map";
+  if (t.length > 60) t = t.slice(0, 60).replace(/-+$/, "");
+  return t;
+}
+function sanitizeSettings(s) {
+  s = s || {};
+  var collapsed = {};
+  if (s.collapsed && typeof s.collapsed === "object") {
+    Object.keys(s.collapsed).slice(0, 300).forEach(function (k) {
+      if (/^0(\.\d+)*$/.test(k) && s.collapsed[k]) collapsed[k] = true;
+    });
+  }
+  return {
+    layout: s.layout === "balanced" ? "balanced" : "right",
+    dark: !!s.dark,
+    colors: s.colors !== false,
+    collapsed: collapsed
+  };
+}
+function sanitizeLibrary(list) {
+  if (!Array.isArray(list)) return [];
+  var seen = {};
+  var out = [];
+  for (var i = 0; i < list.length && out.length < MAX_LIBRARY; i++) {
+    var item = list[i];
+    if (!item || typeof item !== "object") continue;
+    var tree = sanitizeTree(item.tree, 0, { left: MAX_NODES });
+    if (!tree) continue;
+    var name = cleanText(item.name) || tree.text;
+    var key = name.toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = true;
+    out.push({ name: name, tree: tree, settings: sanitizeSettings(item.settings), savedAt: clampNum(item.savedAt, 0, 4102444800000, 0) });
+  }
+  return out;
+}
+function encodeShare(payload) {
+  var json = JSON.stringify(payload);
+  var bytes = new TextEncoder().encode(json);
+  var bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeShare(code) {
+  try {
+    var b64 = String(code || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var json = new TextDecoder().decode(bytes);
+    var obj = JSON.parse(json);
+    if (!obj || typeof obj !== "object") return null;
+    var tree = sanitizeTree(obj.t, 0, { left: MAX_NODES });
+    if (!tree) return null;
+    return { tree: tree, settings: sanitizeSettings(obj.s) };
+  } catch (e) {
+    return null;
+  }
+}
+function parseHash(hash) {
+  var h = String(hash || "").replace(/^#/, "");
+  if (h.indexOf("map=") === 0) return decodeShare(h.slice(4));
+  return null;
+}
+function findNodeByPath(root, path) {
+  if (!root) return null;
+  if (path === "0") return root;
+  var parts = String(path).split(".");
+  if (parts[0] !== "0") return null;
+  var node = root;
+  for (var i = 1; i < parts.length; i++) {
+    var idx = Number(parts[i]);
+    if (!node.children || idx < 0 || idx >= node.children.length) return null;
+    node = node.children[idx];
+  }
+  return node;
+}
+function findParentByPath(root, path) {
+  var parts = String(path).split(".");
+  if (parts.length < 2) return null;
+  var parentPath = parts.slice(0, -1).join(".");
+  var parent = findNodeByPath(root, parentPath);
+  if (!parent) return null;
+  return { parent: parent, index: Number(parts[parts.length - 1]), parentPath: parentPath };
+}
+function searchTree(root, query) {
+  var q = String(query || "").trim().toLowerCase();
+  var hits = [];
+  if (!q || !root) return hits;
+  function walk(node, path) {
+    if (node.text.toLowerCase().indexOf(q) !== -1) hits.push(path);
+    var kids = node.children || [];
+    for (var i = 0; i < kids.length; i++) walk(kids[i], path + "." + i);
+  }
+  walk(root, "0");
+  return hits;
+}
+function mapSummary(tree) {
+  if (!tree) return "";
+  var lines = [];
+  lines.push("Mind Map: " + tree.text);
+  lines.push("Branches: " + countNodes(tree) + " | Levels: " + treeDepth(tree) + " | Words: " + treeWords(tree));
+  lines.push("");
+  lines.push(treeToText(tree, 0, []));
+  lines.push("");
+  lines.push("Made free with DTZ Mind Map Studio: https://www.darktechzon.site/mind-map-studio/");
+  return lines.join("\n");
+}
+var SAMPLES = [
+  {
+    name: "YouTube Video Plan",
+    outline: "# My Next Video\n## Topic\n- One clear problem\n- Who is it for\n## Script\n- Hook in first 5 seconds\n- Main points\n  - Point one with example\n  - Point two with example\n- Ending with one action\n## Recording\n- Phone on tripod\n- Quiet room\n- Good light on face\n## Editing\n- Cut long pauses\n- Add captions\n- Thumbnail text 3 words\n## Upload\n- Title with keyword\n- Description with links\n- Share in community"
+  },
+  {
+    name: "Exam Revision",
+    outline: "# Biology Chapter 1\n## Cell\n- Cell membrane\n- Cytoplasm\n- Nucleus\n  - Controls the cell\n  - Contains DNA\n## Mitochondria\n- Makes energy\n- Called powerhouse\n## Chloroplast\n- Only in plant cells\n- Makes food by photosynthesis\n## Key Words\n- Organelle\n- Respiration\n- Photosynthesis"
+  },
+  {
+    name: "Business Idea",
+    outline: "# Mobile Repair Shop\n## Services\n- Screen replacement\n- Battery change\n- Software issues\n## Costs\n- Shop rent\n- Tools\n- Spare parts stock\n## Customers\n- Nearby students\n- Local shops\n- WhatsApp orders\n## First Month Plan\n- Week 1: setup shop\n- Week 2: first offers\n- Week 3: collect reviews\n- Week 4: check profit"
+  },
+  {
+    name: "Meri Video Planning",
+    outline: "# Meri Agli Video\n## Topic Chuno\n- Ek masla jo sab ko hota hai\n- Hal asaan alfaaz mein\n## Script Likho\n- Pehli line mazboot\n- Teen main points\n  - Misal ke saath samjhao\n  - Galtiyan jo log karte hain\n- Aakhir mein ek mashwara\n## Recording\n- Mobile tripod par\n- Khamosh kamra\n- Roshni chehre par\n## Upload\n- Title mein main word\n- Thumbnail saaf aur bara\n- Community mein share karo"
+  }
+];
+</script>
+<script>
+(function () {
+  "use strict";
+  var LS_DRAFT = "dtz-mindmap-draft-v1";
+  var LS_LIB = "dtz-mindmap-library-v1";
+  function $(id) { return document.getElementById(id); }
+  var outlineInput = $("outlineInput");
+  var mapSvg = $("mapSvg");
+  var stageShell = $("stageShell");
+  var toastEl = $("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3200);
+  }
+  var state = {
+    tree: parseOutline(SAMPLES[0].outline),
+    settings: sanitizeSettings({ layout: "right", dark: false, colors: true, collapsed: {} }),
+    selected: "0",
+    search: "",
+    view: { tx: 0, ty: 0, k: 1 },
+    layout: null
+  };
+  var deleteArmed = false;
+  var clearArmed = false;
+  var libDeleteArmed = -1;
+  function saveDraft() {
+    try {
+      localStorage.setItem(LS_DRAFT, JSON.stringify({ outline: outlineInput.value, settings: state.settings, selected: state.selected }));
+    } catch (e) {}
+  }
+  function loadLibrary() {
+    try {
+      return sanitizeLibrary(JSON.parse(localStorage.getItem(LS_LIB) || "[]"));
+    } catch (e) { return []; }
+  }
+  function saveLibrary(list) {
+    try { localStorage.setItem(LS_LIB, JSON.stringify(list)); } catch (e) {}
+  }
+  function syncFromOutline() {
+    state.tree = parseOutline(outlineInput.value);
+    if (!findNodeByPath(state.tree, state.selected)) state.selected = "0";
+    render();
+    saveDraft();
+  }
+  function syncToOutline() {
+    outlineInput.value = treeToMarkdown(state.tree, 0, []);
+    render();
+    saveDraft();
+  }
+  function render() {
+    state.layout = layoutTree(state.tree, state.settings);
+    var lay = state.layout;
+    var hits = state.search ? searchTree(state.tree, state.search) : [];
+    var hitSet = {};
+    hits.forEach(function (h) { hitSet[h] = true; });
+    var parts = [];
+    parts.push('<g transform="translate(' + state.view.tx + " " + state.view.ty + ") scale(" + state.view.k + ')">');
+    lay.edges.forEach(function (e) {
+      var stroke = state.settings.colors && e.colorIdx >= 0 ? BRANCH_COLORS[e.colorIdx % BRANCH_COLORS.length] : "";
+      var style = stroke ? ' style="stroke:' + stroke + '"' : "";
+      parts.push('<path class="edge"' + style + ' d="' + edgePath(e.from, e.to) + '"/>');
+    });
+    lay.nodes.forEach(function (n) {
+      var b = nodeBox(n);
+      var cls = "node-box" + (n.isRoot ? " node-root" : "") + (state.selected === n.id ? " selected" : "") + (hitSet[n.id] ? " match" : "");
+      var strokeStyle = "";
+      if (!n.isRoot && state.settings.colors && n.colorIdx >= 0 && state.selected !== n.id && !hitSet[n.id]) {
+        strokeStyle = ' style="stroke:' + BRANCH_COLORS[n.colorIdx % BRANCH_COLORS.length] + '"';
+      }
+      var weight = n.isRoot || n.depth === 1 ? ' font-weight="700"' : "";
+      parts.push('<g class="' + cls + '" data-id="' + n.id + '">');
+      parts.push('<rect x="' + b.x + '" y="' + b.y + '" width="' + n.w + '" height="' + n.h + '" rx="9"' + strokeStyle + "/>");
+      parts.push('<text x="' + (b.x + n.w / 2) + '" y="' + (n.y + 5) + '" text-anchor="middle"' + weight + ">" + esc(n.text) + "</text>");
+      if (n.collapsed && n.childCount > 0) {
+        var bx = n.side < 0 ? b.x : b.x + n.w;
+        parts.push('<circle class="collapse-badge" cx="' + bx + '" cy="' + n.y + '" r="10"/>');
+        parts.push('<text class="collapse-count" x="' + bx + '" y="' + (n.y + 4) + '" text-anchor="middle">+' + n.childCount + "</text>");
+      }
+      parts.push("</g>");
+    });
+    parts.push("</g>");
+    mapSvg.innerHTML = parts.join("");
+    $("mapStats").innerHTML = "<strong>" + countNodes(state.tree) + "</strong> branches, <strong>" + treeDepth(state.tree) + "</strong> levels, <strong>" + treeWords(state.tree) + "</strong> words";
+    $("outlineStats").textContent = outlineInput.value.split("\n").length + " lines. The map updates as you type.";
+    $("searchStats").textContent = state.search ? hits.length + (hits.length === 1 ? " match" : " matches") : "";
+    var selNode = findNodeByPath(state.tree, state.selected);
+    $("selectedInfo").textContent = selNode ? "Selected: " + selNode.text + (selNode.children && selNode.children.length ? " (" + selNode.children.length + " under it)" : "") : "No branch selected. Tap any box on the map.";
+    if (selNode && document.activeElement !== $("renameInput")) $("renameInput").value = selNode.text;
+    $("layoutRightBtn").setAttribute("aria-pressed", state.settings.layout === "right" ? "true" : "false");
+    $("layoutBalancedBtn").setAttribute("aria-pressed", state.settings.layout === "balanced" ? "true" : "false");
+    $("darkBtn").setAttribute("aria-pressed", state.settings.dark ? "true" : "false");
+    $("colorBtn").setAttribute("aria-pressed", state.settings.colors ? "true" : "false");
+    stageShell.classList.toggle("dark", state.settings.dark);
+    deleteArmed = false;
+    $("deleteBtn").textContent = "Delete branch";
+    $("deleteBtn").classList.remove("armed");
+  }
+  function fitView() {
+    var lay = state.layout;
+    if (!lay) return;
+    var rect = mapSvg.getBoundingClientRect();
+    var pad = 24;
+    var kw = (rect.width - pad * 2) / Math.max(1, lay.width);
+    var kh = (rect.height - pad * 2) / Math.max(1, lay.height);
+    var k = Math.min(kw, kh, 1.4);
+    if (!isFinite(k) || k <= 0) k = 1;
+    state.view.k = k;
+    state.view.tx = (rect.width - lay.width * k) / 2 - lay.minX * k;
+    state.view.ty = (rect.height - lay.height * k) / 2 - lay.minY * k;
+    render();
+  }
+  function zoomBy(factor, cx, cy) {
+    var rect = mapSvg.getBoundingClientRect();
+    var px = cx === undefined ? rect.width / 2 : cx;
+    var py = cy === undefined ? rect.height / 2 : cy;
+    var oldK = state.view.k;
+    var newK = clampNum(oldK * factor, 0.15, 3, 1);
+    state.view.tx = px - (px - state.view.tx) * (newK / oldK);
+    state.view.ty = py - (py - state.view.ty) * (newK / oldK);
+    state.view.k = newK;
+    render();
+  }
+  var debounce = null;
+  outlineInput.addEventListener("input", function () {
+    if (debounce) clearTimeout(debounce);
+    debounce = setTimeout(syncFromOutline, 250);
+  });
+  mapSvg.addEventListener("click", function (ev) {
+    var g = ev.target.closest ? ev.target.closest(".node-box") : null;
+    if (g) {
+      state.selected = g.getAttribute("data-id");
+      render();
+      saveDraft();
+    }
+  });
+  mapSvg.addEventListener("dblclick", function (ev) {
+    var g = ev.target.closest ? ev.target.closest(".node-box") : null;
+    if (g) {
+      var id = g.getAttribute("data-id");
+      var node = findNodeByPath(state.tree, id);
+      if (node && node.children && node.children.length) {
+        if (state.settings.collapsed[id]) delete state.settings.collapsed[id];
+        else state.settings.collapsed[id] = true;
+        state.selected = id;
+        render();
+        saveDraft();
+      }
+    }
+  });
+  var drag = null;
+  mapSvg.addEventListener("pointerdown", function (ev) {
+    drag = { x: ev.clientX, y: ev.clientY, tx: state.view.tx, ty: state.view.ty, moved: false };
+    mapSvg.setPointerCapture(ev.pointerId);
+    mapSvg.classList.add("dragging");
+  });
+  mapSvg.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    var dx = ev.clientX - drag.x;
+    var dy = ev.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    state.view.tx = drag.tx + dx;
+    state.view.ty = drag.ty + dy;
+    render();
+  });
+  mapSvg.addEventListener("pointerup", function () {
+    drag = null;
+    mapSvg.classList.remove("dragging");
+  });
+  mapSvg.addEventListener("wheel", function (ev) {
+    ev.preventDefault();
+    var rect = mapSvg.getBoundingClientRect();
+    zoomBy(ev.deltaY < 0 ? 1.12 : 0.89, ev.clientX - rect.left, ev.clientY - rect.top);
+  }, { passive: false });
+  var pinchDist = 0;
+  mapSvg.addEventListener("touchmove", function (ev) {
+    if (ev.touches.length === 2) {
+      ev.preventDefault();
+      var dx = ev.touches[0].clientX - ev.touches[1].clientX;
+      var dy = ev.touches[0].clientY - ev.touches[1].clientY;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (pinchDist > 0) zoomBy(dist / pinchDist);
+      pinchDist = dist;
+    }
+  }, { passive: false });
+  mapSvg.addEventListener("touchend", function () { pinchDist = 0; });
+  $("zoomInBtn").addEventListener("click", function () { zoomBy(1.25); });
+  $("zoomOutBtn").addEventListener("click", function () { zoomBy(0.8); });
+  $("fitBtn").addEventListener("click", fitView);
+  $("fullBtn").addEventListener("click", function () {
+    if (stageShell.requestFullscreen) stageShell.requestFullscreen();
+    setTimeout(fitView, 350);
+  });
+  $("expandAllBtn").addEventListener("click", function () {
+    state.settings.collapsed = {};
+    render();
+    saveDraft();
+    toast("All branches opened.");
+  });
+  $("collapseAllBtn").addEventListener("click", function () {
+    var collapsed = {};
+    (state.tree.children || []).forEach(function (c, i) {
+      if (c.children && c.children.length) collapsed["0." + i] = true;
+    });
+    state.settings.collapsed = collapsed;
+    render();
+    saveDraft();
+    toast("Big branches folded. Tap Fold / Unfold to open one.");
+  });
+  $("layoutRightBtn").addEventListener("click", function () {
+    state.settings.layout = "right";
+    render(); fitView(); saveDraft();
+  });
+  $("layoutBalancedBtn").addEventListener("click", function () {
+    state.settings.layout = "balanced";
+    render(); fitView(); saveDraft();
+  });
+  $("darkBtn").addEventListener("click", function () {
+    state.settings.dark = !state.settings.dark;
+    render(); saveDraft();
+  });
+  $("colorBtn").addEventListener("click", function () {
+    state.settings.colors = !state.settings.colors;
+    render(); saveDraft();
+  });
+  $("searchInput").addEventListener("input", function () {
+    state.search = $("searchInput").value;
+    render();
+  });
+  $("renameBtn").addEventListener("click", function () {
+    var node = findNodeByPath(state.tree, state.selected);
+    var name = cleanText($("renameInput").value);
+    if (!node) { toast("Select a branch first."); return; }
+    if (!name) { toast("Write a name for the branch first."); return; }
+    node.text = name;
+    syncToOutline();
+    toast("Branch renamed.");
+  });
+  $("renameInput").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") $("renameBtn").click();
+  });
+  $("addChildBtn").addEventListener("click", function () {
+    var node = findNodeByPath(state.tree, state.selected);
+    if (!node) { toast("Select a branch first."); return; }
+    if (countNodes(state.tree) >= MAX_NODES) { toast("This map is full (300 branches)."); return; }
+    var depth = state.selected.split(".").length - 1;
+    if (depth >= MAX_DEPTH) { toast("This branch is already at the deepest level."); return; }
+    if (!node.children) node.children = [];
+    node.children.push({ text: "New point", children: [] });
+    delete state.settings.collapsed[state.selected];
+    state.selected = state.selected + "." + (node.children.length - 1);
+    syncToOutline();
+    $("renameInput").focus();
+    $("renameInput").select();
+  });
+  $("addSiblingBtn").addEventListener("click", function () {
+    if (state.selected === "0") { toast("The center cannot have a next-to branch. Use Add child."); return; }
+    var found = findParentByPath(state.tree, state.selected);
+    if (!found) { toast("Select a branch first."); return; }
+    if (countNodes(state.tree) >= MAX_NODES) { toast("This map is full (300 branches)."); return; }
+    found.parent.children.splice(found.index + 1, 0, { text: "New branch", children: [] });
+    state.selected = found.parentPath + "." + (found.index + 1);
+    syncToOutline();
+    $("renameInput").focus();
+    $("renameInput").select();
+  });
+  $("toggleBtn").addEventListener("click", function () {
+    var node = findNodeByPath(state.tree, state.selected);
+    if (!node || !node.children || !node.children.length) { toast("This branch has nothing under it to fold."); return; }
+    if (state.settings.collapsed[state.selected]) delete state.settings.collapsed[state.selected];
+    else state.settings.collapsed[state.selected] = true;
+    render();
+    saveDraft();
+  });
+  $("deleteBtn").addEventListener("click", function () {
+    if (state.selected === "0") { toast("The center cannot be deleted. Use Start fresh for a new map."); return; }
+    if (!deleteArmed) {
+      deleteArmed = true;
+      $("deleteBtn").textContent = "Tap again to delete";
+      $("deleteBtn").classList.add("armed");
+      return;
+    }
+    var found = findParentByPath(state.tree, state.selected);
+    if (!found) return;
+    found.parent.children.splice(found.index, 1);
+    state.selected = found.parentPath;
+    syncToOutline();
+    toast("Branch deleted.");
+  });
+  function download(name, content, type) {
+    var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { toast("Copy failed. Select the text and copy it by hand."); });
+    } else {
+      toast("Copy is not available in this browser.");
+    }
+  }
+  $("downloadSvgBtn").addEventListener("click", function () {
+    var svg = buildSvg(state.layout, state.settings);
+    download(safeFilename(state.tree.text) + ".svg", svg, "image/svg+xml;charset=utf-8");
+    toast("SVG saved: " + safeFilename(state.tree.text) + ".svg");
+  });
+  $("downloadPngBtn").addEventListener("click", function () {
+    var svg = buildSvg(state.layout, state.settings);
+    var img = new Image();
+    var svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    var url = URL.createObjectURL(svgBlob);
+    img.onload = function () {
+      var scale = 2;
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = state.settings.dark ? "#141a21" : "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast("PNG failed. Try Download SVG instead."); return; }
+        var pngUrl = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = pngUrl;
+        a.download = safeFilename(state.tree.text) + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(pngUrl); }, 2000);
+        toast("PNG saved: " + safeFilename(state.tree.text) + ".png");
+      }, "image/png");
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      toast("PNG failed. Try Download SVG instead.");
+    };
+    img.src = url;
+  });
+  $("downloadMdBtn").addEventListener("click", function () {
+    download(safeFilename(state.tree.text) + ".md", treeToMarkdown(state.tree, 0, []), "text/markdown;charset=utf-8");
+    toast("Outline saved as .md file.");
+  });
+  $("downloadJsonBtn").addEventListener("click", function () {
+    download(safeFilename(state.tree.text) + ".json", JSON.stringify({ tree: state.tree, settings: state.settings }, null, 2), "application/json;charset=utf-8");
+    toast("Map saved as .json file.");
+  });
+  $("copyOutlineBtn").addEventListener("click", function () {
+    copyText(treeToMarkdown(state.tree, 0, []), "Outline copied.");
+  });
+  $("copyLinkBtn").addEventListener("click", function () {
+    var code = encodeShare({ t: state.tree, s: state.settings });
+    if (code.length > 120000) { toast("This map is too big for a share link. Download the .json file instead."); return; }
+    var link = location.origin + location.pathname + "#map=" + code;
+    copyText(link, "Share link copied. Anyone opening it sees this map.");
+  });
+  $("importBtn").addEventListener("click", function () { $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function () {
+    var file = $("fileInput").files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { toast("That file is too big (max 2 MB)."); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || "");
+      if (/\.json$/i.test(file.name)) {
+        try {
+          var obj = JSON.parse(text);
+          var tree = sanitizeTree(obj.tree || obj.t || obj, 0, { left: MAX_NODES });
+          if (!tree) { toast("That JSON file is not a mind map."); return; }
+          state.tree = tree;
+          if (obj.settings || obj.s) state.settings = sanitizeSettings(obj.settings || obj.s);
+          state.selected = "0";
+          syncToOutline();
+          fitView();
+          toast("Map opened: " + tree.text);
+        } catch (e) {
+          toast("That JSON file could not be read.");
+        }
+      } else {
+        outlineInput.value = text;
+        syncFromOutline();
+        fitView();
+        toast("Outline opened: " + file.name);
+      }
+    };
+    reader.readAsText(file);
+    $("fileInput").value = "";
+  });
+  function renderLibrary() {
+    var list = loadLibrary();
+    var ul = $("libList");
+    ul.innerHTML = "";
+    $("libEmpty").hidden = list.length > 0;
+    list.forEach(function (item, idx) {
+      var li = document.createElement("li");
+      li.className = "lib-item";
+      var name = document.createElement("span");
+      name.className = "lib-name";
+      name.textContent = item.name;
+      var meta = document.createElement("span");
+      meta.className = "lib-meta";
+      meta.textContent = countNodes(item.tree) + " branches";
+      var spacer = document.createElement("span");
+      spacer.className = "spacer";
+      var openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "btn-small";
+      openBtn.textContent = "Open";
+      openBtn.addEventListener("click", function () {
+        state.tree = sanitizeTree(item.tree, 0, { left: MAX_NODES });
+        state.settings = sanitizeSettings(item.settings);
+        state.selected = "0";
+        syncToOutline();
+        fitView();
+        toast("Opened: " + item.name);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-small btn-danger";
+      delBtn.textContent = libDeleteArmed === idx ? "Tap again" : "Delete";
+      if (libDeleteArmed === idx) delBtn.classList.add("armed");
+      delBtn.addEventListener("click", function () {
+        if (libDeleteArmed !== idx) { libDeleteArmed = idx; renderLibrary(); return; }
+        var fresh = loadLibrary();
+        fresh.splice(idx, 1);
+        saveLibrary(fresh);
+        libDeleteArmed = -1;
+        renderLibrary();
+        toast("Saved map deleted.");
+      });
+      li.appendChild(name);
+      li.appendChild(meta);
+      li.appendChild(spacer);
+      li.appendChild(openBtn);
+      li.appendChild(delBtn);
+      ul.appendChild(li);
+    });
+  }
+  $("saveMapBtn").addEventListener("click", function () {
+    var list = loadLibrary();
+    var entry = { name: state.tree.text, tree: state.tree, settings: state.settings, savedAt: Date.now() };
+    var existing = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name.toLowerCase() === entry.name.toLowerCase()) existing = i;
+    }
+    if (existing >= 0) list[existing] = entry;
+    else {
+      list.unshift(entry);
+      if (list.length > MAX_LIBRARY) list = list.slice(0, MAX_LIBRARY);
+    }
+    saveLibrary(list);
+    renderLibrary();
+    toast("Map saved in this browser: " + entry.name);
+  });
+  $("clearBtn").addEventListener("click", function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      $("clearBtn").textContent = "Tap again for a fresh map";
+      $("clearBtn").classList.add("armed");
+      setTimeout(function () {
+        clearArmed = false;
+        $("clearBtn").textContent = "Start fresh";
+        $("clearBtn").classList.remove("armed");
+      }, 4000);
+      return;
+    }
+    clearArmed = false;
+    $("clearBtn").textContent = "Start fresh";
+    $("clearBtn").classList.remove("armed");
+    outlineInput.value = "# My Mind Map\n## First branch\n- First point\n## Second branch\n- Another point";
+    state.settings.collapsed = {};
+    state.selected = "0";
+    syncFromOutline();
+    fitView();
+    toast("Fresh map ready. Rename the center to your topic.");
+  });
+  var sampleRow = $("sampleRow");
+  SAMPLES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s.name;
+    b.addEventListener("click", function () {
+      outlineInput.value = s.outline;
+      state.settings.collapsed = {};
+      state.selected = "0";
+      syncFromOutline();
+      fitView();
+      toast("Sample loaded: " + s.name);
+    });
+    sampleRow.appendChild(b);
+  });
+  var shared = parseHash(location.hash);
+  if (shared) {
+    state.tree = shared.tree;
+    state.settings = shared.settings;
+    state.selected = "0";
+    outlineInput.value = treeToMarkdown(state.tree, 0, []);
+    render();
+    fitView();
+    toast("Shared map opened: " + state.tree.text);
+  } else {
+    var restored = false;
+    try {
+      var draft = JSON.parse(localStorage.getItem(LS_DRAFT) || "null");
+      if (draft && typeof draft.outline === "string" && draft.outline.trim()) {
+        outlineInput.value = draft.outline;
+        state.settings = sanitizeSettings(draft.settings);
+        state.selected = typeof draft.selected === "string" ? draft.selected : "0";
+        restored = true;
+      }
+    } catch (e) {}
+    if (!restored) outlineInput.value = SAMPLES[0].outline;
+    syncFromOutline();
+    fitView();
+  }
+  renderLibrary();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
