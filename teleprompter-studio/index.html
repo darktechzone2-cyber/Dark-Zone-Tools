@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Teleprompter Studio - Auto Scroll Script Reader for Videos | Dark Tech Zone</title>
+<meta name="description" content="Free online teleprompter for TikTok, YouTube and Reels. Paste your script, set speed and font size, press play and read while you record. Mirror mode, countdown, fullscreen, save scripts. No signup, no install, works on phone.">
+<meta property="og:title" content="Free Teleprompter Studio - Auto Scroll Script Reader for Videos | Dark Tech Zone">
+<meta property="og:description" content="Paste a script and read it on camera with smooth auto-scroll. Free teleprompter, no signup, works on phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/teleprompter-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/teleprompter-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-teleprompter-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: prompter stage is the hero, script editor below it, one primary action (Play) | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+--stage-bg:#000000;--stage-text:#ffffff;--stage-guide:#ffb300;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 120px}
+.hero h1{font-size:30px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 10px}
+.card h3{font-size:16px;margin:14px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+.grow{flex:1 1 220px}
+label.field{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input[type="text"],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-size:16px;font-family:var(--font)}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+input[type="range"]{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;font-size:15px;cursor:pointer;font-family:var(--font)}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn-small{padding:6px 10px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:var(--font)}
+.chip:hover{background:var(--surface)}
+.status{color:var(--muted);font-size:14px;margin:10px 0}
+.status.err{color:var(--err)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--surface-2);border-radius:var(--radius-sm);padding:8px 12px;font-size:14px}
+.stat b{display:block;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stage-wrap{margin:14px 0}
+.stage{position:relative;background:var(--stage-bg);color:var(--stage-text);border-radius:var(--radius);overflow:hidden;height:52vh;min-height:320px}
+.stage:fullscreen{height:100%;border-radius:0}
+.stage-scroll{height:100%;overflow-y:auto;padding:40vh 8% 45vh;scrollbar-width:none}
+.stage-scroll::-webkit-scrollbar{display:none}
+.stage-text{font-weight:600;text-align:center;white-space:pre-wrap;overflow-wrap:break-word}
+.stage-text.mirror{transform:scaleX(-1)}
+.stage-guide{position:absolute;left:0;right:0;top:50%;height:0;border-top:2px solid var(--stage-guide);opacity:.55;pointer-events:none}
+.stage-count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:90px;font-weight:800;background:var(--stage-bg);color:var(--stage-text)}
+.stage-count.on{display:flex}
+.progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;width:0%;background:var(--accent)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.lib-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;margin:8px 0}
+.lib-title{font-weight:600}
+.lib-meta{color:var(--muted);font-size:13px}
+.note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:10px 12px;font-size:14px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:50;max-width:92vw;text-align:center}
+.toast.on{display:block}
+.footer{color:var(--muted);font-size:13px;margin-top:24px}
+.kbd{background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){.hero h1{font-size:25px}.stage{height:46vh}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="https://www.darktechzon.site/">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free tools for creators</span></span>
+</a>
+<div class="topbar-actions"><span class="badge-free">100% Free - No signup</span></div>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1>DTZ Teleprompter Studio</h1>
+<p>Read your script on camera without forgetting a line. Paste your text, set the speed, press play and record your TikTok, YouTube or Reel video. Everything runs in your browser, nothing is uploaded.</p>
+</section>
+
+<section class="card" aria-label="Teleprompter">
+<h2>Teleprompter</h2>
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="stage-scroll" id="stageScroll"><div class="stage-text" id="stageText">Your script will appear here. Write or paste it below, then press Play.</div></div>
+<div class="stage-guide" id="stageGuide"></div>
+<div class="stage-count" id="stageCount">3</div>
+</div>
+</div>
+<div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<div class="controls">
+<button class="btn btn-primary" id="btnPlay" type="button">Play</button>
+<button class="btn" id="btnRestart" type="button">Restart</button>
+<button class="btn" id="btnBack" type="button">Back 10s</button>
+<button class="btn" id="btnFwd" type="button">Forward 10s</button>
+<button class="btn" id="btnFull" type="button">Fullscreen</button>
+<button class="btn" id="btnMirror" type="button">Mirror: Off</button>
+<span class="status" id="timeStatus">0:00 / 0:00</span>
+</div>
+<p class="status" id="playStatus">Ready. Tip: put the phone just below your camera and read the line on the yellow guide.</p>
+<div class="grid2">
+<div>
+<label class="field" for="speedRange">Scroll speed: <span id="speedVal">60</span> px/sec</label>
+<input type="range" id="speedRange" min="10" max="200" step="5" value="60">
+<label class="field" for="fontRange">Text size: <span id="fontVal">42</span> px</label>
+<input type="range" id="fontRange" min="20" max="80" step="2" value="42">
+</div>
+<div>
+<label class="field" for="widthRange">Text width: <span id="widthVal">84</span>%</label>
+<input type="range" id="widthRange" min="50" max="100" step="2" value="84">
+<label class="field" for="wpmRange">Reading speed for time estimate: <span id="wpmVal">140</span> words/min</label>
+<input type="range" id="wpmRange" min="90" max="210" step="10" value="140">
+</div>
+<div>
+<label class="field" for="themeSelect">Prompter colours</label>
+<select id="themeSelect">
+<option value="dark">White on black</option>
+<option value="light">Black on white</option>
+<option value="yellow">Yellow on black</option>
+</select>
+<label class="field" for="countSelect">Countdown before start</label>
+<select id="countSelect">
+<option value="0">No countdown</option>
+<option value="3" selected>3 seconds</option>
+<option value="5">5 seconds</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="card" aria-label="Script editor">
+<h2>Your script</h2>
+<div class="row">
+<div class="grow">
+<label class="field" for="scriptTitle">Script title</label>
+<input type="text" id="scriptTitle" maxlength="80" placeholder="e.g. My tech tip video">
+</div>
+</div>
+<label class="field" for="scriptText">Script text</label>
+<textarea id="scriptText" placeholder="Write or paste your full script here. Short lines are easier to read on camera."></textarea>
+<div class="stats">
+<span class="stat">Words<b id="statWords">0</b></span>
+<span class="stat">Characters<b id="statChars">0</b></span>
+<span class="stat">Sentences<b id="statSent">0</b></span>
+<span class="stat">Reading time<b id="statTime">0:00</b></span>
+</div>
+<div class="row" role="group" aria-label="Sample scripts">
+<button class="chip" type="button" data-sample="intro">Sample: Channel intro</button>
+<button class="chip" type="button" data-sample="tip">Sample: 30-second tech tip</button>
+<button class="chip" type="button" data-sample="promo">Sample: Product promo</button>
+<button class="chip" type="button" data-sample="roman">Sample: Roman Urdu</button>
+</div>
+<div class="controls">
+<button class="btn btn-primary" id="btnSave" type="button">Save script</button>
+<button class="btn" id="btnImport" type="button">Import .txt file</button>
+<input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+<button class="btn" id="btnDownload" type="button">Download .txt</button>
+<button class="btn" id="btnCopy" type="button">Copy script</button>
+<button class="btn" id="btnShare" type="button">Copy share link</button>
+<button class="btn" id="btnClear" type="button">Clear</button>
+</div>
+<p class="status" id="editorStatus">Draft saves automatically on this device.</p>
+</section>
+
+<section class="card" aria-label="Saved scripts">
+<h2>Saved scripts</h2>
+<p class="status">Up to 8 scripts, saved only in this browser on this device.</p>
+<div id="libList"></div>
+<p class="status" id="libEmpty">No saved scripts yet. Write a script above and tap Save script.</p>
+</section>
+
+<section class="card" aria-label="How to use">
+<h2>How to use</h2>
+<ol>
+<li>Write or paste your script, or tap a sample to try it.</li>
+<li>Set scroll speed and text size so you can read comfortably.</li>
+<li>Tap Fullscreen, then Play. Read the line on the yellow guide while your camera records.</li>
+<li>Use Mirror mode only if you use teleprompter glass in front of the camera.</li>
+</ol>
+<h3>Keyboard shortcuts (computer)</h3>
+<p><span class="kbd">Space</span> play or pause, <span class="kbd">Up</span> / <span class="kbd">Down</span> speed, <span class="kbd">Left</span> / <span class="kbd">Right</span> jump back or forward, <span class="kbd">R</span> restart, <span class="kbd">F</span> fullscreen, <span class="kbd">M</span> mirror.</p>
+<div class="note">Privacy: your script never leaves this device. There is no upload, no account and no tracking in this tool. The share link puts the script inside the link itself, so only share it with people you trust.</div>
+</section>
+
+<p class="footer">DTZ Teleprompter Studio by Dark Tech Zone. Free for everyone. Tool page: https://www.darktechzon.site/teleprompter-studio/</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var DTZ_CANONICAL = "https://www.darktechzon.site/teleprompter-studio/";
+var MAX_LIBRARY = 8;
+var MAX_SHARE_CHARS = 120000;
+var SAMPLES = {
+intro: {title: "Channel intro", text: "Assalam-o-Alaikum and welcome back to Dark Tech Zone.\n\nIn this video I will show you a free tool that can save you a lot of time.\n\nNo signup, no install, and it works on your phone.\n\nStay till the end, because the last step is the most important one.\n\nLet us start."},
+tip: {title: "30-second tech tip", text: "Here is a quick tech tip.\n\nIf your phone storage is full, do not delete your photos first.\n\nOpen Settings, go to Storage, and clear the cache of your biggest apps.\n\nYou can free up gigabytes in one minute.\n\nFollow Dark Tech Zone for a new free tip every day."},
+promo: {title: "Product promo", text: "Stop paying for tools you can use for free.\n\nDark Tech Zone gives you free online tools for video, photos, audio and documents.\n\nOpen darktechzon.site on your phone, pick a tool, and start working.\n\nNo account. No watermark. No cost.\n\nTry it today and share it with a friend."},
+roman: {title: "Roman Urdu sample", text: "Assalam-o-Alaikum dosto, Dark Tech Zone mein khush amdeed.\n\nAaj ki video mein main aap ko ek free tool dikha raha hoon jo aap ka time bachaye ga.\n\nIs tool ke liye koi signup nahi chahiye aur yeh phone par bhi chal jata hai.\n\nVideo ko akhir tak dekhein aur channel ko follow kar lein."}
+};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function clampNum(v,min,max,fb){var n=Number(v);if(!isFinite(n))return fb;if(n<min)return min;if(n>max)return max;return n;}
+function wordCount(text){var t=String(text||"").trim();if(!t)return 0;return t.split(/\s+/).filter(Boolean).length;}
+function sentenceCount(text){var t=String(text||"").trim();if(!t)return 0;var m=t.match(/[^.!?]+[.!?]+/g);if(m)return m.length;return 1;}
+function readingSeconds(text,wpm){var w=wordCount(text);var r=clampNum(wpm,90,210,140);if(w===0)return 0;return Math.ceil(w/r*60);}
+function formatClock(sec){var s=Math.max(0,Math.round(Number(sec)||0));var m=Math.floor(s/60);var r=s%60;return m+":"+(r<10?"0":"")+r;}
+function progressPercent(scrollTop,maxScroll){if(!maxScroll||maxScroll<=0)return 0;var p=scrollTop/maxScroll*100;if(p<0)return 0;if(p>100)return 100;return p;}
+function remainingSeconds(scrollTop,maxScroll,speedPx){if(!speedPx||speedPx<=0)return 0;var left=Math.max(0,(maxScroll||0)-(scrollTop||0));return left/speedPx;}
+function safeFilename(name){var s=String(name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");if(!s)s="dtz-script";return s.slice(0,60);}
+function sanitizeSettings(raw){
+var d={speed:60,font:42,width:84,wpm:140,theme:"dark",countdown:3,mirror:false};
+if(!raw||typeof raw!=="object")return d;
+d.speed=clampNum(raw.speed,10,200,60);
+d.font=clampNum(raw.font,20,80,42);
+d.width=clampNum(raw.width,50,100,84);
+d.wpm=clampNum(raw.wpm,90,210,140);
+d.theme=(raw.theme==="light"||raw.theme==="yellow")?raw.theme:"dark";
+d.countdown=(raw.countdown===0||raw.countdown===5)?raw.countdown:3;
+d.mirror=raw.mirror===true;
+return d;
+}
+function sanitizeLibrary(raw){
+if(!Array.isArray(raw))return [];
+var out=[];var seen={};
+for(var i=0;i<raw.length&&out.length<MAX_LIBRARY;i++){
+var it=raw[i];if(!it||typeof it!=="object")continue;
+var title=String(it.title||"").trim().slice(0,80);
+var text=String(it.text||"");
+if(!text.trim())continue;
+var key=title+"|"+text.slice(0,40);
+if(seen[key])continue;seen[key]=true;
+out.push({id:String(it.id||("s"+i)),title:title||"Untitled script",text:text,updated:Number(it.updated)||0});
+}
+return out;
+}
+function encodeShare(title,text){
+var payload=JSON.stringify({t:String(title||""),x:String(text||"")});
+if(payload.length>MAX_SHARE_CHARS)return "";
+var bytes=new TextEncoder().encode(payload);var bin="";
+for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeShare(code){
+try{
+if(!code||typeof code!=="string")return null;
+if(code.length>MAX_SHARE_CHARS*2)return null;
+var b64=code.replace(/-/g,"+").replace(/_/g,"/");
+while(b64.length%4)b64+="=";
+var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+var obj=JSON.parse(new TextDecoder().decode(bytes));
+if(!obj||typeof obj.x!=="string")return null;
+return {title:String(obj.t||"").slice(0,80),text:obj.x};
+}catch(e){return null;}
+}
+function parseHash(hash){
+var h=String(hash||"");
+if(h.indexOf("#s=")===0)return decodeShare(h.slice(3));
+return null;
+}
+function scriptStats(text,wpm){
+var t=String(text||"");
+return {words:wordCount(t),chars:t.length,sentences:sentenceCount(t),seconds:readingSeconds(t,wpm)};
+}
+function themeVars(theme){
+if(theme==="light")return {bg:"#ffffff",text:"#111111",guide:"#0b5cad"};
+if(theme==="yellow")return {bg:"#000000",text:"#ffe600",guide:"#ffffff"};
+return {bg:"#000000",text:"#ffffff",guide:"#ffb300"};
+}
+</script>
+
+<script>
+"use strict";
+(function(){
+var LS_SETTINGS="dtz-teleprompter-settings-v1";
+var LS_DRAFT="dtz-teleprompter-draft-v1";
+var LS_LIBRARY="dtz-teleprompter-library-v1";
+function el(id){return document.getElementById(id);}
+var stage=el("stage"),scrollEl=el("stageScroll"),textEl=el("stageText"),guideEl=el("stageGuide"),countEl=el("stageCount");
+var btnPlay=el("btnPlay"),playStatus=el("playStatus"),timeStatus=el("timeStatus"),progressBar=el("progressBar");
+var speedRange=el("speedRange"),fontRange=el("fontRange"),widthRange=el("widthRange"),wpmRange=el("wpmRange");
+var themeSelect=el("themeSelect"),countSelect=el("countSelect");
+var titleInput=el("scriptTitle"),textInput=el("scriptText");
+var settings=sanitizeSettings(null);
+try{settings=sanitizeSettings(JSON.parse(localStorage.getItem(LS_SETTINGS)||"null"));}catch(e){}
+var playing=false,rafId=null,lastTs=0,countTimer=null;
+function toast(msg){var t=el("toast");t.textContent=msg;t.classList.add("on");setTimeout(function(){t.classList.remove("on");},2600);}
+function saveSettings(){try{localStorage.setItem(LS_SETTINGS,JSON.stringify(settings));}catch(e){}}
+function saveDraft(){try{localStorage.setItem(LS_DRAFT,JSON.stringify({title:titleInput.value,text:textInput.value}));}catch(e){}}
+function maxScroll(){return Math.max(0,scrollEl.scrollHeight-scrollEl.clientHeight);}
+function applySettings(){
+speedRange.value=settings.speed;fontRange.value=settings.font;widthRange.value=settings.width;wpmRange.value=settings.wpm;
+themeSelect.value=settings.theme;countSelect.value=String(settings.countdown);
+el("speedVal").textContent=settings.speed;el("fontVal").textContent=settings.font;el("widthVal").textContent=settings.width;el("wpmVal").textContent=settings.wpm;
+textEl.style.fontSize=settings.font+"px";
+textEl.style.lineHeight="1.45";
+scrollEl.style.paddingLeft=((100-settings.width)/2)+"%";
+scrollEl.style.paddingRight=((100-settings.width)/2)+"%";
+var v=themeVars(settings.theme);
+stage.style.background=v.bg;stage.style.color=v.text;countEl.style.background=v.bg;countEl.style.color=v.text;guideEl.style.borderTopColor=v.guide;
+textEl.classList.toggle("mirror",settings.mirror);
+el("btnMirror").textContent="Mirror: "+(settings.mirror?"On":"Off");
+updateStats();updateProgress();
+}
+function readControls(){
+settings.speed=clampNum(speedRange.value,10,200,60);
+settings.font=clampNum(fontRange.value,20,80,42);
+settings.width=clampNum(widthRange.value,50,100,84);
+settings.wpm=clampNum(wpmRange.value,90,210,140);
+settings.theme=themeSelect.value;
+settings.countdown=Number(countSelect.value);
+saveSettings();applySettings();
+}
+function updateStats(){
+var s=scriptStats(textInput.value,settings.wpm);
+el("statWords").textContent=s.words;el("statChars").textContent=s.chars;el("statSent").textContent=s.sentences;el("statTime").textContent=formatClock(s.seconds);
+}
+function syncStage(){
+var t=textInput.value.trim();
+textEl.textContent=t?t:"Your script will appear here. Write or paste it below, then press Play.";
+updateStats();updateProgress();
+}
+function updateProgress(){
+var m=maxScroll();var top=scrollEl.scrollTop;
+progressBar.style.width=progressPercent(top,m)+"%";
+var elapsed=settings.speed>0?top/settings.speed:0;
+var total=m>0?m/settings.speed:0;
+timeStatus.textContent=formatClock(elapsed)+" / "+formatClock(total);
+}
+function stopScroll(){
+playing=false;btnPlay.textContent="Play";
+if(rafId)cancelAnimationFrame(rafId);rafId=null;
+if(countTimer){clearInterval(countTimer);countTimer=null;}
+countEl.classList.remove("on");
+}
+function step(ts){
+if(!playing)return;
+if(!lastTs)lastTs=ts;
+var dt=(ts-lastTs)/1000;lastTs=ts;
+scrollEl.scrollTop+=settings.speed*dt;
+updateProgress();
+if(scrollEl.scrollTop>=maxScroll()-1){stopScroll();playStatus.textContent="Finished. Tap Restart to read again.";return;}
+rafId=requestAnimationFrame(step);
+}
+function startScroll(){
+if(!textInput.value.trim()){playStatus.textContent="Write a script first, or tap a sample.";playStatus.className="status err";return;}
+playStatus.className="status";
+if(scrollEl.scrollTop>=maxScroll()-1)scrollEl.scrollTop=0;
+var cd=settings.countdown;
+if(cd>0){
+var n=cd;countEl.textContent=n;countEl.classList.add("on");playStatus.textContent="Get ready...";
+countTimer=setInterval(function(){
+n--;
+if(n<=0){clearInterval(countTimer);countTimer=null;countEl.classList.remove("on");playing=true;btnPlay.textContent="Pause";lastTs=0;playStatus.textContent="Reading. Keep your eyes on the guide line.";rafId=requestAnimationFrame(step);}
+else countEl.textContent=n;
+},1000);
+}else{
+playing=true;btnPlay.textContent="Pause";lastTs=0;playStatus.textContent="Reading. Keep your eyes on the guide line.";rafId=requestAnimationFrame(step);
+}
+}
+btnPlay.addEventListener("click",function(){if(playing||countTimer){stopScroll();playStatus.textContent="Paused.";}else startScroll();});
+el("btnRestart").addEventListener("click",function(){stopScroll();scrollEl.scrollTop=0;updateProgress();playStatus.textContent="Back to the start.";});
+el("btnBack").addEventListener("click",function(){scrollEl.scrollTop=Math.max(0,scrollEl.scrollTop-settings.speed*10);updateProgress();});
+el("btnFwd").addEventListener("click",function(){scrollEl.scrollTop=Math.min(maxScroll(),scrollEl.scrollTop+settings.speed*10);updateProgress();});
+el("btnFull").addEventListener("click",function(){
+if(document.fullscreenElement)document.exitFullscreen();
+else if(stage.requestFullscreen)stage.requestFullscreen();
+else toast("Fullscreen is not available in this browser.");
+});
+el("btnMirror").addEventListener("click",function(){settings.mirror=!settings.mirror;saveSettings();applySettings();toast("Mirror mode "+(settings.mirror?"on":"off")+".");});
+[speedRange,fontRange,widthRange,wpmRange].forEach(function(r){r.addEventListener("input",readControls);});
+themeSelect.addEventListener("change",readControls);
+countSelect.addEventListener("change",readControls);
+scrollEl.addEventListener("scroll",updateProgress);
+titleInput.addEventListener("input",saveDraft);
+textInput.addEventListener("input",function(){saveDraft();syncStage();});
+document.querySelectorAll("[data-sample]").forEach(function(b){
+b.addEventListener("click",function(){
+var s=SAMPLES[b.getAttribute("data-sample")];if(!s)return;
+titleInput.value=s.title;textInput.value=s.text;saveDraft();syncStage();scrollEl.scrollTop=0;updateProgress();
+toast("Sample loaded: "+s.title);
+});
+});
+function loadLibrary(){try{return sanitizeLibrary(JSON.parse(localStorage.getItem(LS_LIBRARY)||"[]"));}catch(e){return [];}}
+function saveLibrary(lib){try{localStorage.setItem(LS_LIBRARY,JSON.stringify(lib));}catch(e){}}
+function renderLibrary(){
+var lib=loadLibrary();var box=el("libList");box.innerHTML="";
+el("libEmpty").style.display=lib.length?"none":"block";
+lib.forEach(function(it){
+var row=document.createElement("div");row.className="lib-item";
+var info=document.createElement("span");info.className="grow";
+info.innerHTML="<span class='lib-title'>"+esc(it.title)+"</span><br><span class='lib-meta'>"+wordCount(it.text)+" words - "+formatClock(readingSeconds(it.text,settings.wpm))+"</span>";
+var bLoad=document.createElement("button");bLoad.className="btn btn-small";bLoad.type="button";bLoad.textContent="Open";
+bLoad.addEventListener("click",function(){titleInput.value=it.title;textInput.value=it.text;saveDraft();syncStage();scrollEl.scrollTop=0;updateProgress();toast("Opened: "+it.title);window.scrollTo(0,0);});
+var bDel=document.createElement("button");bDel.className="btn btn-small";bDel.type="button";bDel.textContent="Delete";
+bDel.addEventListener("click",function(){
+if(bDel.getAttribute("data-armed")!=="1"){bDel.setAttribute("data-armed","1");bDel.textContent="Tap again to delete";setTimeout(function(){bDel.removeAttribute("data-armed");bDel.textContent="Delete";},4000);return;}
+saveLibrary(loadLibrary().filter(function(x){return x.id!==it.id;}));renderLibrary();toast("Deleted: "+it.title);
+});
+row.appendChild(info);row.appendChild(bLoad);row.appendChild(bDel);box.appendChild(row);
+});
+}
+el("btnSave").addEventListener("click",function(){
+if(!textInput.value.trim()){toast("Write a script first.");return;}
+var lib=loadLibrary();
+var title=titleInput.value.trim()||"Untitled script";
+var found=null;
+lib.forEach(function(x){if(x.title===title)found=x;});
+if(found){found.text=textInput.value;found.updated=Date.now();}
+else{
+if(lib.length>=MAX_LIBRARY){toast("Library is full (8 scripts). Delete one first.");return;}
+lib.unshift({id:"s"+Date.now(),title:title,text:textInput.value,updated:Date.now()});
+}
+saveLibrary(lib);renderLibrary();toast("Saved: "+title);
+});
+el("btnImport").addEventListener("click",function(){el("fileInput").click();});
+el("fileInput").addEventListener("change",function(){
+var f=el("fileInput").files&&el("fileInput").files[0];if(!f)return;
+var reader=new FileReader();
+reader.onload=function(){
+textInput.value=String(reader.result||"");
+if(!titleInput.value.trim())titleInput.value=f.name.replace(/\.txt$/i,"").slice(0,80);
+saveDraft();syncStage();toast("Imported: "+f.name);
+};
+reader.onerror=function(){toast("Could not read that file.");};
+reader.readAsText(f);
+el("fileInput").value="";
+});
+el("btnDownload").addEventListener("click",function(){
+if(!textInput.value.trim()){toast("Write a script first.");return;}
+var name=safeFilename(titleInput.value||"dtz-script")+".txt";
+var blob=new Blob([textInput.value],{type:"text/plain;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+toast("Downloaded: "+name);
+});
+function copyText(t,okMsg){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(okMsg);},function(){toast("Copy failed. Select the text and copy manually.");});}
+else toast("Copy is not available in this browser.");
+}
+el("btnCopy").addEventListener("click",function(){if(!textInput.value.trim()){toast("Write a script first.");return;}copyText(textInput.value,"Script copied.");});
+el("btnShare").addEventListener("click",function(){
+if(!textInput.value.trim()){toast("Write a script first.");return;}
+var code=encodeShare(titleInput.value,textInput.value);
+if(!code){toast("Script is too long for a share link. Use Download .txt instead.");return;}
+copyText(DTZ_CANONICAL+"#s="+code,"Share link copied. The script is inside the link.");
+});
+el("btnClear").addEventListener("click",function(){
+var b=el("btnClear");
+if(b.getAttribute("data-armed")!=="1"){b.setAttribute("data-armed","1");b.textContent="Tap again to clear";setTimeout(function(){b.removeAttribute("data-armed");b.textContent="Clear";},4000);return;}
+b.removeAttribute("data-armed");b.textContent="Clear";
+titleInput.value="";textInput.value="";saveDraft();syncStage();stopScroll();scrollEl.scrollTop=0;updateProgress();toast("Cleared.");
+});
+document.addEventListener("keydown",function(e){
+var tag=(e.target&&e.target.tagName)||"";
+if(tag==="TEXTAREA"||tag==="INPUT"||tag==="SELECT")return;
+if(e.code==="Space"){e.preventDefault();btnPlay.click();}
+else if(e.key==="ArrowUp"){e.preventDefault();settings.speed=clampNum(settings.speed+5,10,200,60);saveSettings();applySettings();}
+else if(e.key==="ArrowDown"){e.preventDefault();settings.speed=clampNum(settings.speed-5,10,200,60);saveSettings();applySettings();}
+else if(e.key==="ArrowLeft"){el("btnBack").click();}
+else if(e.key==="ArrowRight"){el("btnFwd").click();}
+else if(e.key==="r"||e.key==="R"){el("btnRestart").click();}
+else if(e.key==="f"||e.key==="F"){el("btnFull").click();}
+else if(e.key==="m"||e.key==="M"){el("btnMirror").click();}
+});
+var shared=parseHash(location.hash);
+if(shared&&shared.text.trim()){titleInput.value=shared.title;textInput.value=shared.text;saveDraft();toast("Shared script loaded.");}
+else{
+try{
+var draft=JSON.parse(localStorage.getItem(LS_DRAFT)||"null");
+if(draft&&typeof draft.text==="string"){titleInput.value=String(draft.title||"");textInput.value=draft.text;}
+}catch(e){}
+}
+if(!textInput.value.trim()){titleInput.value=SAMPLES.intro.title;textInput.value=SAMPLES.intro.text;}
+applySettings();syncStage();renderLibrary();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
