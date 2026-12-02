@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Quran Recitation Studio - Listen to Quran Audio with Urdu and English Translation | Dark Tech Zone</title>
+<meta name="description" content="Listen to the Holy Quran free in your browser. All 114 surahs with Arabic text, English and Urdu translation, transliteration and audio recitation by famous reciters. Repeat ayahs for memorization, search the Quran, save bookmarks. No signup, no install.">
+<meta property="og:title" content="Free Quran Recitation Studio - Listen to Quran Audio with Urdu and English Translation | Dark Tech Zone">
+<meta property="og:description" content="All 114 surahs with Arabic, English and Urdu translation and per-ayah audio recitation. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/quran-recitation-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/quran-recitation-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-quran-recitation-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: surah list and player stay the hero, one primary action per screen, reader in tabs | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f4f6f4;--surface:#ffffff;--surface-2:#edf2ee;--text:#17221b;--muted:#5a6b60;--border:#d3ded6;
+--accent:#0e6b4f;--accent-ink:#ffffff;--accent-soft:#e2f1ea;--ok:#177245;--err:#b3261e;--warn:#9a6700;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--font-ar:'Amiri','Scheherazade New','Traditional Arabic','Noto Naskh Arabic',serif;--focus:#0e6b4f;
+--shadow:0 1px 3px rgba(23,34,27,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 120px}
+.hero h1{font-size:30px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 10px}
+.card h3{font-size:16px;margin:14px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+.grow{flex:1 1 220px}
+label.field{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input[type="text"],input[type="search"],select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-size:16px;font-family:var(--font)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;font-size:15px;cursor:pointer;font-family:var(--font)}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn-small{padding:6px 10px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:var(--font)}
+.chip:hover{background:var(--surface)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.tab-btn{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;font-family:var(--font);color:var(--text)}
+.tab-btn[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.panel{display:none}
+.panel.active{display:block}
+.surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+.surah-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:left;cursor:pointer;font-family:var(--font);color:var(--text);width:100%}
+.surah-card:hover{border-color:var(--accent)}
+.surah-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;flex:none}
+.surah-eng{font-weight:700;font-size:16px}
+.surah-mean{color:var(--muted);font-size:13px}
+.surah-ar{font-family:var(--font-ar);font-size:22px;line-height:1.4}
+.surah-meta{color:var(--muted);font-size:13px;margin-top:4px}
+.status{color:var(--muted);font-size:14px;margin:10px 0}
+.status.err{color:var(--err)}
+.ayah{border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:10px 0;background:var(--surface)}
+.ayah.playing{border-color:var(--accent);background:var(--accent-soft)}
+.ayah-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ayah-ref{font-weight:700;color:var(--accent)}
+.ayah-ar{font-family:var(--font-ar);text-align:right;line-height:2;margin:6px 0}
+.ayah-en{margin:6px 0}
+.ayah-ur{font-family:var(--font-ar);text-align:right;line-height:1.9;margin:6px 0;font-size:19px}
+.ayah-tr{color:var(--muted);margin:6px 0;font-size:15px}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;font-size:14px;cursor:pointer;font-family:var(--font);color:var(--text)}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn.saved{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.player-bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);box-shadow:var(--shadow);z-index:50}
+.player-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.now{font-size:14px;color:var(--muted);min-width:0}
+.now b{color:var(--text)}
+.result-item{border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin:10px 0;background:var(--surface);cursor:pointer;text-align:left;width:100%;font-family:var(--font);color:var(--text)}
+.result-item:hover{border-color:var(--accent)}
+.juz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.juz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;font-family:var(--font);color:var(--text);text-align:center;width:100%}
+.juz-card:hover{border-color:var(--accent)}
+.juz-card b{font-size:18px;display:block}
+.juz-card span{color:var(--muted);font-size:13px}
+.note{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:14px;color:var(--muted);margin:14px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:60;max-width:92vw;text-align:center}
+.toast.show{display:block}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
+.footer{color:var(--muted);font-size:13px;margin-top:24px}
+svg.ic{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){.hero h1{font-size:25px}.wrap{padding-bottom:150px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="https://www.darktechzon.site/">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Learn. Build. Secure.</span></span>
+</a>
+<div class="topbar-actions"><span class="badge-free">100% Free - No signup</span></div>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1>Quran Recitation Studio</h1>
+<p>Listen to the Holy Quran with Arabic text, English and Urdu translation. Pick a surah, choose a reciter, and press play.</p>
+<div class="row" id="popularChips" aria-label="Popular surahs"></div>
+<div class="row" style="margin-top:10px">
+<button class="btn btn-primary" id="continueBtn" type="button">Continue reading</button>
+<span class="status" id="continueInfo"></span>
+</div>
+</section>
+
+<nav class="tabs" aria-label="Tool sections">
+<button class="tab-btn" id="tabSurahs" type="button" aria-selected="true">Surahs</button>
+<button class="tab-btn" id="tabReader" type="button" aria-selected="false">Reader</button>
+<button class="tab-btn" id="tabSearch" type="button" aria-selected="false">Search Quran</button>
+<button class="tab-btn" id="tabJuz" type="button" aria-selected="false">Juz (Para)</button>
+<button class="tab-btn" id="tabBookmarks" type="button" aria-selected="false">Bookmarks</button>
+</nav>
+
+<section class="panel active" id="panelSurahs">
+<div class="card">
+<h2>All 114 Surahs</h2>
+<div class="row">
+<div class="grow"><label class="field" for="surahSearch">Search by name, meaning or number</label><input type="search" id="surahSearch" placeholder="Example: Yasin, The Cave, 36"></div>
+<div><label class="field" for="revFilter">Revelation</label><select id="revFilter"><option value="">All</option><option value="Meccan">Meccan</option><option value="Medinan">Medinan</option></select></div>
+</div>
+<p class="status" id="surahCount">Loading surah list...</p>
+<div class="surah-grid" id="surahGrid"></div>
+<h3>Recently opened</h3>
+<div class="row" id="recentRow"><span class="status">No surah opened yet in this browser.</span></div>
+</div>
+</section>
+
+<section class="panel" id="panelReader">
+<div class="card">
+<h2 id="readerTitle">Reader</h2>
+<p class="status" id="readerMeta">Open a surah from the Surahs tab to start reading and listening.</p>
+<div class="row">
+<div class="grow"><label class="field" for="reciterSelect">Reciter (audio)</label><select id="reciterSelect"></select></div>
+<div class="grow"><label class="field" for="enSelect">English translation</label><select id="enSelect"><option value="en.asad">Muhammad Asad</option><option value="en.sahih">Saheeh International</option></select></div>
+<div class="grow"><label class="field" for="urSelect">Urdu translation</label><select id="urSelect"><option value="ur.jalandhry">Fateh Muhammad Jalandhry</option><option value="ur.maududi">Abul Aala Maududi</option></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+<label class="check"><input type="checkbox" id="toggleEn" checked> English</label>
+<label class="check"><input type="checkbox" id="toggleUr" checked> Urdu</label>
+<label class="check"><input type="checkbox" id="toggleTr"> Transliteration</label>
+<span class="row" style="gap:6px"><button class="btn btn-small" id="fontMinus" type="button">A-</button><span id="fontSizeLabel">30</span><button class="btn btn-small" id="fontPlus" type="button">A+</button></span>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn btn-primary" id="playSurahBtn" type="button">Play surah</button>
+<button class="btn" id="pauseBtn" type="button">Pause</button>
+<button class="btn" id="prevAyahBtn" type="button">Previous ayah</button>
+<button class="btn" id="nextAyahBtn" type="button">Next ayah</button>
+<div><label class="field" for="repeatSelect">Repeat ayah (hifz)</label><select id="repeatSelect"><option value="1">Play once</option><option value="3">Repeat 3 times</option><option value="5">Repeat 5 times</option><option value="0">Loop ayah</option></select></div>
+<div><label class="field" for="speedSelect">Speed</label><select id="speedSelect"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn btn-small" id="prevSurahBtn" type="button">Previous surah</button>
+<button class="btn btn-small" id="nextSurahBtn" type="button">Next surah</button>
+<button class="btn btn-small" id="copySurahLinkBtn" type="button">Copy surah link</button>
+<button class="btn btn-small" id="downloadSurahBtn" type="button">Download surah text</button>
+</div>
+<p class="status" id="playerStatus"></p>
+<div id="ayahList"></div>
+</div>
+</section>
+
+<section class="panel" id="panelSearch">
+<div class="card">
+<h2>Search the Quran</h2>
+<div class="row">
+<div class="grow"><label class="field" for="searchInput">Keyword</label><input type="text" id="searchInput" placeholder="Example: mercy, patience, paradise"></div>
+<div><label class="field" for="searchLang">Search in</label><select id="searchLang"><option value="en.asad">English</option><option value="ur.jalandhry">Urdu</option><option value="quran-uthmani">Arabic</option></select></div>
+<button class="btn btn-primary" id="searchBtn" type="button" style="align-self:end">Search</button>
+</div>
+<p class="status" id="searchCount">Type a keyword and press Search. Tap a result to open it in the Reader.</p>
+<div id="searchResults"></div>
+</div>
+</section>
+
+<section class="panel" id="panelJuz">
+<div class="card">
+<h2>Juz (Para) - 30 Parts</h2>
+<p class="status" id="juzStatus">Pick a para to see its ayahs. Tap any ayah to open it in the Reader with audio.</p>
+<div class="juz-grid" id="juzGrid"></div>
+<div id="juzView" style="display:none">
+<div class="row"><button class="btn btn-small" id="juzBackBtn" type="button">Back to all paras</button><h3 id="juzTitle" style="margin:0"></h3></div>
+<div id="juzAyahs"></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="panelBookmarks">
+<div class="card">
+<h2>My Bookmarks</h2>
+<p class="status" id="bookmarkCount">Bookmarks are saved only in this browser (max 30).</p>
+<div id="bookmarkList"></div>
+<div class="row" style="margin-top:10px">
+<button class="btn btn-small" id="downloadBookmarksBtn" type="button">Download bookmarks</button>
+<button class="btn btn-small" id="copyBookmarksBtn" type="button">Copy bookmarks</button>
+<button class="btn btn-small" id="clearBookmarksBtn" type="button">Clear all</button>
+</div>
+</div>
+</section>
+
+<div class="note">Audio is streamed from the Islamic Network CDN and text comes from the AlQuran Cloud API (free, no key). Always verify the text against an official printed mushaf for publishing or teaching. This tool is for listening, reading and memorization.</div>
+<p class="footer">Quran text, translations and audio: AlQuran Cloud API and Islamic Network CDN. Tool by Dark Tech Zone - <a href="https://www.darktechzon.site/quran-recitation-studio/">darktechzon.site/quran-recitation-studio</a></p>
+</main>
+
+<div class="player-bar" id="playerBar">
+<div class="player-in">
+<button class="btn btn-primary" id="barPlayBtn" type="button">Play</button>
+<button class="btn" id="barPauseBtn" type="button">Pause</button>
+<span class="now" id="nowPlaying">Nothing playing. Open a surah and press Play surah.</span>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<audio id="audioEl" preload="none"></audio>
+<script>
+'use strict';
+/* Pure helpers - no DOM access in this block (tested in Node against real API fixtures). */
+var API_BASE='https://api.alquran.cloud/v1';
+var CANONICAL='https://www.darktechzon.site/quran-recitation-studio/';
+var RECITERS=[
+ {id:'ar.alafasy',name:'Mishary Rashid Alafasy'},
+ {id:'ar.abdulbasitmurattal',name:'Abdul Basit (Murattal)'},
+ {id:'ar.abdurrahmaansudais',name:'Abdurrahmaan As-Sudais'},
+ {id:'ar.mahermuaiqly',name:'Maher Al Muaiqly'},
+ {id:'ar.husary',name:'Mahmoud Khalil Al-Husary'},
+ {id:'ar.minshawi',name:'Mohamed Siddiq El-Minshawi'},
+ {id:'ar.shaatree',name:'Abu Bakr Ash-Shaatree'},
+ {id:'ar.hudhaify',name:'Ali Al-Hudhaify'},
+ {id:'ar.ahmedajamy',name:'Ahmed ibn Ali al-Ajamy'},
+ {id:'ar.yasseraldossari',name:'Yasser ad-Dossari'},
+ {id:'ar.muhammadjibreel',name:'Muhammad Jibreel'},
+ {id:'ar.abdullahbasfar',name:'Abdullah Basfar'}
+];
+var EN_EDITIONS=['en.asad','en.sahih'];
+var UR_EDITIONS=['ur.jalandhry','ur.maududi'];
+var POPULAR=[1,36,18,55,67,56,78,112];
+var MAX_BOOKMARKS=30,MAX_RECENT=8;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function surahListUrl(){return API_BASE+'/surah';}
+function editionsUrl(n,en,ur,reciter){return API_BASE+'/surah/'+Number(n)+'/editions/quran-uthmani,'+en+','+ur+',en.transliteration,'+reciter;}
+function searchUrl(kw,ed){return API_BASE+'/search/'+encodeURIComponent(kw)+'/all/'+ed;}
+function juzUrl(j){return API_BASE+'/juz/'+Number(j)+'/quran-uthmani';}
+function ayahRef(s,a){return Number(s)+':'+Number(a);}
+function safeAudioUrl(u){
+ if(typeof u!=='string')return '';
+ try{var x=new URL(u);if(x.protocol!=='https:')return '';if(x.hostname!=='cdn.islamic.network')return '';if(!/\.mp3$/i.test(x.pathname))return '';return u;}catch(e){return '';}
+}
+function normalizeSurahList(data){
+ if(!Array.isArray(data))return [];
+ return data.filter(function(d){return d&&Number(d.number)>=1&&Number(d.number)<=114;}).map(function(d){
+  return {n:Number(d.number),name:String(d.name||''),eng:String(d.englishName||''),meaning:String(d.englishNameTranslation||''),ayahs:Number(d.numberOfAyahs)||0,rev:String(d.revelationType||'')};
+ }).sort(function(a,b){return a.n-b.n;});
+}
+function normName(x){
+ return String(x||'').toLowerCase().replace(/^(al|ar|as|at|az|ad|an)-/,'').replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+}
+var SURAH_ALIASES={yasin:36,yaseen:36,rahman:55,rehman:55,ikhlas:112,ikhlaas:112,waqia:56,waqiah:56,kausar:108,kawthar:108,lahab:111,masad:111,tauba:9,tawba:9,baqarah:2,fateha:1,fatiha:1,kahaf:18,mullk:67};
+function filterSurahs(list,q,rev){
+ var needle=String(q||'').trim().toLowerCase();
+ var nn=normName(needle);
+ return (list||[]).filter(function(s){
+  if(rev&&s.rev!==rev)return false;
+  if(!needle)return true;
+  if(String(s.n)===needle)return true;
+  if(SURAH_ALIASES[nn]===s.n)return true;
+  return s.eng.toLowerCase().indexOf(needle)>=0||s.meaning.toLowerCase().indexOf(needle)>=0||s.name.indexOf(String(q||'').trim())>=0||(nn.length>=3&&normName(s.eng).indexOf(nn)>=0);
+ });
+}
+function mergeEditions(data){
+ var out={meta:null,ayahs:[]};
+ if(!Array.isArray(data)||!data.length)return out;
+ var byId={};
+ data.forEach(function(ed){if(ed&&ed.edition&&ed.edition.identifier)byId[ed.edition.identifier]=ed;});
+ var base=byId['quran-uthmani']||data[0];
+ if(!base||!Array.isArray(base.ayahs))return out;
+ out.meta={n:Number(base.number)||0,name:String(base.name||''),eng:String(base.englishName||''),meaning:String(base.englishNameTranslation||''),rev:String(base.revelationType||''),ayahCount:base.ayahs.length};
+ function textMap(ed){var m={};if(ed&&Array.isArray(ed.ayahs))ed.ayahs.forEach(function(a){m[Number(a.numberInSurah)]=a;});return m;}
+ var enM=textMap(byId['en.asad']||byId['en.sahih']);
+ var urM=textMap(byId['ur.jalandhry']||byId['ur.maududi']);
+ var trM=textMap(byId['en.transliteration']);
+ var auM={};
+ data.forEach(function(ed){if(ed&&Array.isArray(ed.ayahs)&&ed.ayahs.length&&ed.ayahs[0]&&typeof ed.ayahs[0].audio==='string')ed.ayahs.forEach(function(a){auM[Number(a.numberInSurah)]=a;});});
+ out.ayahs=base.ayahs.map(function(a){
+  var k=Number(a.numberInSurah);
+  return {g:Number(a.number)||0,a:k,ar:String(a.text||''),en:enM[k]?String(enM[k].text||''):'',ur:urM[k]?String(urM[k].text||''):'',tr:trM[k]?String(trM[k].text||''):'',audio:auM[k]?safeAudioUrl(auM[k].audio):'',juz:Number(a.juz)||0,page:Number(a.page)||0};
+ }).sort(function(x,y){return x.a-y.a;});
+ return out;
+}
+function normalizeSearch(data){
+ if(!data||!Array.isArray(data.matches))return {count:0,items:[]};
+ var items=data.matches.filter(function(m){return m&&m.surah&&Number(m.surah.number)>=1;}).map(function(m){
+  return {s:Number(m.surah.number),a:Number(m.numberInSurah)||0,text:String(m.text||''),surahName:String(m.surah.englishName||'')};
+ });
+ return {count:Number(data.count)||items.length,items:items};
+}
+function normalizeJuz(data){
+ if(!data||!Array.isArray(data.ayahs))return [];
+ return data.ayahs.map(function(a){
+  return {g:Number(a.number)||0,s:a.surah?Number(a.surah.number)||0:0,a:Number(a.numberInSurah)||0,text:String(a.text||'')};
+ }).filter(function(x){return x.s>=1&&x.a>=1;});
+}
+function clampFont(n){n=Number(n);if(!isFinite(n))return 30;return Math.max(20,Math.min(48,Math.round(n)));}
+function sanitizeSettings(o){
+ o=o&&typeof o==='object'?o:{};
+ var rec=RECITERS.some(function(r){return r.id===o.reciter;})?o.reciter:'ar.alafasy';
+ var en=EN_EDITIONS.indexOf(o.en)>=0?o.en:'en.asad';
+ var ur=UR_EDITIONS.indexOf(o.ur)>=0?o.ur:'ur.jalandhry';
+ var rep=[0,1,3,5].indexOf(Number(o.repeat))>=0?Number(o.repeat):1;
+ var spd=[0.75,1,1.25,1.5].indexOf(Number(o.speed))>=0?Number(o.speed):1;
+ return {reciter:rec,en:en,ur:ur,showEn:o.showEn!==false,showUr:o.showUr!==false,showTr:o.showTr===true,fontSize:clampFont(o.fontSize),repeat:rep,speed:spd};
+}
+function sanitizeBookmarks(arr){
+ if(!Array.isArray(arr))return [];
+ var seen={},out=[];
+ arr.forEach(function(b){
+  if(!b)return;var s=Number(b.s),a=Number(b.a);
+  if(!(s>=1&&s<=114&&a>=1&&a<=286))return;
+  var k=s+':'+a;if(seen[k])return;seen[k]=1;
+  out.push({s:s,a:a,name:String(b.name||'').slice(0,60),t:Number(b.t)||0});
+ });
+ return out.slice(0,MAX_BOOKMARKS);
+}
+function sanitizeRecent(arr){
+ if(!Array.isArray(arr))return [];
+ var seen={},out=[];
+ arr.forEach(function(x){var n=Number(x);if(n>=1&&n<=114&&!seen[n]){seen[n]=1;out.push(n);}});
+ return out.slice(0,MAX_RECENT);
+}
+function decideAdvance(cur,total,playedCount,repeatTarget,playAll){
+ if(!(total>0))return {action:'stop',index:cur};
+ if(repeatTarget===0)return {action:'replay',index:cur};
+ if(playedCount<repeatTarget)return {action:'replay',index:cur};
+ if(playAll&&cur+1<total)return {action:'next',index:cur+1};
+ return {action:'stop',index:cur};
+}
+function parseHash(h){
+ var m=String(h||'').match(/^#surah-(\d{1,3})(?:-(\d{1,3}))?$/);
+ if(!m)return null;
+ var s=Number(m[1]),a=m[2]?Number(m[2]):0;
+ if(!(s>=1&&s<=114))return null;
+ if(a&&!(a>=1&&a<=286))a=0;
+ return {surah:s,ayah:a};
+}
+function safeFilename(s){
+ var x=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+ return x||'quran';
+}
+function buildAyahCopyText(meta,ayah,opts){
+ opts=opts||{};
+ var lines=[];
+ lines.push('Surah '+(meta?meta.eng:'')+' ('+ayahRef(meta?meta.n:0,ayah.a)+')');
+ lines.push(ayah.ar);
+ if(opts.en!==false&&ayah.en)lines.push('English: '+ayah.en);
+ if(opts.ur!==false&&ayah.ur)lines.push('Urdu: '+ayah.ur);
+ lines.push('');
+ lines.push('Listen free: '+CANONICAL+'#surah-'+(meta?meta.n:0)+'-'+ayah.a);
+ lines.push('Source: AlQuran Cloud API');
+ return lines.join('\n');
+}
+function buildSurahText(meta,ayahs,opts){
+ opts=opts||{};
+ var lines=[];
+ lines.push('Surah '+(meta?meta.eng:'')+' - '+(meta?meta.meaning:''));
+ lines.push('Surah '+(meta?meta.n:0)+' | '+(meta?meta.rev:'')+' | '+ayahs.length+' ayahs');
+ lines.push('');
+ ayahs.forEach(function(a){
+  lines.push('['+ayahRef(meta?meta.n:0,a.a)+'] '+a.ar);
+  if(opts.en!==false&&a.en)lines.push('English: '+a.en);
+  if(opts.ur!==false&&a.ur)lines.push('Urdu: '+a.ur);
+  lines.push('');
+ });
+ lines.push('Listen free: '+CANONICAL+'#surah-'+(meta?meta.n:0));
+ lines.push('Source: AlQuran Cloud API. Verify against an official printed mushaf for publishing or teaching.');
+ return lines.join('\n');
+}
+function buildBookmarksText(list){
+ var lines=['My Quran Bookmarks',''];
+ (list||[]).forEach(function(b){lines.push(ayahRef(b.s,b.a)+(b.name?' - Surah '+b.name:''));});
+ lines.push('');
+ lines.push('Open free: '+CANONICAL);
+ return lines.join('\n');
+}
+function reciterName(id){var r=RECITERS.filter(function(x){return x.id===id;})[0];return r?r.name:id;}
+</script>
+<script>
+'use strict';
+(function(){
+function $(id){return document.getElementById(id);}
+var LS_SET='dtz_quran_settings',LS_BM='dtz_quran_bookmarks',LS_REC='dtz_quran_recent',LS_LAST='dtz_quran_last';
+function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var settings=sanitizeSettings(lsGet(LS_SET,{}));
+var bookmarks=sanitizeBookmarks(lsGet(LS_BM,[]));
+var recent=sanitizeRecent(lsGet(LS_REC,[]));
+var surahs=[],current=null,currentAyahs=[],cache={},playIdx=-1,playAll=false,playedCount=0,isPlaying=false,clearArmed=false;
+var audio=$('audioEl');
+function saveSettings(){lsSet(LS_SET,settings);}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function fetchJson(url){
+ return new Promise(function(resolve,reject){
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;reject(new Error('Request timed out. Check your internet and try again.'));}},25000);
+  fetch(url).then(function(r){
+   if(!r.ok)throw new Error('Server replied '+r.status+'. Please try again.');
+   return r.json();
+  }).then(function(j){if(!done){done=true;clearTimeout(timer);resolve(j);}}).catch(function(e){if(!done){done=true;clearTimeout(timer);reject(e);}});
+ });
+}
+function showPanel(name){
+ ['Surahs','Reader','Search','Juz','Bookmarks'].forEach(function(n){
+  $('panel'+n).classList.toggle('active',n===name);
+  $('tab'+n).setAttribute('aria-selected',n===name?'true':'false');
+ });
+ window.scrollTo(0,0);
+}
+['Surahs','Reader','Search','Juz','Bookmarks'].forEach(function(n){
+ $('tab'+n).addEventListener('click',function(){showPanel(n);});
+});
+function surahByNum(n){return surahs.filter(function(s){return s.n===Number(n);})[0]||null;}
+function renderPopular(){
+ $('popularChips').innerHTML=POPULAR.map(function(n){
+  var s=surahByNum(n);
+  var label=s?('Surah '+s.eng):('Surah '+n);
+  return '<button class="chip" type="button" data-open="'+n+'">'+esc(label)+'</button>';
+ }).join('')+'<button class="chip" type="button" data-open="2" data-ayah="255">Ayat al-Kursi (2:255)</button>';
+}
+function renderRecent(){
+ if(!recent.length){$('recentRow').innerHTML='<span class="status">No surah opened yet in this browser.</span>';return;}
+ $('recentRow').innerHTML=recent.map(function(n){
+  var s=surahByNum(n);
+  return '<button class="chip" type="button" data-open="'+n+'">'+esc(s?('Surah '+s.eng):('Surah '+n))+'</button>';
+ }).join('');
+}
+function renderSurahs(){
+ var list=filterSurahs(surahs,$('surahSearch').value,$('revFilter').value);
+ $('surahCount').textContent=list.length+' of 114 surahs shown. Tap a surah to open it in the Reader.';
+ $('surahGrid').innerHTML=list.map(function(s){
+  return '<button class="surah-card" type="button" data-open="'+s.n+'"><span class="row" style="justify-content:space-between"><span class="row"><span class="surah-num">'+s.n+'</span><span><span class="surah-eng">'+esc(s.eng)+'</span><br><span class="surah-mean">'+esc(s.meaning)+'</span></span></span><span class="surah-ar" dir="rtl" lang="ar">'+esc(s.name)+'</span></span><span class="surah-meta">'+s.ayahs+' ayahs - '+esc(s.rev)+'</span></button>';
+ }).join('');
+}
+function applySettingsToUi(){
+ $('reciterSelect').innerHTML=RECITERS.map(function(r){return '<option value="'+r.id+'"'+(r.id===settings.reciter?' selected':'')+'>'+esc(r.name)+'</option>';}).join('');
+ $('enSelect').value=settings.en;$('urSelect').value=settings.ur;
+ $('toggleEn').checked=settings.showEn;$('toggleUr').checked=settings.showUr;$('toggleTr').checked=settings.showTr;
+ $('fontSizeLabel').textContent=settings.fontSize;
+ $('repeatSelect').value=String(settings.repeat);$('speedSelect').value=String(settings.speed);
+ audio.playbackRate=settings.speed;
+}
+function renderAyahs(){
+ var fs=settings.fontSize;
+ $('ayahList').innerHTML=currentAyahs.map(function(a,i){
+  var saved=bookmarks.some(function(b){return b.s===current.n&&b.a===a.a;});
+  var h='<article class="ayah'+(i===playIdx&&isPlaying?' playing':'')+'" id="ayah-'+a.a+'">';
+  h+='<div class="ayah-head"><span class="ayah-ref">'+ayahRef(current.n,a.a)+'</span><span class="status">Juz '+a.juz+' - Page '+a.page+'</span>';
+  h+='<button class="icon-btn" type="button" data-play="'+i+'">Play</button>';
+  h+='<button class="icon-btn'+(saved?' saved':'')+'" type="button" data-bm="'+a.a+'">'+(saved?'Bookmarked':'Bookmark')+'</button>';
+  h+='<button class="icon-btn" type="button" data-copy="'+i+'">Copy ayah</button></div>';
+  h+='<p class="ayah-ar" dir="rtl" lang="ar" style="font-size:'+fs+'px">'+esc(a.ar)+'</p>';
+  if(settings.showTr&&a.tr)h+='<p class="ayah-tr">'+esc(a.tr)+'</p>';
+  if(settings.showEn&&a.en)h+='<p class="ayah-en">'+esc(a.en)+'</p>';
+  if(settings.showUr&&a.ur)h+='<p class="ayah-ur" dir="rtl" lang="ur">'+esc(a.ur)+'</p>';
+  h+='</article>';
+  return h;
+ }).join('');
+}
+function setNowPlaying(){
+ if(current&&playIdx>=0&&currentAyahs[playIdx]){
+  $('nowPlaying').innerHTML='<b>'+esc(current.eng)+' '+ayahRef(current.n,currentAyahs[playIdx].a)+'</b> - '+esc(reciterName(settings.reciter))+(isPlaying?' (playing)':' (paused)');
+ }else{
+  $('nowPlaying').textContent='Nothing playing. Open a surah and press Play surah.';
+ }
+}
+function markPlaying(){
+ var nodes=document.querySelectorAll('.ayah');
+ nodes.forEach(function(el,i){el.classList.toggle('playing',i===playIdx&&isPlaying);});
+ setNowPlaying();
+}
+function playAyah(i,all){
+ if(!currentAyahs[i])return;
+ var url=currentAyahs[i].audio;
+ if(!url){$('playerStatus').textContent='Audio is not available for this ayah with the selected reciter. Try another reciter.';$('playerStatus').className='status err';return;}
+ playIdx=i;playAll=!!all;playedCount=1;
+ audio.src=url;audio.playbackRate=settings.speed;
+ var p=audio.play();
+ if(p&&p.catch)p.catch(function(){$('playerStatus').textContent='Tap Play again to start audio (browser blocked autoplay).';});
+ isPlaying=true;
+ lsSet(LS_LAST,{s:current.n,a:currentAyahs[i].a});
+ updateContinue();
+ markPlaying();
+ var el=$('ayah-'+currentAyahs[i].a);
+ if(el)el.scrollIntoView({block:'center',behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(navigator.mediaSession){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Surah '+current.eng+' '+ayahRef(current.n,currentAyahs[i].a),artist:reciterName(settings.reciter),album:'DTZ Quran Recitation Studio'});}catch(e){}}
+}
+function stopAudio(){audio.pause();isPlaying=false;markPlaying();}
+audio.addEventListener('ended',function(){
+ var d=decideAdvance(playIdx,currentAyahs.length,playedCount,settings.repeat,playAll);
+ if(d.action==='replay'){playedCount++;audio.currentTime=0;var p=audio.play();if(p&&p.catch)p.catch(function(){});markPlaying();}
+ else if(d.action==='next'){playAyah(d.index,true);}
+ else{isPlaying=false;markPlaying();$('playerStatus').textContent='Finished.';}
+});
+audio.addEventListener('error',function(){
+ if(audio.src){isPlaying=false;markPlaying();$('playerStatus').textContent='Audio failed to load. Check your internet, then press Play again.';$('playerStatus').className='status err';}
+});
+function openSurah(n,ayah){
+ n=Number(n);
+ var key=n+'|'+settings.en+'|'+settings.ur+'|'+settings.reciter;
+ showPanel('Reader');
+ $('playerStatus').className='status';
+ if(cache[key]){
+  current=cache[key].meta;currentAyahs=cache[key].ayahs;playIdx=-1;stopAudio();renderReader(ayah);return;
+ }
+ $('readerTitle').textContent='Loading...';
+ $('readerMeta').textContent='Loading surah '+n+' with '+reciterName(settings.reciter)+'...';
+ $('ayahList').innerHTML='';
+ fetchJson(editionsUrl(n,settings.en,settings.ur,settings.reciter)).then(function(j){
+  var m=mergeEditions(j.data);
+  if(!m.meta||!m.ayahs.length)throw new Error('Empty response. Please try again.');
+  cache[key]=m;current=m.meta;currentAyahs=m.ayahs;playIdx=-1;stopAudio();renderReader(ayah);
+ }).catch(function(e){
+  $('readerTitle').textContent='Could not load surah';
+  $('readerMeta').textContent=e.message||'Network error. Please try again.';
+  $('readerMeta').className='status err';
+ });
+}
+function renderReader(ayah){
+ $('readerMeta').className='status';
+ $('readerTitle').textContent='Surah '+current.eng+' ('+current.n+')';
+ $('readerMeta').textContent=current.meaning+' - '+current.rev+' - '+currentAyahs.length+' ayahs - Reciter: '+reciterName(settings.reciter);
+ document.title='Surah '+current.eng+' - Quran Recitation Studio | Dark Tech Zone';
+ try{history.replaceState(null,'','#surah-'+current.n+(ayah?'-'+ayah:''));}catch(e){}
+ recent=sanitizeRecent([current.n].concat(recent));lsSet(LS_REC,recent);renderRecent();
+ lsSet(LS_LAST,{s:current.n,a:ayah||1});updateContinue();
+ renderAyahs();setNowPlaying();
+ if(ayah){
+  var el=$('ayah-'+ayah);
+  if(el)setTimeout(function(){el.scrollIntoView({block:'center'});},80);
+ }
+}
+function updateContinue(){
+ var last=lsGet(LS_LAST,null);
+ if(last&&last.s){
+  var s=surahByNum(last.s);
+  $('continueInfo').textContent='Last: Surah '+(s?s.eng:last.s)+' ayah '+(last.a||1);
+ }else{$('continueInfo').textContent='';}
+}
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-open],[data-play],[data-bm],[data-copy],[data-result],[data-juz],[data-juzayah],[data-bmopen],[data-bmdel]');
+ if(!t)return;
+ if(t.hasAttribute('data-open')){openSurah(Number(t.getAttribute('data-open')),Number(t.getAttribute('data-ayah'))||0);}
+ else if(t.hasAttribute('data-play')){playAyah(Number(t.getAttribute('data-play')),false);}
+ else if(t.hasAttribute('data-bm')){toggleBookmark(Number(t.getAttribute('data-bm')));}
+ else if(t.hasAttribute('data-copy')){copyAyah(Number(t.getAttribute('data-copy')));}
+ else if(t.hasAttribute('data-result')){openSurah(Number(t.getAttribute('data-s')),Number(t.getAttribute('data-a')));}
+ else if(t.hasAttribute('data-juz')){openJuz(Number(t.getAttribute('data-juz')));}
+ else if(t.hasAttribute('data-juzayah')){openSurah(Number(t.getAttribute('data-s')),Number(t.getAttribute('data-a')));}
+ else if(t.hasAttribute('data-bmopen')){openSurah(Number(t.getAttribute('data-s')),Number(t.getAttribute('data-a')));}
+ else if(t.hasAttribute('data-bmdel')){removeBookmark(Number(t.getAttribute('data-s')),Number(t.getAttribute('data-a')));}
+});
+function toggleBookmark(a){
+ if(!current)return;
+ var exists=bookmarks.some(function(b){return b.s===current.n&&b.a===a;});
+ if(exists){bookmarks=bookmarks.filter(function(b){return !(b.s===current.n&&b.a===a);});toast('Bookmark removed '+ayahRef(current.n,a));}
+ else{
+  if(bookmarks.length>=MAX_BOOKMARKS){toast('Bookmarks full (30). Remove one first.');return;}
+  bookmarks=sanitizeBookmarks([{s:current.n,a:a,name:current.eng,t:Date.now()}].concat(bookmarks));
+  toast('Bookmarked '+ayahRef(current.n,a));
+ }
+ lsSet(LS_BM,bookmarks);renderAyahs();renderBookmarks();
+}
+function removeBookmark(s,a){
+ bookmarks=bookmarks.filter(function(b){return !(b.s===s&&b.a===a);});
+ lsSet(LS_BM,bookmarks);renderBookmarks();if(current)renderAyahs();toast('Bookmark removed '+ayahRef(s,a));
+}
+function renderBookmarks(){
+ $('bookmarkCount').textContent=bookmarks.length+' of 30 bookmarks saved in this browser.';
+ if(!bookmarks.length){$('bookmarkList').innerHTML='<p class="status">No bookmarks yet. Open a surah and tap Bookmark on any ayah.</p>';return;}
+ $('bookmarkList').innerHTML=bookmarks.map(function(b){
+  return '<div class="row" style="border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin:8px 0"><span class="grow"><b>'+ayahRef(b.s,b.a)+'</b> - Surah '+esc(b.name||b.s)+'</span><button class="btn btn-small" type="button" data-bmopen="1" data-s="'+b.s+'" data-a="'+b.a+'">Open</button><button class="btn btn-small" type="button" data-bmdel="1" data-s="'+b.s+'" data-a="'+b.a+'">Remove</button></div>';
+ }).join('');
+}
+function copyText(text,okMsg){
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(okMsg);}catch(e){toast('Copy failed. Select the text manually.');}
+  document.body.removeChild(ta);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(okMsg);}).catch(fallback);}
+ else fallback();
+}
+function copyAyah(i){
+ if(!current||!currentAyahs[i])return;
+ copyText(buildAyahCopyText(current,currentAyahs[i],{en:settings.showEn,ur:settings.showUr}),'Ayah copied '+ayahRef(current.n,currentAyahs[i].a));
+}
+function downloadText(name,text){
+ var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url);},2000);
+ toast('Downloaded '+name);
+}
+function doSearch(){
+ var kw=$('searchInput').value.trim();
+ if(kw.length<2){$('searchCount').textContent='Type at least 2 characters to search.';return;}
+ $('searchCount').textContent='Searching...';$('searchResults').innerHTML='';
+ fetchJson(searchUrl(kw,$('searchLang').value)).then(function(j){
+  var r=normalizeSearch(j.data);
+  $('searchCount').textContent=r.count+' matches for "'+kw+'". Showing '+r.items.length+'. Tap a result to open it.';
+  $('searchResults').innerHTML=r.items.map(function(m){
+   return '<button class="result-item" type="button" data-result="1" data-s="'+m.s+'" data-a="'+m.a+'"><b>'+ayahRef(m.s,m.a)+'</b> - Surah '+esc(m.surahName)+'<br>'+esc(m.text)+'</button>';
+  }).join('')||'<p class="status">No matches. Try another keyword.</p>';
+ }).catch(function(e){$('searchCount').textContent=e.message||'Search failed. Please try again.';$('searchCount').className='status err';});
+}
+function renderJuzGrid(){
+ var h='';
+ for(var j=1;j<=30;j++)h+='<button class="juz-card" type="button" data-juz="'+j+'"><b>Juz '+j+'</b><span>Para '+j+'</span></button>';
+ $('juzGrid').innerHTML=h;
+}
+function openJuz(j){
+ $('juzStatus').textContent='Loading Juz '+j+'...';
+ fetchJson(juzUrl(j)).then(function(res){
+  var items=normalizeJuz(res.data);
+  $('juzGrid').style.display='none';$('juzView').style.display='block';
+  $('juzTitle').textContent='Juz '+j+' - '+items.length+' ayahs';
+  $('juzStatus').textContent='Tap any ayah to open it in the Reader with audio and translation.';
+  $('juzAyahs').innerHTML=items.map(function(x){
+   var s=surahByNum(x.s);
+   return '<button class="result-item" type="button" data-juzayah="1" data-s="'+x.s+'" data-a="'+x.a+'"><b>'+ayahRef(x.s,x.a)+'</b> - Surah '+esc(s?s.eng:x.s)+'<br><span dir="rtl" lang="ar" style="font-family:var(--font-ar);font-size:20px">'+esc(x.text)+'</span></button>';
+  }).join('');
+ }).catch(function(e){$('juzStatus').textContent=e.message||'Could not load this para. Please try again.';$('juzStatus').className='status err';});
+}
+$('juzBackBtn').addEventListener('click',function(){$('juzView').style.display='none';$('juzGrid').style.display='grid';$('juzStatus').textContent='Pick a para to see its ayahs. Tap any ayah to open it in the Reader with audio.';});
+$('surahSearch').addEventListener('input',renderSurahs);
+$('revFilter').addEventListener('change',renderSurahs);
+$('searchBtn').addEventListener('click',doSearch);
+$('searchInput').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+$('continueBtn').addEventListener('click',function(){
+ var last=lsGet(LS_LAST,null);
+ if(last&&last.s)openSurah(last.s,last.a||0);
+ else openSurah(1,0);
+});
+$('playSurahBtn').addEventListener('click',function(){if(currentAyahs.length)playAyah(playIdx>=0?playIdx:0,true);else toast('Open a surah first.');});
+$('pauseBtn').addEventListener('click',stopAudio);
+$('barPauseBtn').addEventListener('click',stopAudio);
+$('barPlayBtn').addEventListener('click',function(){
+ if(playIdx>=0&&audio.src){var p=audio.play();if(p&&p.catch)p.catch(function(){});isPlaying=true;markPlaying();}
+ else if(currentAyahs.length)playAyah(0,true);
+ else toast('Open a surah first, then press Play.');
+});
+$('prevAyahBtn').addEventListener('click',function(){if(playIdx>0)playAyah(playIdx-1,playAll);});
+$('nextAyahBtn').addEventListener('click',function(){if(playIdx+1<currentAyahs.length)playAyah(playIdx+1,playAll);});
+$('prevSurahBtn').addEventListener('click',function(){if(current&&current.n>1)openSurah(current.n-1,0);});
+$('nextSurahBtn').addEventListener('click',function(){if(current&&current.n<114)openSurah(current.n+1,0);});
+$('copySurahLinkBtn').addEventListener('click',function(){if(current)copyText(CANONICAL+'#surah-'+current.n,'Surah link copied.');});
+$('downloadSurahBtn').addEventListener('click',function(){
+ if(!current)return;
+ downloadText(safeFilename('surah-'+current.n+'-'+current.eng)+'.txt',buildSurahText(current,currentAyahs,{en:settings.showEn,ur:settings.showUr}));
+});
+$('downloadBookmarksBtn').addEventListener('click',function(){downloadText('my-quran-bookmarks.txt',buildBookmarksText(bookmarks));});
+$('copyBookmarksBtn').addEventListener('click',function(){copyText(buildBookmarksText(bookmarks),'Bookmarks copied.');});
+$('clearBookmarksBtn').addEventListener('click',function(){
+ if(!clearArmed){clearArmed=true;$('clearBookmarksBtn').textContent='Tap again to clear all';setTimeout(function(){clearArmed=false;$('clearBookmarksBtn').textContent='Clear all';},3500);return;}
+ bookmarks=[];lsSet(LS_BM,bookmarks);clearArmed=false;$('clearBookmarksBtn').textContent='Clear all';renderBookmarks();if(current)renderAyahs();toast('All bookmarks cleared.');
+});
+function onEditionChange(){
+ settings.reciter=$('reciterSelect').value;settings.en=$('enSelect').value;settings.ur=$('urSelect').value;
+ settings=sanitizeSettings(settings);saveSettings();stopAudio();
+ if(current)openSurah(current.n,playIdx>=0&&currentAyahs[playIdx]?currentAyahs[playIdx].a:0);
+}
+$('reciterSelect').addEventListener('change',onEditionChange);
+$('enSelect').addEventListener('change',onEditionChange);
+$('urSelect').addEventListener('change',onEditionChange);
+$('toggleEn').addEventListener('change',function(){settings.showEn=$('toggleEn').checked;saveSettings();if(current)renderAyahs();});
+$('toggleUr').addEventListener('change',function(){settings.showUr=$('toggleUr').checked;saveSettings();if(current)renderAyahs();});
+$('toggleTr').addEventListener('change',function(){settings.showTr=$('toggleTr').checked;saveSettings();if(current)renderAyahs();});
+$('fontMinus').addEventListener('click',function(){settings.fontSize=clampFont(settings.fontSize-2);$('fontSizeLabel').textContent=settings.fontSize;saveSettings();if(current)renderAyahs();});
+$('fontPlus').addEventListener('click',function(){settings.fontSize=clampFont(settings.fontSize+2);$('fontSizeLabel').textContent=settings.fontSize;saveSettings();if(current)renderAyahs();});
+$('repeatSelect').addEventListener('change',function(){settings.repeat=Number($('repeatSelect').value);settings=sanitizeSettings(settings);saveSettings();});
+$('speedSelect').addEventListener('change',function(){settings.speed=Number($('speedSelect').value);settings=sanitizeSettings(settings);audio.playbackRate=settings.speed;saveSettings();});
+applySettingsToUi();renderJuzGrid();renderBookmarks();updateContinue();renderPopular();renderRecent();
+fetchJson(surahListUrl()).then(function(j){
+ surahs=normalizeSurahList(j.data);
+ renderSurahs();renderPopular();renderRecent();updateContinue();
+ var h=parseHash(location.hash);
+ if(h)openSurah(h.surah,h.ayah);
+}).catch(function(e){
+ $('surahCount').textContent='Could not load the surah list. '+(e.message||'Check your internet and reload the page.');
+ $('surahCount').className='status err';
+});
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
