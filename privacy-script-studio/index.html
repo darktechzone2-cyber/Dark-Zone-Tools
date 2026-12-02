@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Windows Privacy Script Maker - Debloat and Stop Tracking | Dark Tech Zone</title>
+<meta name="description" content="Free privacy script maker for Windows and Android. Pick privacy tweaks, download a ready PowerShell or ADB script, stop telemetry, ads and bloatware. Undo script included. No signup, no install.">
+<meta property="og:title" content="Free Windows Privacy Script Maker - Debloat and Stop Tracking | Dark Tech Zone">
+<meta property="og:description" content="Pick privacy tweaks and download a ready script for Windows or Android. Stop tracking, ads and bloatware. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/privacy-script-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/privacy-script-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-privacy-script-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the tweak checklist is the hero, the live script preview proves exactly what will run, one primary action (Download Script) | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--err:#b3261e;--warn:#9a6700;--warn-soft:#fdf3e0;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+--code-bg:#10161d;--code-ink:#d7e3ee;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-small{padding:6px 10px;min-height:38px;font-size:14px}
+.chip{border-radius:999px;padding:7px 13px;min-height:40px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+input[type="text"],input[type="search"],select{font-family:var(--font);font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+label{font-size:14px;color:var(--muted)}
+.stats{font-size:14px;color:var(--muted)}
+.stats strong{color:var(--text)}
+.cat-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}
+.cat-head h3{margin:0}
+.cat-head .spacer{flex:1}
+.tweak-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tweak-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.tweak-item input[type="checkbox"]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.tweak-body{flex:1;min-width:0}
+.tweak-name{font-weight:600;font-size:15px}
+.tweak-desc{color:var(--muted);font-size:14px;margin-top:2px}
+.risk{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--ok);color:var(--ok)}
+.risk.advanced{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.script-box{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius-sm);padding:14px;font-family:var(--mono);font-size:13px;line-height:1.55;white-space:pre;overflow:auto;max-height:420px;margin:0}
+.note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:10px 12px;font-size:14px;margin:10px 0 0}
+.warn-note{background:var(--warn-soft);border-color:var(--warn)}
+.howto ol{margin:0;padding-left:22px}
+.howto li{margin-bottom:7px}
+.howto code{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:13px}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:11px 18px;border-radius:var(--radius-sm);font-size:15px;box-shadow:var(--shadow);z-index:60;max-width:min(92vw,560px);text-align:center}
+.footer{color:var(--muted);font-size:14px;text-align:center;padding:8px 16px 30px}
+@media (max-width:820px){h1{font-size:24px}.script-box{max-height:320px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Free tools, no signup</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% Free</span>
+      <a href="https://www.darktechzon.site/">All tools</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Privacy Script Studio</h1>
+  <p class="lede">Stop Windows and Android from tracking you. Tick the privacy tweaks you want, read the exact script it builds, then download and run it. An undo script is always included, and nothing is uploaded anywhere.</p>
+
+  <section class="card" aria-label="Pick tweaks">
+    <h2>1. Pick your tweaks</h2>
+    <div class="row" role="group" aria-label="Platform">
+      <button type="button" class="chip" id="platformWinBtn" aria-pressed="true">Windows PC</button>
+      <button type="button" class="chip" id="platformAndroidBtn" aria-pressed="false">Android Phone (ADB)</button>
+      <span class="stats" id="selStats"></span>
+    </div>
+    <div class="row" role="group" aria-label="Presets">
+      <span class="stats">Quick presets:</span>
+      <button type="button" class="chip" id="presetEssentialBtn">Essential Privacy</button>
+      <button type="button" class="chip" id="presetMaximumBtn">Maximum Privacy</button>
+      <button type="button" class="chip" id="presetDebloatBtn">Debloat Only</button>
+      <button type="button" class="chip" id="presetAdsBtn">Ads and Suggestions Off</button>
+      <button type="button" class="btn-small" id="clearSelBtn">Clear all</button>
+    </div>
+    <div class="row">
+      <label for="searchInput">Search tweaks</label>
+      <input type="search" id="searchInput" placeholder="telemetry, copilot, facebook..." autocomplete="off">
+      <label for="riskSelect">Show</label>
+      <select id="riskSelect">
+        <option value="all">All tweaks</option>
+        <option value="Safe">Safe only</option>
+        <option value="Advanced">Advanced only</option>
+      </select>
+    </div>
+    <div id="tweakGroups"></div>
+    <p class="empty-note" id="noTweaksNote" hidden>No tweaks match your search. Clear the search to see all tweaks.</p>
+  </section>
+
+  <section class="card" aria-label="Your script">
+    <h2>2. Your script</h2>
+    <p class="stats" id="scriptStats"></p>
+    <pre class="script-box" id="scriptPreview" tabindex="0"></pre>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn-primary" id="downloadBtn">Download Script</button>
+      <button type="button" id="downloadShBtn" hidden>Download for Mac / Linux (.sh)</button>
+      <button type="button" id="downloadUndoBtn">Download Undo Script</button>
+      <button type="button" id="copyScriptBtn">Copy Script</button>
+      <button type="button" id="copyShareBtn">Copy Share Link</button>
+      <button type="button" id="copySummaryBtn">Copy Summary</button>
+    </div>
+    <p class="note">Read the script before you run it. Every line is shown above exactly as it will run, and the undo script reverses the registry and app changes.</p>
+  </section>
+
+  <section class="card howto" aria-label="How to run">
+    <h2>3. How to run it</h2>
+    <div id="howWin">
+      <h3>Windows (PowerShell)</h3>
+      <ol>
+        <li>Download the script file (.ps1) from this page.</li>
+        <li>Right-click the file and choose <strong>Run with PowerShell</strong>. If Windows asks, choose <strong>Run as administrator</strong>, because some settings need admin rights.</li>
+        <li>If PowerShell says scripts are blocked, open PowerShell as administrator and run <code>Set-ExecutionPolicy -Scope Process Bypass</code> once, then run the file again.</li>
+        <li>The script first creates a system restore point, applies your tweaks, then tells you when it is done.</li>
+        <li>Restart your PC so every change takes full effect.</li>
+        <li>Changed your mind? Run the undo script the same way, or restore the restore point.</li>
+      </ol>
+    </div>
+    <div id="howAndroid" hidden>
+      <h3>Android (ADB, no root needed)</h3>
+      <ol>
+        <li>On your phone, open Settings, About phone, and tap Build number 7 times to turn on Developer options.</li>
+        <li>In Developer options, turn on <strong>USB debugging</strong>.</li>
+        <li>Connect the phone to your PC with a USB cable and tap Allow on the phone.</li>
+        <li>Install the free Android Platform Tools on the PC (search "adb platform tools download"), then run the downloaded .bat file (or .sh on Mac/Linux) from the same folder.</li>
+        <li>The script disables the picked bloat apps for your user only. Nothing is deleted from the phone, and the undo script turns them back on.</li>
+      </ol>
+    </div>
+    <p class="note warn-note">Advanced tweaks change things some people use, like location services or preinstalled apps. Read each description, keep the undo script, and never run a script you have not read. Dark Tech Zone is not responsible for changes you choose to apply.</p>
+  </section>
+</main>
+<footer class="footer">
+  <p>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a></p>
+</footer>
+<script>
+"use strict";
+var CANONICAL = "https://www.darktechzon.site/privacy-script-studio/";
+var MAX_SHARE_CHARS = 120000;
+
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function clampNum(v, min, max, fallback) {
+  var n = Number(v);
+  if (!isFinite(n)) return fallback;
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+function safeFilename(name, fallback) {
+  var s = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  return s || fallback;
+}
+
+var WIN_CATEGORIES = ["Tracking and Telemetry", "Ads and Suggestions", "AI Features", "Bloatware and Background"];
+var ANDROID_CATEGORIES = ["Bloat Apps", "Tracking and Scanning"];
+
+function regSet(path, name, value, type) {
+  return "Set-RegValue '" + path + "' '" + name + "' " + value + (type ? " '" + type + "'" : "");
+}
+function regDel(path, name) {
+  return "Remove-RegValue '" + path + "' '" + name + "'";
+}
+
+var WIN_TWEAKS = [
+  { id: "win-telemetry-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Turn off Windows telemetry",
+    desc: "Stops Windows sending diagnostic and usage data to Microsoft (sets AllowTelemetry to 0).",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "AllowTelemetry", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "AllowTelemetry")] },
+  { id: "win-activity-history-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Turn off activity history",
+    desc: "Stops Windows recording which apps and files you use and uploading that history.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "EnableActivityFeed", 0),
+            regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "PublishUserActivities", 0),
+            regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "UploadUserActivities", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "EnableActivityFeed"),
+           regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "PublishUserActivities"),
+           regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "UploadUserActivities")] },
+  { id: "win-app-launch-tracking-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Stop app launch tracking",
+    desc: "Windows will not track which apps you launch to build Start menu suggestions.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Start_TrackProgs", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "Start_TrackProgs", 1)] },
+  { id: "win-typing-data-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Stop typing and inking data collection",
+    desc: "Stops Windows collecting what you type or write by hand to improve suggestions.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\InputPersonalization", "RestrictImplicitTextCollection", 1),
+            regSet("HKCU:\\Software\\Microsoft\\InputPersonalization", "RestrictImplicitInkCollection", 1)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\InputPersonalization", "RestrictImplicitTextCollection", 0),
+           regSet("HKCU:\\Software\\Microsoft\\InputPersonalization", "RestrictImplicitInkCollection", 0)] },
+  { id: "win-tailored-experiences-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Turn off tailored experiences",
+    desc: "Stops Microsoft using your diagnostic data to show personalised tips and ads.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "TailoredExperiencesWithDiagnosticDataEnabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "TailoredExperiencesWithDiagnosticDataEnabled", 1)] },
+  { id: "win-location-off", cat: "Tracking and Telemetry", risk: "Advanced", name: "Turn off location tracking",
+    desc: "Blocks Windows location services for all apps. Maps and weather apps will not find your location automatically.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}", "Value", "'Deny'", "String")],
+    undo: [regSet("HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}", "Value", "'Allow'", "String")] },
+  { id: "win-voice-activation-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Block voice activation for apps",
+    desc: "Apps cannot wake up by listening for a voice keyword in the background.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy", "LetAppsActivateWithVoice", 2)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy", "LetAppsActivateWithVoice")] },
+  { id: "win-clipboard-cloud-off", cat: "Tracking and Telemetry", risk: "Safe", name: "Stop clipboard cloud sync",
+    desc: "What you copy stays on this PC. It will not sync to your other devices through the cloud.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "AllowCrossDeviceClipboard", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "AllowCrossDeviceClipboard")] },
+  { id: "win-advertising-id-off", cat: "Ads and Suggestions", risk: "Safe", name: "Turn off advertising ID",
+    desc: "Apps cannot use your Windows advertising ID to build an ad profile of you.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "Enabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "Enabled", 1)] },
+  { id: "win-start-suggestions-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove Start menu suggestions",
+    desc: "No suggested apps or ads inside the Start menu.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-338387Enabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-338387Enabled", 1)] },
+  { id: "win-settings-suggestions-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove Settings suggestions",
+    desc: "No suggested content or ads inside the Settings app.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-338393Enabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-338393Enabled", 1)] },
+  { id: "win-finish-setup-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove finish-setup popups",
+    desc: "Stops the full-screen finish setting up your device suggestions after updates.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-310093Enabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "SubscribedContent-310093Enabled", 1)] },
+  { id: "win-lockscreen-tips-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove lock screen tips and ads",
+    desc: "No tips, tricks or ads rotating on your lock screen.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "RotatingLockScreenOverlayEnabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "RotatingLockScreenOverlayEnabled", 1)] },
+  { id: "win-explorer-ads-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove File Explorer ads",
+    desc: "Stops sync-provider ads and suggestions inside File Explorer folders.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "ShowSyncProviderNotifications", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "ShowSyncProviderNotifications", 1)] },
+  { id: "win-consumer-features-off", cat: "Ads and Suggestions", risk: "Safe", name: "Stop auto-installing suggested apps",
+    desc: "Windows will not silently install games and sponsored apps like Candy Crush.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "DisableWindowsConsumerFeatures", 1)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "DisableWindowsConsumerFeatures")] },
+  { id: "win-widgets-off", cat: "Ads and Suggestions", risk: "Safe", name: "Turn off Widgets news feed",
+    desc: "Removes the Widgets button and its news feed from the taskbar.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "TaskbarDa", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "TaskbarDa", 1)] },
+  { id: "win-search-highlights-off", cat: "Ads and Suggestions", risk: "Safe", name: "Turn off Search highlights",
+    desc: "Removes the daily picture and trending highlights from the search box.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "IsDynamicSearchBoxEnabled", 0)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "IsDynamicSearchBoxEnabled", 1)] },
+  { id: "win-web-search-off", cat: "Ads and Suggestions", risk: "Safe", name: "Remove web results from Start search",
+    desc: "Searching from the Start menu shows only your own files and apps, no Bing web results.",
+    apply: [regSet("HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer", "DisableSearchBoxSuggestions", 1)],
+    undo: [regDel("HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer", "DisableSearchBoxSuggestions")] },
+  { id: "win-edge-shopping-off", cat: "Ads and Suggestions", risk: "Safe", name: "Turn off Edge shopping assistant",
+    desc: "Microsoft Edge will not track your shopping to show coupons and price comparisons.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "EdgeShoppingAssistantEnabled", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "EdgeShoppingAssistantEnabled")] },
+  { id: "win-edge-personalization-off", cat: "Ads and Suggestions", risk: "Safe", name: "Turn off Edge personalization reporting",
+    desc: "Edge will not send your browsing habits to Microsoft for personalised features.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "PersonalizationReportingEnabled", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "PersonalizationReportingEnabled")] },
+  { id: "win-copilot-off", cat: "AI Features", risk: "Safe", name: "Turn off Windows Copilot",
+    desc: "Disables the Copilot AI assistant in Windows 11 for all users on this PC.",
+    apply: [regSet("HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "TurnOffWindowsCopilot", 1),
+            regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot", "TurnOffWindowsCopilot", 1)],
+    undo: [regDel("HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "TurnOffWindowsCopilot"),
+           regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot", "TurnOffWindowsCopilot")] },
+  { id: "win-recall-off", cat: "AI Features", risk: "Safe", name: "Turn off Windows Recall",
+    desc: "Disables Recall, the feature that takes screenshots of your activity for AI search.",
+    apply: [regSet("HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "DisableAIDataAnalysis", 1),
+            regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "DisableAIDataAnalysis", 1)],
+    undo: [regDel("HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "DisableAIDataAnalysis"),
+           regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "DisableAIDataAnalysis")] },
+  { id: "win-cortana-off", cat: "AI Features", risk: "Safe", name: "Turn off Cortana",
+    desc: "Disables the Cortana voice assistant.",
+    apply: [regSet("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "AllowCortana", 0)],
+    undo: [regDel("HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "AllowCortana")] },
+  { id: "win-background-apps-off", cat: "Bloatware and Background", risk: "Advanced", name: "Stop apps running in the background",
+    desc: "Store apps cannot run in the background. Some notifications from those apps may stop.",
+    apply: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled", 1)],
+    undo: [regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "GlobalUserDisabled", 0)] },
+  { id: "win-game-dvr-off", cat: "Bloatware and Background", risk: "Safe", name: "Turn off Game DVR recording",
+    desc: "Stops Windows recording your gameplay in the background. Can also improve game performance.",
+    apply: [regSet("HKCU:\\System\\GameConfigStore", "GameDVR_Enabled", 0),
+            regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "AppCaptureEnabled", 0)],
+    undo: [regSet("HKCU:\\System\\GameConfigStore", "GameDVR_Enabled", 1),
+           regSet("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "AppCaptureEnabled", 1)] },
+  { id: "win-remove-bloatware", cat: "Bloatware and Background", risk: "Advanced", name: "Remove preinstalled bloatware apps",
+    desc: "Removes common preinstalled apps for your user: Bing News, Bing Weather, Clipchamp, Get Help, Get Started, Solitaire, People, Feedback Hub, Mixed Reality Portal, Skype and Candy Crush. You can reinstall any of them free from the Microsoft Store.",
+    apply: ["Get-AppxPackage -Name 'Microsoft.BingNews' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.BingWeather' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Clipchamp.Clipchamp' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.GetHelp' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.Getstarted' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.MicrosoftSolitaireCollection' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.People' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.WindowsFeedbackHub' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.MixedReality.Portal' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'Microsoft.SkypeApp' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+            "Get-AppxPackage -Name 'king.com.CandyCrushSaga' | Remove-AppxPackage -ErrorAction SilentlyContinue"],
+    undo: ["# Removed apps can be reinstalled free from the Microsoft Store.",
+           "# This tries to re-register any that are still on the PC for all users:",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.BingNews' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.BingWeather' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Clipchamp.Clipchamp' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.GetHelp' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.Getstarted' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.MicrosoftSolitaireCollection' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.People' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.WindowsFeedbackHub' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.MixedReality.Portal' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'Microsoft.SkypeApp' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }",
+           "Get-AppxPackage -AllUsers -Name 'king.com.CandyCrushSaga' | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ($_.InstallLocation + '\\AppXManifest.xml') -ErrorAction SilentlyContinue }"] }
+];
+
+function adbDisable(pkg) { return "pm disable-user --user 0 " + pkg; }
+function adbEnable(pkg) { return "pm enable " + pkg; }
+
+var ANDROID_TWEAKS = [
+  { id: "and-fb-appmanager", cat: "Bloat Apps", risk: "Safe", name: "Disable Facebook App Manager",
+    desc: "Background Facebook service preinstalled on many phones. The Facebook app itself still works.",
+    apply: [adbDisable("com.facebook.appmanager")], undo: [adbEnable("com.facebook.appmanager")] },
+  { id: "and-fb-services", cat: "Bloat Apps", risk: "Safe", name: "Disable Facebook Services",
+    desc: "Background Facebook service that runs even if you never open Facebook.",
+    apply: [adbDisable("com.facebook.services")], undo: [adbEnable("com.facebook.services")] },
+  { id: "and-fb-system", cat: "Bloat Apps", risk: "Safe", name: "Disable Facebook System",
+    desc: "Preinstalled Facebook system component. Disabling it does not remove the Facebook app you installed.",
+    apply: [adbDisable("com.facebook.system")], undo: [adbEnable("com.facebook.system")] },
+  { id: "and-netflix-preinstall", cat: "Bloat Apps", risk: "Safe", name: "Disable preinstalled Netflix stub",
+    desc: "The Netflix placeholder that ships on many phones. You can still install Netflix from the Play Store.",
+    apply: [adbDisable("com.netflix.mediaclient")], undo: [adbEnable("com.netflix.mediaclient")] },
+  { id: "and-amazon-shopping", cat: "Bloat Apps", risk: "Safe", name: "Disable preinstalled Amazon Shopping",
+    desc: "Amazon Shopping app preinstalled by the phone maker.",
+    apply: [adbDisable("com.amazon.mShop.android.shopping")], undo: [adbEnable("com.amazon.mShop.android.shopping")] },
+  { id: "and-amazon-appstore", cat: "Bloat Apps", risk: "Safe", name: "Disable Amazon Appstore",
+    desc: "Amazon's app store preinstalled on some phones. Google Play Store is not affected.",
+    apply: [adbDisable("com.amazon.venezia")], undo: [adbEnable("com.amazon.venezia")] },
+  { id: "and-ms-office", cat: "Bloat Apps", risk: "Advanced", name: "Disable Microsoft Office hub",
+    desc: "Preinstalled Microsoft Office app. Skip this if you open Word or Excel files on the phone.",
+    apply: [adbDisable("com.microsoft.office.officehubrow")], undo: [adbEnable("com.microsoft.office.officehubrow")] },
+  { id: "and-ms-onedrive", cat: "Bloat Apps", risk: "Advanced", name: "Disable Microsoft OneDrive",
+    desc: "Preinstalled OneDrive cloud storage. Skip this if your photos back up to OneDrive.",
+    apply: [adbDisable("com.microsoft.skydrive")], undo: [adbEnable("com.microsoft.skydrive")] },
+  { id: "and-ms-link-windows", cat: "Bloat Apps", risk: "Advanced", name: "Disable Link to Windows",
+    desc: "Microsoft phone-to-PC linking service. Skip this if you connect your phone to a Windows PC.",
+    apply: [adbDisable("com.microsoft.appmanager")], undo: [adbEnable("com.microsoft.appmanager")] },
+  { id: "and-google-books", cat: "Bloat Apps", risk: "Advanced", name: "Disable Google Play Books",
+    desc: "Preinstalled e-book reader. Skip this if you read books in it.",
+    apply: [adbDisable("com.google.android.apps.books")], undo: [adbEnable("com.google.android.apps.books")] },
+  { id: "and-google-news", cat: "Bloat Apps", risk: "Advanced", name: "Disable Google News",
+    desc: "Preinstalled Google News app. Browser news still works.",
+    apply: [adbDisable("com.google.android.apps.magazines")], undo: [adbEnable("com.google.android.apps.magazines")] },
+  { id: "and-samsung-bixby", cat: "Bloat Apps", risk: "Advanced", name: "Disable Samsung Bixby (Samsung only)",
+    desc: "Bixby assistant on Samsung phones. Does nothing on other brands.",
+    apply: [adbDisable("com.samsung.android.bixby.agent")], undo: [adbEnable("com.samsung.android.bixby.agent")] },
+  { id: "and-xiaomi-msa", cat: "Tracking and Scanning", risk: "Advanced", name: "Disable Xiaomi ad service (Xiaomi only)",
+    desc: "MIUI system ads service (MSA) on Xiaomi, Redmi and Poco phones. Does nothing on other brands.",
+    apply: [adbDisable("com.miui.msa.global")], undo: [adbEnable("com.miui.msa.global")] },
+  { id: "and-xiaomi-analytics", cat: "Tracking and Scanning", risk: "Advanced", name: "Disable Xiaomi analytics (Xiaomi only)",
+    desc: "MIUI analytics collection on Xiaomi, Redmi and Poco phones. Does nothing on other brands.",
+    apply: [adbDisable("com.miui.analytics")], undo: [adbEnable("com.miui.analytics")] },
+  { id: "and-wifi-scan-off", cat: "Tracking and Scanning", risk: "Safe", name: "Stop always-on Wi-Fi scanning",
+    desc: "Your phone will not scan for Wi-Fi networks in the background for location purposes. Saves battery too.",
+    apply: ["settings put global wifi_scan_always_enabled 0"], undo: ["settings put global wifi_scan_always_enabled 1"] },
+  { id: "and-ble-scan-off", cat: "Tracking and Scanning", risk: "Safe", name: "Stop always-on Bluetooth scanning",
+    desc: "Your phone will not scan for Bluetooth beacons in the background for location purposes.",
+    apply: ["settings put global ble_scan_always_enabled 0"], undo: ["settings put global ble_scan_always_enabled 1"] }
+];
+
+function tweaksFor(platform) { return platform === "android" ? ANDROID_TWEAKS : WIN_TWEAKS; }
+function categoriesFor(platform) { return platform === "android" ? ANDROID_CATEGORIES : WIN_CATEGORIES; }
+function tweakById(platform, id) {
+  var list = tweaksFor(platform);
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function sanitizeSelection(platform, ids) {
+  var out = [], seen = {};
+  if (!Array.isArray(ids)) return out;
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i];
+    if (typeof id !== "string" || seen[id]) continue;
+    if (tweakById(platform, id)) { seen[id] = true; out.push(id); }
+  }
+  return out;
+}
+function selectedTweaks(platform, ids) {
+  var clean = sanitizeSelection(platform, ids), out = [];
+  for (var i = 0; i < clean.length; i++) out.push(tweakById(platform, clean[i]));
+  return out;
+}
+function filterTweaks(platform, query, risk) {
+  var q = String(query || "").trim().toLowerCase(), out = [], list = tweaksFor(platform);
+  for (var i = 0; i < list.length; i++) {
+    var t = list[i];
+    if (risk && risk !== "all" && t.risk !== risk) continue;
+    if (q && (t.name + " " + t.desc + " " + t.cat).toLowerCase().indexOf(q) === -1) continue;
+    out.push(t);
+  }
+  return out;
+}
+function groupByCategory(platform, tweaks) {
+  var cats = categoriesFor(platform), groups = [];
+  for (var c = 0; c < cats.length; c++) {
+    var items = [];
+    for (var i = 0; i < tweaks.length; i++) if (tweaks[i].cat === cats[c]) items.push(tweaks[i]);
+    if (items.length) groups.push({ cat: cats[c], items: items });
+  }
+  return groups;
+}
+function presetIds(platform, preset) {
+  var list = tweaksFor(platform), out = [];
+  for (var i = 0; i < list.length; i++) {
+    var t = list[i], take = false;
+    if (preset === "essential") take = t.risk === "Safe";
+    else if (preset === "maximum") take = true;
+    else if (preset === "debloat") take = platform === "android" ? t.cat === "Bloat Apps" : t.cat === "Bloatware and Background";
+    else if (preset === "ads") take = platform === "android" ? (t.id.indexOf("and-fb-") === 0 || t.id === "and-xiaomi-msa") : t.cat === "Ads and Suggestions";
+    if (take) out.push(t.id);
+  }
+  return out;
+}
+
+function buildWindowsScript(ids, undoMode) {
+  var tweaks = selectedTweaks("windows", ids);
+  var lines = [];
+  lines.push("# " + (undoMode ? "DTZ Privacy UNDO Script" : "DTZ Privacy Script") + " - generated by Dark Tech Zone Privacy Script Studio");
+  lines.push("# " + CANONICAL);
+  lines.push("# Selected tweaks: " + tweaks.length);
+  lines.push("# Read this file before running. Run with PowerShell as Administrator.");
+  lines.push("$ErrorActionPreference = 'Continue'");
+  lines.push("");
+  lines.push("function Set-RegValue($Path, $Name, $Value, $Type = 'DWord') {");
+  lines.push("  if (-not (Test-Path $Path)) { New-Item -Path $Path -Force | Out-Null }");
+  lines.push("  New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType $Type -Force | Out-Null");
+  lines.push("}");
+  lines.push("function Remove-RegValue($Path, $Name) {");
+  lines.push("  Remove-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue");
+  lines.push("}");
+  lines.push("");
+  if (!undoMode) {
+    lines.push("Write-Host 'Creating a system restore point first...'");
+    lines.push("try { Enable-ComputerRestore -Drive $env:SystemDrive -ErrorAction Stop; Checkpoint-Computer -Description 'DTZ Privacy Script' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop; Write-Host 'Restore point created.' } catch { Write-Host 'Restore point skipped (may already exist today).' }");
+    lines.push("");
+  }
+  if (!tweaks.length) {
+    lines.push("# No tweaks were selected. Go back to the tool and tick at least one tweak.");
+  }
+  for (var i = 0; i < tweaks.length; i++) {
+    var t = tweaks[i];
+    lines.push("# --- " + t.name + " ---");
+    var cmds = undoMode ? t.undo : t.apply;
+    for (var j = 0; j < cmds.length; j++) lines.push(cmds[j]);
+    lines.push("Write-Host 'Done: " + t.name.replace(/'/g, "''") + "'");
+    lines.push("");
+  }
+  lines.push(undoMode ? "Write-Host 'Undo finished. Restart your PC for all changes to take effect.'" : "Write-Host 'All done. Restart your PC for all changes to take effect.'");
+  return lines.join("\r\n");
+}
+
+function buildAndroidScript(ids, undoMode, shell) {
+  var tweaks = selectedTweaks("android", ids);
+  var lines = [];
+  if (shell === "sh") {
+    lines.push("#!/bin/sh");
+    lines.push("# " + (undoMode ? "DTZ Privacy UNDO Script" : "DTZ Privacy Script") + " for Android (ADB) - Dark Tech Zone");
+    lines.push("# " + CANONICAL);
+    lines.push("# Selected tweaks: " + tweaks.length + ". Connect the phone with USB debugging on, then run: sh this-file.sh");
+    lines.push("adb devices");
+  } else {
+    lines.push("@echo off");
+    lines.push("REM " + (undoMode ? "DTZ Privacy UNDO Script" : "DTZ Privacy Script") + " for Android (ADB) - Dark Tech Zone");
+    lines.push("REM " + CANONICAL);
+    lines.push("REM Selected tweaks: " + tweaks.length + ". Connect the phone with USB debugging on, then run this file.");
+    lines.push("adb devices");
+  }
+  if (!tweaks.length) lines.push((shell === "sh" ? "# " : "REM ") + "No tweaks were selected. Go back to the tool and tick at least one tweak.");
+  for (var i = 0; i < tweaks.length; i++) {
+    var t = tweaks[i];
+    lines.push((shell === "sh" ? "# --- " : "REM --- ") + t.name + " ---");
+    var cmds = undoMode ? t.undo : t.apply;
+    for (var j = 0; j < cmds.length; j++) lines.push("adb shell " + cmds[j]);
+  }
+  lines.push(shell === "sh" ? "echo Done. Restart the phone if anything looks odd." : "echo Done. Restart the phone if anything looks odd.");
+  if (shell !== "sh") lines.push("pause");
+  return lines.join(shell === "sh" ? "\n" : "\r\n");
+}
+
+function buildScript(platform, ids, undoMode, shell) {
+  return platform === "android" ? buildAndroidScript(ids, undoMode, shell || "bat") : buildWindowsScript(ids, undoMode);
+}
+function scriptStats(script) {
+  var text = String(script || "");
+  return { lines: text ? text.split(/\r?\n/).length : 0, chars: text.length };
+}
+function scriptFilename(platform, undoMode, shell) {
+  if (platform === "android") return (undoMode ? "dtz-privacy-undo-android" : "dtz-privacy-android") + (shell === "sh" ? ".sh" : ".bat");
+  return (undoMode ? "dtz-privacy-undo-windows" : "dtz-privacy-windows") + ".ps1";
+}
+
+function encodeShare(platform, ids) {
+  var payload = JSON.stringify({ p: platform === "android" ? "a" : "w", ids: sanitizeSelection(platform, ids) });
+  var b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return b64;
+}
+function decodeShare(text) {
+  try {
+    var b64 = String(text || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    var platform = payload && payload.p === "a" ? "android" : "windows";
+    return { platform: platform, ids: sanitizeSelection(platform, payload && payload.ids) };
+  } catch (e) { return null; }
+}
+function parseHash(hash) {
+  var h = String(hash || "").replace(/^#/, "");
+  if (h.indexOf("sel=") === 0) return decodeShare(h.slice(4));
+  return null;
+}
+function summaryText(platform, ids) {
+  var tweaks = selectedTweaks(platform, ids);
+  var lines = [];
+  lines.push("DTZ Privacy Script Studio - my privacy script");
+  lines.push("Platform: " + (platform === "android" ? "Android (ADB, no root)" : "Windows (PowerShell)"));
+  lines.push("Selected tweaks: " + tweaks.length);
+  for (var i = 0; i < tweaks.length; i++) lines.push("- " + tweaks[i].name + " [" + tweaks[i].risk + "]");
+  lines.push("");
+  lines.push("Make your own free at " + CANONICAL);
+  lines.push("Dark Tech Zone - Learn. Build. Secure.");
+  return lines.join("\n");
+}
+function sanitizeSaved(raw) {
+  if (!raw || typeof raw !== "object") return { platform: "windows", ids: [] };
+  var platform = raw.platform === "android" ? "android" : "windows";
+  return { platform: platform, ids: sanitizeSelection(platform, raw.ids) };
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var LS_KEY = "dtz-privacy-script-studio-v1";
+  var state = { platform: "windows", ids: [], query: "", risk: "all" };
+  var els = {};
+  ["platformWinBtn", "platformAndroidBtn", "selStats", "presetEssentialBtn", "presetMaximumBtn", "presetDebloatBtn", "presetAdsBtn", "clearSelBtn", "searchInput", "riskSelect", "tweakGroups", "noTweaksNote", "scriptStats", "scriptPreview", "downloadBtn", "downloadShBtn", "downloadUndoBtn", "copyScriptBtn", "copyShareBtn", "copySummaryBtn", "howWin", "howAndroid"].forEach(function (id) { els[id] = document.getElementById(id); });
+
+  function toast(msg) {
+    var old = document.querySelector(".toast");
+    if (old) old.remove();
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 3200);
+  }
+  function save() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ platform: state.platform, ids: state.ids })); } catch (e) {}
+  }
+  function load() {
+    var fromHash = parseHash(location.hash);
+    if (fromHash && fromHash.ids.length) { state.platform = fromHash.platform; state.ids = fromHash.ids; return; }
+    try {
+      var saved = sanitizeSaved(JSON.parse(localStorage.getItem(LS_KEY) || "null"));
+      state.platform = saved.platform; state.ids = saved.ids;
+    } catch (e) {}
+    if (!state.ids.length) state.ids = presetIds(state.platform, "essential");
+  }
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function copyText(text, msg) {
+    function done() { toast(msg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed. Select the script text and copy it manually."); }
+      ta.remove();
+    }
+  }
+
+  function render() {
+    var isWin = state.platform === "windows";
+    els.platformWinBtn.setAttribute("aria-pressed", isWin ? "true" : "false");
+    els.platformAndroidBtn.setAttribute("aria-pressed", isWin ? "false" : "true");
+    els.howWin.hidden = !isWin;
+    els.howAndroid.hidden = isWin;
+    els.downloadShBtn.hidden = isWin;
+    els.downloadBtn.textContent = isWin ? "Download Script (.ps1)" : "Download Script (.bat)";
+
+    var visible = filterTweaks(state.platform, state.query, state.risk);
+    var groups = groupByCategory(state.platform, visible);
+    var selSet = {};
+    state.ids.forEach(function (id) { selSet[id] = true; });
+    var html = "";
+    groups.forEach(function (g) {
+      var selCount = g.items.filter(function (t) { return selSet[t.id]; }).length;
+      html += '<div class="cat-head"><h3>' + esc(g.cat) + '</h3><span class="stats">' + selCount + " of " + g.items.length + ' selected</span><span class="spacer"></span>' +
+        '<button type="button" class="btn-small" data-cat-all="' + esc(g.cat) + '">Select all</button>' +
+        '<button type="button" class="btn-small" data-cat-none="' + esc(g.cat) + '">Select none</button></div>';
+      html += '<ul class="tweak-list">';
+      g.items.forEach(function (t) {
+        html += '<li class="tweak-item"><input type="checkbox" id="cb-' + esc(t.id) + '" data-tweak="' + esc(t.id) + '"' + (selSet[t.id] ? " checked" : "") + '>' +
+          '<label class="tweak-body" for="cb-' + esc(t.id) + '"><span class="tweak-name">' + esc(t.name) + '</span><span class="tweak-desc" style="display:block">' + esc(t.desc) + "</span></label>" +
+          '<span class="risk' + (t.risk === "Advanced" ? " advanced" : "") + '">' + esc(t.risk) + "</span></li>";
+      });
+      html += "</ul>";
+    });
+    els.tweakGroups.innerHTML = html;
+    els.noTweaksNote.hidden = visible.length !== 0;
+
+    var script = buildScript(state.platform, state.ids, false, "bat");
+    var st = scriptStats(script);
+    els.scriptPreview.textContent = script;
+    els.scriptStats.innerHTML = "<strong>" + state.ids.length + "</strong> tweaks selected, script is <strong>" + st.lines + "</strong> lines. The undo script reverses these changes.";
+    els.selStats.innerHTML = "<strong>" + state.ids.length + "</strong> of " + tweaksFor(state.platform).length + " tweaks selected";
+    var none = state.ids.length === 0;
+    els.downloadBtn.disabled = none;
+    els.downloadShBtn.disabled = none;
+    els.downloadUndoBtn.disabled = none;
+    els.copyScriptBtn.disabled = none;
+    save();
+  }
+
+  function setPlatform(p) {
+    if (state.platform === p) return;
+    state.platform = p;
+    state.ids = presetIds(p, "essential");
+    render();
+  }
+  function applyPreset(name) {
+    state.ids = presetIds(state.platform, name);
+    render();
+    toast("Preset applied: " + state.ids.length + " tweaks selected.");
+  }
+
+  els.platformWinBtn.addEventListener("click", function () { setPlatform("windows"); });
+  els.platformAndroidBtn.addEventListener("click", function () { setPlatform("android"); });
+  els.presetEssentialBtn.addEventListener("click", function () { applyPreset("essential"); });
+  els.presetMaximumBtn.addEventListener("click", function () { applyPreset("maximum"); });
+  els.presetDebloatBtn.addEventListener("click", function () { applyPreset("debloat"); });
+  els.presetAdsBtn.addEventListener("click", function () { applyPreset("ads"); });
+  els.clearSelBtn.addEventListener("click", function () { state.ids = []; render(); });
+  els.searchInput.addEventListener("input", function () { state.query = els.searchInput.value; render(); });
+  els.riskSelect.addEventListener("change", function () { state.risk = els.riskSelect.value; render(); });
+
+  els.tweakGroups.addEventListener("change", function (e) {
+    var cb = e.target.closest ? e.target.closest("[data-tweak]") : null;
+    if (!cb) return;
+    var id = cb.getAttribute("data-tweak");
+    if (cb.checked) { if (state.ids.indexOf(id) === -1) state.ids.push(id); }
+    else state.ids = state.ids.filter(function (x) { return x !== id; });
+    state.ids = sanitizeSelection(state.platform, state.ids);
+    render();
+  });
+  els.tweakGroups.addEventListener("click", function (e) {
+    var allBtn = e.target.closest ? e.target.closest("[data-cat-all]") : null;
+    var noneBtn = e.target.closest ? e.target.closest("[data-cat-none]") : null;
+    if (allBtn) {
+      var cat = allBtn.getAttribute("data-cat-all");
+      tweaksFor(state.platform).forEach(function (t) { if (t.cat === cat && state.ids.indexOf(t.id) === -1) state.ids.push(t.id); });
+      state.ids = sanitizeSelection(state.platform, state.ids);
+      render();
+    } else if (noneBtn) {
+      var cat2 = noneBtn.getAttribute("data-cat-none");
+      var drop = {};
+      tweaksFor(state.platform).forEach(function (t) { if (t.cat === cat2) drop[t.id] = true; });
+      state.ids = state.ids.filter(function (id) { return !drop[id]; });
+      render();
+    }
+  });
+
+  els.downloadBtn.addEventListener("click", function () {
+    var name = scriptFilename(state.platform, false, "bat");
+    downloadText(name, buildScript(state.platform, state.ids, false, "bat"));
+    toast("Script downloaded: " + name);
+  });
+  els.downloadShBtn.addEventListener("click", function () {
+    var name = scriptFilename(state.platform, false, "sh");
+    downloadText(name, buildScript(state.platform, state.ids, false, "sh"));
+    toast("Script downloaded: " + name);
+  });
+  els.downloadUndoBtn.addEventListener("click", function () {
+    var name = scriptFilename(state.platform, true, "bat");
+    downloadText(name, buildScript(state.platform, state.ids, true, "bat"));
+    toast("Undo script downloaded: " + name);
+  });
+  els.copyScriptBtn.addEventListener("click", function () {
+    copyText(buildScript(state.platform, state.ids, false, "bat"), "Script copied. Paste it into a text file and save it with the right extension.");
+  });
+  els.copyShareBtn.addEventListener("click", function () {
+    var link = CANONICAL + "#sel=" + encodeShare(state.platform, state.ids);
+    if (link.length > MAX_SHARE_CHARS) { toast("Share link is too long. Use Copy Summary instead."); return; }
+    copyText(link, "Share link copied. It opens this tool with your tweaks selected.");
+  });
+  els.copySummaryBtn.addEventListener("click", function () {
+    copyText(summaryText(state.platform, state.ids), "Summary copied.");
+  });
+
+  load();
+  render();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
