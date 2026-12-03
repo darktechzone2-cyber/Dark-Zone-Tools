@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Screen and Device Test Online - Dead Pixel, Touch, Speaker and Mic Test | Dark Tech Zone</title>
+<meta name="description" content="Free online screen and device test for phones and PCs. Check dead pixels, touch response, left and right speakers, microphone, vibration and battery. No signup, no install, runs in your browser.">
+<meta property="og:title" content="Free Screen and Device Test Online - Dead Pixel, Touch, Speaker and Mic Test | Dark Tech Zone">
+<meta property="og:description" content="Test your phone or PC screen, touch, speakers, mic, vibration and battery free in the browser. No signup, no install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/screen-device-test-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/screen-device-test-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-screen-device-test-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the test list is the hero, each test runs on the real device hardware in this tab, one primary action (Start Screen Test) | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools; solid test colours and grey steps are test patterns, not decoration */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--ok-soft:#e3f2e8;--err:#b3261e;--err-soft:#fbe9e7;--warn:#9a6700;--warn-soft:#fdf3e0;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+--test-white:#ffffff;--test-black:#000000;--test-red:#ff0000;--test-green:#00c853;--test-blue:#2962ff;--test-grey:#808080;--test-cyan:#00b8d9;--test-magenta:#d500f9;--test-yellow:#ffd600;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.card p{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn-err{background:var(--err-soft);border-color:var(--err);color:var(--err)}
+.btn-small{min-height:38px;padding:6px 10px;font-size:14px}
+.chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.note{color:var(--muted);font-size:14px}
+.status{font-size:14px;color:var(--muted)}
+.status b{color:var(--text)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:52px;height:52px;border-radius:var(--radius-sm);border:2px solid var(--border);padding:0;min-height:52px}
+.swatch[aria-pressed="true"]{border-color:var(--accent);outline:3px solid var(--focus);outline-offset:2px}
+.preview{height:120px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.grey-steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));height:120px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.touch-pad{position:relative;height:320px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);touch-action:none;overflow:hidden}
+.touch-grid{position:absolute;inset:0;display:grid}
+.touch-cell{border:1px solid var(--border)}
+.touch-cell.hit{background:var(--accent-soft)}
+.touch-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--accent);opacity:.55;pointer-events:none}
+.meter{height:22px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);overflow:hidden}
+.meter-fill{height:100%;width:0;background:var(--ok)}
+input[type="range"]{min-height:44px;flex:1;min-width:140px}
+label{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:8px;text-align:left;font-size:14px}
+th{background:var(--surface-2);font-weight:600}
+.check-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.check-row:last-child{border-bottom:none}
+.check-name{font-weight:600;min-width:170px}
+.check-state{font-size:13px;font-weight:700}
+.state-pass{color:var(--ok)}
+.state-fail{color:var(--err)}
+.state-skip{color:var(--warn)}
+.state-pending{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:var(--radius-sm);font-size:14px;max-width:92vw;text-align:center;z-index:60}
+.fs-overlay{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.fs-overlay.open{display:flex}
+.fs-label{font-size:22px;font-weight:700;padding:12px 18px;border-radius:var(--radius-sm);background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.fs-steps{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,minmax(0,1fr))}
+.footer{color:var(--muted);font-size:14px;text-align:center;padding:8px 0 0}
+.kv{font-family:var(--mono);font-size:14px;word-break:break-word}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){h1{font-size:24px}.touch-pad{height:260px}.check-name{min-width:120px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Learn. Build. Secure.</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% Free - No Signup</span>
+      <a href="https://www.darktechzon.site/">All Tools</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Screen and Device Test Studio</h1>
+  <p class="lede">Test your phone or PC before you buy, sell or repair it. Check the screen for dead pixels, test touch, speakers, microphone, vibration and battery. Everything runs on your device in this tab. Nothing is uploaded.</p>
+  <div class="row" style="margin-bottom:16px">
+    <button type="button" class="btn-primary" id="btn-start-screen">Start Screen Test</button>
+    <button type="button" id="btn-goto-checklist">Go to Checklist</button>
+  </div>
+
+  <section class="card" id="card-screen" aria-labelledby="h-screen">
+    <h2 id="h-screen">1. Screen Test (Dead Pixels and Backlight)</h2>
+    <p>Pick a colour, then open the full screen test. Look for dark dots, bright dots, lines, or light leaking from the edges. Tap or click to move to the next colour. Press Esc to exit.</p>
+    <div class="swatches" id="swatches" role="group" aria-label="Screen test colours"></div>
+    <div class="preview" id="screen-preview">White</div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="btn-fullscreen">Open Full Screen Test</button>
+      <button type="button" id="btn-prev-color">Previous Colour</button>
+      <button type="button" id="btn-next-color">Next Colour</button>
+      <button type="button" id="btn-grey-steps">Grey Steps Test</button>
+      <label><input type="checkbox" id="chk-auto-cycle"> Auto change every 2 seconds in full screen</label>
+    </div>
+    <p class="status" id="screen-status">Current colour: <b>White</b>. White shows dark dead pixels. Black shows bright stuck pixels and backlight bleed.</p>
+  </section>
+
+  <section class="card" id="card-touch" aria-labelledby="h-touch">
+    <h2 id="h-touch">2. Touch Test</h2>
+    <p>Drag your finger or mouse over the whole pad. Every box you touch turns blue. Try all corners and edges. Use two or more fingers to check multi-touch.</p>
+    <div class="touch-pad" id="touch-pad" aria-label="Touch test pad">
+      <div class="touch-grid" id="touch-grid"></div>
+    </div>
+    <div class="row">
+      <span class="status" id="touch-status">Coverage: <b>0 of 48 boxes (0%)</b>. Fingers now: <b>0</b>.</span>
+      <button type="button" id="btn-clear-touch">Clear Touch Pad</button>
+    </div>
+  </section>
+
+  <section class="card" id="card-speaker" aria-labelledby="h-speaker">
+    <h2 id="h-speaker">3. Speaker Test (Left and Right)</h2>
+    <p>Play a test tone on the left speaker, the right speaker, or both. Use headphones to hear left and right clearly. The sweep plays low to high tones to find buzzing or distortion.</p>
+    <div class="row">
+      <button type="button" id="btn-tone-left">Play Left</button>
+      <button type="button" id="btn-tone-right">Play Right</button>
+      <button type="button" id="btn-tone-both">Play Both</button>
+      <button type="button" id="btn-sweep">Play Sweep</button>
+      <button type="button" id="btn-stop-sound">Stop Sound</button>
+    </div>
+    <div class="row">
+      <label for="rng-freq">Tone pitch: <span id="freq-label">440 Hz</span></label>
+      <input type="range" id="rng-freq" min="100" max="4000" step="10" value="440">
+    </div>
+    <div class="row">
+      <label for="rng-volume">Volume: <span id="volume-label">60%</span></label>
+      <input type="range" id="rng-volume" min="0" max="100" step="5" value="60">
+    </div>
+    <p class="status" id="speaker-status">Sound is stopped. Keep the volume moderate. Do not play loud tones for a long time.</p>
+  </section>
+
+  <section class="card" id="card-mic" aria-labelledby="h-mic">
+    <h2 id="h-mic">4. Microphone Test</h2>
+    <p>Start the test and speak. The bar should move with your voice. Your voice is not recorded or uploaded. It is only measured in this tab.</p>
+    <div class="meter" aria-hidden="true"><div class="meter-fill" id="mic-fill"></div></div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="btn-mic-start">Start Mic Test</button>
+      <button type="button" id="btn-mic-stop" disabled>Stop Mic Test</button>
+      <span class="status" id="mic-status">Mic is off. Your browser will ask for permission when you start.</span>
+    </div>
+  </section>
+
+  <section class="card" id="card-vibration" aria-labelledby="h-vibration">
+    <h2 id="h-vibration">5. Vibration Test</h2>
+    <p>Tap a pattern and feel the phone vibrate. This works on most Android phones. Desktop browsers and iPhones usually cannot vibrate from a web page.</p>
+    <div class="row" id="vibrate-buttons"></div>
+    <p class="status" id="vibrate-status">Vibration has not been tested yet.</p>
+  </section>
+
+  <section class="card" id="card-battery" aria-labelledby="h-battery">
+    <h2 id="h-battery">6. Battery and Device Info</h2>
+    <p>See what this browser can read about your device. Some values are hidden by the browser for privacy. Missing values show as Not available. That is normal.</p>
+    <div class="row">
+      <button type="button" class="btn-primary" id="btn-refresh-info">Refresh Device Info</button>
+      <button type="button" id="btn-copy-info">Copy Device Info</button>
+    </div>
+    <table id="info-table" aria-label="Device information">
+      <thead><tr><th>Item</th><th>Value</th></tr></thead>
+      <tbody id="info-body"><tr><td>Battery</td><td>Press Refresh Device Info</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="card-checklist" aria-labelledby="h-checklist">
+    <h2 id="h-checklist">7. Test Checklist and Report</h2>
+    <p>Mark each test as Pass, Fail or Skip. Your marks are saved in this browser. Copy the summary or download a report to share with a buyer, seller or repair shop.</p>
+    <div id="checklist"></div>
+    <p class="status" id="check-summary">Result: <b>0 passed, 0 failed, 0 skipped, 6 pending</b> out of 6 tests.</p>
+    <div class="row">
+      <button type="button" class="btn-primary" id="btn-copy-summary">Copy Summary</button>
+      <button type="button" id="btn-download-report">Download Report</button>
+      <button type="button" id="btn-reset-all">Reset All Tests</button>
+    </div>
+    <p class="note">Tip for buying a used phone: run every test in full screen, check the touch corners, play both speakers, and read the battery level before you pay.</p>
+  </section>
+
+  <p class="footer">Dark Tech Zone - Free tools for everyone. This test runs fully on your device. No file, voice or touch data leaves your browser.</p>
+</main>
+
+<div class="fs-overlay" id="fs-overlay" role="button" tabindex="0" aria-label="Full screen colour test. Tap to change colour. Press Escape to exit.">
+  <div class="fs-steps" id="fs-steps" hidden></div>
+  <div class="fs-label" id="fs-label">White - tap for next colour, Esc to exit</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+"use strict";
+var CANONICAL = "https://www.darktechzon.site/screen-device-test-studio/";
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function clampNum(v, min, max, fb) {
+  var n = Number(v);
+  if (!isFinite(n)) return fb;
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+function safeFilename(name, fallback) {
+  var s = String(name === null || name === undefined ? "" : name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/g, "");
+  return s || fallback;
+}
+var SCREEN_COLORS = [
+  { id: "white", name: "White", css: "#ffffff", note: "White shows dark dead pixels and dust under the glass." },
+  { id: "black", name: "Black", css: "#000000", note: "Black shows bright stuck pixels and backlight bleed at the edges." },
+  { id: "red", name: "Red", css: "#ff0000", note: "Red checks the red sub-pixels. Look for dark or wrong-colour dots." },
+  { id: "green", name: "Green", css: "#00c853", note: "Green checks the green sub-pixels. Look for dark or wrong-colour dots." },
+  { id: "blue", name: "Blue", css: "#2962ff", note: "Blue checks the blue sub-pixels. Look for dark or wrong-colour dots." },
+  { id: "grey", name: "Grey", css: "#808080", note: "Grey shows uneven brightness, burn-in shadows and dirty screen effect." },
+  { id: "cyan", name: "Cyan", css: "#00b8d9", note: "Cyan checks green and blue together for colour patches." },
+  { id: "magenta", name: "Magenta", css: "#d500f9", note: "Magenta checks red and blue together for colour patches." },
+  { id: "yellow", name: "Yellow", css: "#ffd600", note: "Yellow checks red and green together for colour patches." }
+];
+function colorById(id) {
+  for (var i = 0; i < SCREEN_COLORS.length; i++) { if (SCREEN_COLORS[i].id === id) return SCREEN_COLORS[i]; }
+  return SCREEN_COLORS[0];
+}
+function colorIndex(id) {
+  for (var i = 0; i < SCREEN_COLORS.length; i++) { if (SCREEN_COLORS[i].id === id) return i; }
+  return 0;
+}
+function nextColorId(currentId, dir) {
+  var n = SCREEN_COLORS.length;
+  var step = dir < 0 ? -1 : 1;
+  var idx = (colorIndex(currentId) + step) % n;
+  if (idx < 0) idx += n;
+  return SCREEN_COLORS[idx].id;
+}
+function greyStepValue(i, total) {
+  var t = Math.max(2, Math.floor(clampNum(total, 2, 64, 16)));
+  var idx = Math.floor(clampNum(i, 0, t - 1, 0));
+  return Math.round((idx / (t - 1)) * 255);
+}
+function greyStepCss(i, total) {
+  var v = greyStepValue(i, total);
+  return "rgb(" + v + "," + v + "," + v + ")";
+}
+var TOUCH_COLS = 6;
+var TOUCH_ROWS = 8;
+function touchCellIndex(x, y, w, h) {
+  var ww = Number(w), hh = Number(h), xx = Number(x), yy = Number(y);
+  if (!isFinite(ww) || !isFinite(hh) || ww <= 0 || hh <= 0) return -1;
+  if (!isFinite(xx) || !isFinite(yy) || xx < 0 || yy < 0 || xx >= ww || yy >= hh) return -1;
+  var col = Math.floor((xx / ww) * TOUCH_COLS);
+  var row = Math.floor((yy / hh) * TOUCH_ROWS);
+  if (col < 0) col = 0; if (col >= TOUCH_COLS) col = TOUCH_COLS - 1;
+  if (row < 0) row = 0; if (row >= TOUCH_ROWS) row = TOUCH_ROWS - 1;
+  return row * TOUCH_COLS + col;
+}
+function touchCoverage(touched) {
+  var total = TOUCH_COLS * TOUCH_ROWS;
+  var count = 0;
+  if (Array.isArray(touched)) {
+    var seen = {};
+    for (var i = 0; i < touched.length; i++) {
+      var v = touched[i];
+      if (typeof v === "number" && isFinite(v) && v >= 0 && v < total && !seen[v]) { seen[v] = true; count++; }
+    }
+  }
+  return { count: count, total: total, pct: total ? Math.round((count / total) * 100) : 0 };
+}
+function tonePlan(channel, freq, seconds) {
+  var pan = 0;
+  if (channel === "left") pan = -1;
+  else if (channel === "right") pan = 1;
+  else pan = 0;
+  return { channel: channel === "left" || channel === "right" ? channel : "both", pan: pan, freq: Math.round(clampNum(freq, 50, 20000, 440)), seconds: clampNum(seconds, 0.2, 10, 2) };
+}
+function sweepPlan(seconds) {
+  return { from: 50, to: 12000, seconds: clampNum(seconds, 1, 15, 5) };
+}
+function volumeGain(pct) {
+  return clampNum(pct, 0, 100, 60) / 100;
+}
+function micLevelPct(rms) {
+  var v = Number(rms);
+  if (!isFinite(v) || v <= 0) return 0;
+  return Math.round(clampNum(v * 300, 0, 100, 0));
+}
+var VIBRATE_PATTERNS = [
+  { id: "short", name: "Short Buzz", pattern: [200] },
+  { id: "double", name: "Double Buzz", pattern: [150, 100, 150] },
+  { id: "long", name: "Long Buzz", pattern: [800] },
+  { id: "pulse", name: "Pulse Pattern", pattern: [120, 80, 120, 80, 120, 80, 400] },
+  { id: "stop", name: "Stop Vibration", pattern: [0] }
+];
+function vibrateById(id) {
+  for (var i = 0; i < VIBRATE_PATTERNS.length; i++) { if (VIBRATE_PATTERNS[i].id === id) return VIBRATE_PATTERNS[i]; }
+  return VIBRATE_PATTERNS[0];
+}
+function batteryText(level01, charging) {
+  var n = Number(level01);
+  if (!isFinite(n) || n < 0 || n > 1) return "Not available in this browser";
+  var pct = Math.round(n * 100);
+  return pct + "%" + (charging ? " (charging)" : " (not charging)");
+}
+function formatScreen(w, h, dpr) {
+  var ww = Math.floor(clampNum(w, 0, 100000, 0));
+  var hh = Math.floor(clampNum(h, 0, 100000, 0));
+  var d = clampNum(dpr, 0, 10, 1);
+  if (!ww || !hh) return "Not available";
+  return ww + " x " + hh + " pixels, pixel ratio " + d;
+}
+var CHECK_ITEMS = [
+  { id: "screen", name: "Screen (dead pixels)" },
+  { id: "touch", name: "Touch response" },
+  { id: "speaker", name: "Speakers (left and right)" },
+  { id: "mic", name: "Microphone" },
+  { id: "vibration", name: "Vibration" },
+  { id: "battery", name: "Battery and device info" }
+];
+function checkItemById(id) {
+  for (var i = 0; i < CHECK_ITEMS.length; i++) { if (CHECK_ITEMS[i].id === id) return CHECK_ITEMS[i]; }
+  return null;
+}
+function sanitizeChecks(obj) {
+  var out = {};
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+  for (var i = 0; i < CHECK_ITEMS.length; i++) {
+    var id = CHECK_ITEMS[i].id;
+    var v = obj[id];
+    if (v === "pass" || v === "fail" || v === "skip") out[id] = v;
+  }
+  return out;
+}
+function checkSummary(checks) {
+  var clean = sanitizeChecks(checks);
+  var pass = 0, fail = 0, skip = 0;
+  for (var i = 0; i < CHECK_ITEMS.length; i++) {
+    var v = clean[CHECK_ITEMS[i].id];
+    if (v === "pass") pass++;
+    else if (v === "fail") fail++;
+    else if (v === "skip") skip++;
+  }
+  return { pass: pass, fail: fail, skip: skip, pending: CHECK_ITEMS.length - pass - fail - skip, total: CHECK_ITEMS.length };
+}
+function checkStateLabel(v) {
+  if (v === "pass") return "Pass";
+  if (v === "fail") return "Fail";
+  if (v === "skip") return "Skipped";
+  return "Pending";
+}
+function summaryText(checks, deviceLines) {
+  var clean = sanitizeChecks(checks);
+  var s = checkSummary(clean);
+  var lines = [];
+  lines.push("DTZ Screen and Device Test - Summary");
+  lines.push("Result: " + s.pass + " passed, " + s.fail + " failed, " + s.skip + " skipped, " + s.pending + " pending out of " + s.total + " tests.");
+  for (var i = 0; i < CHECK_ITEMS.length; i++) {
+    lines.push("- " + CHECK_ITEMS[i].name + ": " + checkStateLabel(clean[CHECK_ITEMS[i].id]));
+  }
+  if (Array.isArray(deviceLines)) {
+    for (var j = 0; j < deviceLines.length; j++) {
+      var d = String(deviceLines[j] || "").trim();
+      if (d) lines.push(d);
+    }
+  }
+  lines.push("Tested free with Dark Tech Zone: " + CANONICAL);
+  return lines.join("\n");
+}
+function reportText(checks, deviceLines, touchInfo) {
+  var base = summaryText(checks, deviceLines);
+  var extra = [];
+  if (touchInfo && typeof touchInfo === "object") {
+    var cov = touchCoverage(touchInfo.touched);
+    extra.push("Touch coverage: " + cov.count + " of " + cov.total + " boxes (" + cov.pct + "%).");
+  }
+  extra.push("Note: This report was made in the browser on the device itself. Screen and touch results depend on what the tester saw and felt during the test.");
+  return extra.length ? base + "\n" + extra.join("\n") : base;
+}
+function reportFilename() {
+  return safeFilename("dtz-device-test-report", "dtz-device-test-report") + ".txt";
+}
+function sanitizeSaved(obj) {
+  var out = { checks: {}, color: "white" };
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+  out.checks = sanitizeChecks(obj.checks);
+  out.color = colorById(typeof obj.color === "string" ? obj.color : "white").id;
+  return out;
+}
+</script>
+<script>
+"use strict";
+(function () {
+  var LS_KEY = "dtz-screen-device-test-v1";
+  var state = { color: "white", checks: {}, touched: [], greyMode: false };
+  var audioCtx = null, currentNodes = [], micStream = null, micRaf = 0, cycleTimer = 0, resetArmed = false, resetTimer = 0;
+  function $(id) { return document.getElementById(id); }
+  var toastEl = $("toast"), toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+  function save() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ checks: state.checks, color: state.color })); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var saved = sanitizeSaved(JSON.parse(raw));
+      state.checks = saved.checks;
+      state.color = saved.color;
+    } catch (e) {}
+  }
+  function setColor(id, silent) {
+    state.color = colorById(id).id;
+    state.greyMode = false;
+    var c = colorById(state.color);
+    var prev = $("screen-preview");
+    prev.style.background = c.css;
+    prev.style.color = (c.id === "white" || c.id === "yellow") ? "#182028" : "#ffffff";
+    prev.textContent = c.name;
+    $("screen-status").innerHTML = "Current colour: <b>" + esc(c.name) + "</b>. " + esc(c.note);
+    var btns = $("swatches").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-color") === c.id ? "true" : "false"); }
+    var ov = $("fs-overlay");
+    ov.style.background = c.css;
+    $("fs-steps").hidden = true;
+    $("fs-label").hidden = false;
+    $("fs-label").textContent = c.name + " - tap for next colour, Esc to exit";
+    save();
+    if (!silent) toast("Colour: " + c.name);
+  }
+  function buildSwatches() {
+    var box = $("swatches");
+    box.innerHTML = "";
+    SCREEN_COLORS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.style.background = c.css;
+      b.setAttribute("data-color", c.id);
+      b.setAttribute("aria-label", "Test colour " + c.name);
+      b.setAttribute("aria-pressed", "false");
+      b.title = c.name;
+      b.addEventListener("click", function () { setColor(c.id); });
+      box.appendChild(b);
+    });
+  }
+  function buildGreySteps(container) {
+    container.innerHTML = "";
+    for (var i = 0; i < 16; i++) {
+      var d = document.createElement("div");
+      d.style.background = greyStepCss(i, 16);
+      container.appendChild(d);
+    }
+  }
+  function openFullscreen(grey) {
+    var ov = $("fs-overlay");
+    ov.classList.add("open");
+    if (grey) {
+      state.greyMode = true;
+      buildGreySteps($("fs-steps"));
+      $("fs-steps").hidden = false;
+      $("fs-label").hidden = false;
+      $("fs-label").textContent = "Grey steps - each step should look different. Tap to exit.";
+      ov.style.background = "#808080";
+    } else {
+      setColor(state.color, true);
+    }
+    if (ov.requestFullscreen) { var p = ov.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
+    startCycle();
+  }
+  function closeFullscreen() {
+    var ov = $("fs-overlay");
+    ov.classList.remove("open");
+    stopCycle();
+    if (document.fullscreenElement && document.exitFullscreen) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function startCycle() {
+    stopCycle();
+    if (!$("chk-auto-cycle").checked) return;
+    cycleTimer = setInterval(function () {
+      if (!$("fs-overlay").classList.contains("open")) { stopCycle(); return; }
+      if (!state.greyMode) setColor(nextColorId(state.color, 1), true);
+    }, 2000);
+  }
+  function stopCycle() { if (cycleTimer) { clearInterval(cycleTimer); cycleTimer = 0; } }
+  function buildTouchGrid() {
+    var grid = $("touch-grid");
+    grid.style.gridTemplateColumns = "repeat(" + TOUCH_COLS + ",minmax(0,1fr))";
+    grid.style.gridTemplateRows = "repeat(" + TOUCH_ROWS + ",minmax(0,1fr))";
+    grid.innerHTML = "";
+    for (var i = 0; i < TOUCH_COLS * TOUCH_ROWS; i++) {
+      var d = document.createElement("div");
+      d.className = "touch-cell";
+      d.setAttribute("data-cell", String(i));
+      grid.appendChild(d);
+    }
+  }
+  function paintTouch() {
+    var cells = $("touch-grid").querySelectorAll(".touch-cell");
+    var hit = {};
+    state.touched.forEach(function (v) { hit[v] = true; });
+    for (var i = 0; i < cells.length; i++) {
+      var idx = Number(cells[i].getAttribute("data-cell"));
+      if (hit[idx]) cells[i].classList.add("hit"); else cells[i].classList.remove("hit");
+    }
+  }
+  function updateTouchStatus(fingers) {
+    var cov = touchCoverage(state.touched);
+    $("touch-status").innerHTML = "Coverage: <b>" + cov.count + " of " + cov.total + " boxes (" + cov.pct + "%)</b>. Fingers now: <b>" + fingers + "</b>.";
+  }
+  function handleTouchPoint(clientX, clientY) {
+    var pad = $("touch-pad");
+    var r = pad.getBoundingClientRect();
+    var idx = touchCellIndex(clientX - r.left, clientY - r.top, r.width, r.height);
+    if (idx >= 0 && state.touched.indexOf(idx) === -1) { state.touched.push(idx); paintTouch(); }
+  }
+  function bindTouch() {
+    var pad = $("touch-pad");
+    var active = {};
+    function countActive() { return Object.keys(active).length; }
+    pad.addEventListener("pointerdown", function (e) {
+      active[e.pointerId] = true;
+      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+      handleTouchPoint(e.clientX, e.clientY);
+      updateTouchStatus(countActive());
+      e.preventDefault();
+    });
+    pad.addEventListener("pointermove", function (e) {
+      if (!active[e.pointerId]) return;
+      handleTouchPoint(e.clientX, e.clientY);
+      updateTouchStatus(countActive());
+    });
+    function end(e) { delete active[e.pointerId]; updateTouchStatus(countActive()); }
+    pad.addEventListener("pointerup", end);
+    pad.addEventListener("pointercancel", end);
+    pad.addEventListener("pointerleave", end);
+  }
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") { var p = audioCtx.resume(); if (p && p.catch) p.catch(function () {}); }
+    return audioCtx;
+  }
+  function stopSound() {
+    currentNodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+    currentNodes = [];
+    $("speaker-status").textContent = "Sound is stopped. Keep the volume moderate. Do not play loud tones for a long time.";
+  }
+  function playTone(channel) {
+    var ctx = ensureAudio();
+    if (!ctx) { $("speaker-status").textContent = "This browser cannot play test tones (Web Audio is not available). Try Chrome or Edge."; return; }
+    stopSound();
+    var freq = Number($("rng-freq").value);
+    var plan = tonePlan(channel, freq, 2);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = plan.freq;
+    gain.gain.value = volumeGain(Number($("rng-volume").value));
+    var tail = gain;
+    if (ctx.createStereoPanner) {
+      var pan = ctx.createStereoPanner();
+      pan.pan.value = plan.pan;
+      gain.connect(pan);
+      tail = pan;
+    }
+    osc.connect(gain);
+    tail.connect(ctx.destination);
+    var t0 = ctx.currentTime;
+    osc.start(t0);
+    osc.stop(t0 + plan.seconds);
+    currentNodes = [osc];
+    osc.onended = function () { currentNodes = []; $("speaker-status").textContent = "Tone finished. Sound is stopped."; };
+    var side = plan.channel === "left" ? "Left speaker only" : plan.channel === "right" ? "Right speaker only" : "Both speakers";
+    $("speaker-status").textContent = "Playing: " + side + " at " + plan.freq + " Hz for " + plan.seconds + " seconds. If you hear nothing, check the volume and silent mode.";
+  }
+  function playSweep() {
+    var ctx = ensureAudio();
+    if (!ctx) { $("speaker-status").textContent = "This browser cannot play test tones (Web Audio is not available). Try Chrome or Edge."; return; }
+    stopSound();
+    var plan = sweepPlan(5);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    gain.gain.value = volumeGain(Number($("rng-volume").value));
+    var t0 = ctx.currentTime;
+    osc.frequency.setValueAtTime(plan.from, t0);
+    osc.frequency.exponentialRampToValueAtTime(plan.to, t0 + plan.seconds);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + plan.seconds);
+    currentNodes = [osc];
+    osc.onended = function () { currentNodes = []; $("speaker-status").textContent = "Sweep finished. Sound is stopped."; };
+    $("speaker-status").textContent = "Playing sweep from " + plan.from + " Hz to " + plan.to + " Hz over " + plan.seconds + " seconds. Listen for buzzing or rattling.";
+  }
+  function stopMic() {
+    if (micRaf) { cancelAnimationFrame(micRaf); micRaf = 0; }
+    if (micStream) { micStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); micStream = null; }
+    $("mic-fill").style.width = "0%";
+    $("btn-mic-start").disabled = false;
+    $("btn-mic-stop").disabled = true;
+  }
+  function startMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("mic-status").textContent = "This browser cannot use the microphone from a web page. Try Chrome on Android or a desktop browser.";
+      return;
+    }
+    $("mic-status").textContent = "Waiting for microphone permission. Tap Allow in the browser prompt.";
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      micStream = stream;
+      var ctx = ensureAudio();
+      if (!ctx) { $("mic-status").textContent = "Microphone opened, but this browser cannot measure the level (Web Audio is not available)."; return; }
+      var src = ctx.createMediaStreamSource(stream);
+      var analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      src.connect(analyser);
+      var data = new Uint8Array(analyser.fftSize);
+      $("btn-mic-start").disabled = true;
+      $("btn-mic-stop").disabled = false;
+      $("mic-status").textContent = "Mic is live. Speak now and watch the bar. Nothing is recorded or uploaded.";
+      function loop() {
+        analyser.getByteTimeDomainData(data);
+        var sum = 0;
+        for (var i = 0; i < data.length; i++) { var v = (data[i] - 128) / 128; sum += v * v; }
+        var rms = Math.sqrt(sum / data.length);
+        $("mic-fill").style.width = micLevelPct(rms) + "%";
+        micRaf = requestAnimationFrame(loop);
+      }
+      loop();
+    }).catch(function (err) {
+      var name = err && err.name ? err.name : "";
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        $("mic-status").textContent = "Microphone permission was denied. Allow microphone access in the browser site settings, then try again.";
+      } else if (name === "NotFoundError") {
+        $("mic-status").textContent = "No microphone was found on this device.";
+      } else {
+        $("mic-status").textContent = "Microphone could not start. Check that no other app is using it, then try again.";
+      }
+    });
+  }
+  function buildVibrateButtons() {
+    var box = $("vibrate-buttons");
+    box.innerHTML = "";
+    VIBRATE_PATTERNS.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = p.name;
+      b.setAttribute("data-vibrate", p.id);
+      b.addEventListener("click", function () { runVibrate(p.id); });
+      box.appendChild(b);
+    });
+  }
+  function runVibrate(id) {
+    var p = vibrateById(id);
+    if (!("vibrate" in navigator)) {
+      $("vibrate-status").textContent = "Vibration is not available in this browser. Try Chrome on an Android phone.";
+      return;
+    }
+    var ok = false;
+    try { ok = navigator.vibrate(p.pattern); } catch (e) { ok = false; }
+    $("vibrate-status").textContent = ok ? "Pattern sent: " + p.name + ". If you felt nothing, check that vibration is on in phone settings." : "The browser refused the vibration pattern. Try tapping again after interacting with the page.";
+  }
+  function deviceLines() {
+    var lines = [];
+    var b = $("info-body").querySelectorAll("tr");
+    for (var i = 0; i < b.length; i++) {
+      var cells = b[i].querySelectorAll("td");
+      if (cells.length === 2) lines.push(cells[0].textContent + ": " + cells[1].textContent);
+    }
+    return lines;
+  }
+  function renderInfo(rows) {
+    var body = $("info-body");
+    body.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      var td2 = document.createElement("td");
+      td1.textContent = r[0];
+      td2.textContent = r[1];
+      td2.className = "kv";
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      body.appendChild(tr);
+    });
+  }
+  function refreshInfo() {
+    var rows = [];
+    var screenText = formatScreen(window.screen ? window.screen.width : 0, window.screen ? window.screen.height : 0, window.devicePixelRatio || 1);
+    rows.push(["Screen size", screenText]);
+    rows.push(["Window size", formatScreen(window.innerWidth || 0, window.innerHeight || 0, window.devicePixelRatio || 1)]);
+    rows.push(["Touch points", String(navigator.maxTouchPoints === undefined ? "Not available" : navigator.maxTouchPoints)]);
+    rows.push(["Internet", navigator.onLine ? "Online" : "Offline"]);
+    rows.push(["Platform", String(navigator.platform || "Not available")]);
+    rows.push(["Browser", String(navigator.userAgent || "Not available")]);
+    rows.push(["Battery", "Reading battery..."]);
+    renderInfo(rows);
+    if (navigator.getBattery) {
+      navigator.getBattery().then(function (bat) {
+        rows[rows.length - 1][1] = batteryText(bat.level, bat.charging);
+        renderInfo(rows);
+      }).catch(function () {
+        rows[rows.length - 1][1] = "Not available in this browser";
+        renderInfo(rows);
+      });
+    } else {
+      rows[rows.length - 1][1] = "Not available in this browser";
+      renderInfo(rows);
+    }
+  }
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed. Select the text manually."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast("Downloaded " + filename);
+  }
+  function renderChecklist() {
+    var box = $("checklist");
+    box.innerHTML = "";
+    CHECK_ITEMS.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "check-row";
+      var name = document.createElement("span");
+      name.className = "check-name";
+      name.textContent = item.name;
+      var stateEl = document.createElement("span");
+      var v = state.checks[item.id];
+      stateEl.className = "check-state " + (v === "pass" ? "state-pass" : v === "fail" ? "state-fail" : v === "skip" ? "state-skip" : "state-pending");
+      stateEl.textContent = checkStateLabel(v);
+      stateEl.setAttribute("data-state-for", item.id);
+      row.appendChild(name);
+      row.appendChild(stateEl);
+      [["pass", "Pass", "btn-ok"], ["fail", "Fail", "btn-err"], ["skip", "Skip", ""]].forEach(function (cfg) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-small " + cfg[2];
+        b.textContent = cfg[1];
+        b.setAttribute("data-check", item.id);
+        b.setAttribute("data-value", cfg[0]);
+        if (v === cfg[0]) b.classList.add("chip-on");
+        b.addEventListener("click", function () {
+          if (state.checks[item.id] === cfg[0]) { delete state.checks[item.id]; }
+          else { state.checks[item.id] = cfg[0]; }
+          state.checks = sanitizeChecks(state.checks);
+          save();
+          renderChecklist();
+          toast(item.name + ": " + checkStateLabel(state.checks[item.id]));
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+    var s = checkSummary(state.checks);
+    $("check-summary").innerHTML = "Result: <b>" + s.pass + " passed, " + s.fail + " failed, " + s.skip + " skipped, " + s.pending + " pending</b> out of " + s.total + " tests.";
+  }
+  function bind() {
+    $("btn-start-screen").addEventListener("click", function () { openFullscreen(false); });
+    $("btn-goto-checklist").addEventListener("click", function () { $("card-checklist").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $("btn-fullscreen").addEventListener("click", function () { openFullscreen(false); });
+    $("btn-grey-steps").addEventListener("click", function () { openFullscreen(true); });
+    $("btn-prev-color").addEventListener("click", function () { setColor(nextColorId(state.color, -1)); });
+    $("btn-next-color").addEventListener("click", function () { setColor(nextColorId(state.color, 1)); });
+    $("chk-auto-cycle").addEventListener("change", function () { startCycle(); });
+    $("fs-overlay").addEventListener("click", function () {
+      if (state.greyMode) { closeFullscreen(); return; }
+      setColor(nextColorId(state.color, 1), true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeFullscreen();
+    });
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement) { $("fs-overlay").classList.remove("open"); stopCycle(); }
+    });
+    $("btn-clear-touch").addEventListener("click", function () {
+      state.touched = [];
+      paintTouch();
+      updateTouchStatus(0);
+      toast("Touch pad cleared");
+    });
+    $("btn-tone-left").addEventListener("click", function () { playTone("left"); });
+    $("btn-tone-right").addEventListener("click", function () { playTone("right"); });
+    $("btn-tone-both").addEventListener("click", function () { playTone("both"); });
+    $("btn-sweep").addEventListener("click", playSweep);
+    $("btn-stop-sound").addEventListener("click", stopSound);
+    $("rng-freq").addEventListener("input", function () { $("freq-label").textContent = $("rng-freq").value + " Hz"; });
+    $("rng-volume").addEventListener("input", function () { $("volume-label").textContent = $("rng-volume").value + "%"; });
+    $("btn-mic-start").addEventListener("click", startMic);
+    $("btn-mic-stop").addEventListener("click", function () { stopMic(); $("mic-status").textContent = "Mic is off. Your browser will ask for permission when you start."; });
+    $("btn-refresh-info").addEventListener("click", function () { refreshInfo(); toast("Device info refreshed"); });
+    $("btn-copy-info").addEventListener("click", function () { copyText(deviceLines().join("\n"), "Device info copied"); });
+    $("btn-copy-summary").addEventListener("click", function () { copyText(summaryText(state.checks, deviceLines()), "Summary copied"); });
+    $("btn-download-report").addEventListener("click", function () { downloadText(reportFilename(), reportText(state.checks, deviceLines(), { touched: state.touched })); });
+    $("btn-reset-all").addEventListener("click", function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        $("btn-reset-all").textContent = "Tap again to confirm reset";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { resetArmed = false; $("btn-reset-all").textContent = "Reset All Tests"; }, 4000);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      $("btn-reset-all").textContent = "Reset All Tests";
+      state.checks = {};
+      state.touched = [];
+      save();
+      paintTouch();
+      updateTouchStatus(0);
+      renderChecklist();
+      toast("All tests reset");
+    });
+    window.addEventListener("beforeunload", function () { stopSound(); stopMic(); });
+  }
+  load();
+  buildSwatches();
+  buildTouchGrid();
+  buildVibrateButtons();
+  bindTouch();
+  bind();
+  setColor(state.color, true);
+  paintTouch();
+  updateTouchStatus(0);
+  renderChecklist();
+  refreshInfo();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
