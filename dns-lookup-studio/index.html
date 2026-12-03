@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free DNS Lookup Online - Check A, MX, TXT, NS Records and Email Health | Dark Tech Zone</title>
+<meta name="description" content="Free online DNS lookup. Check A, AAAA, CNAME, MX, TXT, NS and SOA records for any domain, compare Google and Cloudflare resolvers, and test email health (MX, SPF, DMARC). No signup, no install, works in your browser.">
+<meta property="og:title" content="Free DNS Lookup Online - Check A, MX, TXT, NS Records and Email Health | Dark Tech Zone">
+<meta property="og:description" content="Look up DNS records for any domain and check email health free in the browser. No signup, no install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/dns-lookup-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/dns-lookup-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-dns-lookup-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the domain box is the hero, one primary action (Look Up), real live DNS answers from two public resolvers | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--ok-soft:#e3f2e8;--err:#b3261e;--err-soft:#fbe9e7;--warn:#9a6700;--warn-soft:#fdf3e0;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.card p{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn-err{background:var(--err-soft);border-color:var(--err);color:var(--err)}
+.btn-small{min-height:38px;padding:6px 10px;font-size:14px}
+.chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.note{color:var(--muted);font-size:14px}
+.status{font-size:14px;color:var(--muted)}
+.status b{color:var(--text)}
+input[type="text"],input[type="search"]{font-family:var(--font);font-size:16px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;min-height:44px;background:var(--surface);color:var(--text);width:100%}
+input[type="text"]:focus,input[type="search"]:focus{outline:3px solid var(--focus);outline-offset:1px}
+select{font-family:var(--font);font-size:15px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;min-height:44px;background:var(--surface);color:var(--text)}
+.grow{flex:1 1 220px;min-width:0}
+.mono{font-family:var(--mono);font-size:14px;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;font-size:15px;vertical-align:top}
+th{background:var(--surface-2)}
+.verdict-good{color:var(--ok);font-weight:600}
+.verdict-check{color:var(--warn);font-weight:600}
+.verdict-fix{color:var(--err);font-weight:600}
+.result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.result-item{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.result-item:hover{background:var(--surface-2)}
+.result-item .rname{font-weight:600;overflow-wrap:break-word}
+.result-item .rmeta{color:var(--muted);font-size:13px}
+.empty-box{border:1px dashed var(--border);border-radius:var(--radius-sm);padding:14px;color:var(--muted);background:var(--surface-2);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:var(--shadow);z-index:9999;max-width:92vw;text-align:center}
+.hidden{display:none}
+.footer{color:var(--muted);font-size:14px;margin-top:24px}
+.footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="https://www.darktechzon.site/" target="_blank" rel="noopener">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="42" height="42">
+<span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Learn. Build. Secure.</span></span>
+</a>
+<div class="topbar-actions"><span class="badge-free">100% Free - No signup</span></div>
+</div>
+</header>
+<main class="wrap">
+<h1>DTZ DNS Lookup Studio</h1>
+<p class="lede">Check the live DNS records of any domain free in your browser. See A, AAAA, CNAME, MX, TXT, NS and SOA records from Google and Cloudflare, compare both resolvers, and test email health (MX, SPF, DMARC) in one tap.</p>
+
+<section class="card" aria-label="DNS lookup">
+<h2>Look up a domain</h2>
+<div class="row">
+<div class="grow"><input type="text" id="domainInput" placeholder="Enter a domain, for example darktechzon.site" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Domain name"></div>
+<button type="button" id="lookupBtn" class="btn-primary">Look Up</button>
+<button type="button" id="fullScanBtn">Full Scan</button>
+</div>
+<div class="row" role="group" aria-label="Record type">
+<button type="button" class="type-chip chip-on" data-type="A">A</button>
+<button type="button" class="type-chip" data-type="AAAA">AAAA</button>
+<button type="button" class="type-chip" data-type="CNAME">CNAME</button>
+<button type="button" class="type-chip" data-type="MX">MX</button>
+<button type="button" class="type-chip" data-type="TXT">TXT</button>
+<button type="button" class="type-chip" data-type="NS">NS</button>
+<button type="button" class="type-chip" data-type="SOA">SOA</button>
+<label class="note" for="resolverSelect">Resolver</label>
+<select id="resolverSelect" aria-label="DNS resolver">
+<option value="both" selected>Both (compare)</option>
+<option value="google">Google only</option>
+<option value="cloudflare">Cloudflare only</option>
+</select>
+</div>
+<div class="row">
+<span class="note">Try:</span>
+<button type="button" class="btn-small example-chip" data-domain="darktechzon.site">darktechzon.site</button>
+<button type="button" class="btn-small example-chip" data-domain="google.com">google.com</button>
+<button type="button" class="btn-small example-chip" data-domain="github.com">github.com</button>
+</div>
+<p class="status" id="statusLine">Enter a domain and tap Look Up. Full Scan checks every record type plus email health.</p>
+<p class="note">Public DNS only. Answers come live from Google Public DNS and Cloudflare DNS over HTTPS. After you change DNS settings, resolvers can keep old answers until the TTL runs out, so a change may take time to show here.</p>
+</section>
+
+<section class="card hidden" id="resultsCard" aria-label="DNS results">
+<h2 id="resultsTitle">Results</h2>
+<div class="row">
+<button type="button" id="favBtn" class="btn-ok">Add to Favorites</button>
+<button type="button" id="copySummaryBtn">Copy Summary</button>
+<button type="button" id="downloadReportBtn">Download Report</button>
+<button type="button" id="copyLinkBtn">Copy Link</button>
+</div>
+<div id="resultsBox"></div>
+</section>
+
+<section class="card hidden" id="emailCard" aria-label="Email health">
+<h2>Email Health Check</h2>
+<p class="note">Three records decide whether email for this domain can arrive and be trusted. This check reads MX, the SPF text record, and the DMARC text record.</p>
+<div id="emailBox"></div>
+</section>
+
+<section class="card" aria-label="Saved domains">
+<h2>Saved Domains</h2>
+<h3>Favorites</h3>
+<div id="favList" class="result-list"></div>
+<div class="row"><button type="button" id="clearFavBtn" class="btn-small btn-err">Clear Favorites</button></div>
+<h3>Recent</h3>
+<div id="recentList" class="result-list"></div>
+<div class="row"><button type="button" id="clearRecentBtn" class="btn-small btn-err">Clear Recent</button></div>
+</section>
+
+<section class="card" aria-label="How to read DNS records">
+<h2>What each record means</h2>
+<table>
+<tr><th>Record</th><th>What it does</th></tr>
+<tr><td><b>A</b></td><td>Points the domain to a server IPv4 address. This is what makes a website open.</td></tr>
+<tr><td><b>AAAA</b></td><td>Points the domain to a server IPv6 address.</td></tr>
+<tr><td><b>CNAME</b></td><td>Points one name to another name, for example www to the main domain.</td></tr>
+<tr><td><b>MX</b></td><td>Tells other mail servers where to deliver email for this domain.</td></tr>
+<tr><td><b>TXT</b></td><td>Holds text notes such as site verification, SPF and other checks.</td></tr>
+<tr><td><b>NS</b></td><td>Names the servers that are in charge of this domain DNS.</td></tr>
+<tr><td><b>SOA</b></td><td>The start record of the DNS zone, with refresh and expiry times.</td></tr>
+</table>
+<p class="note">TTL is how many seconds resolvers may keep an answer before asking again. A low TTL means changes spread faster.</p>
+</section>
+
+<p class="footer">DNS answers: Google Public DNS and Cloudflare DNS over HTTPS (free public resolvers). A free tool by <a href="https://www.darktechzon.site/" target="_blank" rel="noopener">Dark Tech Zone</a>. More free tools: <a href="https://www.darktechzon.site/" target="_blank" rel="noopener">darktechzon.site</a></p>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+var DTZ_DNS = (function () {
+'use strict';
+var RECORD_TYPES = ['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SOA'];
+var TYPE_NUMBERS = { A: 1, NS: 2, CNAME: 5, SOA: 6, MX: 15, TXT: 16, AAAA: 28 };
+var CANONICAL = 'https://www.darktechzon.site/dns-lookup-studio/';
+var MAX_RECENT = 10;
+var MAX_FAVORITES = 20;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function normalizeDomain(raw) {
+  var d = String(raw == null ? '' : raw).trim().toLowerCase();
+  if (!d) return '';
+  d = d.replace(/^https?:\/\//, '');
+  d = d.replace(/^www\./, '');
+  d = d.split('/')[0].split('?')[0].split('#')[0];
+  d = d.replace(/:\d+$/, '');
+  d = d.replace(/\.+$/, '');
+  return d;
+}
+
+function isValidDomain(d) {
+  if (!d || d.length > 253) return false;
+  if (d.indexOf('.') === -1) return false;
+  if (/[^a-z0-9.\-_]/.test(d)) return false;
+  var labels = d.split('.');
+  for (var i = 0; i < labels.length; i++) {
+    var lab = labels[i];
+    if (!lab || lab.length > 63) return false;
+    if (lab.charAt(0) === '-' || lab.charAt(lab.length - 1) === '-') return false;
+  }
+  var tld = labels[labels.length - 1];
+  if (!/[a-z]/.test(tld)) return false;
+  return true;
+}
+
+function buildGoogleUrl(domain, type) {
+  return 'https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + encodeURIComponent(type);
+}
+
+function buildCloudflareUrl(domain, type) {
+  return 'https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=' + encodeURIComponent(type);
+}
+
+function statusText(status) {
+  if (status === 0) return 'OK';
+  if (status === 3) return 'Domain not found (NXDOMAIN)';
+  if (status === 2) return 'Server failure (SERVFAIL)';
+  if (status === 5) return 'Refused by resolver';
+  return 'DNS status ' + String(status);
+}
+
+function normalizeAnswers(json, type) {
+  var out = { status: -1, records: [] };
+  if (!json || typeof json !== 'object') return out;
+  out.status = typeof json.Status === 'number' ? json.Status : -1;
+  var ans = Array.isArray(json.Answer) ? json.Answer : [];
+  var want = TYPE_NUMBERS[type];
+  for (var i = 0; i < ans.length; i++) {
+    var a = ans[i];
+    if (!a || typeof a !== 'object') continue;
+    if (typeof want === 'number' && a.type !== want) continue;
+    var data = String(a.data == null ? '' : a.data).trim();
+    if (!data) continue;
+    var ttl = typeof a.TTL === 'number' && isFinite(a.TTL) ? Math.max(0, Math.floor(a.TTL)) : 0;
+    out.records.push({ value: data, ttl: ttl });
+  }
+  return out;
+}
+
+function recordValues(records) {
+  var vals = [];
+  for (var i = 0; i < records.length; i++) vals.push(records[i].value);
+  return vals;
+}
+
+function compareResolvers(googleRes, cloudflareRes) {
+  if (!googleRes || !cloudflareRes) return 'single';
+  if (googleRes.status !== 0 || cloudflareRes.status !== 0) return 'check';
+  var g = recordValues(googleRes.records).slice().sort();
+  var c = recordValues(cloudflareRes.records).slice().sort();
+  if (g.length !== c.length) return 'differ';
+  for (var i = 0; i < g.length; i++) { if (g[i] !== c[i]) return 'differ'; }
+  return 'match';
+}
+
+function findSpf(txtRecords) {
+  for (var i = 0; i < txtRecords.length; i++) {
+    var v = String(txtRecords[i].value || '').replace(/^"|"$/g, '');
+    if (/^v=spf1\b/i.test(v)) return v;
+  }
+  return '';
+}
+
+function findDmarc(txtRecords) {
+  for (var i = 0; i < txtRecords.length; i++) {
+    var v = String(txtRecords[i].value || '').replace(/^"|"$/g, '');
+    if (/^v=DMARC1\b/i.test(v)) return v;
+  }
+  return '';
+}
+
+function emailHealth(mxRes, txtRes, dmarcRes) {
+  var mxCount = mxRes && Array.isArray(mxRes.records) ? mxRes.records.length : 0;
+  var spf = txtRes && Array.isArray(txtRes.records) ? findSpf(txtRes.records) : '';
+  var dmarc = dmarcRes && Array.isArray(dmarcRes.records) ? findDmarc(dmarcRes.records) : '';
+  var rows = [];
+  rows.push({ name: 'MX (mail delivery)', verdict: mxCount > 0 ? 'Good' : 'Fix', detail: mxCount > 0 ? mxCount + ' mail server record(s) found.' : 'No MX record found. Email to this domain cannot be delivered.' });
+  rows.push({ name: 'SPF (sender check)', verdict: spf ? 'Good' : 'Check', detail: spf ? spf : 'No SPF record found. Add a TXT record starting with v=spf1 to help stop fake mail.' });
+  rows.push({ name: 'DMARC (policy)', verdict: dmarc ? 'Good' : 'Check', detail: dmarc ? dmarc : 'No DMARC record found. Add a TXT record at _dmarc starting with v=DMARC1.' });
+  return rows;
+}
+
+function safeFilename(name) {
+  var s = String(name == null ? '' : name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  return s || 'domain';
+}
+
+function buildSummary(domain, type, googleRes, cloudflareRes) {
+  var lines = ['DNS lookup for ' + domain + ' (' + type + ')'];
+  function add(label, res) {
+    if (!res) return;
+    lines.push(label + ': ' + statusText(res.status) + ', ' + res.records.length + ' record(s)');
+    for (var i = 0; i < res.records.length; i++) lines.push('  ' + res.records[i].value + ' (TTL ' + res.records[i].ttl + ')');
+  }
+  add('Google', googleRes);
+  add('Cloudflare', cloudflareRes);
+  lines.push('Checked free with DTZ DNS Lookup Studio: ' + CANONICAL);
+  return lines.join('\n');
+}
+
+function buildReport(domain, sections, emailRows) {
+  var lines = ['DTZ DNS Lookup Studio - Report', 'Domain: ' + domain, 'Tool: ' + CANONICAL, ''];
+  for (var s = 0; s < sections.length; s++) {
+    var sec = sections[s];
+    lines.push('== ' + sec.type + ' ==');
+    function add(label, res) {
+      if (!res) return;
+      lines.push(label + ': ' + statusText(res.status) + ', ' + res.records.length + ' record(s)');
+      for (var i = 0; i < res.records.length; i++) lines.push('  ' + res.records[i].value + ' (TTL ' + res.records[i].ttl + ')');
+    }
+    add('Google', sec.google);
+    add('Cloudflare', sec.cloudflare);
+    lines.push('');
+  }
+  if (emailRows && emailRows.length) {
+    lines.push('== Email Health ==');
+    for (var e = 0; e < emailRows.length; e++) lines.push(emailRows[e].name + ': ' + emailRows[e].verdict + ' - ' + emailRows[e].detail);
+    lines.push('');
+  }
+  lines.push('Note: public DNS answers can be cached. After a DNS change, wait for the TTL to pass and check again.');
+  return lines.join('\n');
+}
+
+function sanitizeList(list, cap) {
+  var out = [];
+  var seen = {};
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length && out.length < cap; i++) {
+    var d = normalizeDomain(list[i]);
+    if (!isValidDomain(d) || seen[d]) continue;
+    seen[d] = true;
+    out.push(d);
+  }
+  return out;
+}
+
+function parseHash(hash) {
+  var h = String(hash == null ? '' : hash).replace(/^#/, '');
+  if (h.indexOf('domain-') !== 0) return '';
+  var d = normalizeDomain(decodeURIComponent(h.slice(7)));
+  return isValidDomain(d) ? d : '';
+}
+
+return {
+  RECORD_TYPES: RECORD_TYPES, TYPE_NUMBERS: TYPE_NUMBERS, CANONICAL: CANONICAL,
+  MAX_RECENT: MAX_RECENT, MAX_FAVORITES: MAX_FAVORITES,
+  esc: esc, normalizeDomain: normalizeDomain, isValidDomain: isValidDomain,
+  buildGoogleUrl: buildGoogleUrl, buildCloudflareUrl: buildCloudflareUrl,
+  statusText: statusText, normalizeAnswers: normalizeAnswers,
+  compareResolvers: compareResolvers, findSpf: findSpf, findDmarc: findDmarc,
+  emailHealth: emailHealth, safeFilename: safeFilename,
+  buildSummary: buildSummary, buildReport: buildReport,
+  sanitizeList: sanitizeList, parseHash: parseHash
+};
+})();
+</script>
+<script>
+(function () {
+'use strict';
+var H = DTZ_DNS;
+var LS_RECENT = 'dtz-dns-recent';
+var LS_FAV = 'dtz-dns-favorites';
+var currentType = 'A';
+var lastDomain = '';
+var lastSections = [];
+var lastEmailRows = [];
+var clearFavArmed = false;
+var clearRecentArmed = false;
+
+function $(id) { return document.getElementById(id); }
+
+function showToast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(function () { t.classList.add('hidden'); }, 2600);
+}
+
+function setStatus(html) { $('statusLine').innerHTML = html; }
+
+function loadList(key, cap) {
+  try { return H.sanitizeList(JSON.parse(localStorage.getItem(key) || '[]'), cap); }
+  catch (e) { return []; }
+}
+
+function saveList(key, list) {
+  try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+}
+
+function addRecent(domain) {
+  var list = loadList(LS_RECENT, H.MAX_RECENT);
+  list = list.filter(function (d) { return d !== domain; });
+  list.unshift(domain);
+  saveList(LS_RECENT, list.slice(0, H.MAX_RECENT));
+  renderLists();
+}
+
+function renderLists() {
+  renderOneList('favList', loadList(LS_FAV, H.MAX_FAVORITES), 'No favorites yet. Look up a domain and tap Add to Favorites.');
+  renderOneList('recentList', loadList(LS_RECENT, H.MAX_RECENT), 'No recent lookups yet.');
+  updateFavBtn();
+}
+
+function renderOneList(id, list, emptyMsg) {
+  var box = $(id);
+  if (!list.length) { box.innerHTML = '<div class="empty-box">' + H.esc(emptyMsg) + '</div>'; return; }
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    html += '<button type="button" class="result-item saved-item" data-domain="' + H.esc(list[i]) + '"><span><span class="rname">' + H.esc(list[i]) + '</span><br><span class="rmeta">Tap to look up</span></span></button>';
+  }
+  box.innerHTML = html;
+  var items = box.querySelectorAll('.saved-item');
+  for (var j = 0; j < items.length; j++) {
+    items[j].addEventListener('click', function () {
+      $('domainInput').value = this.getAttribute('data-domain');
+      runLookup(false);
+    });
+  }
+}
+
+function updateFavBtn() {
+  var favs = loadList(LS_FAV, H.MAX_FAVORITES);
+  var isFav = lastDomain && favs.indexOf(lastDomain) !== -1;
+  $('favBtn').textContent = isFav ? 'Remove from Favorites' : 'Add to Favorites';
+}
+
+function fetchJson(url, headers) {
+  return fetch(url, { headers: headers || {} }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+
+function queryResolver(resolver, domain, type) {
+  if (resolver === 'google') {
+    return fetchJson(H.buildGoogleUrl(domain, type)).then(function (j) { return H.normalizeAnswers(j, type); });
+  }
+  return fetchJson(H.buildCloudflareUrl(domain, type), { 'Accept': 'application/dns-json' }).then(function (j) { return H.normalizeAnswers(j, type); });
+}
+
+function queryBoth(domain, type, mode) {
+  var jobs = [];
+  var out = { google: null, cloudflare: null };
+  if (mode === 'both' || mode === 'google') {
+    jobs.push(queryResolver('google', domain, type).then(function (r) { out.google = r; }).catch(function () { out.google = { status: -1, records: [], failed: true }; }));
+  }
+  if (mode === 'both' || mode === 'cloudflare') {
+    jobs.push(queryResolver('cloudflare', domain, type).then(function (r) { out.cloudflare = r; }).catch(function () { out.cloudflare = { status: -1, records: [], failed: true }; }));
+  }
+  return Promise.all(jobs).then(function () { return out; });
+}
+
+function recordsTable(res, label) {
+  if (!res) return '';
+  var html = '<h3>' + H.esc(label) + ' - ' + H.esc(H.statusText(res.status)) + '</h3>';
+  if (res.failed) return html + '<div class="empty-box">This resolver could not be reached. Try again in a moment.</div>';
+  if (!res.records.length) return html + '<div class="empty-box">No records of this type found.</div>';
+  html += '<table><tr><th>Value</th><th>TTL (seconds)</th></tr>';
+  for (var i = 0; i < res.records.length; i++) {
+    html += '<tr><td class="mono">' + H.esc(res.records[i].value) + '</td><td>' + H.esc(res.records[i].ttl) + '</td></tr>';
+  }
+  return html + '</table>';
+}
+
+function renderSections(domain, sections) {
+  $('resultsCard').classList.remove('hidden');
+  $('resultsTitle').textContent = 'Results for ' + domain;
+  var html = '';
+  for (var s = 0; s < sections.length; s++) {
+    var sec = sections[s];
+    html += '<h3>' + H.esc(sec.type) + ' records</h3>';
+    var cmp = H.compareResolvers(sec.google, sec.cloudflare);
+    if (cmp === 'match') html += '<p class="note">Both resolvers agree. The change has spread.</p>';
+    else if (cmp === 'differ') html += '<p class="note">Resolvers differ. A recent DNS change may still be spreading. Wait for the TTL and check again.</p>';
+    html += recordsTable(sec.google, 'Google');
+    html += recordsTable(sec.cloudflare, 'Cloudflare');
+  }
+  $('resultsBox').innerHTML = html;
+}
+
+function renderEmail(rows) {
+  $('emailCard').classList.remove('hidden');
+  var html = '<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>';
+  for (var i = 0; i < rows.length; i++) {
+    var cls = rows[i].verdict === 'Good' ? 'verdict-good' : (rows[i].verdict === 'Fix' ? 'verdict-fix' : 'verdict-check');
+    html += '<tr><td>' + H.esc(rows[i].name) + '</td><td class="' + cls + '">' + H.esc(rows[i].verdict) + '</td><td class="mono">' + H.esc(rows[i].detail) + '</td></tr>';
+  }
+  $('emailBox').innerHTML = html + '</table>';
+}
+
+function runEmailHealth(domain, mode) {
+  var resolver = mode === 'cloudflare' ? 'cloudflare' : 'google';
+  return Promise.all([
+    queryResolver(resolver, domain, 'MX').catch(function () { return { status: -1, records: [] }; }),
+    queryResolver(resolver, domain, 'TXT').catch(function () { return { status: -1, records: [] }; }),
+    queryResolver(resolver, '_dmarc.' + domain, 'TXT').catch(function () { return { status: -1, records: [] }; })
+  ]).then(function (r) {
+    lastEmailRows = H.emailHealth(r[0], r[1], r[2]);
+    renderEmail(lastEmailRows);
+  });
+}
+
+function runLookup(fullScan) {
+  var domain = H.normalizeDomain($('domainInput').value);
+  if (!H.isValidDomain(domain)) {
+    setStatus('<b>Please enter a valid domain</b>, for example darktechzon.site. Do not add spaces.');
+    return;
+  }
+  $('domainInput').value = domain;
+  lastDomain = domain;
+  var mode = $('resolverSelect').value;
+  var types = fullScan ? H.RECORD_TYPES.slice() : [currentType];
+  $('lookupBtn').disabled = true;
+  $('fullScanBtn').disabled = true;
+  setStatus('Looking up <b>' + H.esc(domain) + '</b> ...');
+  var sections = [];
+  var chain = Promise.resolve();
+  types.forEach(function (type) {
+    chain = chain.then(function () {
+      return queryBoth(domain, type, mode).then(function (res) {
+        sections.push({ type: type, google: res.google, cloudflare: res.cloudflare });
+      });
+    });
+  });
+  chain.then(function () {
+    lastSections = sections;
+    renderSections(domain, sections);
+    addRecent(domain);
+    updateFavBtn();
+    try { history.replaceState(null, '', '#domain-' + encodeURIComponent(domain)); } catch (e) {}
+    return runEmailHealth(domain, mode);
+  }).then(function () {
+    var total = 0;
+    sections.forEach(function (s) {
+      if (s.google) total += s.google.records.length;
+      if (s.cloudflare) total += s.cloudflare.records.length;
+    });
+    setStatus('Done. <b>' + H.esc(domain) + '</b> - ' + total + ' record(s) found. Email health is below the results.');
+  }).catch(function () {
+    setStatus('<b>Lookup failed.</b> Check your internet connection and try again.');
+  }).then(function () {
+    $('lookupBtn').disabled = false;
+    $('fullScanBtn').disabled = false;
+  });
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(function () { showToast('Copy failed. Select the text and copy it by hand.'); });
+  } else {
+    showToast('Copy is not available in this browser.');
+  }
+}
+
+function downloadText(filename, text) {
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+  showToast('Download started: ' + filename);
+}
+
+function init() {
+  var chips = document.querySelectorAll('.type-chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () {
+      currentType = this.getAttribute('data-type');
+      for (var j = 0; j < chips.length; j++) chips[j].classList.toggle('chip-on', chips[j] === this);
+    });
+  }
+  var examples = document.querySelectorAll('.example-chip');
+  for (var k = 0; k < examples.length; k++) {
+    examples[k].addEventListener('click', function () {
+      $('domainInput').value = this.getAttribute('data-domain');
+      runLookup(false);
+    });
+  }
+  $('lookupBtn').addEventListener('click', function () { runLookup(false); });
+  $('fullScanBtn').addEventListener('click', function () { runLookup(true); });
+  $('domainInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLookup(false); });
+  $('favBtn').addEventListener('click', function () {
+    if (!lastDomain) { showToast('Look up a domain first.'); return; }
+    var favs = loadList(LS_FAV, H.MAX_FAVORITES);
+    var idx = favs.indexOf(lastDomain);
+    if (idx === -1) { favs.unshift(lastDomain); showToast('Added to Favorites: ' + lastDomain); }
+    else { favs.splice(idx, 1); showToast('Removed from Favorites: ' + lastDomain); }
+    saveList(LS_FAV, favs.slice(0, H.MAX_FAVORITES));
+    renderLists();
+  });
+  $('copySummaryBtn').addEventListener('click', function () {
+    if (!lastSections.length) { showToast('Look up a domain first.'); return; }
+    var s = lastSections[0];
+    copyText(H.buildSummary(lastDomain, s.type, s.google, s.cloudflare), 'Summary copied.');
+  });
+  $('downloadReportBtn').addEventListener('click', function () {
+    if (!lastSections.length) { showToast('Look up a domain first.'); return; }
+    downloadText('dtz-dns-' + H.safeFilename(lastDomain) + '.txt', H.buildReport(lastDomain, lastSections, lastEmailRows));
+  });
+  $('copyLinkBtn').addEventListener('click', function () {
+    if (!lastDomain) { showToast('Look up a domain first.'); return; }
+    copyText(H.CANONICAL + '#domain-' + encodeURIComponent(lastDomain), 'Link copied.');
+  });
+  $('clearFavBtn').addEventListener('click', function () {
+    if (!clearFavArmed) { clearFavArmed = true; this.textContent = 'Tap again to clear Favorites'; setTimeout(function () { clearFavArmed = false; $('clearFavBtn').textContent = 'Clear Favorites'; }, 3000); return; }
+    clearFavArmed = false;
+    this.textContent = 'Clear Favorites';
+    saveList(LS_FAV, []);
+    renderLists();
+    showToast('Favorites cleared.');
+  });
+  $('clearRecentBtn').addEventListener('click', function () {
+    if (!clearRecentArmed) { clearRecentArmed = true; this.textContent = 'Tap again to clear Recent'; setTimeout(function () { clearRecentArmed = false; $('clearRecentBtn').textContent = 'Clear Recent'; }, 3000); return; }
+    clearRecentArmed = false;
+    this.textContent = 'Clear Recent';
+    saveList(LS_RECENT, []);
+    renderLists();
+    showToast('Recent cleared.');
+  });
+  renderLists();
+  var fromHash = H.parseHash(window.location.hash);
+  if (fromHash) { $('domainInput').value = fromHash; runLookup(false); }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
