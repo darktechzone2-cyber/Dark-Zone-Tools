@@ -242,7 +242,13 @@ function productUrl(code) {
   return "https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(String(code || "")) + ".json?fields=" + fields;
 }
 function searchUrl(query) {
-  return "https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(String(query || "")) + "&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,brands,quantity,image_url,nutriscore_grade";
+  return "https://search.openfoodfacts.org/search?q=" + encodeURIComponent(String(query || "")) + "&page_size=12&fields=code,product_name,brands,quantity,image_url,nutriscore_grade";
+}
+function brandText(brands) {
+  if (Array.isArray(brands)) {
+    return brands.map(function (b) { return cleanText(String(b || "").replace(/^[a-z]{2}:/i, ""), 60); }).filter(Boolean).join(", ").slice(0, 100);
+  }
+  return cleanText(brands, 100);
 }
 function safeImageUrl(url) {
   var s = String(url || "").trim();
@@ -272,7 +278,7 @@ function normalizeProduct(json) {
   out.found = true;
   out.code = cleanText(p.code || json.code, 20);
   out.name = cleanText(p.product_name, 160);
-  out.brand = cleanText(p.brands, 120);
+  out.brand = brandText(p.brands);
   out.quantity = cleanText(p.quantity, 60);
   out.categories = cleanText(p.categories, 220);
   out.image = safeImageUrl(p.image_url);
@@ -297,8 +303,10 @@ function normalizeProduct(json) {
 }
 function normalizeSearch(json) {
   var list = [];
-  if (!json || typeof json !== "object" || !Array.isArray(json.products)) return list;
-  json.products.slice(0, 12).forEach(function (p) {
+  if (!json || typeof json !== "object") return list;
+  var raw = Array.isArray(json.hits) ? json.hits : (Array.isArray(json.products) ? json.products : null);
+  if (!raw) return list;
+  raw.slice(0, 12).forEach(function (p) {
     if (!p || typeof p !== "object") return;
     var code = normalizeBarcode(p.code);
     var name = cleanText(p.product_name, 120);
@@ -307,7 +315,7 @@ function normalizeSearch(json) {
     list.push({
       code: code,
       name: name,
-      brand: cleanText(p.brands, 100),
+      brand: brandText(p.brands),
       quantity: cleanText(p.quantity, 40),
       image: safeImageUrl(p.image_url),
       nutriscore: ["a", "b", "c", "d", "e"].indexOf(grade) >= 0 ? grade : ""
