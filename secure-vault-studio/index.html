@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Secure Vault Online - Encrypted Password Manager in Browser | Dark Tech Zone</title>
+<meta name="description" content="Free secure vault in your browser. Store passwords and secret notes with strong AES-256 encryption. No signup, no server, nothing uploaded. Works on phone and PC.">
+<meta property="og:title" content="Free Secure Vault Online - Encrypted Password Manager in Browser | Dark Tech Zone">
+<meta property="og:description" content="Store passwords and secret notes with AES-256 encryption, 100% in your browser. No signup, no server, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/secure-vault-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/secure-vault-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-secure-vault-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the open box is the hero, one primary action (Open or Create Vault), real AES-GCM encryption on-device | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--ok-soft:#e3f2e8;--err:#b3261e;--err-soft:#fbe9e7;--warn:#9a6700;--warn-soft:#fdf3e0;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.card p{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-danger{border-color:var(--err);color:var(--err)}
+.btn-danger.armed{background:var(--err);color:var(--accent-ink)}
+.btn-small{font-size:14px;padding:7px 10px;min-height:38px}
+input[type=text],input[type=password],input[type=url],select,textarea{font-family:var(--font);font-size:15px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;background:var(--surface);color:var(--text);width:100%}
+textarea{resize:vertical}
+label{font-size:14px;font-weight:600;display:block;margin:0 0 4px}
+.field{margin-bottom:12px}
+.field .hint{font-size:13px;color:var(--muted);margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.msg{border-radius:var(--radius-sm);padding:10px 12px;margin:10px 0;font-size:14px;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--err-soft);color:var(--err);border:1px solid var(--err)}
+.msg.ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.msg.warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.meter{height:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:6px}
+.meter-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:var(--err);transition:transform .25s ease,background .25s ease}
+.meter-fill.s1{background:var(--err)}
+.meter-fill.s2{background:var(--warn)}
+.meter-fill.s3{background:var(--accent)}
+.meter-fill.s4{background:var(--ok)}
+.strength-line{font-size:13px;color:var(--muted);margin-top:4px}
+.status-pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.status-pill.open{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.status-pill.locked{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.entry{border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:10px;background:var(--surface)}
+.entry-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.entry-title{font-weight:700;font-size:16px;overflow-wrap:break-word;min-width:0}
+.cat-badge{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px}
+.entry-meta{font-size:14px;color:var(--muted);margin-top:4px;overflow-wrap:break-word}
+.entry-secret{font-family:var(--mono);font-size:15px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-top:8px;overflow-wrap:anywhere}
+.entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mono{font-family:var(--mono)}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.checks{display:flex;gap:14px;flex-wrap:wrap}
+.checks label{display:flex;gap:6px;align-items:center;font-weight:400}
+.checks input{width:18px;height:18px;accent-color:var(--accent)}
+.gen-out{font-family:var(--mono);font-size:16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;overflow-wrap:anywhere;min-height:44px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:var(--radius-sm);padding:10px 16px;font-size:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+.footer{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+.icon{width:18px;height:18px;vertical-align:-3px;flex:none}
+@media (prefers-reduced-motion:reduce){.meter-fill,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://www.darktechzon.site/">
+      <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone">
+      <span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Learn. Build. Secure.</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="badge-free">100% Free - No Signup</span>
+      <button type="button" id="lockBtn" class="hidden">Lock Vault</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <h1>Secure Vault Studio</h1>
+  <p class="lede">Store your passwords and secret notes in an encrypted vault that lives only in this browser. Nothing is uploaded to any server. One master password opens it - choose a strong one you will remember.</p>
+
+  <div class="card" id="statusCard">
+    <h2>Vault Status</h2>
+    <div class="row">
+      <span class="status-pill" id="statusPill">Checking</span>
+      <span id="statusText">Checking this browser for a saved vault.</span>
+    </div>
+    <p class="small" id="statusDetail" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card hidden" id="createCard">
+    <h2>Create Your Vault</h2>
+    <p>Set a master password. Your entries are encrypted with it on this device. If you forget this password, nobody can open the vault - there is no reset and no server copy.</p>
+    <div class="grid2">
+      <div class="field">
+        <label for="createPass">Master password</label>
+        <input type="password" id="createPass" autocomplete="new-password" placeholder="At least 8 characters">
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="createMeter"></div></div>
+        <div class="strength-line" id="createStrength">Strength: -</div>
+      </div>
+      <div class="field">
+        <label for="createPass2">Type it again</label>
+        <input type="password" id="createPass2" autocomplete="new-password" placeholder="Same password again">
+        <div class="hint">Use a long phrase you can remember. Longer is stronger.</div>
+      </div>
+    </div>
+    <div class="msg" id="createMsg" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="createBtn">Create Vault</button>
+      <button type="button" id="demoBtn">Try Demo Vault</button>
+    </div>
+    <p class="small" style="margin-top:10px">Demo vault uses the password <span class="mono">demo1234</span> with 3 sample entries so you can test everything. Delete it any time from the Backup section below.</p>
+  </div>
+
+  <div class="card hidden" id="unlockCard">
+    <h2>Open Your Vault</h2>
+    <p>A vault is saved in this browser. Enter your master password to open it.</p>
+    <div class="field">
+      <label for="unlockPass">Master password</label>
+      <input type="password" id="unlockPass" autocomplete="current-password" placeholder="Your master password">
+    </div>
+    <div class="msg" id="unlockMsg" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="unlockBtn">Open Vault</button>
+    </div>
+    <p class="small" style="margin-top:10px">Forgot it? It cannot be recovered. Your only options are an exported backup file (import it with the Import option on this screen) or deleting the vault and starting again.</p>
+    <h3>Import a backup instead</h3>
+    <p class="small">If you exported a backup file earlier, import it here. It replaces the vault saved in this browser, and you open it with that backup's own master password.</p>
+    <div class="row">
+      <input type="file" id="importFileLocked" accept=".json,application/json" style="max-width:320px">
+      <button type="button" id="importBtnLocked">Import Backup</button>
+    </div>
+    <div class="msg" id="importMsgLocked" role="alert"></div>
+    <h3>Start again</h3>
+    <div class="row">
+      <button type="button" class="btn-danger" id="deleteBtnLocked">Delete Saved Vault</button>
+    </div>
+    <div class="msg" id="deleteMsgLocked" role="alert"></div>
+  </div>
+
+  <div class="card hidden" id="vaultCard">
+    <h2>Your Entries <span class="small" id="entriesCount"></span></h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="searchInput">Search entries</label>
+        <input type="text" id="searchInput" placeholder="Search title, username, website, notes">
+      </div>
+      <div class="field">
+        <label for="catFilter">Category</label>
+        <select id="catFilter"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1;min-width:160px;margin-bottom:0">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="title">Title A to Z</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="category">Category</option>
+        </select>
+      </div>
+      <button type="button" class="btn-primary" id="addBtn" style="margin-top:20px">Add Entry</button>
+    </div>
+    <div id="entriesList" style="margin-top:14px"></div>
+    <p class="small hidden" id="emptyNote">No entries match. Add your first entry with the Add Entry button.</p>
+  </div>
+
+  <div class="card hidden" id="editorCard">
+    <h2 id="edHeading">Add Entry</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="edTitle">Title</label>
+        <input type="text" id="edTitle" placeholder="For example: Gmail, JazzCash, WiFi">
+      </div>
+      <div class="field">
+        <label for="edCat">Category</label>
+        <select id="edCat"></select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="edUser">Username or email</label>
+        <input type="text" id="edUser" autocomplete="off" placeholder="Username, email or phone">
+      </div>
+      <div class="field">
+        <label for="edSite">Website</label>
+        <input type="url" id="edSite" autocomplete="off" placeholder="https://example.com">
+      </div>
+    </div>
+    <div class="field">
+      <label for="edSecret">Password or secret</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="password" id="edSecret" autocomplete="off" placeholder="The password or secret to store">
+        <button type="button" id="edShow" class="btn-small">Show</button>
+        <button type="button" id="edGen" class="btn-small">Generate</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="edNotes">Notes</label>
+      <textarea id="edNotes" rows="3" placeholder="Any extra detail, for example recovery email or account number"></textarea>
+    </div>
+    <div class="msg" id="edMsg" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn-primary" id="edSave">Save Entry</button>
+      <button type="button" id="edCancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="genCard">
+    <h2>Password Generator</h2>
+    <p>Make a strong random password on this device. Nothing is sent anywhere.</p>
+    <div class="field">
+      <label for="genLen">Length: <span id="genLenVal">16</span> characters</label>
+      <input type="range" id="genLen" min="8" max="32" step="1" value="16">
+    </div>
+    <div class="checks" style="margin-bottom:12px">
+      <label><input type="checkbox" id="genUpper" checked> Uppercase A-Z</label>
+      <label><input type="checkbox" id="genLower" checked> Lowercase a-z</label>
+      <label><input type="checkbox" id="genDigits" checked> Digits 0-9</label>
+      <label><input type="checkbox" id="genSymbols" checked> Symbols</label>
+    </div>
+    <div class="gen-out" id="genOut">Tap Generate to make a password.</div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn-primary" id="genBtn">Generate</button>
+      <button type="button" id="genCopy">Copy</button>
+      <button type="button" id="genUse">Use in Entry Form</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="backupCard">
+    <h2>Backup and Safety</h2>
+    <p>Your vault exists only in this browser. Export an encrypted backup file and keep it somewhere safe - if this browser data is cleared, the backup is the only way back.</p>
+    <div class="row">
+      <button type="button" class="btn-primary" id="exportBtn">Export Encrypted Backup</button>
+      <button type="button" id="summaryBtn">Copy Vault Summary</button>
+    </div>
+    <h3>Import a backup</h3>
+    <p class="small">Importing replaces the vault in this browser. You will open the imported vault with its own master password.</p>
+    <div class="row">
+      <input type="file" id="importFile" accept=".json,application/json" style="max-width:320px">
+      <button type="button" id="importBtn">Import Backup</button>
+    </div>
+    <div class="msg" id="importMsg" role="alert"></div>
+    <h3>Change master password</h3>
+    <div class="grid2">
+      <div class="field">
+        <label for="changeOld">Current password</label>
+        <input type="password" id="changeOld" autocomplete="current-password">
+      </div>
+      <div class="field">
+        <label for="changeNew">New password</label>
+        <input type="password" id="changeNew" autocomplete="new-password" placeholder="At least 8 characters">
+      </div>
+    </div>
+    <div class="field">
+      <label for="changeNew2">New password again</label>
+      <input type="password" id="changeNew2" autocomplete="new-password">
+    </div>
+    <div class="msg" id="changeMsg" role="alert"></div>
+    <div class="row">
+      <button type="button" id="changeBtn">Change Password</button>
+    </div>
+    <h3>Delete vault</h3>
+    <p class="small">This removes the encrypted vault from this browser permanently. Export a backup first if you may need it again.</p>
+    <div class="row">
+      <button type="button" class="btn-danger" id="deleteBtn">Delete Vault</button>
+    </div>
+    <div class="msg" id="deleteMsg" role="alert"></div>
+  </div>
+
+  <div class="card" id="howCard">
+    <h2>How This Vault Works</h2>
+    <p>Your master password is turned into an encryption key on this device (PBKDF2 with 210,000 rounds), and your entries are locked with AES-256 encryption (AES-GCM). Only the locked, scrambled data is saved in this browser. The password itself is never saved and never sent anywhere - there is no server and no account.</p>
+    <p>The vault locks itself after 5 minutes without use, and when you tap Lock Vault. When locked, the key and your entries are cleared from memory.</p>
+    <h3>Honest limits - read this</h3>
+    <p>1. If you forget the master password, the vault cannot be opened by anyone, including Dark Tech Zone. Keep an exported backup and remember your password.<br>
+    2. Anyone who can use this browser while the vault is open can see your entries. Lock it when you step away, and keep your phone or PC locked.<br>
+    3. Clearing browser data deletes the vault from this browser. Export a backup first.<br>
+    4. Copying a password puts it on the clipboard. Paste it where you need it, then copy something harmless to clear it.</p>
+  </div>
+</div>
+<div class="footer">
+  <p>Secure Vault Studio by Dark Tech Zone - Learn. Build. Secure. Free tool, no signup. Your data stays in your browser.</p>
+  <p>Tool link: https://www.darktechzon.site/secure-vault-studio/</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+var DTZ_VAULT = (function () {
+  var CANONICAL = 'https://www.darktechzon.site/secure-vault-studio/';
+  var CREDIT = 'DTZ Secure Vault Studio by Dark Tech Zone';
+  var STORAGE_KEY = 'dtz-secure-vault-v1';
+  var ITERATIONS = 210000;
+  var MAX_ENTRIES = 200;
+  var CATEGORIES = ['Login', 'Bank and Money', 'Social', 'Work', 'Shopping', 'WiFi and Devices', 'Other'];
+  var CAPS = { title: 80, username: 120, secret: 300, website: 300, notes: 1000 };
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+  function esc(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function clamp(n, lo, hi) {
+    n = Number(n);
+    if (!isFinite(n)) return lo;
+    if (n < lo) return lo;
+    if (n > hi) return hi;
+    return n;
+  }
+  function safeFileName(name, fallback) {
+    var s = String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!s) s = fallback || 'dtz-vault';
+    return s.slice(0, 60);
+  }
+  function backupFileName(dateObj) {
+    var d = dateObj instanceof Date ? dateObj : new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return 'dtz-secure-vault-backup-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
+  }
+  function passwordStrength(pw) {
+    var s = String(pw || '');
+    var hints = [];
+    var score = 0;
+    if (s.length >= 8) score++; else hints.push('Use at least 8 characters.');
+    if (s.length >= 12) score++; else hints.push('12 or more characters is stronger.');
+    var kinds = 0;
+    if (/[a-z]/.test(s)) kinds++;
+    if (/[A-Z]/.test(s)) kinds++;
+    if (/[0-9]/.test(s)) kinds++;
+    if (/[^a-zA-Z0-9]/.test(s)) kinds++;
+    if (kinds >= 3) score++; else hints.push('Mix letters, digits and symbols.');
+    if (kinds === 4 && s.length >= 12) score++;
+    if (/^(password|123456|qwerty|letmein|admin)/i.test(s)) { score = Math.min(score, 1); hints.push('Avoid common words like password or 123456.'); }
+    if (s.length === 0) score = 0;
+    var labels = ['Empty', 'Weak', 'Fair', 'Good', 'Strong'];
+    return { score: score, label: labels[score], hints: hints };
+  }
+  function validateNewPassword(pw, confirm) {
+    var s = String(pw || '');
+    if (s.length < 8) return 'Master password must be at least 8 characters.';
+    if (s.length > 200) return 'Master password is too long (200 characters maximum).';
+    if (String(confirm || '') !== s) return 'The two passwords do not match. Type the same password twice.';
+    return '';
+  }
+  function buildCharset(opts) {
+    opts = opts || {};
+    var sets = [];
+    if (opts.upper) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    if (opts.lower) sets.push('abcdefghijklmnopqrstuvwxyz');
+    if (opts.digits) sets.push('0123456789');
+    if (opts.symbols) sets.push('!@#$%^&*()-_=+[]{}<>?');
+    return sets;
+  }
+  function generatePassword(opts, randInt) {
+    opts = opts || {};
+    var length = Math.round(clamp(opts.length, 8, 32));
+    var sets = buildCharset(opts);
+    if (!sets.length) sets = ['abcdefghijklmnopqrstuvwxyz'];
+    var all = sets.join('');
+    var chars = [];
+    var i, j;
+    for (i = 0; i < sets.length; i++) chars.push(sets[i].charAt(randInt(sets[i].length)));
+    while (chars.length < length) chars.push(all.charAt(randInt(all.length)));
+    chars = chars.slice(0, length);
+    for (i = chars.length - 1; i > 0; i--) {
+      j = randInt(i + 1);
+      var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+    }
+    return chars.join('');
+  }
+  function cleanField(v, cap) {
+    return String(v === null || v === undefined ? '' : v).slice(0, cap);
+  }
+  function sanitizeEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var title = cleanField(raw.title, CAPS.title).trim();
+    if (!title) return null;
+    var cat = CATEGORIES.indexOf(raw.category) >= 0 ? raw.category : 'Other';
+    var created = Number(raw.createdAt);
+    var updated = Number(raw.updatedAt);
+    return {
+      id: cleanField(raw.id, 40) || ('e' + Math.abs(title.length * 31 + title.charCodeAt(0))),
+      title: title,
+      username: cleanField(raw.username, CAPS.username),
+      secret: cleanField(raw.secret, CAPS.secret),
+      website: cleanField(raw.website, CAPS.website),
+      notes: cleanField(raw.notes, CAPS.notes),
+      category: cat,
+      createdAt: isFinite(created) && created > 0 ? created : 0,
+      updatedAt: isFinite(updated) && updated > 0 ? updated : 0
+    };
+  }
+  function sanitizeEntries(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < list.length && out.length < MAX_ENTRIES; i++) {
+      var e = sanitizeEntry(list[i]);
+      if (!e) continue;
+      if (seen[e.id]) e.id = e.id + '-' + out.length;
+      seen[e.id] = true;
+      out.push(e);
+    }
+    return out;
+  }
+  function filterEntries(entries, query, category) {
+    var q = String(query || '').trim().toLowerCase();
+    return (entries || []).filter(function (e) {
+      if (category && category !== 'All' && e.category !== category) return false;
+      if (!q) return true;
+      var hay = (e.title + ' ' + e.username + ' ' + e.website + ' ' + e.notes + ' ' + e.category).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  function sortEntries(entries, mode) {
+    var arr = (entries || []).slice();
+    if (mode === 'newest') arr.sort(function (a, b) { return (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt); });
+    else if (mode === 'oldest') arr.sort(function (a, b) { return (a.updatedAt || a.createdAt) - (b.updatedAt || b.createdAt); });
+    else if (mode === 'category') arr.sort(function (a, b) { return a.category.localeCompare(b.category) || a.title.localeCompare(b.title); });
+    else arr.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    return arr;
+  }
+  function safeWebsite(url) {
+    var s = String(url || '').trim();
+    if (/^https?:\/\/[^\s]+$/i.test(s)) return s;
+    return '';
+  }
+  function entryInfoText(e) {
+    var lines = [e.title, 'Category: ' + e.category];
+    if (e.username) lines.push('Username: ' + e.username);
+    if (e.website) lines.push('Website: ' + e.website);
+    if (e.notes) lines.push('Notes: ' + e.notes);
+    lines.push('(Password not included - copy it from the vault)');
+    return lines.join('\n');
+  }
+  function vaultSummaryText(entries) {
+    var counts = {};
+    CATEGORIES.forEach(function (c) { counts[c] = 0; });
+    (entries || []).forEach(function (e) { counts[e.category] = (counts[e.category] || 0) + 1; });
+    var lines = [CREDIT, 'Vault summary (no passwords included)', 'Total entries: ' + (entries || []).length];
+    CATEGORIES.forEach(function (c) { if (counts[c]) lines.push(c + ': ' + counts[c]); });
+    lines.push('Tool: ' + CANONICAL);
+    return lines.join('\n');
+  }
+  function bytesToB64(bytes) {
+    var out = '';
+    var i;
+    for (i = 0; i < bytes.length; i += 3) {
+      var a = bytes[i];
+      var b = i + 1 < bytes.length ? bytes[i + 1] : 0;
+      var c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+      var n = (a << 16) | (b << 8) | c;
+      out += B64.charAt((n >> 18) & 63) + B64.charAt((n >> 12) & 63);
+      out += i + 1 < bytes.length ? B64.charAt((n >> 6) & 63) : '=';
+      out += i + 2 < bytes.length ? B64.charAt(n & 63) : '=';
+    }
+    return out;
+  }
+  function b64ToBytes(str) {
+    var s = String(str || '').replace(/[^A-Za-z0-9+/=]/g, '');
+    var out = [];
+    var i;
+    for (i = 0; i < s.length; i += 4) {
+      var a = B64.indexOf(s.charAt(i));
+      var b = B64.indexOf(s.charAt(i + 1));
+      var c = s.charAt(i + 2) === '=' ? -1 : B64.indexOf(s.charAt(i + 2));
+      var d = s.charAt(i + 3) === '=' ? -1 : B64.indexOf(s.charAt(i + 3));
+      if (a < 0 || b < 0) break;
+      out.push(((a << 2) | (b >> 4)) & 255);
+      if (c >= 0) out.push((((b & 15) << 4) | (c >> 2)) & 255);
+      if (d >= 0 && c >= 0) out.push((((c & 3) << 6) | d) & 255);
+    }
+    return new Uint8Array(out);
+  }
+  function makeRecord(saltB64, ivB64, dataB64, iterations, updatedAt) {
+    return {
+      app: 'dtz-secure-vault',
+      v: 1,
+      kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: iterations || ITERATIONS, salt: saltB64 },
+      cipher: { name: 'AES-GCM', iv: ivB64 },
+      data: dataB64,
+      updatedAt: updatedAt || 0
+    };
+  }
+  function validateBackupRecord(obj) {
+    if (!obj || typeof obj !== 'object') return { ok: false, error: 'That file is not a vault backup.' };
+    if (obj.app !== 'dtz-secure-vault') return { ok: false, error: 'That file is not a DTZ Secure Vault backup.' };
+    if (obj.v !== 1) return { ok: false, error: 'That backup version is not supported by this tool.' };
+    if (!obj.kdf || obj.kdf.name !== 'PBKDF2' || typeof obj.kdf.salt !== 'string' || !obj.kdf.salt) return { ok: false, error: 'Backup is missing its key details.' };
+    var it = Number(obj.kdf.iterations);
+    if (!isFinite(it) || it < 10000 || it > 2000000) return { ok: false, error: 'Backup key settings look wrong.' };
+    if (!obj.cipher || obj.cipher.name !== 'AES-GCM' || typeof obj.cipher.iv !== 'string' || !obj.cipher.iv) return { ok: false, error: 'Backup is missing its lock details.' };
+    if (typeof obj.data !== 'string' || obj.data.length < 16) return { ok: false, error: 'Backup data is missing or too small.' };
+    if (b64ToBytes(obj.kdf.salt).length < 8) return { ok: false, error: 'Backup key details look wrong.' };
+    if (b64ToBytes(obj.cipher.iv).length !== 12) return { ok: false, error: 'Backup lock details look wrong.' };
+    return { ok: true, error: '' };
+  }
+  function utf8ToBytes(str) {
+    var s = unescape(encodeURIComponent(String(str)));
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 255;
+    return out;
+  }
+  function bytesToUtf8(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return decodeURIComponent(escape(s));
+  }
+  function deriveKey(subtle, password, saltBytes, iterations) {
+    return subtle.importKey('raw', utf8ToBytes(password), { name: 'PBKDF2' }, false, ['deriveKey']).then(function (base) {
+      return subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: iterations || ITERATIONS, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    });
+  }
+  function encryptVault(subtle, key, plainObj, ivBytes) {
+    var plain = utf8ToBytes(JSON.stringify(plainObj));
+    return subtle.encrypt({ name: 'AES-GCM', iv: ivBytes }, key, plain).then(function (buf) {
+      return bytesToB64(new Uint8Array(buf));
+    });
+  }
+  function decryptVault(subtle, key, ivBytes, dataB64) {
+    return subtle.decrypt({ name: 'AES-GCM', iv: ivBytes }, key, b64ToBytes(dataB64)).then(function (buf) {
+      return JSON.parse(bytesToUtf8(new Uint8Array(buf)));
+    });
+  }
+  function demoEntries(now) {
+    return sanitizeEntries([
+      { id: 'demo-1', title: 'Demo Gmail', username: 'demo.user@example.com', secret: 'Demo-Pass-123!', website: 'https://mail.google.com', notes: 'Sample entry. Delete the demo vault when you finish testing.', category: 'Login', createdAt: now, updatedAt: now },
+      { id: 'demo-2', title: 'Demo WiFi', username: 'Home WiFi', secret: 'wifi-demo-2026', website: '', notes: 'Sample entry.', category: 'WiFi and Devices', createdAt: now, updatedAt: now },
+      { id: 'demo-3', title: 'Demo Bank Note', username: 'Account ending 1234', secret: 'PIN hint: birthday month', website: '', notes: 'Sample entry. Never store a real PIN hint like this.', category: 'Bank and Money', createdAt: now, updatedAt: now }
+    ]);
+  }
+  return {
+    CANONICAL: CANONICAL, CREDIT: CREDIT, STORAGE_KEY: STORAGE_KEY, ITERATIONS: ITERATIONS,
+    MAX_ENTRIES: MAX_ENTRIES, CATEGORIES: CATEGORIES, CAPS: CAPS,
+    esc: esc, clamp: clamp, safeFileName: safeFileName, backupFileName: backupFileName,
+    passwordStrength: passwordStrength, validateNewPassword: validateNewPassword,
+    buildCharset: buildCharset, generatePassword: generatePassword,
+    sanitizeEntry: sanitizeEntry, sanitizeEntries: sanitizeEntries,
+    filterEntries: filterEntries, sortEntries: sortEntries, safeWebsite: safeWebsite,
+    entryInfoText: entryInfoText, vaultSummaryText: vaultSummaryText,
+    bytesToB64: bytesToB64, b64ToBytes: b64ToBytes, makeRecord: makeRecord,
+    validateBackupRecord: validateBackupRecord, utf8ToBytes: utf8ToBytes, bytesToUtf8: bytesToUtf8,
+    deriveKey: deriveKey, encryptVault: encryptVault, decryptVault: decryptVault, demoEntries: demoEntries
+  };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = window.DTZ_VAULT;
+  function $(id) { return document.getElementById(id); }
+  var subtle = (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null;
+
+  var record = null;
+  var vaultKey = null;
+  var saltBytes = null;
+  var iterations = H.ITERATIONS;
+  var entries = [];
+  var vaultCreatedAt = 0;
+  var editingId = null;
+  var shown = {};
+  var lastActivity = Date.now();
+  var pendingImport = null;
+  var pendingImportLocked = null;
+  var toastTimer = null;
+  var clipTimer = null;
+
+  function toast(text) {
+    var el = $('toast');
+    el.textContent = text;
+    el.className = 'toast show';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = 'toast'; }, 3200);
+  }
+  function showMsg(id, text, kind) {
+    var el = $(id);
+    if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+    el.className = 'msg show ' + (kind || 'err');
+    el.textContent = text;
+  }
+  function touch() { lastActivity = Date.now(); }
+  ['click', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, touch, { passive: true });
+  });
+  function randInt(n) {
+    var a = new Uint32Array(1);
+    window.crypto.getRandomValues(a);
+    return a[0] % n;
+  }
+  function randomBytes(n) {
+    var a = new Uint8Array(n);
+    window.crypto.getRandomValues(a);
+    return a;
+  }
+  function newId() {
+    return 'e' + Date.now().toString(36) + randInt(1000000).toString(36);
+  }
+  function loadRecord() {
+    try {
+      var raw = window.localStorage.getItem(H.STORAGE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      var v = H.validateBackupRecord(obj);
+      return v.ok ? obj : null;
+    } catch (e) { return null; }
+  }
+  function saveRecord(rec) {
+    window.localStorage.setItem(H.STORAGE_KEY, JSON.stringify(rec));
+    record = rec;
+  }
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(doneMsg); } catch (e) { toast('Copy failed. Select the text and copy it manually.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(doneMsg);
+        if (clipTimer) clearTimeout(clipTimer);
+        clipTimer = setTimeout(function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function () {});
+        }, 30000);
+      }).catch(fallback);
+    } else fallback();
+  }
+  function fmtDate(ts) {
+    if (!ts) return '';
+    var d = new Date(ts);
+    return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  function fillCategories() {
+    var ed = $('edCat');
+    ed.innerHTML = H.CATEGORIES.map(function (c) { return '<option value="' + H.esc(c) + '">' + H.esc(c) + '</option>'; }).join('');
+    var cf = $('catFilter');
+    cf.innerHTML = '<option value="All">All categories</option>' + H.CATEGORIES.map(function (c) { return '<option value="' + H.esc(c) + '">' + H.esc(c) + '</option>'; }).join('');
+  }
+  function setStatus() {
+    var pill = $('statusPill');
+    var text = $('statusText');
+    var detail = $('statusDetail');
+    if (!subtle) {
+      pill.textContent = 'Not supported';
+      pill.className = 'status-pill locked';
+      text.textContent = 'This browser does not support the encryption this vault needs. Please use a current Chrome, Edge, Firefox or Safari over HTTPS.';
+      detail.textContent = '';
+      return;
+    }
+    if (!record) {
+      pill.textContent = 'No vault yet';
+      pill.className = 'status-pill';
+      text.textContent = 'No vault is saved in this browser. Create one below.';
+      detail.textContent = 'Your vault will be encrypted and saved only in this browser on this device.';
+    } else if (!vaultKey) {
+      pill.textContent = 'Locked';
+      pill.className = 'status-pill locked';
+      text.textContent = 'A vault is saved in this browser and is locked.';
+      detail.textContent = record.updatedAt ? 'Last saved: ' + fmtDate(record.updatedAt) + '. Enter your master password to open it.' : 'Enter your master password to open it.';
+    } else {
+      pill.textContent = 'Open';
+      pill.className = 'status-pill open';
+      text.textContent = 'Vault is open with ' + entries.length + (entries.length === 1 ? ' entry.' : ' entries.');
+      detail.textContent = 'It locks itself after 5 minutes without use. Tap Lock Vault when you finish.';
+    }
+  }
+  function render() {
+    setStatus();
+    var hasVault = !!record;
+    var open = !!vaultKey;
+    $('createCard').className = 'card' + (!hasVault && subtle ? '' : ' hidden');
+    $('unlockCard').className = 'card' + (hasVault && !open && subtle ? '' : ' hidden');
+    $('vaultCard').className = 'card' + (open ? '' : ' hidden');
+    $('genCard').className = 'card' + (open ? '' : ' hidden');
+    $('backupCard').className = 'card' + (open ? '' : ' hidden');
+    $('lockBtn').className = open ? '' : 'hidden';
+    if (!open) $('editorCard').className = 'card hidden';
+    if (open) renderEntries();
+  }
+  function renderEntries() {
+    var q = $('searchInput').value;
+    var cat = $('catFilter').value;
+    var mode = $('sortSelect').value;
+    var list = H.sortEntries(H.filterEntries(entries, q, cat), mode);
+    $('entriesCount').textContent = '(' + list.length + ' of ' + entries.length + ')';
+    $('emptyNote').className = 'small' + (list.length ? ' hidden' : '');
+    var html = list.map(function (e) {
+      var site = H.safeWebsite(e.website);
+      var secretShown = !!shown[e.id];
+      var secretText = e.secret ? (secretShown ? e.secret : '••••••••••') : '(no secret saved)';
+      var siteHtml = '';
+      if (e.website) {
+        siteHtml = site ? ' - <a href="' + H.esc(site) + '" target="_blank" rel="noopener noreferrer">' + H.esc(e.website) + '</a>' : ' - ' + H.esc(e.website);
+      }
+      return '<div class="entry">' +
+        '<div class="entry-head"><span class="entry-title">' + H.esc(e.title) + '</span><span class="cat-badge">' + H.esc(e.category) + '</span></div>' +
+        '<div class="entry-meta">' + (e.username ? H.esc(e.username) : 'No username') + siteHtml + '</div>' +
+        (e.notes ? '<div class="entry-meta">' + H.esc(e.notes) + '</div>' : '') +
+        '<div class="entry-secret">' + H.esc(secretText) + '</div>' +
+        '<div class="entry-actions">' +
+          '<button type="button" class="btn-small" data-action="toggle" data-id="' + H.esc(e.id) + '">' + (secretShown ? 'Hide' : 'Show') + '</button>' +
+          '<button type="button" class="btn-small" data-action="copy-secret" data-id="' + H.esc(e.id) + '">Copy Password</button>' +
+          '<button type="button" class="btn-small" data-action="copy-user" data-id="' + H.esc(e.id) + '">Copy Username</button>' +
+          '<button type="button" class="btn-small" data-action="copy-info" data-id="' + H.esc(e.id) + '">Copy Info</button>' +
+          '<button type="button" class="btn-small" data-action="edit" data-id="' + H.esc(e.id) + '">Edit</button>' +
+          '<button type="button" class="btn-small btn-danger" data-action="delete" data-id="' + H.esc(e.id) + '">Delete</button>' +
+        '</div></div>';
+    }).join('');
+    $('entriesList').innerHTML = html;
+  }
+  function findEntry(id) {
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i];
+    return null;
+  }
+  function saveVault() {
+    var now = Date.now();
+    var plain = { v: 1, entries: entries, createdAt: vaultCreatedAt || now, updatedAt: now };
+    var iv = randomBytes(12);
+    return H.encryptVault(subtle, vaultKey, plain, iv).then(function (dataB64) {
+      var rec = H.makeRecord(H.bytesToB64(saltBytes), H.bytesToB64(iv), dataB64, iterations, now);
+      saveRecord(rec);
+      setStatus();
+    });
+  }
+  function lockVault(silent) {
+    vaultKey = null;
+    saltBytes = null;
+    entries = [];
+    shown = {};
+    editingId = null;
+    $('unlockPass').value = '';
+    $('edSecret').value = '';
+    render();
+    if (!silent) toast('Vault locked.');
+  }
+  function openWithKey(key, salt, iters, plain) {
+    vaultKey = key;
+    saltBytes = salt;
+    iterations = iters;
+    entries = H.sanitizeEntries(plain && plain.entries);
+    vaultCreatedAt = plain && plain.createdAt ? plain.createdAt : Date.now();
+    touch();
+    render();
+  }
+  function createVaultWith(password, startEntries, doneMsg) {
+    var salt = randomBytes(16);
+    return H.deriveKey(subtle, password, salt, H.ITERATIONS).then(function (key) {
+      vaultKey = key;
+      saltBytes = salt;
+      iterations = H.ITERATIONS;
+      entries = startEntries || [];
+      vaultCreatedAt = Date.now();
+      return saveVault();
+    }).then(function () {
+      touch();
+      render();
+      toast(doneMsg);
+    });
+  }
+  function updateStrength() {
+    var s = H.passwordStrength($('createPass').value);
+    var fill = $('createMeter');
+    fill.style.transform = 'scaleX(' + (s.score / 4) + ')';
+    fill.className = 'meter-fill s' + s.score;
+    $('createStrength').textContent = 'Strength: ' + s.label + (s.hints.length ? ' - ' + s.hints[0] : '');
+  }
+  function openEditor(entry) {
+    editingId = entry ? entry.id : null;
+    $('edHeading').textContent = entry ? 'Edit Entry' : 'Add Entry';
+    $('edTitle').value = entry ? entry.title : '';
+    $('edUser').value = entry ? entry.username : '';
+    $('edSecret').value = entry ? entry.secret : '';
+    $('edSecret').type = 'password';
+    $('edShow').textContent = 'Show';
+    $('edSite').value = entry ? entry.website : '';
+    $('edCat').value = entry ? entry.category : 'Login';
+    $('edNotes').value = entry ? entry.notes : '';
+    showMsg('edMsg', '');
+    $('editorCard').className = 'card';
+    $('edTitle').focus();
+  }
+  function closeEditor() {
+    editingId = null;
+    $('editorCard').className = 'card hidden';
+  }
+  function genOptions() {
+    return {
+      length: Number($('genLen').value),
+      upper: $('genUpper').checked,
+      lower: $('genLower').checked,
+      digits: $('genDigits').checked,
+      symbols: $('genSymbols').checked
+    };
+  }
+  function doGenerate() {
+    var opts = genOptions();
+    if (!opts.upper && !opts.lower && !opts.digits && !opts.symbols) {
+      $('genOut').textContent = 'Tick at least one character type first.';
+      return '';
+    }
+    var pw = H.generatePassword(opts, randInt);
+    $('genOut').textContent = pw;
+    return pw;
+  }
+  function readImportFile(file, onOk, msgId) {
+    if (!file) { showMsg(msgId, 'Choose a backup file first.'); return; }
+    if (file.size > 5 * 1024 * 1024) { showMsg(msgId, 'That file is too large to be a vault backup.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var obj = null;
+      try { obj = JSON.parse(String(reader.result || '')); } catch (e) { showMsg(msgId, 'That file is not a valid backup file.'); return; }
+      var v = H.validateBackupRecord(obj);
+      if (!v.ok) { showMsg(msgId, v.error); return; }
+      onOk(obj);
+    };
+    reader.onerror = function () { showMsg(msgId, 'Could not read that file. Try again.'); };
+    reader.readAsText(file);
+  }
+  function armButton(btn, armedText, normalText, fn) {
+    if (btn.getAttribute('data-armed') === '1') {
+      btn.setAttribute('data-armed', '0');
+      btn.textContent = normalText;
+      btn.className = btn.className.replace(' armed', '');
+      fn();
+    } else {
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = armedText;
+      if (btn.className.indexOf('armed') < 0) btn.className += ' armed';
+      setTimeout(function () {
+        if (btn.getAttribute('data-armed') === '1') {
+          btn.setAttribute('data-armed', '0');
+          btn.textContent = normalText;
+          btn.className = btn.className.replace(' armed', '');
+        }
+      }, 5000);
+    }
+  }
+  function deleteVaultFlow(msgId) {
+    try { window.localStorage.removeItem(H.STORAGE_KEY); } catch (e) {}
+    record = null;
+    lockVault(true);
+    showMsg(msgId, 'Vault deleted from this browser.', 'ok');
+    toast('Vault deleted.');
+  }
+
+  $('createPass').addEventListener('input', updateStrength);
+  $('createBtn').addEventListener('click', function () {
+    var err = H.validateNewPassword($('createPass').value, $('createPass2').value);
+    if (err) { showMsg('createMsg', err); return; }
+    showMsg('createMsg', 'Creating your vault...', 'warn');
+    createVaultWith($('createPass').value, [], 'Vault created. Add your first entry.').then(function () {
+      $('createPass').value = '';
+      $('createPass2').value = '';
+      showMsg('createMsg', '');
+      openEditor(null);
+    }).catch(function () { showMsg('createMsg', 'Could not create the vault in this browser. Please try again.'); });
+  });
+  $('demoBtn').addEventListener('click', function () {
+    showMsg('createMsg', 'Creating demo vault...', 'warn');
+    createVaultWith('demo1234', H.demoEntries(Date.now()), 'Demo vault ready. Password: demo1234').then(function () {
+      showMsg('createMsg', '');
+    }).catch(function () { showMsg('createMsg', 'Could not create the demo vault. Please try again.'); });
+  });
+  $('unlockBtn').addEventListener('click', function () {
+    var pw = $('unlockPass').value;
+    if (!pw) { showMsg('unlockMsg', 'Enter your master password.'); return; }
+    showMsg('unlockMsg', 'Opening vault...', 'warn');
+    var salt = H.b64ToBytes(record.kdf.salt);
+    var iv = H.b64ToBytes(record.cipher.iv);
+    var iters = Number(record.kdf.iterations) || H.ITERATIONS;
+    H.deriveKey(subtle, pw, salt, iters).then(function (key) {
+      return H.decryptVault(subtle, key, iv, record.data).then(function (plain) {
+        showMsg('unlockMsg', '');
+        $('unlockPass').value = '';
+        openWithKey(key, salt, iters, plain);
+        toast('Vault opened.');
+      });
+    }).catch(function () {
+      showMsg('unlockMsg', 'Wrong password, or the saved vault is damaged. Check the password and try again.');
+    });
+  });
+  $('unlockPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('unlockBtn').click(); });
+  $('lockBtn').addEventListener('click', function () { lockVault(false); });
+  $('searchInput').addEventListener('input', renderEntries);
+  $('catFilter').addEventListener('change', renderEntries);
+  $('sortSelect').addEventListener('change', renderEntries);
+  $('addBtn').addEventListener('click', function () { openEditor(null); });
+  $('edCancel').addEventListener('click', closeEditor);
+  $('edShow').addEventListener('click', function () {
+    var inp = $('edSecret');
+    if (inp.type === 'password') { inp.type = 'text'; $('edShow').textContent = 'Hide'; }
+    else { inp.type = 'password'; $('edShow').textContent = 'Show'; }
+  });
+  $('edGen').addEventListener('click', function () {
+    var pw = doGenerate();
+    if (pw) { $('edSecret').value = pw; toast('Strong password generated.'); }
+  });
+  $('edSave').addEventListener('click', function () {
+    var now = Date.now();
+    var existing = editingId ? findEntry(editingId) : null;
+    var entry = H.sanitizeEntry({
+      id: existing ? existing.id : newId(),
+      title: $('edTitle').value,
+      username: $('edUser').value,
+      secret: $('edSecret').value,
+      website: $('edSite').value,
+      notes: $('edNotes').value,
+      category: $('edCat').value,
+      createdAt: existing ? existing.createdAt : now,
+      updatedAt: now
+    });
+    if (!entry) { showMsg('edMsg', 'Give the entry a title first.'); return; }
+    if (existing) {
+      entries = entries.map(function (e) { return e.id === entry.id ? entry : e; });
+    } else {
+      if (entries.length >= H.MAX_ENTRIES) { showMsg('edMsg', 'Vault is full (' + H.MAX_ENTRIES + ' entries). Delete an old entry first.'); return; }
+      entries.push(entry);
+    }
+    saveVault().then(function () {
+      closeEditor();
+      renderEntries();
+      setStatus();
+      toast(existing ? 'Entry updated.' : 'Entry saved.');
+    }).catch(function () { showMsg('edMsg', 'Could not save. Please try again.'); });
+  });
+  $('entriesList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-action]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var action = btn.getAttribute('data-action');
+    var entry = findEntry(id);
+    if (!entry) return;
+    if (action === 'toggle') { shown[id] = !shown[id]; renderEntries(); }
+    else if (action === 'copy-secret') {
+      if (!entry.secret) { toast('No secret saved for this entry.'); return; }
+      copyText(entry.secret, 'Password copied. Paste it, then clear your clipboard.');
+    } else if (action === 'copy-user') {
+      if (!entry.username) { toast('No username saved for this entry.'); return; }
+      copyText(entry.username, 'Username copied.');
+    } else if (action === 'copy-info') {
+      copyText(H.entryInfoText(entry), 'Entry info copied (password not included).');
+    } else if (action === 'edit') {
+      openEditor(entry);
+    } else if (action === 'delete') {
+      armButton(btn, 'Tap again to delete', 'Delete', function () {
+        entries = entries.filter(function (x) { return x.id !== id; });
+        delete shown[id];
+        saveVault().then(function () { renderEntries(); setStatus(); toast('Entry deleted.'); });
+      });
+    }
+  });
+  $('genLen').addEventListener('input', function () { $('genLenVal').textContent = $('genLen').value; });
+  $('genBtn').addEventListener('click', doGenerate);
+  $('genCopy').addEventListener('click', function () {
+    var pw = $('genOut').textContent;
+    if (!pw || pw.indexOf('Tap Generate') === 0 || pw.indexOf('Tick at least') === 0) { toast('Generate a password first.'); return; }
+    copyText(pw, 'Generated password copied.');
+  });
+  $('genUse').addEventListener('click', function () {
+    var pw = $('genOut').textContent;
+    if (!pw || pw.indexOf('Tap Generate') === 0 || pw.indexOf('Tick at least') === 0) pw = doGenerate();
+    if (!pw) return;
+    if ($('editorCard').className.indexOf('hidden') >= 0) openEditor(null);
+    $('edSecret').value = pw;
+    toast('Password placed in the entry form.');
+  });
+  $('exportBtn').addEventListener('click', function () {
+    if (!record) { toast('No vault to export yet.'); return; }
+    var blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = H.backupFileName(new Date());
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast('Encrypted backup downloaded: ' + a.download);
+  });
+  $('summaryBtn').addEventListener('click', function () {
+    copyText(H.vaultSummaryText(entries), 'Vault summary copied (no passwords).');
+  });
+  $('importBtn').addEventListener('click', function () {
+    var btn = $('importBtn');
+    if (pendingImport && btn.getAttribute('data-armed') === '1') {
+      armButton(btn, 'Tap again to replace vault', 'Import Backup', function () {
+        var rec = pendingImport;
+        pendingImport = null;
+        saveRecord(rec);
+        lockVault(true);
+        showMsg('importMsg', 'Backup imported. Open it with its own master password.', 'ok');
+        toast('Backup imported. Vault is locked.');
+      });
+      return;
+    }
+    readImportFile($('importFile').files[0], function (obj) {
+      pendingImport = obj;
+      showMsg('importMsg', 'Backup file looks valid. Tap Import Backup again to replace the vault in this browser.', 'warn');
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = 'Tap again to replace vault';
+      setTimeout(function () {
+        if (btn.getAttribute('data-armed') === '1') { btn.setAttribute('data-armed', '0'); btn.textContent = 'Import Backup'; pendingImport = null; }
+      }, 8000);
+    }, 'importMsg');
+  });
+  $('importBtnLocked').addEventListener('click', function () {
+    var btn = $('importBtnLocked');
+    if (pendingImportLocked && btn.getAttribute('data-armed') === '1') {
+      armButton(btn, 'Tap again to replace vault', 'Import Backup', function () {
+        var rec = pendingImportLocked;
+        pendingImportLocked = null;
+        saveRecord(rec);
+        render();
+        showMsg('importMsgLocked', 'Backup imported. Open it with its own master password.', 'ok');
+        toast('Backup imported.');
+      });
+      return;
+    }
+    readImportFile($('importFileLocked').files[0], function (obj) {
+      pendingImportLocked = obj;
+      showMsg('importMsgLocked', 'Backup file looks valid. Tap Import Backup again to replace the vault in this browser.', 'warn');
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = 'Tap again to replace vault';
+      setTimeout(function () {
+        if (btn.getAttribute('data-armed') === '1') { btn.setAttribute('data-armed', '0'); btn.textContent = 'Import Backup'; pendingImportLocked = null; }
+      }, 8000);
+    }, 'importMsgLocked');
+  });
+  $('changeBtn').addEventListener('click', function () {
+    var oldPw = $('changeOld').value;
+    var err = H.validateNewPassword($('changeNew').value, $('changeNew2').value);
+    if (err) { showMsg('changeMsg', err); return; }
+    if (!oldPw) { showMsg('changeMsg', 'Enter your current password.'); return; }
+    showMsg('changeMsg', 'Checking current password...', 'warn');
+    var salt = H.b64ToBytes(record.kdf.salt);
+    var iv = H.b64ToBytes(record.cipher.iv);
+    var iters = Number(record.kdf.iterations) || H.ITERATIONS;
+    H.deriveKey(subtle, oldPw, salt, iters).then(function (key) {
+      return H.decryptVault(subtle, key, iv, record.data);
+    }).then(function () {
+      var newSalt = randomBytes(16);
+      return H.deriveKey(subtle, $('changeNew').value, newSalt, H.ITERATIONS).then(function (newKey) {
+        vaultKey = newKey;
+        saltBytes = newSalt;
+        iterations = H.ITERATIONS;
+        return saveVault();
+      });
+    }).then(function () {
+      $('changeOld').value = '';
+      $('changeNew').value = '';
+      $('changeNew2').value = '';
+      showMsg('changeMsg', 'Master password changed. Use the new password next time you open it.', 'ok');
+      toast('Master password changed.');
+    }).catch(function () {
+      showMsg('changeMsg', 'Current password is wrong. Password not changed.');
+    });
+  });
+  $('deleteBtn').addEventListener('click', function () {
+    armButton($('deleteBtn'), 'Tap again to delete vault', 'Delete Vault', function () { deleteVaultFlow('deleteMsg'); });
+  });
+  $('deleteBtnLocked').addEventListener('click', function () {
+    armButton($('deleteBtnLocked'), 'Tap again to delete vault', 'Delete Saved Vault', function () { deleteVaultFlow('deleteMsgLocked'); });
+  });
+  setInterval(function () {
+    if (vaultKey && Date.now() - lastActivity > 5 * 60 * 1000) {
+      lockVault(true);
+      toast('Vault auto-locked after 5 minutes without use.');
+    }
+  }, 15000);
+
+  fillCategories();
+  record = loadRecord();
+  render();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
