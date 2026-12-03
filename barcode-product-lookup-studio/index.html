@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Barcode Product Lookup Online - Scan Barcode, See Ingredients and Nutrition | Dark Tech Zone</title>
+<meta name="description" content="Free online barcode product lookup. Type or scan any food barcode to see the product name, brand, ingredients, allergens and nutrition per 100g. No signup, no install, works in your browser.">
+<meta property="og:title" content="Free Barcode Product Lookup Online - Scan Barcode, See Ingredients and Nutrition | Dark Tech Zone">
+<meta property="og:description" content="Type or scan any food barcode and see ingredients, allergens and nutrition free in the browser. No signup, no install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/barcode-product-lookup-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.darktechzon.site/barcode-product-lookup-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: dtz-barcode-product-lookup-studio | genre: modern-minimal app screen | tokens-only, focus-visible, reduced-motion, no gradients in tool UI | critique: the barcode box is the hero, one primary action (Look Up), real product data from a free public database | waive: sloplint FAIL inside shared DTZ splash snippet (brand asset, not tool UI); REFLEX spacing waived to match shipped DTZ tools */
+:root{
+--bg:#f3f5f7;--surface:#ffffff;--surface-2:#e8edf1;--text:#182028;--muted:#5b6b7a;--border:#d2dce4;
+--accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e1eefb;--ok:#177245;--ok-soft:#e3f2e8;--err:#b3261e;--err-soft:#fbe9e7;--warn:#9a6700;--warn-soft:#fdf3e0;
+--radius:12px;--radius-sm:8px;--font:'Segoe UI',Arial,Helvetica,sans-serif;--mono:Consolas,'Courier New',monospace;--focus:#0b5cad;
+--shadow:0 1px 3px rgba(24,32,40,.12);
+--score-a:#1e7d32;--score-b:#7cb342;--score-c:#f9a825;--score-d:#ef6c00;--score-e:#c62828;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand-name{font-weight:700;font-size:17px}
+.brand-sub{font-size:12px;color:var(--muted)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge-free{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.card p{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+button{font-family:var(--font);font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent)}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn-err{background:var(--err-soft);border-color:var(--err);color:var(--err)}
+.btn-small{min-height:38px;padding:6px 10px;font-size:14px}
+.chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.note{color:var(--muted);font-size:14px}
+.status{font-size:14px;color:var(--muted)}
+.status b{color:var(--text)}
+input[type="text"],input[type="search"]{font-family:var(--font);font-size:16px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;min-height:44px;background:var(--surface);color:var(--text);width:100%}
+input[type="text"]:focus,input[type="search"]:focus{outline:3px solid var(--focus);outline-offset:1px}
+.grow{flex:1 1 220px;min-width:0}
+.mono{font-family:var(--mono)}
+.camera-box{margin-top:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);padding:10px}
+.camera-box video{width:100%;max-height:320px;border-radius:var(--radius-sm);background:var(--text);display:block}
+.product-head{display:flex;gap:16px;flex-wrap:wrap}
+.product-img{width:180px;height:180px;object-fit:contain;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2)}
+.product-main{flex:1 1 260px;min-width:0}
+.product-name{font-size:22px;font-weight:700;margin:0 0 4px;overflow-wrap:break-word}
+.score-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.score-badge{border-radius:var(--radius-sm);padding:6px 10px;font-weight:700;color:var(--accent-ink);font-size:14px}
+.score-a{background:var(--score-a)}.score-b{background:var(--score-b)}.score-c{background:var(--score-c)}.score-d{background:var(--score-d)}.score-e{background:var(--score-e)}
+.nova-badge{border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;font-size:14px;background:var(--surface-2)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;font-size:15px;vertical-align:top}
+th{background:var(--surface-2)}
+.level-low{color:var(--ok);font-weight:600}
+.level-medium{color:var(--warn);font-weight:600}
+.level-high{color:var(--err);font-weight:600}
+.result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.result-item{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.result-item:hover{background:var(--surface-2)}
+.result-item img{width:52px;height:52px;object-fit:contain;border-radius:6px;background:var(--surface-2);flex:none}
+.result-item .r-name{font-weight:600;font-size:15px;overflow-wrap:break-word}
+.result-item .r-sub{color:var(--muted);font-size:13px}
+.saved-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.saved-item{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;flex-wrap:wrap}
+.saved-item .s-main{flex:1 1 200px;min-width:0}
+.empty{border:1px dashed var(--border);border-radius:var(--radius-sm);padding:14px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:60}
+.toast.show{opacity:1}
+.footer{color:var(--muted);font-size:14px;text-align:center;margin-top:24px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:560px){h1{font-size:24px}.product-img{width:140px;height:140px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="https://www.darktechzon.site/">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span><span class="brand-name">Dark Tech Zone</span><br><span class="brand-sub">Learn. Build. Secure.</span></span>
+</a>
+<div class="topbar-actions"><span class="badge-free">100% Free - No Signup</span></div>
+</div>
+</header>
+<main class="wrap">
+<h1>Barcode Product Lookup</h1>
+<p class="lede">Type or scan any food barcode and see the product name, brand, ingredients, allergens and nutrition per 100g. Free in your browser, no signup and no install.</p>
+
+<section class="card" aria-labelledby="lookup-h">
+<h2 id="lookup-h">Look up a product</h2>
+<div class="row">
+<div class="grow"><input type="text" id="barcode-input" inputmode="numeric" autocomplete="off" placeholder="Type barcode numbers, for example 3017620422003" aria-label="Barcode numbers"></div>
+<button type="button" class="btn-primary" id="lookup-btn">Look Up</button>
+<button type="button" id="scan-btn">Scan with Camera</button>
+</div>
+<p class="status" id="lookup-status">Ready. Type the numbers under the barcode on any food pack, or tap an example below.</p>
+<div class="row" id="example-row" aria-label="Example products"></div>
+<div class="camera-box hidden" id="camera-box">
+<video id="camera-video" playsinline muted></video>
+<div class="row" style="margin-top:10px">
+<button type="button" class="btn-err" id="scan-stop-btn">Stop Camera</button>
+<span class="status" id="scan-status">Point the camera at the barcode on the pack.</span>
+</div>
+</div>
+</section>
+
+<section class="card hidden" id="product-card" aria-labelledby="product-h">
+<h2 id="product-h">Product</h2>
+<div class="product-head">
+<img class="product-img" id="product-img" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Product photo">
+<div class="product-main">
+<p class="product-name" id="product-name"></p>
+<p class="note" id="product-brand"></p>
+<p class="note mono" id="product-code"></p>
+<p class="note" id="product-meta"></p>
+<div class="score-row" id="product-scores"></div>
+</div>
+</div>
+<h3>Nutrition per 100g</h3>
+<div id="nutrition-wrap"></div>
+<h3>Ingredients</h3>
+<p id="product-ingredients" class="note"></p>
+<h3>Allergens</h3>
+<p id="product-allergens" class="note"></p>
+<div class="row">
+<button type="button" id="fav-btn">Add to Favorites</button>
+<button type="button" id="copy-summary-btn">Copy Summary</button>
+<button type="button" id="download-report-btn">Download Report</button>
+<button type="button" id="copy-link-btn">Copy Product Link</button>
+</div>
+<p class="note">Product data comes from the free Open Food Facts community database. Entries are added by volunteers, so a product may be missing or out of date. Always check the pack label before eating, especially for allergies.</p>
+</section>
+
+<section class="card" aria-labelledby="search-h">
+<h2 id="search-h">Search by product name</h2>
+<div class="row">
+<div class="grow"><input type="search" id="search-input" autocomplete="off" placeholder="Type a product name, for example nutella" aria-label="Product name"></div>
+<button type="button" class="btn-primary" id="search-btn">Search</button>
+</div>
+<p class="status" id="search-status">Search the same free database by name when you do not have the barcode.</p>
+<div class="result-list" id="search-results"></div>
+</section>
+
+<section class="card" aria-labelledby="saved-h">
+<h2 id="saved-h">Recent and favorites</h2>
+<h3>Recent lookups</h3>
+<div class="saved-list" id="history-list"></div>
+<div class="row"><button type="button" class="btn-small" id="clear-history-btn">Clear Recent</button></div>
+<h3>Favorites</h3>
+<div class="saved-list" id="favorites-list"></div>
+<div class="row"><button type="button" class="btn-small" id="clear-favorites-btn">Clear Favorites</button></div>
+<p class="note">Recent lookups and favorites are saved only in this browser on this device. Nothing is uploaded.</p>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+<h2 id="how-h">How it works</h2>
+<p>Type the numbers printed under the barcode, scan the barcode with your camera, or search by product name. The tool asks the free Open Food Facts database and shows what it finds: name, brand, photo, ingredients, allergens and nutrition per 100g.</p>
+<p>The Nutri-Score badge (A to E) is a simple health grade used on many European food packs: A is the best grade and E is the lowest. The NOVA group (1 to 4) shows how processed a food is: 1 means unprocessed and 4 means ultra-processed. Nutrition levels use the standard traffic-light limits per 100g for fat, saturated fat, sugars and salt.</p>
+<p>Camera scanning needs a browser with a built-in barcode reader (Chrome on Android works). If scanning is not available on your browser, typing the numbers always works.</p>
+</section>
+
+<p class="footer">Dark Tech Zone - Free tools for everyone. Data: Open Food Facts (free community database).</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var CANONICAL = "https://www.darktechzon.site/barcode-product-lookup-studio/";
+var EXAMPLES = [
+  { code: "3017620422003", label: "Nutella" },
+  { code: "5449000000996", label: "Coca-Cola Original" },
+  { code: "7622210449283", label: "Prince biscuits" }
+];
+function esc(v) {
+  if (v === null || v === undefined) return "";
+  return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function clampNum(v, lo, hi, dflt) {
+  var n = Number(v);
+  if (!isFinite(n)) return dflt;
+  if (n < lo) return lo;
+  if (n > hi) return hi;
+  return n;
+}
+function safeFilename(name, fallback) {
+  var s = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  return s || fallback;
+}
+function cleanText(v, max) {
+  var s = String(v === null || v === undefined ? "" : v).replace(/\s+/g, " ").trim();
+  var cap = clampNum(max, 10, 2000, 300);
+  return s.slice(0, cap);
+}
+function normalizeBarcode(input) {
+  return String(input === null || input === undefined ? "" : input).replace(/[^0-9]/g, "");
+}
+function isValidBarcode(code) {
+  return /^[0-9]{8,14}$/.test(String(code || ""));
+}
+function eanCheckDigitOk(code) {
+  var s = String(code || "");
+  if (!/^[0-9]+$/.test(s)) return false;
+  if (s.length !== 13 && s.length !== 8 && s.length !== 12) return false;
+  var sum = 0;
+  var body = s.slice(0, -1);
+  var check = Number(s.slice(-1));
+  for (var i = body.length - 1, pos = 0; i >= 0; i--, pos++) {
+    var d = Number(body[i]);
+    sum += (pos % 2 === 0) ? d * 3 : d;
+  }
+  return ((10 - (sum % 10)) % 10) === check;
+}
+function barcodeCheckLabel(code) {
+  var s = String(code || "");
+  if (s.length !== 13 && s.length !== 8 && s.length !== 12) return "";
+  return eanCheckDigitOk(s) ? "Check digit OK" : "Check digit does not match - please check the numbers";
+}
+function productUrl(code) {
+  var fields = "code,product_name,brands,quantity,categories,image_url,nutriments,nutriscore_grade,nova_group,ingredients_text,allergens,labels,packaging,stores,countries";
+  return "https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(String(code || "")) + ".json?fields=" + fields;
+}
+function searchUrl(query) {
+  return "https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(String(query || "")) + "&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,brands,quantity,image_url,nutriscore_grade";
+}
+function safeImageUrl(url) {
+  var s = String(url || "").trim();
+  if (s.indexOf("https://images.openfoodfacts.org/") !== 0) return "";
+  if (/["'<>\s]/.test(s)) return "";
+  return s;
+}
+function numOrNull(v) {
+  var n = Number(v);
+  return isFinite(n) ? n : null;
+}
+function fmtNum(n) {
+  if (n === null || n === undefined || !isFinite(Number(n))) return "-";
+  var x = Number(n);
+  if (Math.round(x) === x) return String(Math.round(x));
+  return String(Math.round(x * 10) / 10);
+}
+function normalizeProduct(json) {
+  var out = { found: false, code: "", name: "", brand: "", quantity: "", categories: "", image: "", nutriscore: "", nova: null, ingredients: "", allergens: [], nutrition: null };
+  if (!json || typeof json !== "object") return out;
+  if (Number(json.status) !== 1 || !json.product || typeof json.product !== "object") {
+    out.code = cleanText(json.code, 20);
+    return out;
+  }
+  var p = json.product;
+  var n = (p.nutriments && typeof p.nutriments === "object") ? p.nutriments : {};
+  out.found = true;
+  out.code = cleanText(p.code || json.code, 20);
+  out.name = cleanText(p.product_name, 160);
+  out.brand = cleanText(p.brands, 120);
+  out.quantity = cleanText(p.quantity, 60);
+  out.categories = cleanText(p.categories, 220);
+  out.image = safeImageUrl(p.image_url);
+  var grade = String(p.nutriscore_grade || "").trim().toLowerCase();
+  out.nutriscore = ["a", "b", "c", "d", "e"].indexOf(grade) >= 0 ? grade : "";
+  var nova = numOrNull(p.nova_group !== undefined ? p.nova_group : n["nova-group"]);
+  out.nova = (nova !== null && nova >= 1 && nova <= 4) ? Math.round(nova) : null;
+  out.ingredients = cleanText(p.ingredients_text, 1200);
+  var rawAllergens = cleanText(p.allergens, 300);
+  out.allergens = rawAllergens ? rawAllergens.split(",").map(function (a) { return cleanText(a, 60); }).filter(Boolean).slice(0, 20) : [];
+  out.nutrition = {
+    energyKcal: numOrNull(n["energy-kcal_100g"]),
+    fat: numOrNull(n["fat_100g"]),
+    satFat: numOrNull(n["saturated-fat_100g"]),
+    carbs: numOrNull(n["carbohydrates_100g"]),
+    sugars: numOrNull(n["sugars_100g"]),
+    fiber: numOrNull(n["fiber_100g"]),
+    protein: numOrNull(n["proteins_100g"]),
+    salt: numOrNull(n["salt_100g"])
+  };
+  return out;
+}
+function normalizeSearch(json) {
+  var list = [];
+  if (!json || typeof json !== "object" || !Array.isArray(json.products)) return list;
+  json.products.slice(0, 12).forEach(function (p) {
+    if (!p || typeof p !== "object") return;
+    var code = normalizeBarcode(p.code);
+    var name = cleanText(p.product_name, 120);
+    if (!isValidBarcode(code) || !name) return;
+    var grade = String(p.nutriscore_grade || "").trim().toLowerCase();
+    list.push({
+      code: code,
+      name: name,
+      brand: cleanText(p.brands, 100),
+      quantity: cleanText(p.quantity, 40),
+      image: safeImageUrl(p.image_url),
+      nutriscore: ["a", "b", "c", "d", "e"].indexOf(grade) >= 0 ? grade : ""
+    });
+  });
+  return list;
+}
+function nutriScoreLabel(grade) {
+  var g = String(grade || "").trim().toLowerCase();
+  var map = { a: "Nutri-Score A - best grade", b: "Nutri-Score B - good grade", c: "Nutri-Score C - middle grade", d: "Nutri-Score D - low grade", e: "Nutri-Score E - lowest grade" };
+  return map[g] || "";
+}
+function novaLabel(nova) {
+  var map = { 1: "NOVA 1 - unprocessed or minimally processed", 2: "NOVA 2 - processed cooking ingredient", 3: "NOVA 3 - processed food", 4: "NOVA 4 - ultra-processed food" };
+  return map[nova] || "";
+}
+function trafficLevel(kind, value) {
+  if (value === null || value === undefined || !isFinite(Number(value))) return "";
+  var v = Number(value);
+  var limits = { fat: [3, 17.5], satFat: [1.5, 5], sugars: [5, 22.5], salt: [0.3, 1.5] };
+  var lim = limits[kind];
+  if (!lim) return "";
+  if (v <= lim[0]) return "Low";
+  if (v > lim[1]) return "High";
+  return "Medium";
+}
+function nutritionRows(product) {
+  var rows = [];
+  if (!product || !product.nutrition) return rows;
+  var n = product.nutrition;
+  var defs = [
+    ["Energy", n.energyKcal, "kcal", ""],
+    ["Fat", n.fat, "g", "fat"],
+    ["Saturated fat", n.satFat, "g", "satFat"],
+    ["Carbohydrates", n.carbs, "g", ""],
+    ["Sugars", n.sugars, "g", "sugars"],
+    ["Fiber", n.fiber, "g", ""],
+    ["Protein", n.protein, "g", ""],
+    ["Salt", n.salt, "g", "salt"]
+  ];
+  defs.forEach(function (d) {
+    rows.push({ label: d[0], value: d[1], unit: d[2], level: d[3] ? trafficLevel(d[3], d[1]) : "" });
+  });
+  return rows;
+}
+function summaryText(product) {
+  if (!product || !product.found) return "";
+  var lines = [];
+  lines.push((product.name || "Product") + (product.brand ? " - " + product.brand : ""));
+  lines.push("Barcode: " + product.code);
+  if (product.quantity) lines.push("Quantity: " + product.quantity);
+  var ns = nutriScoreLabel(product.nutriscore);
+  if (ns) lines.push(ns);
+  var nv = novaLabel(product.nova);
+  if (nv) lines.push(nv);
+  nutritionRows(product).forEach(function (r) {
+    if (r.value !== null) lines.push(r.label + ": " + fmtNum(r.value) + " " + r.unit + " per 100g" + (r.level ? " (" + r.level + ")" : ""));
+  });
+  if (product.allergens.length) lines.push("Allergens: " + product.allergens.join(", "));
+  lines.push("Looked up free at Dark Tech Zone: " + CANONICAL);
+  return lines.join("\n");
+}
+function reportText(product) {
+  if (!product || !product.found) return "";
+  var lines = [];
+  lines.push("Dark Tech Zone - Barcode Product Report");
+  lines.push("");
+  lines.push(summaryText(product));
+  lines.push("");
+  lines.push("Ingredients: " + (product.ingredients || "Not listed in the database."));
+  lines.push("Categories: " + (product.categories || "Not listed."));
+  lines.push("");
+  lines.push("Data source: Open Food Facts free community database. Always check the pack label, especially for allergies.");
+  return lines.join("\n");
+}
+function reportFilename(product) {
+  var base = safeFilename((product && product.name) || "product", "product");
+  return "dtz-barcode-" + base + ".txt";
+}
+function sanitizeList(arr, cap) {
+  var out = [];
+  var seen = {};
+  var limit = clampNum(cap, 1, 50, 10);
+  if (!Array.isArray(arr)) return out;
+  arr.forEach(function (e) {
+    if (out.length >= limit || !e || typeof e !== "object") return;
+    var code = normalizeBarcode(e.code);
+    var name = cleanText(e.name, 120);
+    if (!isValidBarcode(code) || !name || seen[code]) return;
+    seen[code] = true;
+    out.push({ code: code, name: name, brand: cleanText(e.brand, 100) });
+  });
+  return out;
+}
+function addToList(list, entry, cap) {
+  var clean = sanitizeList([entry], 1);
+  if (!clean.length) return sanitizeList(list, cap);
+  var rest = sanitizeList(list, cap).filter(function (e) { return e.code !== clean[0].code; });
+  return sanitizeList(clean.concat(rest), cap);
+}
+function parseHash(hash) {
+  var s = String(hash || "");
+  var m = s.match(/code-([0-9]{8,14})/);
+  return m ? m[1] : "";
+}
+function productLink(code) {
+  return CANONICAL + "#code-" + normalizeBarcode(code);
+}
+</script>
+
+<script>
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+  function loadList(key, cap) {
+    try { return sanitizeList(JSON.parse(localStorage.getItem(key) || "[]"), cap); } catch (e) { return []; }
+  }
+  function saveList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+  }
+  var historyList = loadList("dtz-barcode-history", 10);
+  var favoritesList = loadList("dtz-barcode-favorites", 20);
+  var current = null;
+  var lookupBusy = false;
+
+  function renderSaved() {
+    var h = $("history-list");
+    if (!historyList.length) { h.innerHTML = '<div class="empty">No recent lookups yet. Products you look up will appear here.</div>'; }
+    else {
+      h.innerHTML = historyList.map(function (e, i) {
+        return '<div class="saved-item"><div class="s-main"><b>' + esc(e.name) + '</b>' + (e.brand ? ' <span class="note">' + esc(e.brand) + '</span>' : '') + '<br><span class="note mono">' + esc(e.code) + '</span></div><button type="button" class="btn-small" data-open-history="' + i + '">Open</button></div>';
+      }).join("");
+    }
+    var f = $("favorites-list");
+    if (!favoritesList.length) { f.innerHTML = '<div class="empty">No favorites yet. Open a product and tap Add to Favorites.</div>'; }
+    else {
+      f.innerHTML = favoritesList.map(function (e, i) {
+        return '<div class="saved-item"><div class="s-main"><b>' + esc(e.name) + '</b>' + (e.brand ? ' <span class="note">' + esc(e.brand) + '</span>' : '') + '<br><span class="note mono">' + esc(e.code) + '</span></div><button type="button" class="btn-small" data-open-fav="' + i + '">Open</button><button type="button" class="btn-small" data-remove-fav="' + i + '">Remove</button></div>';
+      }).join("");
+    }
+    h.querySelectorAll("[data-open-history]").forEach(function (b) {
+      b.addEventListener("click", function () { lookup(historyList[Number(b.getAttribute("data-open-history"))].code); });
+    });
+    f.querySelectorAll("[data-open-fav]").forEach(function (b) {
+      b.addEventListener("click", function () { lookup(favoritesList[Number(b.getAttribute("data-open-fav"))].code); });
+    });
+    f.querySelectorAll("[data-remove-fav]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        favoritesList.splice(Number(b.getAttribute("data-remove-fav")), 1);
+        saveList("dtz-barcode-favorites", favoritesList);
+        renderSaved();
+        updateFavBtn();
+        toast("Removed from favorites.");
+      });
+    });
+  }
+  function updateFavBtn() {
+    var btn = $("fav-btn");
+    if (!current || !current.found) { btn.textContent = "Add to Favorites"; return; }
+    var isFav = favoritesList.some(function (e) { return e.code === current.code; });
+    btn.textContent = isFav ? "Remove from Favorites" : "Add to Favorites";
+  }
+  function renderProduct(p) {
+    current = p;
+    var card = $("product-card");
+    card.classList.remove("hidden");
+    var img = $("product-img");
+    if (p.image) { img.src = p.image; img.classList.remove("hidden"); } else { img.removeAttribute("src"); img.classList.add("hidden"); }
+    $("product-name").textContent = p.name || "Unnamed product";
+    $("product-brand").textContent = p.brand ? "Brand: " + p.brand : "Brand not listed";
+    $("product-code").textContent = "Barcode: " + p.code;
+    var meta = [];
+    if (p.quantity) meta.push("Quantity: " + p.quantity);
+    if (p.categories) meta.push("Categories: " + p.categories);
+    $("product-meta").textContent = meta.join(" | ");
+    var scores = "";
+    var ns = nutriScoreLabel(p.nutriscore);
+    if (ns) scores += '<span class="score-badge score-' + esc(p.nutriscore) + '">' + esc(ns) + "</span>";
+    var nv = novaLabel(p.nova);
+    if (nv) scores += '<span class="nova-badge">' + esc(nv) + "</span>";
+    if (!scores) scores = '<span class="note">No Nutri-Score or NOVA grade listed for this product.</span>';
+    $("product-scores").innerHTML = scores;
+    var rows = nutritionRows(p);
+    var hasAny = rows.some(function (r) { return r.value !== null; });
+    if (hasAny) {
+      var html = "<table><thead><tr><th>Nutrient</th><th>Per 100g</th><th>Level</th></tr></thead><tbody>";
+      rows.forEach(function (r) {
+        var lvl = r.level ? '<span class="level-' + r.level.toLowerCase() + '">' + esc(r.level) + "</span>" : "-";
+        html += "<tr><td>" + esc(r.label) + "</td><td>" + esc(fmtNum(r.value)) + " " + esc(r.unit) + "</td><td>" + lvl + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      $("nutrition-wrap").innerHTML = html;
+    } else {
+      $("nutrition-wrap").innerHTML = '<p class="note">Nutrition values are not listed for this product in the database.</p>';
+    }
+    $("product-ingredients").textContent = p.ingredients || "Ingredients are not listed for this product in the database.";
+    $("product-allergens").textContent = p.allergens.length ? p.allergens.join(", ") : "No allergens listed. Always check the pack label.";
+    updateFavBtn();
+    try { history.replaceState(null, "", "#code-" + p.code); } catch (e) { /* hash update unavailable */ }
+  }
+  function fetchJson(url) {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    var opts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(url, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  function lookup(rawCode) {
+    var code = normalizeBarcode(rawCode);
+    var status = $("lookup-status");
+    if (!isValidBarcode(code)) {
+      status.innerHTML = "<b>Please type a barcode with 8 to 14 numbers.</b> Letters and spaces are ignored, so you can paste the numbers as printed.";
+      return;
+    }
+    if (lookupBusy) return;
+    lookupBusy = true;
+    $("lookup-btn").disabled = true;
+    var check = barcodeCheckLabel(code);
+    status.innerHTML = "Looking up barcode <b>" + esc(code) + "</b>" + (check ? " (" + esc(check) + ")" : "") + " ...";
+    fetchJson(productUrl(code)).then(function (json) {
+      var p = normalizeProduct(json);
+      if (!p.found) {
+        status.innerHTML = "<b>Product not found.</b> Barcode " + esc(code) + " is not in the free database yet. Check the numbers, or search by product name below.";
+        $("product-card").classList.add("hidden");
+        current = null;
+        return;
+      }
+      renderProduct(p);
+      historyList = addToList(historyList, { code: p.code, name: p.name || "Unnamed product", brand: p.brand }, 10);
+      saveList("dtz-barcode-history", historyList);
+      renderSaved();
+      status.innerHTML = "Found: <b>" + esc(p.name || "Unnamed product") + "</b>. Details are below.";
+      $("product-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      status.innerHTML = "<b>Lookup failed.</b> The free database did not answer. Check your internet connection and tap Look Up again.";
+    }).then(function () {
+      lookupBusy = false;
+      $("lookup-btn").disabled = false;
+    });
+  }
+  function doSearch() {
+    var q = cleanText($("search-input").value, 80);
+    var status = $("search-status");
+    var box = $("search-results");
+    if (q.length < 2) { status.innerHTML = "<b>Please type at least 2 letters</b> of the product name."; return; }
+    status.textContent = "Searching for " + q + " ...";
+    box.innerHTML = "";
+    fetchJson(searchUrl(q)).then(function (json) {
+      var list = normalizeSearch(json);
+      if (!list.length) { status.innerHTML = "<b>No products found</b> for that name. Try a shorter or different name."; return; }
+      status.innerHTML = "Found <b>" + list.length + "</b> products. Tap one to see full details.";
+      box.innerHTML = list.map(function (e, i) {
+        var img = e.image ? '<img src="' + esc(e.image) + '" alt="">' : "";
+        var sub = [e.brand, e.quantity, e.nutriscore ? "Nutri-Score " + e.nutriscore.toUpperCase() : ""].filter(Boolean).join(" | ");
+        return '<button type="button" class="result-item" data-result="' + i + '">' + img + '<span><span class="r-name">' + esc(e.name) + '</span><br><span class="r-sub">' + esc(sub) + '</span><br><span class="r-sub mono">' + esc(e.code) + "</span></span></button>";
+      }).join("");
+      box.querySelectorAll("[data-result]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var e = list[Number(b.getAttribute("data-result"))];
+          $("barcode-input").value = e.code;
+          lookup(e.code);
+        });
+      });
+    }).catch(function () {
+      status.innerHTML = "<b>Search failed.</b> The free database did not answer. Check your internet connection and try again.";
+    });
+  }
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg); }
+    function fail() { toast("Copy failed on this browser. You can select the text manually."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+  }
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast("Downloaded " + filename);
+  }
+
+  var stream = null;
+  var scanTimer = null;
+  function stopScan() {
+    if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    $("camera-box").classList.add("hidden");
+  }
+  function startScan() {
+    var status = $("lookup-status");
+    if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.innerHTML = "<b>Camera scanning is not available in this browser.</b> Typing the barcode numbers always works. Chrome on Android supports scanning.";
+      return;
+    }
+    var detector;
+    try { detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"] }); }
+    catch (e) { status.innerHTML = "<b>Camera scanning is not available in this browser.</b> Typing the barcode numbers always works."; return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (s) {
+      stream = s;
+      var video = $("camera-video");
+      video.srcObject = s;
+      $("camera-box").classList.remove("hidden");
+      $("scan-status").textContent = "Point the camera at the barcode on the pack.";
+      video.play().catch(function () { /* autoplay handled by user tap */ });
+      scanTimer = setInterval(function () {
+        if (!stream) return;
+        detector.detect(video).then(function (codes) {
+          if (codes && codes.length && codes[0].rawValue) {
+            var code = normalizeBarcode(codes[0].rawValue);
+            stopScan();
+            if (isValidBarcode(code)) {
+              $("barcode-input").value = code;
+              toast("Barcode scanned: " + code);
+              lookup(code);
+            } else {
+              $("lookup-status").innerHTML = "<b>Scanned code is not a product barcode:</b> " + esc(cleanText(codes[0].rawValue, 40));
+            }
+          }
+        }).catch(function () { /* keep scanning */ });
+      }, 400);
+    }).catch(function () {
+      status.innerHTML = "<b>Camera permission was denied or no camera was found.</b> Typing the barcode numbers always works.";
+    });
+  }
+
+  $("lookup-btn").addEventListener("click", function () { lookup($("barcode-input").value); });
+  $("barcode-input").addEventListener("keydown", function (e) { if (e.key === "Enter") lookup($("barcode-input").value); });
+  $("scan-btn").addEventListener("click", startScan);
+  $("scan-stop-btn").addEventListener("click", stopScan);
+  $("search-btn").addEventListener("click", doSearch);
+  $("search-input").addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
+  $("fav-btn").addEventListener("click", function () {
+    if (!current || !current.found) return;
+    var idx = favoritesList.findIndex(function (e) { return e.code === current.code; });
+    if (idx >= 0) { favoritesList.splice(idx, 1); toast("Removed from favorites."); }
+    else { favoritesList = addToList(favoritesList, { code: current.code, name: current.name || "Unnamed product", brand: current.brand }, 20); toast("Added to favorites."); }
+    saveList("dtz-barcode-favorites", favoritesList);
+    renderSaved();
+    updateFavBtn();
+  });
+  $("copy-summary-btn").addEventListener("click", function () { if (current) copyText(summaryText(current), "Summary copied."); });
+  $("download-report-btn").addEventListener("click", function () { if (current) downloadText(reportFilename(current), reportText(current)); });
+  $("copy-link-btn").addEventListener("click", function () { if (current) copyText(productLink(current.code), "Product link copied."); });
+  $("clear-history-btn").addEventListener("click", function () {
+    if (this.getAttribute("data-armed") === "1") {
+      historyList = []; saveList("dtz-barcode-history", historyList); renderSaved();
+      this.textContent = "Clear Recent"; this.removeAttribute("data-armed"); toast("Recent lookups cleared.");
+    } else { this.setAttribute("data-armed", "1"); this.textContent = "Tap again to clear"; }
+  });
+  $("clear-favorites-btn").addEventListener("click", function () {
+    if (this.getAttribute("data-armed") === "1") {
+      favoritesList = []; saveList("dtz-barcode-favorites", favoritesList); renderSaved(); updateFavBtn();
+      this.textContent = "Clear Favorites"; this.removeAttribute("data-armed"); toast("Favorites cleared.");
+    } else { this.setAttribute("data-armed", "1"); this.textContent = "Tap again to clear"; }
+  });
+
+  var exRow = $("example-row");
+  exRow.innerHTML = EXAMPLES.map(function (e, i) {
+    return '<button type="button" class="btn-small" data-example="' + i + '">Example: ' + esc(e.label) + "</button>";
+  }).join("");
+  exRow.querySelectorAll("[data-example]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var e = EXAMPLES[Number(b.getAttribute("data-example"))];
+      $("barcode-input").value = e.code;
+      lookup(e.code);
+    });
+  });
+
+  renderSaved();
+  var fromHash = parseHash(window.location.hash);
+  if (fromHash) { $("barcode-input").value = fromHash; lookup(fromHash); }
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
