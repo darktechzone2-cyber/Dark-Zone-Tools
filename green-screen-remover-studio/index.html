@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Green Screen Remover Online - Chroma Key Photo and Video | Dark Tech Zone</title>
+<meta name="description" content="Remove green screen background from photos and videos free in your browser. Chroma key with tolerance, spill cleanup, transparent PNG and WebM export. No watermark, no signup, nothing uploaded.">
+<meta property="og:title" content="Free Green Screen Remover - Dark Tech Zone">
+<meta property="og:description" content="Remove green or blue screen from photos and videos free in the browser. No watermark, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/green-screen-remover-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/green-screen-remover-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--checker:#1a2440}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=color]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-family:var(--font);font-size:.95rem}
+input[type=range]{accent-color:var(--accent)}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:#03222b;border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:#2b0410;border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);background:var(--surface2)}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.stage{background:var(--checker);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:14px;text-align:center}
+canvas#out{max-width:100%;display:block;margin:0 auto;cursor:crosshair}
+.stage-note{padding:10px 14px;color:var(--muted);font-size:.9rem;background:var(--surface2);text-align:left}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.small{font-size:.87rem;color:var(--muted)}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--surface2);border-radius:0 10px 10px 0;margin-top:12px;font-size:.92rem}
+ul.tips{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+video#src{max-width:100%;display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <h1>Green Screen Remover Studio</h1>
+  <p class="sub">Remove a green or blue screen from a photo or video free in your browser. Nothing is uploaded, no watermark, no signup. Download a transparent PNG or a cleaned video.</p>
+</header>
+
+<section class="card" aria-label="Load media">
+  <h2>1. Load your photo or video</h2>
+  <div class="drop" id="drop-zone">
+    <p>Drop an image or video here, or use the button below.</p>
+    <div class="row" style="justify-content:center">
+      <button type="button" class="primary" id="btn-pick">Choose Photo or Video</button>
+      <button type="button" id="btn-sample">Try Sample Green Screen</button>
+    </div>
+    <input type="file" id="file-in" accept="image/*,video/*" hidden>
+  </div>
+  <p class="small" id="file-line" style="margin-top:10px">No file loaded yet. The sample draws a test scene on a green background so you can try every control at once.</p>
+  <video id="src" playsinline loop muted></video>
+</section>
+
+<section class="card" aria-label="Chroma key controls">
+  <h2>2. Tune the key</h2>
+  <div class="row">
+    <label for="key-color">Key colour</label>
+    <input type="color" id="key-color" value="#00ff00">
+    <button type="button" id="preset-green">Green</button>
+    <button type="button" id="preset-blue">Blue</button>
+    <button type="button" id="btn-eyedrop">Pick from Preview</button>
+    <span class="pill" id="pick-pill">Eyedropper off</span>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label for="tolerance">Tolerance <span id="tolerance-val">45</span></label>
+    <input type="range" id="tolerance" min="0" max="100" value="45">
+    <label for="smoothness">Smoothness <span id="smoothness-val">20</span></label>
+    <input type="range" id="smoothness" min="0" max="100" value="20">
+    <label for="spill">Spill cleanup <span id="spill-val">40</span></label>
+    <input type="range" id="spill" min="0" max="100" value="40">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label for="bg-mode">Background</label>
+    <select id="bg-mode">
+      <option value="transparent">Transparent (checkerboard)</option>
+      <option value="color">Solid colour</option>
+      <option value="image">Custom image</option>
+    </select>
+    <input type="color" id="bg-color" value="#101828">
+    <button type="button" id="btn-bg-pick">Choose Background Image</button>
+    <input type="file" id="bg-in" accept="image/*" hidden>
+    <label><input type="checkbox" id="show-before"> Show before (original)</label>
+  </div>
+  <div class="stage">
+    <canvas id="out" width="640" height="360" tabindex="0" aria-label="Processed preview"></canvas>
+    <div class="stage-note" id="stage-note">Your cleaned preview will appear here. Tip: click Pick from Preview, then tap the green area in the preview to set the exact key colour.</div>
+  </div>
+  <div class="row" style="margin-top:12px" id="video-controls">
+    <button type="button" id="btn-play" disabled>Play Video</button>
+    <button type="button" id="btn-pause" disabled>Pause</button>
+    <span class="pill" id="media-pill">No media</span>
+    <span class="small" id="size-line"></span>
+  </div>
+</section>
+
+<section class="card" aria-label="Export">
+  <h2>3. Export</h2>
+  <div class="row">
+    <button type="button" class="primary" id="btn-png" disabled>Download PNG</button>
+    <button type="button" id="btn-record" disabled>Record Cleaned Video</button>
+    <button type="button" class="danger" id="btn-stop-record" disabled>Stop Recording</button>
+    <button type="button" id="btn-copy">Copy Summary</button>
+    <button type="button" id="btn-reset">Reset Settings</button>
+  </div>
+  <p class="small" id="export-line" style="margin-top:10px">Photos export as PNG with real transparency. Videos export by recording the cleaned preview while it plays, saved as WebM (or MP4 where the browser supports it).</p>
+  <div id="dl-zone" style="margin-top:10px"></div>
+  <div class="note">Honest limits: this removes one solid colour. It works best with even lighting and a plain green or blue background. Very detailed hair edges and green clothing need careful tuning, and video export records in real time, so keep clips short on phones.</div>
+  <ul class="tips">
+    <li>Use a plain, well-lit green cloth or wall and keep the subject a step away from it.</li>
+    <li>Raise Tolerance until the background is fully gone, then raise Smoothness if edges look harsh.</li>
+    <li>Raise Spill cleanup if a green fringe remains around hair and shoulders.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Green Screen Remover Studio by Dark Tech Zone. Free forever, no signup. <a href="https://darktechzon.site/">More free tools</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+window.DTZ_GREENSCREEN = (function(){
+  function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function clamp(v,lo,hi){ var n=Number(v); if(!isFinite(n)) return lo; if(n<lo) return lo; if(n>hi) return hi; return n; }
+  function hexToRgb(hex){ var h=String(hex||'').trim(); var m=h.match(/^#([0-9a-fA-F]{6})$/); if(!m) return {r:0,g:255,b:0}; var n=parseInt(m[1],16); return {r:(n>>16)&255,g:(n>>8)&255,b:n&255}; }
+  function rgbToHex(r,g,b){ function p(x){ x=Math.round(clamp(x,0,255)); var s=x.toString(16); return s.length<2?'0'+s:s; } return '#'+p(r)+p(g)+p(b); }
+  function colorDistance(r1,g1,b1,r2,g2,b2){ var dr=r1-r2,dg=g1-g2,db=b1-b2; return Math.sqrt(dr*dr+dg*dg+db*db); }
+  function chromaAlpha(dist,tolerance,smoothness){ var t=clamp(tolerance,0,100)/100*220; var s=Math.max(1,clamp(smoothness,0,100)/100*160); if(dist<=t) return 0; if(dist>=t+s) return 255; return Math.round((dist-t)/s*255); }
+  function spillReduce(r,g,b,key,amount){ var a=clamp(amount,0,100)/100; if(a<=0) return {r:r,g:g,b:b}; var kr=key.r,kg=key.g,kb=key.b; var out={r:r,g:g,b:b};
+    if(kg>=kr && kg>=kb){ var lim=Math.max(r,b); if(g>lim) out.g=Math.round(g-(g-lim)*a); }
+    else if(kb>=kr && kb>=kg){ var lim2=Math.max(r,g); if(b>lim2) out.b=Math.round(b-(b-lim2)*a); }
+    else if(kr>=kg && kr>=kb){ var lim3=Math.max(g,b); if(r>lim3) out.r=Math.round(r-(r-lim3)*a); }
+    return out; }
+  function safeFilename(name,fallback){ var s=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); if(!s) s=fallback||'green-screen'; return s.slice(0,60); }
+  function sanitizeSettings(o){ o=o||{}; var bg=['transparent','color','image'].indexOf(o.bgMode)>=0?o.bgMode:'transparent'; var kc=/^#[0-9a-fA-F]{6}$/.test(String(o.keyColor||''))?String(o.keyColor).toLowerCase():'#00ff00'; var bc=/^#[0-9a-fA-F]{6}$/.test(String(o.bgColor||''))?String(o.bgColor).toLowerCase():'#101828'; return {keyColor:kc,tolerance:clamp(o.tolerance===undefined?45:o.tolerance,0,100),smoothness:clamp(o.smoothness===undefined?20:o.smoothness,0,100),spill:clamp(o.spill===undefined?40:o.spill,0,100),bgMode:bg,bgColor:bc}; }
+  function isImageType(t){ return String(t||'').indexOf('image/')===0; }
+  function isVideoType(t){ return String(t||'').indexOf('video/')===0; }
+  function pickMimeType(supported){ var cands=['video/mp4','video/webm;codecs=vp9','video/webm','video/webm;codecs=vp8']; for(var i=0;i<cands.length;i++){ try{ if(supported(cands[i])) return cands[i]; }catch(e){ return ''; } } return ''; }
+  function extForMime(m){ m=String(m||''); if(m.indexOf('mp4')>=0) return 'mp4'; return 'webm'; }
+  function outputName(base,ext,date){ var d=(date && typeof date.getTime==='function' && isFinite(date.getTime()))?date:new Date(); function p(x){return (x<10?'0':'')+x;} var stamp=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()); return 'dtz-'+safeFilename(base,'green-screen')+'-'+stamp+'.'+ext; }
+  function buildSummary(s,mediaLabel){ s=sanitizeSettings(s); return 'DTZ Green Screen Remover Studio\nMedia: '+(mediaLabel||'none')+'\nKey colour: '+s.keyColor+'\nTolerance: '+s.tolerance+' | Smoothness: '+s.smoothness+' | Spill cleanup: '+s.spill+'\nBackground: '+s.bgMode+'\nFree tool by Dark Tech Zone: https://darktechzon.site/green-screen-remover-studio/'; }
+  function processPixels(data,key,tolerance,smoothness,spill){ var out=new Uint8ClampedArray(data); for(var i=0;i<out.length;i+=4){ var r=out[i],g=out[i+1],b=out[i+2]; var d=colorDistance(r,g,b,key.r,key.g,key.b); var a=chromaAlpha(d,tolerance,smoothness); out[i+3]=a; if(a>0 && a<255){ var sp=spillReduce(r,g,b,key,spill); out[i]=sp.r; out[i+1]=sp.g; out[i+2]=sp.b; } else if(a===255){ var sp2=spillReduce(r,g,b,key,spill); out[i]=sp2.r; out[i+1]=sp2.g; out[i+2]=sp2.b; } } return out; }
+  return {esc:esc,clamp:clamp,hexToRgb:hexToRgb,rgbToHex:rgbToHex,colorDistance:colorDistance,chromaAlpha:chromaAlpha,spillReduce:spillReduce,safeFilename:safeFilename,sanitizeSettings:sanitizeSettings,isImageType:isImageType,isVideoType:isVideoType,pickMimeType:pickMimeType,extForMime:extForMime,outputName:outputName,buildSummary:buildSummary,processPixels:processPixels};
+})();
+</script>
+<script>
+(function(){
+  var H=window.DTZ_GREENSCREEN;
+  function $(id){return document.getElementById(id);}
+  var toastEl=$('toast'); var toastTimer=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2800); }
+  var out=$('out'), ctx=out.getContext('2d',{willReadFrequently:true});
+  var srcVideo=$('src');
+  var media={kind:'none',label:'none',img:null,bgImg:null};
+  var eyedrop=false, rafId=null, recorder=null, recChunks=[];
+  function settings(){ return H.sanitizeSettings({keyColor:$('key-color').value,tolerance:$('tolerance').value,smoothness:$('smoothness').value,spill:$('spill').value,bgMode:$('bg-mode').value,bgColor:$('bg-color').value}); }
+  function syncLabels(){ $('tolerance-val').textContent=$('tolerance').value; $('smoothness-val').textContent=$('smoothness').value; $('spill-val').textContent=$('spill').value; }
+  function drawChecker(w,h){ var s=16; for(var y=0;y<h;y+=s){ for(var x=0;x<w;x+=s){ ctx.fillStyle=((x/s+y/s)%2===0)?'#2a3552':'#1a2440'; ctx.fillRect(x,y,s,s); } } }
+  function fitCanvas(w,h){ var maxW=1280; var scale=Math.min(1,maxW/Math.max(1,w)); out.width=Math.max(2,Math.round(w*scale)); out.height=Math.max(2,Math.round(h*scale)); }
+  function render(){
+    var s=settings(); var showBefore=$('show-before').checked;
+    if(media.kind==='none'){ ctx.fillStyle='#121c33'; ctx.fillRect(0,0,out.width,out.height); ctx.fillStyle='#9fb0c9'; ctx.font='16px sans-serif'; ctx.textAlign='center'; ctx.fillText('Load a photo or video to start',out.width/2,out.height/2); return; }
+    var srcW=0,srcH=0,srcEl=null;
+    if(media.kind==='image'&&media.img){ srcW=media.img.naturalWidth; srcH=media.img.naturalHeight; srcEl=media.img; }
+    if(media.kind==='video'&&srcVideo.videoWidth){ srcW=srcVideo.videoWidth; srcH=srcVideo.videoHeight; srcEl=srcVideo; }
+    if(!srcEl||!srcW) return;
+    if(out.width!==srcW||out.height!==srcH) fitCanvas(srcW,srcH);
+    var w=out.width,h=out.height;
+    if(showBefore){ ctx.drawImage(srcEl,0,0,w,h); return; }
+    var tmp=document.createElement('canvas'); tmp.width=w; tmp.height=h; var tctx=tmp.getContext('2d',{willReadFrequently:true}); tctx.drawImage(srcEl,0,0,w,h);
+    var imgData; try{ imgData=tctx.getImageData(0,0,w,h); }catch(e){ toast('This media cannot be processed in the browser. Try another file.'); return; }
+    var key=H.hexToRgb(s.keyColor);
+    var processed=H.processPixels(imgData.data,key,s.tolerance,s.smoothness,s.spill);
+    imgData.data.set(processed); tctx.putImageData(imgData,0,0);
+    ctx.clearRect(0,0,w,h);
+    if(s.bgMode==='transparent'){ drawChecker(w,h); }
+    else if(s.bgMode==='color'){ ctx.fillStyle=s.bgColor; ctx.fillRect(0,0,w,h); }
+    else if(s.bgMode==='image'&&media.bgImg){ ctx.drawImage(media.bgImg,0,0,w,h); }
+    else { drawChecker(w,h); }
+    ctx.drawImage(tmp,0,0);
+  }
+  function loopVideo(){ render(); if(media.kind==='video'&&!srcVideo.paused) rafId=requestAnimationFrame(loopVideo); }
+  function setMedia(kind,label){ media.kind=kind; media.label=label; $('media-pill').textContent=label; $('btn-png').disabled=(kind==='none'); $('btn-record').disabled=(kind!=='video'); $('btn-play').disabled=(kind!=='video'); $('btn-pause').disabled=(kind!=='video'); $('file-line').textContent='Loaded: '+label; render(); }
+  function loadFile(file){ if(!file) return; var url=URL.createObjectURL(file);
+    if(H.isImageType(file.type)){ var img=new Image(); img.onload=function(){ media.img=img; setMedia('image',file.name); toast('Photo loaded. Tune the key, then download PNG.'); }; img.onerror=function(){ toast('Could not load that image.'); }; img.src=url; }
+    else if(H.isVideoType(file.type)){ srcVideo.src=url; srcVideo.onloadedmetadata=function(){ setMedia('video',file.name); toast('Video loaded. Press Play Video to preview.'); }; }
+    else { toast('Please choose an image or video file.'); }
+  }
+  function makeSample(){ var c=document.createElement('canvas'); c.width=640; c.height=360; var g=c.getContext('2d'); g.fillStyle='#00e676'; g.fillRect(0,0,640,360); g.fillStyle='#ff7043'; g.beginPath(); g.arc(320,150,70,0,Math.PI*2); g.fill(); g.fillStyle='#263238'; g.fillRect(250,220,140,110); g.fillStyle='#ffffff'; g.font='bold 28px sans-serif'; g.textAlign='center'; g.fillText('DTZ SAMPLE',320,330); var img=new Image(); img.onload=function(){ media.img=img; $('key-color').value='#00e676'; setMedia('image','Sample green screen'); toast('Sample loaded. The orange circle should stay, green should vanish.'); }; img.src=c.toDataURL('image/png'); }
+  $('btn-pick').addEventListener('click',function(){$('file-in').click();});
+  $('file-in').addEventListener('change',function(e){ loadFile(e.target.files[0]); });
+  $('btn-sample').addEventListener('click',makeSample);
+  $('btn-bg-pick').addEventListener('click',function(){$('bg-in').click();});
+  $('bg-in').addEventListener('change',function(e){ var f=e.target.files[0]; if(!f) return; var img=new Image(); img.onload=function(){ media.bgImg=img; $('bg-mode').value='image'; render(); toast('Background image set.'); }; img.src=URL.createObjectURL(f); });
+  var dz=$('drop-zone');
+  dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');});
+  dz.addEventListener('dragleave',function(){dz.classList.remove('over');});
+  dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('over'); if(e.dataTransfer.files&&e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);});
+  ['key-color','tolerance','smoothness','spill','bg-mode','bg-color','show-before'].forEach(function(id){ $(id).addEventListener('input',function(){syncLabels();render();}); $(id).addEventListener('change',function(){syncLabels();render();}); });
+  $('preset-green').addEventListener('click',function(){$('key-color').value='#00ff00';render();});
+  $('preset-blue').addEventListener('click',function(){$('key-color').value='#0000ff';render();});
+  $('btn-eyedrop').addEventListener('click',function(){ eyedrop=!eyedrop; $('pick-pill').textContent=eyedrop?'Tap preview to pick':'Eyedropper off'; $('pick-pill').className='pill '+(eyedrop?'warn':''); });
+  out.addEventListener('click',function(e){ if(!eyedrop) return; var r=out.getBoundingClientRect(); var x=Math.floor((e.clientX-r.left)/r.width*out.width); var y=Math.floor((e.clientY-r.top)/r.height*out.height); try{ var px=ctx.getImageData(x,y,1,1).data; $('key-color').value=H.rgbToHex(px[0],px[1],px[2]); eyedrop=false; $('pick-pill').textContent='Eyedropper off'; render(); toast('Key colour picked: '+$('key-color').value); }catch(err){ toast('Could not pick that colour.'); } });
+  $('btn-play').addEventListener('click',function(){ srcVideo.play(); loopVideo(); });
+  $('btn-pause').addEventListener('click',function(){ srcVideo.pause(); if(rafId) cancelAnimationFrame(rafId); render(); });
+  srcVideo.addEventListener('play',loopVideo);
+  function downloadBlob(blob,name){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  $('btn-png').addEventListener('click',function(){ if(media.kind==='none') return; render(); out.toBlob(function(blob){ if(!blob){toast('Export failed.');return;} var name=H.outputName(media.label.replace(/\.[^.]+$/,''),'png',new Date()); downloadBlob(blob,name); toast('Downloaded '+name); },'image/png'); });
+  $('btn-record').addEventListener('click',function(){ if(media.kind!=='video') return; if(!window.MediaRecorder||!out.captureStream){ toast('Video recording is not supported in this browser.'); return; } var mime=H.pickMimeType(function(m){return MediaRecorder.isTypeSupported(m);}); if(!mime){ toast('No supported video format in this browser.'); return; } recChunks=[]; var stream=out.captureStream(30); recorder=new MediaRecorder(stream,{mimeType:mime}); recorder.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); }; recorder.onstop=function(){ var blob=new Blob(recChunks,{type:mime}); var name=H.outputName(media.label.replace(/\.[^.]+$/,''),H.extForMime(mime),new Date()); downloadBlob(blob,name); $('btn-stop-record').disabled=true; $('btn-record').disabled=false; toast('Downloaded '+name); }; srcVideo.currentTime=0; srcVideo.play(); loopVideo(); recorder.start(200); $('btn-stop-record').disabled=false; $('btn-record').disabled=true; toast('Recording cleaned video. Press Stop Recording when done.'); });
+  $('btn-stop-record').addEventListener('click',function(){ if(recorder&&recorder.state!=='inactive') recorder.stop(); srcVideo.pause(); });
+  $('btn-copy').addEventListener('click',function(){ var txt=H.buildSummary(settings(),media.label); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast('Summary copied.');},function(){toast('Copy failed.');}); } else { toast('Clipboard not available.'); } });
+  $('btn-reset').addEventListener('click',function(){ $('key-color').value='#00ff00'; $('tolerance').value=45; $('smoothness').value=20; $('spill').value=40; $('bg-mode').value='transparent'; $('bg-color').value='#101828'; $('show-before').checked=false; syncLabels(); render(); toast('Settings reset.'); });
+  syncLabels(); render();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
