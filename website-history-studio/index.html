@@ -261,6 +261,17 @@ window.DTZ_HISTORY = (function(){
     return buildCdxUrl(domain, 120, y+'0101', y+'1231');
   }
   function buildAvailableUrl(domain){ return AVAILABLE_BASE + '?url=' + encodeURIComponent(domain); }
+  function buildAvailableProxyUrl(domain){ return 'https://proxy.cors.dev/' + buildAvailableUrl(domain); }
+  function latestFromSnapshots(list){
+    if(!Array.isArray(list) || list.length===0) return null;
+    var best = null;
+    for(var i=0;i<list.length;i++){
+      var it = list[i];
+      if(!it || !/^\d{14}$/.test(String(it.timestamp||''))) continue;
+      if(!best || String(it.timestamp) > String(best.timestamp)) best = it;
+    }
+    return best;
+  }
   function buildSaveUrl(domain){ return 'https://web.archive.org/save/https://' + domain + '/'; }
 
   function parseTimestamp(ts){
@@ -519,7 +530,8 @@ window.DTZ_HISTORY = (function(){
     esc: esc, clamp: clamp,
     normalizeDomain: normalizeDomain, validateDomain: validateDomain, isValidDomain: isValidDomain,
     buildCdxUrl: buildCdxUrl, buildCdxFirstUrl: buildCdxFirstUrl, buildCdxEarliestUrl: buildCdxEarliestUrl,
-    buildCdxYearUrl: buildCdxYearUrl, buildAvailableUrl: buildAvailableUrl, buildSaveUrl: buildSaveUrl,
+    buildCdxYearUrl: buildCdxYearUrl, buildAvailableUrl: buildAvailableUrl, buildAvailableProxyUrl: buildAvailableProxyUrl,
+    latestFromSnapshots: latestFromSnapshots, buildSaveUrl: buildSaveUrl,
     parseTimestamp: parseTimestamp, formatTimestamp: formatTimestamp, formatDateOnly: formatDateOnly,
     ageFrom: ageFrom, formatAge: formatAge, yearsActive: yearsActive, buildYearList: buildYearList,
     isHttpUrl: isHttpUrl, buildSnapshotUrl: buildSnapshotUrl, safeSnapshotUrl: safeSnapshotUrl,
@@ -771,12 +783,21 @@ window.DTZ_HISTORY = (function(){
     btnSearch.disabled = true;
     setStatus('Checking the Wayback Machine for ' + domain + '... this can take a few seconds.');
     var pFirst = fetchJson(H.buildCdxFirstUrl(domain), 45000).catch(function(){ return null; });
-    var pAvail = fetchJson(H.buildAvailableUrl(domain), 30000).catch(function(){ return null; });
+    var pAvail = fetchJson(H.buildAvailableUrl(domain), 30000).catch(function(){ return null; })
+      .then(function(d){ return H.normalizeAvailable(d) ? d : fetchJson(H.buildAvailableProxyUrl(domain), 30000).catch(function(){ return null; }); });
     var pEarly = fetchJson(H.buildCdxEarliestUrl(domain), 60000).catch(function(){ return null; });
     Promise.all([pFirst, pAvail, pEarly]).then(function(results){
       var firstSnaps = H.normalizeSnapshots(results[0]);
       var latest = H.normalizeAvailable(results[1]);
+      var latestFromCdx = null;
+      if(!latest){
+        var cy = new Date().getFullYear();
+        latestFromCdx = fetchJson(H.buildCdxYearUrl(domain, cy), 45000).catch(function(){ return null; })
+          .then(function(d){ var l = H.latestFromSnapshots(H.normalizeSnapshots(d)); return l || fetchJson(H.buildCdxYearUrl(domain, cy-1), 45000).catch(function(){ return null; }).then(function(d2){ return H.latestFromSnapshots(H.normalizeSnapshots(d2)); }); });
+      }
       var early = H.normalizeSnapshots(results[2]);
+      return (latestFromCdx || Promise.resolve(null)).then(function(cdxLatest){
+      if(!latest && cdxLatest) latest = {timestamp: cdxLatest.timestamp, url: cdxLatest.url, status: cdxLatest.status};
       state.domain = domain;
       state.snapshots = early;
       state.loadedCount = early.length;
@@ -799,6 +820,7 @@ window.DTZ_HISTORY = (function(){
       } else {
         setStatus('History loaded for ' + domain + '. Scroll down for the timeline and year explorer.');
       }
+      });
     }).catch(function(){
       setError('Something went wrong while loading. Please check your connection and try again.');
     }).then(function(){
