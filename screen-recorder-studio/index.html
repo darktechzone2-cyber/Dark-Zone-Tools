@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Screen Recorder - No Watermark, No Signup | Dark Tech Zone</title>
+<meta name="description" content="Record your screen, camera or microphone free in your browser. No watermark, no signup, nothing uploaded. Pause, preview and download your recording as a video file.">
+<meta property="og:title" content="Free Online Screen Recorder - Dark Tech Zone">
+<meta property="og:description" content="Record screen, camera or mic free in the browser. No watermark, no signup, nothing uploaded. Preview and download instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/screen-recorder-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/screen-recorder-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+:root{
+  --bg:#070b14; --surface:#0d1424; --surface2:#121c33; --text:#eef3fb; --muted:#9fb0c9;
+  --accent:#00e5ff; --accent2:#ff2e88; --border:#223357; --ok:#2ee6a8; --warn:#ffc857; --danger:#ff5c7a;
+  --font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-family:var(--font);font-size:.95rem}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:#03222b;border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:#2b0410;border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mode-btn{text-align:left;padding:14px}
+.mode-btn[aria-pressed=true]{border-color:var(--accent);background:var(--surface2)}
+.mode-btn b{display:block;font-size:1rem;margin-bottom:4px}
+.mode-btn span{color:var(--muted);font-size:.85rem}
+.stage{background:#000;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:14px}
+video{width:100%;display:block;max-height:420px;background:#000}
+.stage-note{padding:10px 14px;color:var(--muted);font-size:.9rem;background:var(--surface2)}
+.timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.rec-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--danger);margin-right:8px;vertical-align:middle}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.bad{color:var(--danger);border-color:var(--danger)}
+.rec-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;background:var(--surface2)}
+.rec-item video{border-radius:8px;margin-top:8px}
+.small{font-size:.87rem;color:var(--muted)}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--surface2);border-radius:0 10px 10px 0;margin-top:12px;font-size:.92rem}
+ul.tips{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <h1>Screen Recorder Studio</h1>
+  <p class="sub">Record your screen, camera or microphone free in your browser. No watermark, no signup, nothing is uploaded. Preview your recording and download it as a video file.</p>
+</header>
+
+<section class="card" aria-label="Recorder">
+  <h2>1. Choose what to record</h2>
+  <div class="mode-grid" role="group" aria-label="Recording mode">
+    <button type="button" class="mode-btn" id="mode-screen" aria-pressed="true"><b>Screen</b><span>Record a tab, window or your whole screen. Best on a computer.</span></button>
+    <button type="button" class="mode-btn" id="mode-camera" aria-pressed="false"><b>Camera</b><span>Record yourself with your camera and microphone.</span></button>
+    <button type="button" class="mode-btn" id="mode-mic" aria-pressed="false"><b>Microphone only</b><span>Voice recording only, saved as an audio file.</span></button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <label for="quality">Quality</label>
+    <select id="quality">
+      <option value="standard">Standard (smaller file)</option>
+      <option value="high">High (clearer, bigger file)</option>
+    </select>
+    <label for="countdown">Countdown</label>
+    <select id="countdown">
+      <option value="0">Off</option>
+      <option value="3" selected>3 seconds</option>
+      <option value="5">5 seconds</option>
+    </select>
+    <label><input type="checkbox" id="with-mic" checked> Include microphone (Screen mode)</label>
+  </div>
+  <p class="small" id="support-line" style="margin-top:10px">Checking what this browser can record...</p>
+
+  <div class="stage">
+    <video id="preview" autoplay muted playsinline></video>
+    <div class="stage-note" id="stage-note">Your live preview will appear here. Nothing is recorded until you press Start Recording.</div>
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <span class="timer" id="timer">00:00</span>
+    <span class="pill" id="state-pill">Ready</span>
+    <span class="small" id="size-line"></span>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="btn-start">Start Recording</button>
+    <button type="button" id="btn-pause" disabled>Pause</button>
+    <button type="button" class="danger" id="btn-stop" disabled>Stop</button>
+  </div>
+  <p class="small" id="status-line" role="status" style="margin-top:10px"></p>
+</section>
+
+<section class="card" aria-label="Your recordings">
+  <h2>2. Your recordings</h2>
+  <p class="small" id="empty-line">No recordings yet. Finished recordings appear here so you can play and download them.</p>
+  <div id="rec-list"></div>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="btn-copy-summary">Copy Summary</button>
+    <button type="button" id="btn-clear">Clear All</button>
+  </div>
+  <div class="note">Recordings live only in this browser tab. Download the ones you want to keep before you close or refresh this page, or they will be lost. Nothing is uploaded to any server.</div>
+</section>
+
+<section class="card" aria-label="How to use">
+  <h2>How to use</h2>
+  <ul class="tips">
+    <li><b>Screen:</b> press Start Recording, then pick a tab, window or screen in the browser popup. Tick "Share tab audio" in that popup if you want the tab sound too.</li>
+    <li><b>Camera:</b> allow camera and microphone access when the browser asks.</li>
+    <li>Use Pause for breaks. Press Stop when you finish, then press Download on your recording below.</li>
+    <li>On most phones, browsers cannot record the phone screen. Camera and microphone recording still work on phones. For phone screen recording, use the recorder built into your phone.</li>
+    <li>Long recordings use memory. For very long sessions, record in parts and download each part.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var DTZ_RECORDER = (function () {
+  'use strict';
+  var MODES = ['screen', 'camera', 'mic'];
+  var MIME_CANDIDATES = {
+    video: ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'],
+    audio: ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']
+  };
+  var MAX_RECORDINGS = 10;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function clamp(n, lo, hi) {
+    n = Number(n);
+    if (!isFinite(n)) return lo;
+    return Math.min(hi, Math.max(lo, n));
+  }
+  function fmtClock(totalSeconds) {
+    var s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    function pad(x) { return (x < 10 ? '0' : '') + x; }
+    return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(sec);
+  }
+  function fmtBytes(bytes) {
+    var b = Math.max(0, Number(bytes) || 0);
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    if (b < 1024 * 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + ' MB';
+    return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+  }
+  function safeFilename(name, fallback) {
+    var s = String(name == null ? '' : name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    return s || fallback || 'recording';
+  }
+  function extForMime(mime) {
+    var m = String(mime || '').toLowerCase();
+    if (m.indexOf('mp4') >= 0) return 'mp4';
+    if (m.indexOf('webm') >= 0) return 'webm';
+    if (m.indexOf('ogg') >= 0) return 'ogg';
+    if (m.indexOf('wav') >= 0) return 'wav';
+    if (m.indexOf('audio') >= 0) return 'webm';
+    return 'webm';
+  }
+  function pickMimeType(kind, isSupported) {
+    var list = MIME_CANDIDATES[kind === 'audio' ? 'audio' : 'video'];
+    var check = typeof isSupported === 'function' ? isSupported : function () { return false; };
+    for (var i = 0; i < list.length; i++) {
+      try { if (check(list[i])) return list[i]; } catch (e) { /* keep looking */ }
+    }
+    return '';
+  }
+  function modeLabel(mode) {
+    if (mode === 'screen') return 'Screen';
+    if (mode === 'camera') return 'Camera';
+    if (mode === 'mic') return 'Microphone only';
+    return 'Screen';
+  }
+  function validMode(mode) { return MODES.indexOf(mode) >= 0 ? mode : 'screen'; }
+  function sanitizeSettings(raw) {
+    var r = raw && typeof raw === 'object' ? raw : {};
+    var cd = [0, 3, 5].indexOf(Number(r.countdown)) >= 0 ? Number(r.countdown) : 3;
+    return {
+      mode: validMode(r.mode),
+      quality: r.quality === 'high' ? 'high' : 'standard',
+      countdown: cd,
+      withMic: r.withMic !== false
+    };
+  }
+  function bitrateFor(quality, kind) {
+    if (kind === 'audio') return quality === 'high' ? 192000 : 128000;
+    return quality === 'high' ? 8000000 : 2500000;
+  }
+  function recordingName(mode, dateObj) {
+    var d = dateObj && typeof dateObj.getTime === 'function' && !isNaN(dateObj.getTime()) ? dateObj : new Date();
+    function pad(x) { return (x < 10 ? '0' : '') + x; }
+    var stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+    return 'dtz-' + validMode(mode) + '-recording-' + stamp;
+  }
+  function elapsedSeconds(startedAt, pausedTotalMs, nowMs) {
+    var start = Number(startedAt) || 0, paused = Math.max(0, Number(pausedTotalMs) || 0), now = Number(nowMs) || 0;
+    if (!start || now < start) return 0;
+    return Math.max(0, Math.floor((now - start - paused) / 1000));
+  }
+  function sanitizeRecording(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var mode = validMode(raw.mode);
+    var seconds = Math.floor(clamp(raw.seconds, 0, 24 * 3600));
+    var bytes = Math.floor(clamp(raw.bytes, 0, 4 * 1024 * 1024 * 1024));
+    var mime = String(raw.mime || '').slice(0, 80);
+    var name = safeFilename(raw.name, recordingName(mode, new Date(raw.createdAt || Date.now())));
+    return {
+      id: String(raw.id || '').slice(0, 40) || ('rec-' + Math.floor(Math.random() * 1e9)),
+      mode: mode, seconds: seconds, bytes: bytes, mime: mime, name: name,
+      ext: extForMime(mime),
+      createdAt: Number(raw.createdAt) || Date.now()
+    };
+  }
+  function addRecording(list, rec) {
+    var out = Array.isArray(list) ? list.slice() : [];
+    var clean = sanitizeRecording(rec);
+    if (!clean) return out;
+    out.unshift(clean);
+    return out.slice(0, MAX_RECORDINGS);
+  }
+  function supportSummary(support) {
+    var s = support && typeof support === 'object' ? support : {};
+    var parts = [];
+    parts.push('Screen capture: ' + (s.display ? 'available' : 'not available in this browser'));
+    parts.push('Camera and microphone: ' + (s.userMedia ? 'available' : 'not available in this browser'));
+    parts.push('Recorder engine: ' + (s.recorder ? 'available' : 'not available in this browser'));
+    return parts.join('. ') + '.';
+  }
+  function canRecord(mode, support) {
+    var s = support && typeof support === 'object' ? support : {};
+    if (!s.recorder) return false;
+    if (validMode(mode) === 'screen') return !!s.display;
+    return !!s.userMedia;
+  }
+  function buildSummary(recordings) {
+    var list = Array.isArray(recordings) ? recordings.map(sanitizeRecording).filter(Boolean) : [];
+    var lines = ['DTZ Screen Recorder Studio - recording summary'];
+    if (!list.length) {
+      lines.push('No recordings yet.');
+    } else {
+      list.forEach(function (r, i) {
+        lines.push((i + 1) + '. ' + r.name + '.' + r.ext + ' - ' + modeLabel(r.mode) + ', ' + fmtClock(r.seconds) + ', ' + fmtBytes(r.bytes));
+      });
+    }
+    lines.push('Free tool: https://darktechzon.site/screen-recorder-studio/');
+    return lines.join('\n');
+  }
+  function errorMessage(err) {
+    var name = err && err.name ? String(err.name) : '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') return 'Permission was denied. Allow access in the browser popup and try again.';
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return 'No matching camera or microphone was found on this device.';
+    if (name === 'NotReadableError' || name === 'TrackStartError') return 'The device is busy or blocked by another app. Close other apps using it and try again.';
+    if (name === 'AbortError') return 'Recording setup was cancelled. Press Start Recording to try again.';
+    if (name === 'OverconstrainedError') return 'This device cannot provide the requested quality. Try Standard quality.';
+    return 'Recording could not start. Check permissions and try again.';
+  }
+
+  return {
+    MODES: MODES, MIME_CANDIDATES: MIME_CANDIDATES, MAX_RECORDINGS: MAX_RECORDINGS,
+    esc: esc, clamp: clamp, fmtClock: fmtClock, fmtBytes: fmtBytes, safeFilename: safeFilename,
+    extForMime: extForMime, pickMimeType: pickMimeType, modeLabel: modeLabel, validMode: validMode,
+    sanitizeSettings: sanitizeSettings, bitrateFor: bitrateFor, recordingName: recordingName,
+    elapsedSeconds: elapsedSeconds, sanitizeRecording: sanitizeRecording, addRecording: addRecording,
+    supportSummary: supportSummary, canRecord: canRecord, buildSummary: buildSummary, errorMessage: errorMessage
+  };
+})();
+if (typeof window !== 'undefined') window.DTZ_RECORDER = DTZ_RECORDER;
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var H = window.DTZ_RECORDER;
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg) { $('status-line').textContent = msg || ''; }
+
+  var support = {
+    display: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
+    userMedia: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+    recorder: typeof window.MediaRecorder !== 'undefined'
+  };
+  $('support-line').textContent = H.supportSummary(support);
+
+  var settings = H.sanitizeSettings({ mode: 'screen', quality: 'standard', countdown: 3, withMic: true });
+  var stream = null, recorder = null, chunks = [], recordings = [];
+  var startedAt = 0, pausedTotal = 0, pauseStarted = 0, timerId = null, state = 'ready';
+  var clearArmed = false;
+
+  function setMode(mode) {
+    settings.mode = H.validMode(mode);
+    ['screen', 'camera', 'mic'].forEach(function (m) {
+      $('mode-' + m).setAttribute('aria-pressed', m === settings.mode ? 'true' : 'false');
+    });
+    $('with-mic').disabled = settings.mode !== 'screen';
+    updateButtons();
+  }
+  ['screen', 'camera', 'mic'].forEach(function (m) {
+    $('mode-' + m).addEventListener('click', function () { if (state === 'ready') setMode(m); });
+  });
+  $('quality').addEventListener('change', function () { settings.quality = $('quality').value === 'high' ? 'high' : 'standard'; });
+  $('countdown').addEventListener('change', function () { settings.countdown = Number($('countdown').value) || 0; });
+  $('with-mic').addEventListener('change', function () { settings.withMic = $('with-mic').checked; });
+
+  function setPill(text, cls) { var p = $('state-pill'); p.textContent = text; p.className = 'pill' + (cls ? ' ' + cls : ''); }
+  function updateButtons() {
+    var can = H.canRecord(settings.mode, support);
+    $('btn-start').disabled = state !== 'ready' || !can;
+    $('btn-pause').disabled = !(state === 'recording' || state === 'paused');
+    $('btn-pause').textContent = state === 'paused' ? 'Resume' : 'Pause';
+    $('btn-stop').disabled = !(state === 'recording' || state === 'paused');
+    if (!can && state === 'ready') setStatus('This browser cannot record in ' + H.modeLabel(settings.mode) + ' mode. Try Chrome or Edge on a computer for screen recording.');
+  }
+
+  function stopStream() {
+    if (stream) { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); stream = null; }
+    $('preview').srcObject = null;
+  }
+  function tick() {
+    var secs = state === 'paused'
+      ? H.elapsedSeconds(startedAt, pausedTotal + (Date.now() - pauseStarted), Date.now())
+      : H.elapsedSeconds(startedAt, pausedTotal, Date.now());
+    $('timer').textContent = H.fmtClock(secs);
+    var bytes = chunks.reduce(function (a, c) { return a + (c.size || 0); }, 0);
+    $('size-line').textContent = state === 'recording' || state === 'paused' ? 'Recorded so far: ' + H.fmtBytes(bytes) : '';
+  }
+
+  function countdownThenStart() {
+    var n = settings.countdown;
+    if (!n) { beginRecording(); return; }
+    state = 'countdown'; updateButtons();
+    setPill('Starting in ' + n + '...', 'warn');
+    var iv = setInterval(function () {
+      n--;
+      if (n <= 0) { clearInterval(iv); beginRecording(); }
+      else setPill('Starting in ' + n + '...', 'warn');
+    }, 1000);
+  }
+
+  function beginRecording() {
+    var kind = settings.mode === 'mic' ? 'audio' : 'video';
+    var mime = H.pickMimeType(kind, function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); });
+    var opts = { videoBitsPerSecond: H.bitrateFor(settings.quality, 'video'), audioBitsPerSecond: H.bitrateFor(settings.quality, 'audio') };
+    if (mime) opts.mimeType = mime;
+    try { recorder = new MediaRecorder(stream, opts); }
+    catch (e) {
+      try { recorder = new MediaRecorder(stream); }
+      catch (e2) { setStatus('The recorder could not start in this browser.'); stopStream(); state = 'ready'; setPill('Ready'); updateButtons(); return; }
+    }
+    chunks = [];
+    recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    recorder.onstop = finishRecording;
+    recorder.start(1000);
+    startedAt = Date.now(); pausedTotal = 0; pauseStarted = 0;
+    state = 'recording';
+    setPill('Recording', 'bad');
+    setStatus('Recording ' + H.modeLabel(settings.mode) + '. Press Stop when you finish.');
+    timerId = setInterval(tick, 500); tick();
+    updateButtons();
+  }
+
+  function finishRecording() {
+    clearInterval(timerId); timerId = null;
+    var seconds = H.elapsedSeconds(startedAt, pausedTotal, Date.now());
+    var mime = recorder && recorder.mimeType ? recorder.mimeType : (settings.mode === 'mic' ? 'audio/webm' : 'video/webm');
+    var blob = new Blob(chunks, { type: mime });
+    stopStream();
+    state = 'ready'; setPill('Ready'); $('timer').textContent = '00:00'; $('size-line').textContent = '';
+    if (!blob.size) { setStatus('The recording was empty, so nothing was saved.'); updateButtons(); return; }
+    var meta = H.sanitizeRecording({
+      id: 'rec-' + Date.now(), mode: settings.mode, seconds: seconds, bytes: blob.size,
+      mime: mime, name: H.recordingName(settings.mode, new Date()), createdAt: Date.now()
+    });
+    meta.url = URL.createObjectURL(blob);
+    recordings.unshift(meta);
+    if (recordings.length > H.MAX_RECORDINGS) {
+      var dropped = recordings.splice(H.MAX_RECORDINGS);
+      dropped.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    }
+    renderRecordings();
+    setStatus('Recording saved below. Press Download to keep it as a file.');
+    toast('Recording ready: ' + meta.name + '.' + meta.ext);
+    updateButtons();
+  }
+
+  function renderRecordings() {
+    var list = $('rec-list');
+    $('empty-line').style.display = recordings.length ? 'none' : '';
+    list.innerHTML = recordings.map(function (r, i) {
+      var media = r.mode === 'mic'
+        ? '<audio controls src="' + H.esc(r.url) + '" style="width:100%;margin-top:8px"></audio>'
+        : '<video controls src="' + H.esc(r.url) + '"></video>';
+      return '<div class="rec-item">' +
+        '<div class="row"><b>' + H.esc(r.name + '.' + r.ext) + '</b>' +
+        '<span class="pill ok">' + H.esc(H.modeLabel(r.mode)) + '</span>' +
+        '<span class="small">' + H.fmtClock(r.seconds) + ' - ' + H.fmtBytes(r.bytes) + '</span></div>' +
+        media +
+        '<div class="row" style="margin-top:8px">' +
+        '<button type="button" data-dl="' + i + '">Download</button>' +
+        '<button type="button" data-del="' + i + '">Delete</button>' +
+        '</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-dl]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = recordings[Number(b.getAttribute('data-dl'))];
+        var a = document.createElement('a'); a.href = r.url; a.download = r.name + '.' + r.ext;
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('Download started: ' + r.name + '.' + r.ext);
+      });
+    });
+    list.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var idx = Number(b.getAttribute('data-del'));
+        var r = recordings[idx];
+        if (b.getAttribute('data-armed') !== '1') { b.setAttribute('data-armed', '1'); b.textContent = 'Tap again to delete'; return; }
+        if (r.url) URL.revokeObjectURL(r.url);
+        recordings.splice(idx, 1); renderRecordings(); toast('Recording deleted.');
+      });
+    });
+  }
+
+  $('btn-start').addEventListener('click', function () {
+    if (state !== 'ready') return;
+    setStatus('Waiting for permission...');
+    var p;
+    if (settings.mode === 'screen') {
+      p = navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }).then(function (disp) {
+        if (!settings.withMic) return disp;
+        return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (mic) {
+          var combined = new MediaStream();
+          disp.getVideoTracks().forEach(function (t) { combined.addTrack(t); });
+          disp.getAudioTracks().forEach(function (t) { combined.addTrack(t); });
+          mic.getAudioTracks().forEach(function (t) { combined.addTrack(t); });
+          combined._extra = mic;
+          return combined;
+        }).catch(function () { return disp; });
+      });
+    } else if (settings.mode === 'camera') {
+      p = navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    } else {
+      p = navigator.mediaDevices.getUserMedia({ audio: true });
+    }
+    p.then(function (s) {
+      stream = s;
+      var extra = s._extra;
+      if (extra) { var orig = stopStream; stream.getTracks().forEach(function (t) { t.addEventListener('ended', function () { if (state === 'recording') $('btn-stop').click(); }); }); }
+      if (settings.mode === 'mic') {
+        $('preview').srcObject = null;
+        $('stage-note').textContent = 'Microphone recording. There is no video preview in this mode.';
+      } else {
+        $('preview').srcObject = s;
+        $('stage-note').textContent = 'Live preview. Recording starts after the countdown.';
+      }
+      var vt = s.getVideoTracks()[0];
+      if (vt) vt.addEventListener('ended', function () { if (state === 'recording' || state === 'paused') $('btn-stop').click(); });
+      countdownThenStart();
+    }).catch(function (err) {
+      setStatus(H.errorMessage(err));
+      state = 'ready'; setPill('Ready'); updateButtons();
+    });
+  });
+
+  $('btn-pause').addEventListener('click', function () {
+    if (!recorder) return;
+    if (state === 'recording') {
+      recorder.pause(); pauseStarted = Date.now(); state = 'paused'; setPill('Paused', 'warn'); setStatus('Paused. Press Resume to continue.');
+    } else if (state === 'paused') {
+      recorder.resume(); pausedTotal += Date.now() - pauseStarted; pauseStarted = 0; state = 'recording'; setPill('Recording', 'bad'); setStatus('Recording resumed.');
+    }
+    tick(); updateButtons();
+  });
+
+  $('btn-stop').addEventListener('click', function () {
+    if (recorder && (state === 'recording' || state === 'paused')) {
+      if (state === 'paused') pausedTotal += Date.now() - pauseStarted;
+      try { recorder.stop(); } catch (e) { finishRecording(); }
+    }
+  });
+
+  $('btn-copy-summary').addEventListener('click', function () {
+    var text = H.buildSummary(recordings);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Summary copied.'); }, function () { toast('Copy failed in this browser.'); });
+    } else { toast('Copy is not available in this browser.'); }
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!recordings.length) { toast('There are no recordings to clear.'); return; }
+    if (!clearArmed) { clearArmed = true; $('btn-clear').textContent = 'Tap again to clear all'; setTimeout(function () { clearArmed = false; $('btn-clear').textContent = 'Clear All'; }, 4000); return; }
+    recordings.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    recordings = []; clearArmed = false; $('btn-clear').textContent = 'Clear All';
+    renderRecordings(); toast('All recordings cleared.');
+  });
+
+  setMode('screen');
+  updateButtons();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
