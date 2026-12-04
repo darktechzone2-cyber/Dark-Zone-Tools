@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Website History Checker - Wayback Machine Timeline | Dark Tech Zone</title>
+<meta name="description" content="See any website history free with the Wayback Machine. Find the first snapshot, site age, latest saved copy and a year by year timeline. No signup, no key.">
+<meta property="og:title" content="Free Website History Checker - Dark Tech Zone">
+<meta property="og:description" content="Check when a website first appeared, how old it is, and open old saved copies from the Wayback Machine. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/website-history-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/website-history-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text]{flex:1 1 260px;min-width:0}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button svg{flex:none}
+.chip{border-radius:999px;padding:7px 14px;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.stat .v{font-size:1.02rem;font-weight:700;overflow-wrap:break-word}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.bad{color:var(--danger);border-color:var(--danger)}
+.small{font-size:.87rem;color:var(--muted)}
+.err{color:var(--danger);font-size:.92rem}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--surface2);border-radius:0 10px 10px 0;margin-top:12px;font-size:.92rem}
+.snap-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.snap{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.snap .when{font-weight:700}
+.snap .orig{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere;flex:1 1 200px;min-width:0}
+.year-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.year-btn{padding:8px 12px;font-size:.9rem}
+.year-btn.active{border-color:var(--accent);color:var(--accent)}
+canvas#year-chart{max-width:100%;display:block;margin:14px auto 0;background:var(--surface2);border:1px solid var(--border);border-radius:10px}
+.link-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+ul.tips{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <h1>Website History Studio</h1>
+  <p class="sub">See the history of any website with the Wayback Machine. Find when a site was first saved, how old it is, and open old copies of its pages. Free, no signup, no key.</p>
+</header>
+
+<section class="card" aria-label="Search a website">
+  <h2>1. Enter a website</h2>
+  <div class="row">
+    <label for="domain-in">Website address</label>
+    <input type="text" id="domain-in" placeholder="example.com" autocomplete="off" spellcheck="false">
+    <button type="button" class="primary" id="btn-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      Check History
+    </button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <span class="small">Try:</span>
+    <button type="button" class="chip" data-domain="google.com">google.com</button>
+    <button type="button" class="chip" data-domain="wikipedia.org">wikipedia.org</button>
+    <button type="button" class="chip" data-domain="example.com">example.com</button>
+    <button type="button" class="chip" data-domain="darktechzon.site">darktechzon.site</button>
+  </div>
+  <p class="small" id="status-line" style="margin-top:12px">Type a domain like wikipedia.org and tap Check History. You can also paste a full link, the tool will clean it.</p>
+  <p class="err hidden" id="error-line" role="alert"></p>
+</section>
+
+<section class="card hidden" id="results-card" aria-label="History results">
+  <h2>2. History of <span id="result-domain"></span></h2>
+  <div class="stats">
+    <div class="stat"><div class="k">First seen</div><div class="v" id="stat-first">-</div></div>
+    <div class="stat"><div class="k">Site age</div><div class="v" id="stat-age">-</div></div>
+    <div class="stat"><div class="k">Latest snapshot</div><div class="v" id="stat-latest">-</div></div>
+    <div class="stat"><div class="k">Years active</div><div class="v" id="stat-years">-</div></div>
+    <div class="stat"><div class="k">Snapshots loaded</div><div class="v" id="stat-count">-</div></div>
+  </div>
+  <p class="small" style="margin-top:12px">Compare the very first saved copy with the newest one:</p>
+  <div class="row" style="margin-top:8px">
+    <button type="button" id="btn-open-first">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+      Open First Snapshot
+    </button>
+    <button type="button" id="btn-open-latest">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><line x1="16" y1="3" x2="16" y2="7"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="3" y1="11" x2="21" y2="11"></line></svg>
+      Open Latest Snapshot
+    </button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="btn-copy-summary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy Summary
+    </button>
+    <button type="button" id="btn-download">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Download Report
+    </button>
+    <button type="button" id="btn-copy-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+      Copy Link
+    </button>
+    <button type="button" id="btn-fav-toggle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"></polygon></svg>
+      <span id="fav-toggle-label">Add to Favorites</span>
+    </button>
+    <a id="link-save" href="#" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+      Save this page now
+    </a>
+  </div>
+  <p class="small" style="margin-top:10px">Save this page now opens archive.org in a new tab and asks the Wayback Machine to save the site today. Archive.org may rate-limit saves, so it can sometimes ask you to wait and try again.</p>
+  <p class="small hidden" id="empty-line" style="margin-top:10px">No snapshots found for this website yet. The Wayback Machine has not saved it, or the address was never crawled. You can use Save this page now to request the first save.</p>
+</section>
+
+<section class="card hidden" id="timeline-card" aria-label="Earliest snapshots timeline">
+  <h2>3. Earliest snapshots</h2>
+  <div class="row">
+    <label for="filter-mode">Show</label>
+    <select id="filter-mode">
+      <option value="all">All snapshots</option>
+      <option value="200">Only status 200</option>
+    </select>
+    <label for="sort-mode">Order</label>
+    <select id="sort-mode">
+      <option value="old">Oldest first</option>
+      <option value="new">Newest first</option>
+    </select>
+    <span class="pill" id="timeline-pill">0 shown</span>
+  </div>
+  <ul class="snap-list" id="snapshot-list"></ul>
+  <p class="small" id="timeline-note" style="margin-top:10px">These are the earliest saved days for this site, one snapshot per day. Status 200 means the page loaded fine when it was saved.</p>
+</section>
+
+<section class="card hidden" id="year-card" aria-label="Year explorer">
+  <h2>4. Explore by year</h2>
+  <p class="small">Tap a year to load that year saved days and see how many snapshots were taken each month.</p>
+  <div class="year-grid" id="year-buttons"></div>
+  <p class="small" id="year-status" style="margin-top:12px">No year loaded yet.</p>
+  <canvas id="year-chart" width="760" height="220" tabindex="0" aria-label="Snapshots per month chart"></canvas>
+  <ul class="snap-list" id="year-list"></ul>
+  <p class="small" id="year-note" style="margin-top:10px"></p>
+</section>
+
+<section class="card" aria-label="Recent and favorites">
+  <h2>Recent and favorites</h2>
+  <p class="small">Recent checks</p>
+  <div class="link-list" id="recent-list"></div>
+  <p class="small" style="margin-top:12px">Favorites</p>
+  <div class="link-list" id="fav-list"></div>
+  <div class="row" style="margin-top:14px">
+    <button type="button" id="btn-clear-recent">Clear Recent</button>
+    <button type="button" id="btn-clear-favs">Clear Favorites</button>
+  </div>
+  <p class="small" style="margin-top:8px">Clearing takes two taps: tap once to arm, tap again to clear. Lists are saved only in this browser.</p>
+</section>
+
+<section class="card" aria-label="About this data">
+  <h2>Good to know</h2>
+  <ul class="tips">
+    <li>Snapshots are copies saved by the Wayback Machine at archive.org. They show how a page looked on the day it was saved.</li>
+    <li>Some pages are never saved, so a missing result does not mean the website never existed.</li>
+    <li>Old snapshots may load slowly or miss images, because the original files are sometimes gone.</li>
+    <li>All history data comes from the Internet Archive. This tool only reads it and shows it in a simple timeline.</li>
+  </ul>
+  <div class="note">Honest limits: the first snapshot is the first copy the Wayback Machine saved, which can be later than the day the website truly launched. Counts here are the snapshots this tool loaded, not the full archive total.</div>
+</section>
+
+<footer>
+  <p>Website History Studio by Dark Tech Zone. Free forever, no signup. <a href="https://darktechzon.site/">More free tools</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+window.DTZ_HISTORY = (function(){
+  var CANONICAL = 'https://darktechzon.site/website-history-studio/';
+  var CDX_PROXY = 'https://proxy.cors.dev/https://web.archive.org/cdx/search/cdx';
+  var AVAILABLE_BASE = 'https://archive.org/wayback/available';
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function clamp(v,lo,hi){ var n=Number(v); if(!isFinite(n)) return lo; if(n<lo) return lo; if(n>hi) return hi; return n; }
+
+  function normalizeDomain(input){
+    var s = String(input||'').trim().toLowerCase();
+    if(!s) return '';
+    if(s.indexOf('javascript:')>=0 || s.indexOf('data:')>=0 || s.indexOf('vbscript:')>=0) return '';
+    s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//,'');
+    var at = s.lastIndexOf('@');
+    if(at>=0) s = s.slice(at+1);
+    s = s.split('/')[0].split('?')[0].split('#')[0];
+    s = s.replace(/:\d+$/,'');
+    s = s.replace(/\.+$/,'');
+    if(s.indexOf('www.')===0) s = s.slice(4);
+    s = s.replace(/\s+/g,'');
+    return s;
+  }
+
+  function validateDomain(domain){
+    var d = String(domain||'');
+    if(!d) return 'Please enter a website address.';
+    if(d.length>253) return 'That address is too long.';
+    if(d.indexOf('.')<0) return 'Please enter a full domain like example.com.';
+    if(/\s/.test(d)) return 'The address cannot contain spaces.';
+    var labels = d.split('.');
+    for(var i=0;i<labels.length;i++){
+      var lab = labels[i];
+      if(!lab) return 'The address has an empty part.';
+      if(lab.length>63) return 'One part of the address is too long.';
+      if(!/^[a-z0-9-]+$/.test(lab)) return 'The address has characters that are not allowed.';
+      if(lab.charAt(0)==='-' || lab.charAt(lab.length-1)==='-') return 'A part of the address cannot start or end with a dash.';
+    }
+    var tld = labels[labels.length-1];
+    if(tld.length<2) return 'The ending of the address looks too short.';
+    if(/^[0-9]+$/.test(tld)) return 'The ending of the address cannot be only numbers.';
+    return '';
+  }
+
+  function isValidDomain(domain){ return validateDomain(domain)===''; }
+
+  function buildCdxUrl(domain, limit, from, to){
+    var u = CDX_PROXY + '?url=' + encodeURIComponent(domain) + '&output=json&fl=timestamp,original,statuscode,mimetype';
+    if(from) u += '&from=' + encodeURIComponent(from);
+    if(to) u += '&to=' + encodeURIComponent(to);
+    u += '&collapse=timestamp:8&limit=' + String(limit);
+    return u;
+  }
+  function buildCdxFirstUrl(domain){ return buildCdxUrl(domain, 1, '', ''); }
+  function buildCdxEarliestUrl(domain){ return buildCdxUrl(domain, 60, '', ''); }
+  function buildCdxYearUrl(domain, year){
+    var y = String(Math.floor(clamp(year, 1990, 2100)));
+    return buildCdxUrl(domain, 120, y+'0101', y+'1231');
+  }
+  function buildAvailableUrl(domain){ return AVAILABLE_BASE + '?url=' + encodeURIComponent(domain); }
+  function buildSaveUrl(domain){ return 'https://web.archive.org/save/https://' + domain + '/'; }
+
+  function parseTimestamp(ts){
+    var s = String(ts||'');
+    if(!/^\d{14}$/.test(s)) return null;
+    var y=+s.slice(0,4), mo=+s.slice(4,6), d=+s.slice(6,8), h=+s.slice(8,10), mi=+s.slice(10,12), se=+s.slice(12,14);
+    if(mo<1||mo>12||d<1||d>31||h>23||mi>59||se>59) return null;
+    var date = new Date(Date.UTC(y, mo-1, d, h, mi, se));
+    if(isNaN(date.getTime())) return null;
+    if(date.getUTCFullYear()!==y || date.getUTCMonth()!==mo-1 || date.getUTCDate()!==d) return null;
+    return date;
+  }
+
+  function formatTimestamp(ts){
+    var date = parseTimestamp(ts);
+    if(!date) return 'Unknown date';
+    var pkt = new Date(date.getTime() + 5*60*60*1000);
+    var dd = pkt.getUTCDate();
+    var mon = MONTHS[pkt.getUTCMonth()];
+    var yy = pkt.getUTCFullYear();
+    var hh = pkt.getUTCHours();
+    var mm = pkt.getUTCMinutes();
+    var h12 = hh%12; if(h12===0) h12=12;
+    var ampm = hh<12 ? 'AM' : 'PM';
+    var mmStr = (mm<10?'0':'')+mm;
+    return dd + ' ' + mon + ' ' + yy + ', ' + h12 + ':' + mmStr + ' ' + ampm + ' PKT';
+  }
+
+  function formatDateOnly(ts){
+    var date = parseTimestamp(ts);
+    if(!date) return 'Unknown date';
+    var pkt = new Date(date.getTime() + 5*60*60*1000);
+    return pkt.getUTCDate() + ' ' + MONTHS[pkt.getUTCMonth()] + ' ' + pkt.getUTCFullYear();
+  }
+
+  function ageFrom(firstTs, nowDate){
+    var start = parseTimestamp(firstTs);
+    if(!start) return null;
+    var now = nowDate instanceof Date && !isNaN(nowDate.getTime()) ? nowDate : new Date();
+    if(now.getTime() < start.getTime()) return {years:0, months:0, days:0};
+    var y = now.getUTCFullYear() - start.getUTCFullYear();
+    var m = now.getUTCMonth() - start.getUTCMonth();
+    var d = now.getUTCDate() - start.getUTCDate();
+    if(d<0){
+      m -= 1;
+      var prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0));
+      d += prev.getUTCDate();
+    }
+    if(m<0){ y -= 1; m += 12; }
+    if(y<0){ y=0; m=0; d=0; }
+    return {years:y, months:m, days:d};
+  }
+
+  function formatAge(age){
+    if(!age) return 'Unknown';
+    var parts = [];
+    if(age.years>0) parts.push(age.years + (age.years===1?' year':' years'));
+    if(age.months>0) parts.push(age.months + (age.months===1?' month':' months'));
+    if(age.days>0 || parts.length===0) parts.push(age.days + (age.days===1?' day':' days'));
+    return parts.join(', ');
+  }
+
+  function yearsActive(firstTs, latestTs){
+    var a = parseTimestamp(firstTs), b = parseTimestamp(latestTs);
+    if(!a || !b) return 0;
+    var n = b.getUTCFullYear() - a.getUTCFullYear() + 1;
+    return n<1 ? 1 : n;
+  }
+
+  function buildYearList(firstYear, currentYear){
+    var f = Math.floor(Number(firstYear)), c = Math.floor(Number(currentYear));
+    if(!isFinite(f) || !isFinite(c) || c<f) return [];
+    var out = [];
+    for(var y=f;y<=c;y++) out.push(y);
+    return out;
+  }
+
+  function isHttpUrl(u){
+    var s = String(u||'');
+    return /^https?:\/\/[^\s"'<>]+$/i.test(s);
+  }
+
+  function buildSnapshotUrl(timestamp, original){
+    var ts = String(timestamp||'');
+    if(!/^\d{14}$/.test(ts)) return '';
+    if(!isHttpUrl(original)) return '';
+    return 'https://web.archive.org/web/' + ts + '/' + String(original);
+  }
+
+  function safeSnapshotUrl(url){
+    var s = String(url||'').trim();
+    if(!s) return '';
+    if(s.indexOf('http://web.archive.org/')===0) s = 'https://' + s.slice(7);
+    if(!/^https:\/\/web\.archive\.org\/web\/\d{14}\/https?:\/\/[^\s"'<>]+$/.test(s)) return '';
+    return s;
+  }
+
+  function normalizeSnapshots(data){
+    if(!Array.isArray(data)) return [];
+    var out = [];
+    for(var i=0;i<data.length;i++){
+      var row = data[i];
+      if(!Array.isArray(row) || row.length<4) continue;
+      var ts = String(row[0]||'');
+      if(ts==='timestamp') continue;
+      if(!/^\d{14}$/.test(ts)) continue;
+      if(!parseTimestamp(ts)) continue;
+      var original = String(row[1]||'');
+      if(!isHttpUrl(original)) continue;
+      var status = String(row[2]||'').trim();
+      if(!/^\d{3}$/.test(status)) status = '';
+      var mime = String(row[3]||'').slice(0,80);
+      out.push({timestamp:ts, original:original, status:status, mime:mime, url:buildSnapshotUrl(ts, original)});
+    }
+    return out;
+  }
+
+  function normalizeAvailable(data){
+    if(!data || typeof data!=='object') return null;
+    var snaps = data.archived_snapshots;
+    if(!snaps || typeof snaps!=='object') return null;
+    var closest = snaps.closest;
+    if(!closest || typeof closest!=='object') return null;
+    if(closest.available!==true) return null;
+    var ts = String(closest.timestamp||'');
+    if(!/^\d{14}$/.test(ts) || !parseTimestamp(ts)) return null;
+    var url = safeSnapshotUrl(closest.url||'');
+    if(!url){
+      var raw = String(closest.url||'');
+      var m = raw.match(/\/web\/(\d{14})\/(https?:\/\/[^\s"'<>]+)$/);
+      if(m) url = buildSnapshotUrl(m[1], m[2]);
+    }
+    if(!url) return null;
+    var status = String(closest.status||'').trim();
+    if(!/^\d{3}$/.test(status)) status = '';
+    return {timestamp:ts, url:url, status:status};
+  }
+
+  function monthHistogram(snapshots, year){
+    var counts = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var y = String(year||'');
+    if(!Array.isArray(snapshots)) return counts;
+    for(var i=0;i<snapshots.length;i++){
+      var ts = String(snapshots[i] && snapshots[i].timestamp || '');
+      if(ts.slice(0,4)!==y) continue;
+      var mo = +ts.slice(4,6);
+      if(mo>=1 && mo<=12) counts[mo-1] += 1;
+    }
+    return counts;
+  }
+
+  function filterSnapshots(list, mode){
+    if(!Array.isArray(list)) return [];
+    if(mode==='200') return list.filter(function(s){ return s && s.status==='200'; });
+    return list.slice();
+  }
+
+  function sortSnapshots(list, dir){
+    if(!Array.isArray(list)) return [];
+    var out = list.slice();
+    out.sort(function(a,b){
+      var ta = String(a&&a.timestamp||''), tb = String(b&&b.timestamp||'');
+      if(ta<tb) return -1;
+      if(ta>tb) return 1;
+      return 0;
+    });
+    if(dir==='new') out.reverse();
+    return out;
+  }
+
+  function statusClass(status){
+    var s = String(status||'');
+    if(s==='200') return 'ok';
+    if(s.charAt(0)==='3') return 'warn';
+    if(s) return 'bad';
+    return '';
+  }
+
+  function buildSummary(state){
+    state = state||{};
+    var lines = [];
+    lines.push('Website history for ' + (state.domain||'unknown'));
+    if(state.firstTs) lines.push('First seen: ' + formatTimestamp(state.firstTs));
+    if(state.ageText) lines.push('Site age: ' + state.ageText);
+    if(state.latestTs) lines.push('Latest snapshot: ' + formatTimestamp(state.latestTs));
+    if(state.yearsActive) lines.push('Years active: ' + state.yearsActive);
+    if(typeof state.loadedCount==='number') lines.push('Snapshots loaded: ' + state.loadedCount);
+    if(state.firstUrl) lines.push('First snapshot: ' + state.firstUrl);
+    if(state.latestUrl) lines.push('Latest snapshot: ' + state.latestUrl);
+    lines.push('Data: Internet Archive Wayback Machine (archive.org)');
+    lines.push('Checked with DTZ Website History Studio: ' + CANONICAL);
+    return lines.join('\n');
+  }
+
+  function buildReport(state){
+    state = state||{};
+    var lines = [];
+    lines.push('DTZ Website History Studio - Report');
+    lines.push('Website: ' + (state.domain||'unknown'));
+    lines.push('Checked: ' + (state.checkedText||''));
+    lines.push('');
+    if(state.firstTs) lines.push('First seen: ' + formatTimestamp(state.firstTs) + ' (timestamp ' + state.firstTs + ')');
+    else lines.push('First seen: no snapshots found');
+    if(state.ageText) lines.push('Site age: ' + state.ageText);
+    if(state.latestTs) lines.push('Latest snapshot: ' + formatTimestamp(state.latestTs) + ' (timestamp ' + state.latestTs + ')');
+    if(state.yearsActive) lines.push('Years active: ' + state.yearsActive);
+    if(typeof state.loadedCount==='number') lines.push('Snapshots loaded in this check: ' + state.loadedCount);
+    lines.push('');
+    lines.push('Earliest snapshots (one per day):');
+    var list = Array.isArray(state.snapshots) ? state.snapshots : [];
+    if(list.length===0) lines.push('None loaded.');
+    for(var i=0;i<list.length;i++){
+      var s = list[i];
+      lines.push('- ' + formatTimestamp(s.timestamp) + ' | status ' + (s.status||'unknown') + ' | ' + s.url);
+    }
+    lines.push('');
+    lines.push('Note: snapshots are copies saved by the Wayback Machine. Some pages are never saved, and old snapshots may load slowly or miss images.');
+    lines.push('Data: Internet Archive Wayback Machine (archive.org)');
+    lines.push('Made with DTZ Website History Studio: ' + CANONICAL);
+    return lines.join('\n');
+  }
+
+  function sanitizeList(arr, cap){
+    var out = [];
+    var seen = {};
+    if(!Array.isArray(arr)) return out;
+    var limit = Math.floor(clamp(cap, 1, 100));
+    for(var i=0;i<arr.length && out.length<limit;i++){
+      var d = normalizeDomain(arr[i]);
+      if(!d || !isValidDomain(d)) continue;
+      if(seen[d]) continue;
+      seen[d] = true;
+      out.push(d);
+    }
+    return out;
+  }
+
+  function parseHash(hash){
+    var s = String(hash||'');
+    var m = s.match(/#site-([a-z0-9.-]+)/i);
+    if(!m) return '';
+    var d = normalizeDomain(m[1]);
+    return isValidDomain(d) ? d : '';
+  }
+
+  function buildHash(domain){ return '#site-' + String(domain||''); }
+
+  function safeFilename(name, fallback){
+    var s = String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(!s) s = fallback||'history';
+    return s.slice(0,60);
+  }
+
+  return {
+    CANONICAL: CANONICAL,
+    esc: esc, clamp: clamp,
+    normalizeDomain: normalizeDomain, validateDomain: validateDomain, isValidDomain: isValidDomain,
+    buildCdxUrl: buildCdxUrl, buildCdxFirstUrl: buildCdxFirstUrl, buildCdxEarliestUrl: buildCdxEarliestUrl,
+    buildCdxYearUrl: buildCdxYearUrl, buildAvailableUrl: buildAvailableUrl, buildSaveUrl: buildSaveUrl,
+    parseTimestamp: parseTimestamp, formatTimestamp: formatTimestamp, formatDateOnly: formatDateOnly,
+    ageFrom: ageFrom, formatAge: formatAge, yearsActive: yearsActive, buildYearList: buildYearList,
+    isHttpUrl: isHttpUrl, buildSnapshotUrl: buildSnapshotUrl, safeSnapshotUrl: safeSnapshotUrl,
+    normalizeSnapshots: normalizeSnapshots, normalizeAvailable: normalizeAvailable,
+    monthHistogram: monthHistogram, filterSnapshots: filterSnapshots, sortSnapshots: sortSnapshots,
+    statusClass: statusClass, buildSummary: buildSummary, buildReport: buildReport,
+    sanitizeList: sanitizeList, parseHash: parseHash, buildHash: buildHash, safeFilename: safeFilename
+  };
+})();
+</script>
+<script>
+(function(){
+  var H = window.DTZ_HISTORY;
+  function $(id){ return document.getElementById(id); }
+  var input = $('domain-in'), btnSearch = $('btn-search'), statusLine = $('status-line'), errorLine = $('error-line');
+  var resultsCard = $('results-card'), timelineCard = $('timeline-card'), yearCard = $('year-card');
+  var toast = $('toast');
+  var state = { domain:'', firstTs:'', firstUrl:'', latestTs:'', latestUrl:'', ageText:'', yearsActive:0, loadedCount:0, snapshots:[], yearSnaps:[], yearLoaded:0 };
+  var busy = false;
+  var RECENT_KEY = 'dtz-history-recent', FAV_KEY = 'dtz-history-favs';
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg){ statusLine.textContent = msg; }
+  function setError(msg){
+    if(msg){ errorLine.textContent = msg; errorLine.classList.remove('hidden'); }
+    else { errorLine.textContent = ''; errorLine.classList.add('hidden'); }
+  }
+
+  function loadList(key, cap){
+    try{
+      var raw = localStorage.getItem(key);
+      if(!raw) return [];
+      return H.sanitizeList(JSON.parse(raw), cap);
+    }catch(e){ return []; }
+  }
+  function saveList(key, list){
+    try{ localStorage.setItem(key, JSON.stringify(list)); }catch(e){}
+  }
+  function pushRecent(domain){
+    var list = loadList(RECENT_KEY, 10).filter(function(d){ return d!==domain; });
+    list.unshift(domain);
+    saveList(RECENT_KEY, H.sanitizeList(list, 10));
+    renderLists();
+  }
+  function isFav(domain){ return loadList(FAV_KEY, 20).indexOf(domain)>=0; }
+  function toggleFav(domain){
+    var list = loadList(FAV_KEY, 20);
+    if(list.indexOf(domain)>=0) list = list.filter(function(d){ return d!==domain; });
+    else list.unshift(domain);
+    saveList(FAV_KEY, H.sanitizeList(list, 20));
+    renderLists();
+    updateFavLabel();
+  }
+  function updateFavLabel(){
+    var label = $('fav-toggle-label');
+    if(!state.domain){ label.textContent = 'Add to Favorites'; return; }
+    label.textContent = isFav(state.domain) ? 'Remove from Favorites' : 'Add to Favorites';
+  }
+  function renderLists(){
+    renderChips($('recent-list'), loadList(RECENT_KEY, 10), 'No recent checks yet.');
+    renderChips($('fav-list'), loadList(FAV_KEY, 20), 'No favorites yet. Open a site history and tap Add to Favorites.');
+  }
+  function renderChips(box, list, emptyText){
+    box.innerHTML = '';
+    if(list.length===0){
+      var p = document.createElement('span');
+      p.className = 'small'; p.textContent = emptyText;
+      box.appendChild(p);
+      return;
+    }
+    list.forEach(function(domain){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = domain;
+      b.addEventListener('click', function(){ input.value = domain; runSearch(domain); });
+      box.appendChild(b);
+    });
+  }
+
+  function fetchJson(url, timeoutMs){
+    var ctrl = null, timer = null;
+    var opts = {};
+    if(typeof AbortController!=='undefined'){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, timeoutMs||45000);
+    }
+    return fetch(url, opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error('Request failed (' + res.status + ')');
+      return res.json();
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function renderSnapshots(list, box){
+    box.innerHTML = '';
+    if(list.length===0){
+      var li = document.createElement('li');
+      li.className = 'snap';
+      li.textContent = 'No snapshots to show with this filter.';
+      box.appendChild(li);
+      return;
+    }
+    list.forEach(function(s){
+      var li = document.createElement('li');
+      li.className = 'snap';
+      var when = document.createElement('span');
+      when.className = 'when'; when.textContent = H.formatTimestamp(s.timestamp);
+      var badge = document.createElement('span');
+      badge.className = 'pill ' + H.statusClass(s.status);
+      badge.textContent = s.status ? ('Status ' + s.status) : 'Status unknown';
+      var orig = document.createElement('span');
+      orig.className = 'orig'; orig.textContent = s.original;
+      var open = document.createElement('button');
+      open.type = 'button'; open.textContent = 'Open Snapshot';
+      open.addEventListener('click', function(){
+        var safe = H.safeSnapshotUrl(s.url);
+        if(safe) window.open(safe, '_blank', 'noopener');
+        else showToast('That snapshot link could not be verified.');
+      });
+      li.appendChild(when); li.appendChild(badge); li.appendChild(orig); li.appendChild(open);
+      box.appendChild(li);
+    });
+  }
+
+  function renderTimeline(){
+    var mode = $('filter-mode').value;
+    var dir = $('sort-mode').value;
+    var view = H.sortSnapshots(H.filterSnapshots(state.snapshots, mode), dir);
+    renderSnapshots(view, $('snapshot-list'));
+    $('timeline-pill').textContent = view.length + ' shown of ' + state.snapshots.length;
+  }
+
+  function drawChart(counts, year){
+    var canvas = $('year-chart');
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+    var styles = getComputedStyle(document.documentElement);
+    var accent = (styles.getPropertyValue('--accent')||'').trim() || '#00e5ff';
+    var muted = (styles.getPropertyValue('--muted')||'').trim() || '#9fb0c9';
+    var border = (styles.getPropertyValue('--border')||'').trim() || '#223357';
+    var W = canvas.width, Hh = canvas.height;
+    ctx.clearRect(0,0,W,Hh);
+    var max = 1;
+    counts.forEach(function(c){ if(c>max) max=c; });
+    var padL = 34, padB = 26, padT = 24;
+    var chartW = W - padL - 12, chartH = Hh - padT - padB;
+    var slot = chartW/12, barW = Math.max(8, slot*0.55);
+    ctx.strokeStyle = border; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+chartH); ctx.lineTo(padL+chartW, padT+chartH); ctx.stroke();
+    ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+    var labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    for(var i=0;i<12;i++){
+      var x = padL + slot*i + (slot-barW)/2;
+      var h = chartH * (counts[i]/max);
+      var y = padT + chartH - h;
+      ctx.fillStyle = accent;
+      if(counts[i]>0) ctx.fillRect(x, y, barW, h);
+      ctx.fillStyle = muted;
+      ctx.fillText(labels[i], padL + slot*i + slot/2, Hh-8);
+      if(counts[i]>0) ctx.fillText(String(counts[i]), padL + slot*i + slot/2, y-5);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = muted;
+    ctx.fillText('Snapshots per month in ' + year, padL, 14);
+  }
+
+  function renderYears(){
+    var box = $('year-buttons');
+    box.innerHTML = '';
+    var firstDate = H.parseTimestamp(state.firstTs);
+    if(!firstDate) return;
+    var years = H.buildYearList(firstDate.getUTCFullYear(), new Date().getUTCFullYear());
+    years.forEach(function(y){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'year-btn'; b.textContent = String(y);
+      if(y===state.yearLoaded) b.classList.add('active');
+      b.addEventListener('click', function(){ loadYear(y); });
+      box.appendChild(b);
+    });
+  }
+
+  function loadYear(year){
+    if(!state.domain) return;
+    $('year-status').textContent = 'Loading snapshots for ' + year + '...';
+    $('year-note').textContent = '';
+    fetchJson(H.buildCdxYearUrl(state.domain, year), 60000).then(function(data){
+      var snaps = H.normalizeSnapshots(data);
+      state.yearSnaps = snaps;
+      state.yearLoaded = year;
+      renderYears();
+      renderSnapshots(H.sortSnapshots(snaps, 'old'), $('year-list'));
+      drawChart(H.monthHistogram(snaps, year), year);
+      $('year-status').textContent = snaps.length + ' saved days found in ' + year + ' for ' + state.domain + '.';
+      if(snaps.length>=120) $('year-note').textContent = 'First 120 days with snapshots shown. Busy sites can have more saved days in a year.';
+      else $('year-note').textContent = 'One snapshot per saved day is shown for this year.';
+    }).catch(function(){
+      $('year-status').textContent = 'Could not load ' + year + ' right now. The archive can be slow, please try again.';
+    });
+  }
+
+  function openSafe(url, missingMsg){
+    var safe = H.safeSnapshotUrl(url);
+    if(safe) window.open(safe, '_blank', 'noopener');
+    else showToast(missingMsg);
+  }
+
+  function applyResults(){
+    resultsCard.classList.remove('hidden');
+    $('result-domain').textContent = state.domain;
+    var hasFirst = !!state.firstTs;
+    var hasLatest = !!state.latestTs;
+    $('stat-first').textContent = hasFirst ? H.formatDateOnly(state.firstTs) : 'No snapshots yet';
+    $('stat-age').textContent = state.ageText || '-';
+    $('stat-latest').textContent = hasLatest ? H.formatDateOnly(state.latestTs) : 'None found';
+    $('stat-years').textContent = state.yearsActive ? String(state.yearsActive) : '-';
+    $('stat-count').textContent = String(state.loadedCount);
+    $('btn-open-first').disabled = !state.firstUrl;
+    $('btn-open-latest').disabled = !state.latestUrl;
+    var save = $('link-save');
+    save.href = H.buildSaveUrl(state.domain);
+    if(!hasFirst && !hasLatest){
+      $('empty-line').classList.remove('hidden');
+      timelineCard.classList.add('hidden');
+      yearCard.classList.add('hidden');
+    } else {
+      $('empty-line').classList.add('hidden');
+      timelineCard.classList.remove('hidden');
+      yearCard.classList.remove('hidden');
+      renderTimeline();
+      renderYears();
+    }
+    updateFavLabel();
+  }
+
+  function runSearch(raw){
+    if(busy) return;
+    var domain = H.normalizeDomain(raw);
+    var err = H.validateDomain(domain);
+    setError('');
+    if(err){ setError(err); setStatus('Please fix the address and try again.'); return; }
+    busy = true;
+    btnSearch.disabled = true;
+    setStatus('Checking the Wayback Machine for ' + domain + '... this can take a few seconds.');
+    var pFirst = fetchJson(H.buildCdxFirstUrl(domain), 45000).catch(function(){ return null; });
+    var pAvail = fetchJson(H.buildAvailableUrl(domain), 30000).catch(function(){ return null; });
+    var pEarly = fetchJson(H.buildCdxEarliestUrl(domain), 60000).catch(function(){ return null; });
+    Promise.all([pFirst, pAvail, pEarly]).then(function(results){
+      var firstSnaps = H.normalizeSnapshots(results[0]);
+      var latest = H.normalizeAvailable(results[1]);
+      var early = H.normalizeSnapshots(results[2]);
+      state.domain = domain;
+      state.snapshots = early;
+      state.loadedCount = early.length;
+      state.yearSnaps = []; state.yearLoaded = 0;
+      var first = firstSnaps.length ? firstSnaps[0] : (early.length ? early[0] : null);
+      state.firstTs = first ? first.timestamp : '';
+      state.firstUrl = first ? first.url : '';
+      state.latestTs = latest ? latest.timestamp : '';
+      state.latestUrl = latest ? latest.url : '';
+      var age = state.firstTs ? H.ageFrom(state.firstTs, new Date()) : null;
+      state.ageText = age ? H.formatAge(age) : '';
+      state.yearsActive = (state.firstTs && state.latestTs) ? H.yearsActive(state.firstTs, state.latestTs) : 0;
+      try{ history.replaceState(null, '', H.buildHash(domain)); }catch(e){}
+      pushRecent(domain);
+      applyResults();
+      if(!state.firstTs && !state.latestTs){
+        setStatus('No snapshots found for ' + domain + ' yet. See the note below for what to do next.');
+      } else if(results[0]===null && results[2]===null){
+        setStatus('Loaded the latest snapshot for ' + domain + '. The full timeline could not load, please try again for the earliest list.');
+      } else {
+        setStatus('History loaded for ' + domain + '. Scroll down for the timeline and year explorer.');
+      }
+    }).catch(function(){
+      setError('Something went wrong while loading. Please check your connection and try again.');
+    }).then(function(){
+      busy = false;
+      btnSearch.disabled = false;
+    });
+  }
+
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast(okMsg); }
+      catch(e){ showToast('Copy did not work in this browser.'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }).catch(fallback);
+    } else fallback();
+  }
+
+  btnSearch.addEventListener('click', function(){ runSearch(input.value); });
+  input.addEventListener('keydown', function(ev){ if(ev.key==='Enter') runSearch(input.value); });
+  document.querySelectorAll('[data-domain]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      input.value = btn.getAttribute('data-domain');
+      runSearch(input.value);
+    });
+  });
+  $('filter-mode').addEventListener('change', renderTimeline);
+  $('sort-mode').addEventListener('change', renderTimeline);
+  $('btn-open-first').addEventListener('click', function(){ openSafe(state.firstUrl, 'No first snapshot is loaded yet.'); });
+  $('btn-open-latest').addEventListener('click', function(){ openSafe(state.latestUrl, 'No latest snapshot is loaded yet.'); });
+  $('btn-copy-summary').addEventListener('click', function(){
+    if(!state.domain){ showToast('Check a website first.'); return; }
+    copyText(H.buildSummary(state), 'Summary copied.');
+  });
+  $('btn-download').addEventListener('click', function(){
+    if(!state.domain){ showToast('Check a website first.'); return; }
+    var reportState = {
+      domain: state.domain, firstTs: state.firstTs, latestTs: state.latestTs,
+      ageText: state.ageText, yearsActive: state.yearsActive, loadedCount: state.loadedCount,
+      snapshots: H.sortSnapshots(state.snapshots, 'old'),
+      checkedText: new Date().toLocaleString('en-GB')
+    };
+    var blob = new Blob([H.buildReport(reportState)], {type:'text/plain'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'dtz-history-' + H.safeFilename(state.domain, 'site') + '.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 800);
+    showToast('Report downloaded.');
+  });
+  $('btn-copy-link').addEventListener('click', function(){
+    if(!state.domain){ showToast('Check a website first.'); return; }
+    copyText(H.CANONICAL + H.buildHash(state.domain), 'Link copied. It opens this same history check.');
+  });
+  $('btn-fav-toggle').addEventListener('click', function(){
+    if(!state.domain){ showToast('Check a website first.'); return; }
+    toggleFav(state.domain);
+    showToast(isFav(state.domain) ? 'Added to favorites.' : 'Removed from favorites.');
+  });
+
+  function armClear(btn, key, doneMsg){
+    var armed = false, timer = null;
+    var original = btn.textContent;
+    btn.addEventListener('click', function(){
+      if(!armed){
+        armed = true;
+        btn.textContent = 'Tap again to clear';
+        btn.classList.add('danger');
+        timer = setTimeout(function(){ armed=false; btn.textContent=original; btn.classList.remove('danger'); }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      armed = false;
+      btn.textContent = original;
+      btn.classList.remove('danger');
+      saveList(key, []);
+      renderLists();
+      updateFavLabel();
+      showToast(doneMsg);
+    });
+  }
+  armClear($('btn-clear-recent'), RECENT_KEY, 'Recent list cleared.');
+  armClear($('btn-clear-favs'), FAV_KEY, 'Favorites cleared.');
+
+  renderLists();
+  var fromHash = H.parseHash(window.location.hash);
+  if(fromHash){
+    input.value = fromHash;
+    runSearch(fromHash);
+  }
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
