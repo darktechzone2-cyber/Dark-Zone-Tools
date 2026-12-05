@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Handwriting Worksheet Maker - Tracing Letters, Numbers and Names | Dark Tech Zone</title>
+<meta name="description" content="Make printable handwriting practice worksheets free in your browser. Tracing letters A-Z, numbers, words, sentences and your child name. Download PNG or print. No signup.">
+<meta property="og:title" content="Free Handwriting Worksheet Maker - Dark Tech Zone">
+<meta property="og:description" content="Create tracing worksheets for kids in seconds. Letters, numbers, words and name practice. Free, private, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/handwriting-worksheet-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/handwriting-worksheet-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--paper:#ffffff;--ink:#1c2b4a}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+textarea{width:100%;min-height:64px;resize:vertical}
+input[type=text]{min-width:0}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border-radius:999px;padding:7px 13px;font-size:.88rem}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--text)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+canvas#sheet{width:100%;height:auto;background:var(--paper);border-radius:8px;display:block}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill b{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:12px}
+.warnbox{border:1px solid var(--warn);border-radius:10px;padding:10px 12px;color:var(--warn);font-size:.9rem;margin-top:12px;display:none}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.histitem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.empty{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:11px 18px;font-size:.92rem;z-index:9999;display:none;max-width:92vw;text-align:center}
+#printImg{display:none}
+@media print{body{background:var(--paper)} .wrap,footer,.toast{display:none!important} #printImg{display:block;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Handwriting Worksheet Studio</h1>
+<p class="sub">Make printable tracing worksheets for kids in seconds. Letters, numbers, words, sentences and name practice. Free, private, nothing uploaded.</p>
+</header>
+
+<section class="card" aria-label="Worksheet settings">
+<h2>1. Choose what to practice</h2>
+<div class="chips" id="modeChips" role="group" aria-label="Practice type">
+<button type="button" class="chip on" data-mode="letters">Letters A-Z</button>
+<button type="button" class="chip" data-mode="numbers">Numbers 0-9</button>
+<button type="button" class="chip" data-mode="name">Child Name</button>
+<button type="button" class="chip" data-mode="words">Custom Words</button>
+<button type="button" class="chip" data-mode="sentence">Sentence</button>
+</div>
+
+<div id="lettersBox" style="margin-top:14px">
+<div class="grid">
+<div class="field"><label for="caseSel">Letter case</label>
+<select id="caseSel"><option value="upper">Uppercase (A B C)</option><option value="lower">Lowercase (a b c)</option><option value="both">Both (Aa Bb Cc)</option></select></div>
+<div class="field"><label for="rangeSel">Letter range</label>
+<select id="rangeSel"><option value="all">All A-Z</option><option value="am">A to M</option><option value="nz">N to Z</option></select></div>
+</div>
+</div>
+
+<div id="nameBox" style="margin-top:14px;display:none">
+<div class="field"><label for="childName">Child name (up to 24 characters)</label>
+<input type="text" id="childName" maxlength="24" placeholder="Example: Ahmed" autocomplete="off"></div>
+</div>
+
+<div id="wordsBox" style="margin-top:14px;display:none">
+<div class="field"><label for="wordsInput">Words, one per line or separated by commas (up to 12 words)</label>
+<textarea id="wordsInput" placeholder="cat, dog, sun, book"></textarea></div>
+</div>
+
+<div id="sentenceBox" style="margin-top:14px;display:none">
+<div class="field"><label for="sentenceInput">Sentence (up to 90 characters)</label>
+<input type="text" id="sentenceInput" maxlength="90" placeholder="Example: The quick brown fox jumps" autocomplete="off"></div>
+</div>
+
+<h2 style="margin-top:20px">2. Style and size</h2>
+<div class="grid">
+<div class="field"><label for="styleSel">Practice style</label>
+<select id="styleSel"><option value="trace">Tracing (dotted letters)</option><option value="tracewrite">Trace then Write (first 2 dotted, rest blank)</option><option value="solid">Solid guide (light grey letters)</option></select></div>
+<div class="field"><label for="sizeSel">Letter size</label>
+<select id="sizeSel"><option value="large">Large (best for ages 3-5)</option><option value="medium">Medium (ages 5-7)</option><option value="small">Small (ages 7+)</option></select></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="titleInput">Worksheet title</label>
+<input type="text" id="titleInput" maxlength="48" value="Handwriting Practice" autocomplete="off"></div>
+<div class="field"><label for="headerName">Name line on sheet (optional)</label>
+<input type="text" id="headerName" maxlength="24" placeholder="Child name" autocomplete="off"></div>
+</div>
+<div class="row" style="margin-top:12px">
+<label class="check"><input type="checkbox" id="dateChk" checked> Show date line</label>
+<label class="check"><input type="checkbox" id="starsChk" checked> Show star row at bottom</label>
+</div>
+<div class="row" style="margin-top:16px">
+<button type="button" class="primary" id="makeBtn">Make Worksheet</button>
+<button type="button" id="sampleBtn">Try Sample</button>
+</div>
+<div class="warnbox" id="warnBox" role="alert"></div>
+</section>
+
+<section class="card" aria-label="Worksheet preview">
+<h2>3. Preview and save</h2>
+<canvas id="sheet" width="1240" height="1754" aria-label="Worksheet preview"></canvas>
+<div class="stat">
+<span class="pill">Rows: <b id="statRows">0</b></span>
+<span class="pill">Page: <b>A4</b></span>
+<span class="pill">File: <b id="statFile">-</b></span>
+</div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="pngBtn">Download PNG</button>
+<button type="button" id="printBtn">Print / Save PDF</button>
+<button type="button" id="copyBtn">Copy Summary</button>
+<button type="button" id="reportBtn">Download Report</button>
+</div>
+<p class="note">Printing tip: choose A4 paper and 100% scale (not fit to page) so the writing lines stay the right size. Letter shapes use the fonts on your device, so they can look slightly different on another phone or computer.</p>
+</section>
+
+<section class="card" aria-label="Recent worksheets">
+<h2>Recent worksheets</h2>
+<div class="hist" id="histList"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="danger" id="clearHistBtn">Clear History</button></div>
+<p class="note">Only worksheet settings are saved on this device (no photos, no names leave your browser). Clearing browser data removes this list.</p>
+</section>
+
+<section class="card" aria-label="How it works">
+<h2>How it works</h2>
+<p class="note" style="margin-top:0">Pick a practice type, choose tracing or trace-then-write, then tap Make Worksheet. The sheet is drawn on your device as an A4 page with three-line guides (top line, dotted middle line, base line) used in most school copybooks. Download the PNG to share on WhatsApp, or print it for pencil practice. Everything runs in your browser: no account, no upload, no watermark.</p>
+</section>
+
+<footer>
+<p>Handwriting Worksheet Studio by <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure.</p>
+</footer>
+</div>
+<img id="printImg" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Printable worksheet">
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+var DTZ_HW = (function(){
+  var MODES = ['letters','numbers','name','words','sentence'];
+  var STYLES = ['trace','tracewrite','solid'];
+  var SIZES = { large:{font:118,rowH:178}, medium:{font:92,rowH:146}, small:{font:70,rowH:116} };
+  var PAGE = { w:1240, h:1754, margin:90, headerH:250, footerH:110 };
+  var CANONICAL = 'https://darktechzon.site/handwriting-worksheet-studio/';
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function clamp(n,min,max){ n = Number(n); if(!isFinite(n)) return min; if(n<min) return min; if(n>max) return max; return n; }
+  function cleanText(s,max){ s = String(s==null?'':s).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim(); if(max && s.length>max) s = s.slice(0,max).trim(); return s; }
+  function validMode(m){ return MODES.indexOf(m)>=0; }
+  function validStyle(s){ return STYLES.indexOf(s)>=0; }
+
+  function parseWords(raw){
+    var parts = String(raw==null?'':raw).split(/[\n,;]+/);
+    var out = [];
+    for(var i=0;i<parts.length;i++){ var w = cleanText(parts[i],24); if(w) out.push(w); if(out.length>=12) break; }
+    return out;
+  }
+
+  function sanitizeSettings(raw){
+    raw = raw || {};
+    var s = {};
+    s.mode = validMode(raw.mode) ? raw.mode : 'letters';
+    s.style = validStyle(raw.style) ? raw.style : 'trace';
+    s.size = SIZES[raw.size] ? raw.size : 'large';
+    s.letterCase = ['upper','lower','both'].indexOf(raw.letterCase)>=0 ? raw.letterCase : 'upper';
+    s.range = ['all','am','nz'].indexOf(raw.range)>=0 ? raw.range : 'all';
+    s.childName = cleanText(raw.childName,24);
+    s.words = parseWords(raw.wordsRaw!=null ? raw.wordsRaw : (Array.isArray(raw.words)? raw.words.join(',') : ''));
+    s.sentence = cleanText(raw.sentence,90);
+    s.title = cleanText(raw.title,48) || 'Handwriting Practice';
+    s.headerName = cleanText(raw.headerName,24);
+    s.showDate = raw.showDate !== false;
+    s.showStars = raw.showStars !== false;
+    return s;
+  }
+
+  function letterItems(s){
+    var all = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    if(s.range==='am') all = all.slice(0,13);
+    if(s.range==='nz') all = all.slice(13);
+    return all.map(function(ch){
+      if(s.letterCase==='lower') return ch.toLowerCase();
+      if(s.letterCase==='both') return ch + ch.toLowerCase();
+      return ch;
+    });
+  }
+
+  function itemsFor(s){
+    if(s.mode==='letters') return letterItems(s);
+    if(s.mode==='numbers') return '0123456789'.split('');
+    if(s.mode==='name') return s.childName ? [s.childName] : [];
+    if(s.mode==='words') return s.words.slice();
+    if(s.mode==='sentence') return s.sentence ? [s.sentence] : [];
+    return [];
+  }
+
+  function estimateTextW(text,fontSize){ return String(text).length * fontSize * 0.62; }
+
+  function repsFor(text,fontSize,availW){
+    var w = estimateTextW(text,fontSize) + fontSize*0.45;
+    if(w<=0) return 1;
+    var r = Math.floor(availW / w);
+    return clamp(r,1,40);
+  }
+
+  function maxRows(s){
+    var rowH = SIZES[s.size].rowH;
+    var avail = PAGE.h - PAGE.margin - PAGE.headerH - PAGE.footerH;
+    return Math.max(1, Math.floor(avail / rowH));
+  }
+
+  function buildRows(s){
+    var items = itemsFor(s);
+    var font = SIZES[s.size].font;
+    var availW = PAGE.w - PAGE.margin*2;
+    var cap = maxRows(s);
+    var rows = [];
+    if(s.mode==='sentence'){
+      var words = s.sentence.split(' ').filter(Boolean);
+      var line = '';
+      for(var i=0;i<words.length;i++){
+        var trial = line ? line+' '+words[i] : words[i];
+        if(estimateTextW(trial,font) > availW && line){ rows.push({text:line,reps:1}); line = words[i]; }
+        else line = trial;
+        if(rows.length>=cap) break;
+      }
+      if(line && rows.length<cap) rows.push({text:line,reps:1});
+      return rows.slice(0,cap);
+    }
+    for(var j=0;j<items.length && rows.length<cap;j++){
+      rows.push({ text: items[j], reps: repsFor(items[j],font,availW) });
+    }
+    return rows;
+  }
+
+  function validate(s){
+    if(s.mode==='name' && !s.childName) return 'Please type the child name first.';
+    if(s.mode==='words' && !s.words.length) return 'Please type at least one word first.';
+    if(s.mode==='sentence' && !s.sentence) return 'Please type a sentence first.';
+    return '';
+  }
+
+  function slugify(s){
+    var t = cleanText(s,40).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    return t || 'worksheet';
+  }
+
+  function dateStamp(d){
+    if(!d || typeof d.getFullYear!=='function') d = new Date();
+    var m = String(d.getMonth()+1); if(m.length<2) m='0'+m;
+    var day = String(d.getDate()); if(day.length<2) day='0'+day;
+    return d.getFullYear()+'-'+m+'-'+day;
+  }
+
+  function outputName(s,d){
+    var label = s.mode==='name' ? s.childName : (s.mode==='words' ? (s.words[0]||'words') : s.mode);
+    return 'dtz-worksheet-' + slugify(label) + '-' + dateStamp(d) + '.png';
+  }
+
+  function modeLabel(m){
+    return {letters:'Letters A-Z',numbers:'Numbers 0-9',name:'Child Name',words:'Custom Words',sentence:'Sentence'}[m] || m;
+  }
+  function styleLabel(s){
+    return {trace:'Tracing (dotted)',tracewrite:'Trace then Write',solid:'Solid guide'}[s] || s;
+  }
+
+  function summaryText(s,rowCount){
+    var lines = [];
+    lines.push('Handwriting Worksheet - Dark Tech Zone');
+    lines.push('Type: ' + modeLabel(s.mode));
+    lines.push('Style: ' + styleLabel(s.style) + ' | Size: ' + s.size);
+    lines.push('Rows on sheet: ' + rowCount);
+    if(s.mode==='name') lines.push('Name: ' + s.childName);
+    if(s.mode==='words') lines.push('Words: ' + s.words.join(', '));
+    if(s.mode==='sentence') lines.push('Sentence: ' + s.sentence);
+    lines.push('Made free at: ' + CANONICAL);
+    return lines.join('\n');
+  }
+
+  function reportText(s,rowCount,d){
+    return summaryText(s,rowCount) + '\nDate: ' + dateStamp(d) + '\nPrint tip: A4 paper, 100% scale.\n';
+  }
+
+  function sanitizeHistory(list){
+    if(!Array.isArray(list)) return [];
+    var out = [];
+    for(var i=0;i<list.length;i++){
+      var e = list[i] || {};
+      if(!validMode(e.mode)) continue;
+      out.push({ mode:e.mode, style:validStyle(e.style)?e.style:'trace', size:SIZES[e.size]?e.size:'large',
+        label: cleanText(e.label,60), rows: clamp(Math.round(Number(e.rows)||0),0,99), at: cleanText(e.at,30) });
+      if(out.length>=10) break;
+    }
+    return out;
+  }
+
+  function historyLabel(s){
+    if(s.mode==='name') return 'Name: ' + s.childName;
+    if(s.mode==='words') return 'Words: ' + s.words.slice(0,3).join(', ') + (s.words.length>3?' ...':'');
+    if(s.mode==='sentence') return 'Sentence: ' + s.sentence.slice(0,40);
+    if(s.mode==='numbers') return 'Numbers 0-9';
+    return 'Letters (' + s.letterCase + ', ' + s.range + ')';
+  }
+
+  return { MODES:MODES, STYLES:STYLES, SIZES:SIZES, PAGE:PAGE, CANONICAL:CANONICAL,
+    esc:esc, clamp:clamp, cleanText:cleanText, validMode:validMode, validStyle:validStyle,
+    parseWords:parseWords, sanitizeSettings:sanitizeSettings, letterItems:letterItems,
+    itemsFor:itemsFor, estimateTextW:estimateTextW, repsFor:repsFor, maxRows:maxRows,
+    buildRows:buildRows, validate:validate, slugify:slugify, dateStamp:dateStamp,
+    outputName:outputName, modeLabel:modeLabel, styleLabel:styleLabel,
+    summaryText:summaryText, reportText:reportText, sanitizeHistory:sanitizeHistory,
+    historyLabel:historyLabel };
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var H = window.DTZ_HW;
+function $(id){ return document.getElementById(id); }
+var mode = 'letters';
+var current = null;
+var currentRows = [];
+var HIST_KEY = 'dtz_hw_history_v1';
+
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },2600); }
+function warn(msg){ var w=$('warnBox'); if(msg){ w.textContent=msg; w.style.display='block'; } else { w.style.display='none'; } }
+
+function readSettings(){
+  return H.sanitizeSettings({
+    mode: mode,
+    style: $('styleSel').value,
+    size: $('sizeSel').value,
+    letterCase: $('caseSel').value,
+    range: $('rangeSel').value,
+    childName: $('childName').value,
+    wordsRaw: $('wordsInput').value,
+    sentence: $('sentenceInput').value,
+    title: $('titleInput').value,
+    headerName: $('headerName').value,
+    showDate: $('dateChk').checked,
+    showStars: $('starsChk').checked
+  });
+}
+
+function setMode(m){
+  mode = m;
+  var chips = $('modeChips').querySelectorAll('.chip');
+  chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-mode')===m); });
+  $('lettersBox').style.display = m==='letters' ? 'block' : 'none';
+  $('nameBox').style.display = m==='name' ? 'block' : 'none';
+  $('wordsBox').style.display = m==='words' ? 'block' : 'none';
+  $('sentenceBox').style.display = m==='sentence' ? 'block' : 'none';
+}
+
+function drawSheet(s, rows){
+  var cv = $('sheet'); var ctx = cv.getContext('2d');
+  var P = H.PAGE; var font = H.SIZES[s.size].font; var rowH = H.SIZES[s.size].rowH;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,P.w,P.h);
+  ctx.fillStyle = '#1c2b4a'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold 54px "Segoe UI", Arial, sans-serif';
+  ctx.fillText(s.title, P.w/2, P.margin + 60);
+  ctx.font = '30px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#5a6b8c';
+  ctx.fillText('Dark Tech Zone - Learn. Build. Secure.', P.w/2, P.margin + 105);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#1c2b4a'; ctx.font = '32px "Segoe UI", Arial, sans-serif';
+  var nameText = 'Name: ' + (s.headerName || '________________');
+  ctx.fillText(nameText, P.margin, P.margin + 175);
+  if(s.showDate){
+    ctx.textAlign = 'right';
+    ctx.fillText('Date: ____________', P.w - P.margin, P.margin + 175);
+    ctx.textAlign = 'left';
+  }
+  var y = P.margin + P.headerH;
+  var x0 = P.margin, x1 = P.w - P.margin;
+  var fontStr = 'bold ' + font + 'px "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive';
+  rows.forEach(function(row){
+    var base = y + rowH*0.78;
+    var top = base - font*0.72;
+    var mid = base - font*0.36;
+    ctx.strokeStyle = '#b9c6e4'; ctx.lineWidth = 2; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x1, top); ctx.stroke();
+    ctx.strokeStyle = '#8fa5d6'; ctx.setLineDash([10,8]);
+    ctx.beginPath(); ctx.moveTo(x0, mid); ctx.lineTo(x1, mid); ctx.stroke();
+    ctx.strokeStyle = '#5a6b8c'; ctx.lineWidth = 3; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, base); ctx.lineTo(x1, base); ctx.stroke();
+    ctx.font = fontStr;
+    var gap = font*0.45;
+    var x = x0 + 14;
+    for(var r=0;r<row.reps;r++){
+      var w = ctx.measureText(row.text).width;
+      if(x + w > x1 - 8) break;
+      var dotted = s.style==='trace' || (s.style==='tracewrite' && r<2);
+      if(s.style==='solid'){
+        ctx.setLineDash([]); ctx.fillStyle = '#c3cfe6';
+        ctx.fillText(row.text, x, base - 6);
+      } else if(dotted){
+        ctx.setLineDash([7,5]); ctx.strokeStyle = '#7d92c4'; ctx.lineWidth = 2.4;
+        ctx.strokeText(row.text, x, base - 6);
+      }
+      x += w + gap;
+    }
+    ctx.setLineDash([]);
+    y += rowH;
+  });
+  if(s.showStars){
+    ctx.strokeStyle = '#f5b301'; ctx.lineWidth = 3;
+    for(var i=0;i<5;i++){
+      var cx = P.w/2 + (i-2)*90, cy = P.h - P.margin - 22, R = 26, r2 = 11;
+      ctx.beginPath();
+      for(var k=0;k<10;k++){
+        var ang = -Math.PI/2 + k*Math.PI/5;
+        var rad = k%2===0 ? R : r2;
+        var px = cx + Math.cos(ang)*rad, py = cy + Math.sin(ang)*rad;
+        if(k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.closePath(); ctx.stroke();
+    }
+    ctx.font = '26px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#5a6b8c'; ctx.textAlign = 'center';
+    ctx.fillText('Colour a star for every finished row', P.w/2, P.h - P.margin + 30);
+  }
+}
+
+function loadHistory(){
+  try { return H.sanitizeHistory(JSON.parse(localStorage.getItem(HIST_KEY) || '[]')); }
+  catch(e){ return []; }
+}
+function saveHistory(list){
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(H.sanitizeHistory(list))); } catch(e){}
+}
+function renderHistory(){
+  var list = loadHistory(); var box = $('histList'); box.innerHTML = '';
+  if(!list.length){ box.innerHTML = '<p class="empty">No worksheets yet. Make your first sheet above.</p>'; return; }
+  list.forEach(function(e){
+    var d = document.createElement('div'); d.className = 'histitem';
+    var left = document.createElement('span');
+    left.textContent = e.label + ' - ' + H.styleLabel(e.style) + ' - ' + e.rows + ' rows';
+    var right = document.createElement('span'); right.textContent = e.at;
+    d.appendChild(left); d.appendChild(right); box.appendChild(d);
+  });
+}
+
+function make(){
+  var s = readSettings();
+  var err = H.validate(s);
+  if(err){ warn(err); return; }
+  warn('');
+  var rows = H.buildRows(s);
+  if(!rows.length){ warn('Nothing to draw. Please check your input.'); return; }
+  current = s; currentRows = rows;
+  drawSheet(s, rows);
+  $('statRows').textContent = String(rows.length);
+  $('statFile').textContent = H.outputName(s, new Date());
+  var list = loadHistory();
+  list.unshift({ mode:s.mode, style:s.style, size:s.size, label:H.historyLabel(s), rows:rows.length, at:H.dateStamp(new Date()) });
+  saveHistory(list); renderHistory();
+  toast('Worksheet ready - ' + rows.length + ' rows');
+}
+
+function downloadBlob(blob, name){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+$('modeChips').addEventListener('click', function(ev){
+  var b = ev.target.closest('.chip'); if(!b) return;
+  setMode(b.getAttribute('data-mode'));
+});
+$('makeBtn').addEventListener('click', make);
+$('sampleBtn').addEventListener('click', function(){
+  setMode('name');
+  $('childName').value = 'Ahmed';
+  $('headerName').value = 'Ahmed';
+  $('titleInput').value = 'My Name Practice';
+  $('styleSel').value = 'tracewrite';
+  $('sizeSel').value = 'large';
+  make();
+});
+$('pngBtn').addEventListener('click', function(){
+  if(!current){ warn('Make a worksheet first.'); return; }
+  $('sheet').toBlob(function(blob){
+    if(!blob){ warn('Download failed in this browser. Try Print / Save PDF.'); return; }
+    downloadBlob(blob, H.outputName(current, new Date()));
+    toast('PNG downloaded');
+  }, 'image/png');
+});
+$('printBtn').addEventListener('click', function(){
+  if(!current){ warn('Make a worksheet first.'); return; }
+  $('printImg').src = $('sheet').toDataURL('image/png');
+  setTimeout(function(){ window.print(); }, 150);
+});
+$('copyBtn').addEventListener('click', function(){
+  if(!current){ warn('Make a worksheet first.'); return; }
+  var text = H.summaryText(current, currentRows.length);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('Summary copied'); }, function(){ toast('Copy blocked by browser'); });
+  } else { toast('Copy not supported here'); }
+});
+$('reportBtn').addEventListener('click', function(){
+  if(!current){ warn('Make a worksheet first.'); return; }
+  var name = H.outputName(current, new Date()).replace(/\.png$/, '.txt');
+  downloadBlob(new Blob([H.reportText(current, currentRows.length, new Date())], {type:'text/plain'}), name);
+  toast('Report downloaded');
+});
+var clearArmed = false;
+$('clearHistBtn').addEventListener('click', function(){
+  if(!clearArmed){ clearArmed = true; this.textContent = 'Tap again to clear'; setTimeout(function(){ clearArmed=false; $('clearHistBtn').textContent='Clear History'; }, 3000); return; }
+  saveHistory([]); renderHistory(); clearArmed = false; this.textContent = 'Clear History'; toast('History cleared');
+});
+
+setMode('letters');
+renderHistory();
+make();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
