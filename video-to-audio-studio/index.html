@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Video to MP3 Converter - Extract Audio from Video | Dark Tech Zone</title>
+<meta name="description" content="Extract audio from any video free in your browser. Video to MP3, trim the part you need, normalize volume and download. No upload, no watermark, no signup.">
+<meta property="og:title" content="Free Video to MP3 Converter - Dark Tech Zone">
+<meta property="og:description" content="Turn any video into audio in seconds. Trim, normalize and download free. Private, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/video-to-audio-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/video-to-audio-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--paper:#ffffff;--ink:#1c2b4a}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=number]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text],input[type=number]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--text)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 16px;text-align:center;color:var(--muted);background:var(--surface2)}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.drop strong{color:var(--text)}
+video{width:100%;max-height:420px;background:var(--ink);border-radius:10px;display:block}
+canvas#wave{width:100%;height:120px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;display:block}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill b{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:12px}
+.status{border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:12px;display:none;background:var(--surface2)}
+.status.ok{border-color:var(--ok);color:var(--ok)}
+.status.warn{border-color:var(--warn);color:var(--warn)}
+.status.err{border-color:var(--danger);color:var(--danger)}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.histitem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.empty{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:11px 18px;font-size:.92rem;z-index:9999;display:none;max-width:92vw;text-align:center}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Video to Audio Studio</h1>
+<p class="sub">Extract audio from any video free in your browser. Trim the part you need, fix the volume and download. Nothing is uploaded.</p>
+</header>
+
+<section class="card" aria-label="Load video">
+<h2>1. Load your video</h2>
+<div class="drop" id="dropZone">
+<p><strong>Drop a video here</strong> or use the buttons below. MP4, WebM, MOV and other browser-playable videos work best.</p>
+<div class="row" style="justify-content:center;margin-top:12px">
+<button type="button" class="primary" id="pickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Choose Video</button>
+<button type="button" id="sampleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Use Sample Video</button>
+</div>
+</div>
+<input type="file" id="fileInput" accept="video/*" class="hidden" aria-label="Choose a video file">
+<div id="playerWrap" class="hidden" style="margin-top:14px">
+<video id="videoEl" controls playsinline preload="metadata"></video>
+<div class="stat" id="fileInfo"></div>
+</div>
+<p class="note" id="supportLine">Checking what this browser can do.</p>
+</section>
+
+<section class="card" aria-label="Extract audio">
+<h2>2. Extract the audio</h2>
+<div class="row">
+<button type="button" class="primary" id="extractBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>Extract Audio</button>
+<button type="button" id="captureBtn" disabled>Capture by Playing</button>
+</div>
+<div class="status" id="statusBox" role="status"></div>
+<div id="audioWrap" class="hidden" style="margin-top:14px">
+<canvas id="wave" width="880" height="120" aria-label="Audio waveform"></canvas>
+<div class="stat" id="audioInfo"></div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="trimStartText">Start (minutes:seconds)</label><input type="text" id="trimStartText" value="0:00" inputmode="numeric"></div>
+<div class="field"><label for="trimEndText">End (minutes:seconds)</label><input type="text" id="trimEndText" value="0:00" inputmode="numeric"></div>
+</div>
+<div class="field" style="margin-top:10px"><label for="trimStartRange">Start position</label><input type="range" id="trimStartRange" min="0" max="1000" value="0"></div>
+<div class="field" style="margin-top:6px"><label for="trimEndRange">End position</label><input type="range" id="trimEndRange" min="0" max="1000" value="1000"></div>
+<div class="row" style="margin-top:10px">
+<button type="button" id="playSelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play Selection</button>
+<button type="button" id="fullBtn">Use Full Video</button>
+<span class="pill" id="selInfo">Selection <b>0:00</b></span>
+</div>
+</div>
+<p class="note">Extract Audio reads the sound track directly and is fast. If a video uses a codec this browser cannot decode, Capture by Playing records the sound while the video plays, so it takes as long as the clip.</p>
+</section>
+
+<section class="card" aria-label="Export audio">
+<h2>3. Download your audio</h2>
+<div class="grid">
+<div class="field"><label for="rateSelect">Sample rate</label>
+<select id="rateSelect"><option value="0">Original</option><option value="48000">48000 Hz</option><option value="44100">44100 Hz</option><option value="22050">22050 Hz (smaller)</option></select></div>
+<div class="field"><label for="channelSelect">Channels</label>
+<select id="channelSelect"><option value="keep">Keep original</option><option value="mono">Mono (smaller)</option></select></div>
+<div class="field"><label for="fadeInInput">Fade in (seconds, 0 to 5)</label><input type="number" id="fadeInInput" min="0" max="5" step="0.5" value="0"></div>
+<div class="field"><label for="fadeOutInput">Fade out (seconds, 0 to 5)</label><input type="number" id="fadeOutInput" min="0" max="5" step="0.5" value="0"></div>
+</div>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="normalizeChk"> Normalize volume (make quiet audio louder, safely)</label>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="wavBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>Download WAV</button>
+<button type="button" id="phoneBtn" disabled>Download Phone Audio</button>
+<button type="button" id="phoneCancelBtn" class="hidden">Cancel</button>
+</div>
+<div class="stat" id="exportInfo"></div>
+<div class="row" style="margin-top:12px">
+<button type="button" id="summaryBtn">Copy Summary</button>
+<button type="button" id="reportBtn">Download Report</button>
+</div>
+<p class="note">WAV is lossless and plays everywhere, but the file is large. Phone Audio is a small compressed file (M4A or WebM, whichever this browser records) that suits WhatsApp and phones. It records in real time. This tool extracts sound only from videos you load on this device. Use it for your own videos or content you have the right to use.</p>
+</section>
+
+<section class="card" aria-label="Recent extractions">
+<h2>Recent extractions</h2>
+<div class="hist" id="recentList"><p class="empty">No extractions yet. Load a video and extract its audio.</p></div>
+<div class="row" style="margin-top:12px"><button type="button" id="clearRecentBtn">Clear Recent</button></div>
+<p class="note">Only names and details are remembered on this device. Your videos and audio are never stored or uploaded.</p>
+</section>
+
+<footer>
+<p>Video to Audio Studio by <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+var DTZ_V2A = (function(){
+function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function num(v, fallback){ var n = Number(v); return isFinite(n) ? n : (fallback===undefined?0:fallback); }
+function clamp(v, lo, hi){ v = num(v, lo); if(v<lo) return lo; if(v>hi) return hi; return v; }
+function fmtTime(sec){
+  sec = Math.max(0, num(sec,0));
+  var m = Math.floor(sec/60), s = sec - m*60;
+  var whole = Math.floor(s), tenth = Math.floor((s-whole)*10);
+  var ss = (whole<10?'0':'')+whole;
+  return m+':'+ss+'.'+tenth;
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.round(num(sec,0)));
+  var m = Math.floor(sec/60), s = sec%60;
+  return m+':'+(s<10?'0':'')+s;
+}
+function parseTime(str){
+  if(str===null||str===undefined) return null;
+  var t = String(str).trim();
+  if(t==='') return null;
+  if(/^\d+(\.\d+)?$/.test(t)) return Math.max(0, parseFloat(t));
+  var parts = t.split(':');
+  if(parts.length===2){
+    if(!/^\d+$/.test(parts[0].trim()) || !/^\d+(\.\d+)?$/.test(parts[1].trim())) return null;
+    var m = parseInt(parts[0],10), s = parseFloat(parts[1]);
+    if(s>=60) return null;
+    return m*60+s;
+  }
+  if(parts.length===3){
+    if(!/^\d+$/.test(parts[0].trim()) || !/^\d+$/.test(parts[1].trim()) || !/^\d+(\.\d+)?$/.test(parts[2].trim())) return null;
+    var h = parseInt(parts[0],10), mm = parseInt(parts[1],10), ss = parseFloat(parts[2]);
+    if(mm>=60||ss>=60) return null;
+    return h*3600+mm*60+ss;
+  }
+  return null;
+}
+function fmtBytes(n){
+  n = Math.max(0, num(n,0));
+  if(n<1024) return Math.round(n)+' B';
+  if(n<1024*1024) return (n/1024).toFixed(1)+' KB';
+  if(n<1024*1024*1024) return (n/(1024*1024)).toFixed(1)+' MB';
+  return (n/(1024*1024*1024)).toFixed(2)+' GB';
+}
+function safeBase(name){
+  var s = String(name||'').replace(/\.[^.]+$/,'');
+  s = s.replace(/[^A-Za-z0-9 _-]+/g,' ').replace(/\s+/g,' ').trim();
+  if(s==='') s = 'video';
+  return s.slice(0,60);
+}
+function slugify(name){
+  var s = safeBase(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return s==='' ? 'video' : s.slice(0,48);
+}
+function isDateLike(d){ return !!d && typeof d.getFullYear==='function' && typeof d.getMonth==='function' && typeof d.getDate==='function' && isFinite(d.getFullYear()); }
+function dateStamp(d){
+  var dt = isDateLike(d) ? d : new Date();
+  function p(n){ return (n<10?'0':'')+n; }
+  return dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate());
+}
+function outputName(base, ext, d){
+  var e = String(ext||'wav').toLowerCase().replace(/[^a-z0-9]/g,'') || 'wav';
+  return 'dtz-'+slugify(base)+'-audio-'+dateStamp(d)+'.'+e;
+}
+function validateVideoFile(f){
+  if(!f) return {ok:false, error:'No file chosen.'};
+  var size = num(f.size,0);
+  if(size<=0) return {ok:false, error:'That file is empty.'};
+  if(size > 500*1024*1024) return {ok:false, error:'That video is over 500 MB. Large videos use too much memory in a browser. Try a shorter clip.'};
+  var type = String(f.type||'');
+  var name = String(f.name||'');
+  var looksVideo = type.indexOf('video/')===0 || /\.(mp4|webm|mov|m4v|mkv|avi|3gp|ogv)$/i.test(name);
+  if(!looksVideo) return {ok:false, error:'That does not look like a video file. Choose an MP4, WebM or MOV video.'};
+  return {ok:true, error:''};
+}
+function clampTrim(start, end, duration){
+  var dur = Math.max(0, num(duration,0));
+  var s = clamp(num(start,0), 0, dur);
+  var e = clamp(num(end,dur), 0, dur);
+  if(e < s){ var tmp = s; s = e; e = tmp; }
+  if(e - s < 0.1 && dur >= 0.1){ e = Math.min(dur, s + 0.1); if(e - s < 0.1) s = Math.max(0, e - 0.1); }
+  var outDur = Math.round(Math.max(0, e-s)*1000)/1000;
+  return {start:s, end:e, duration: outDur};
+}
+function peakOf(data){
+  var p = 0;
+  if(!data) return 0;
+  for(var i=0;i<data.length;i++){ var a = Math.abs(num(data[i],0)); if(a>p) p=a; }
+  return p;
+}
+function peaksFromChannels(channels, buckets){
+  var n = Math.max(1, Math.floor(num(buckets,120)));
+  var out = [];
+  var len = 0;
+  if(channels && channels.length && channels[0]) len = channels[0].length;
+  for(var b=0;b<n;b++){
+    var from = Math.floor(b*len/n), to = Math.max(from+1, Math.floor((b+1)*len/n));
+    var p = 0;
+    if(channels){ for(var c=0;c<channels.length;c++){ var d = channels[c]; if(!d) continue; for(var i=from;i<to && i<d.length;i++){ var a=Math.abs(num(d[i],0)); if(a>p)p=a; } } }
+    out.push(Math.min(1,p));
+  }
+  return out;
+}
+function normalizeGain(peak){
+  peak = num(peak,0);
+  if(peak<=0) return 1;
+  var g = 0.99/peak;
+  return g>1 ? g : 1;
+}
+function fadeGainAt(t, dur, fadeIn, fadeOut){
+  t = num(t,0); dur = Math.max(0, num(dur,0));
+  var fi = clamp(num(fadeIn,0),0,5), fo = clamp(num(fadeOut,0),0,5);
+  var g = 1;
+  if(fi>0 && t<fi) g = Math.min(g, t/fi);
+  if(fo>0 && t>dur-fo) g = Math.min(g, Math.max(0,(dur-t)/fo));
+  return clamp(g,0,1);
+}
+function sliceChannels(channels, sampleRate, startSec, endSec){
+  var sr = Math.max(1, Math.floor(num(sampleRate,44100)));
+  var out = [];
+  if(!channels) return out;
+  for(var c=0;c<channels.length;c++){
+    var d = channels[c] || new Float32Array(0);
+    var from = Math.floor(clamp(num(startSec,0),0,d.length/sr)*sr);
+    var to = Math.floor(clamp(num(endSec,d.length/sr),0,d.length/sr)*sr);
+    if(to<from) to=from;
+    var seg = new Float32Array(Math.max(0,to-from));
+    for(var i=0;i<seg.length;i++) seg[i] = num(d[from+i],0);
+    out.push(seg);
+  }
+  return out;
+}
+function applyGainFade(channels, sampleRate, gain, fadeIn, fadeOut){
+  var sr = Math.max(1, Math.floor(num(sampleRate,44100)));
+  var g = num(gain,1);
+  var out = [];
+  if(!channels) return out;
+  var len = channels.length && channels[0] ? channels[0].length : 0;
+  var dur = len/sr;
+  for(var c=0;c<channels.length;c++){
+    var d = channels[c] || new Float32Array(0);
+    var seg = new Float32Array(d.length);
+    for(var i=0;i<d.length;i++){ seg[i] = clamp(num(d[i],0)*g*fadeGainAt(i/sr, dur, fadeIn, fadeOut), -1, 1); }
+    out.push(seg);
+  }
+  return out;
+}
+function mixToMono(channels){
+  if(!channels || channels.length===0) return [new Float32Array(0)];
+  if(channels.length===1) return [channels[0]];
+  var len = channels[0].length;
+  var out = new Float32Array(len);
+  for(var i=0;i<len;i++){ var sum=0; for(var c=0;c<channels.length;c++) sum += num(channels[c][i],0); out[i]=clamp(sum/channels.length,-1,1); }
+  return [out];
+}
+function resampleChannel(data, fromRate, toRate){
+  var fr = Math.max(1, Math.floor(num(fromRate,44100))), tr = Math.max(1, Math.floor(num(toRate,fr)));
+  if(!data) return new Float32Array(0);
+  if(fr===tr) return data;
+  var outLen = Math.max(0, Math.round(data.length*tr/fr));
+  var out = new Float32Array(outLen);
+  for(var i=0;i<outLen;i++){
+    var pos = i*fr/tr;
+    var idx = Math.floor(pos), frac = pos-idx;
+    var a = num(data[idx],0), b = num(data[Math.min(idx+1, data.length-1)],0);
+    out[i] = a + (b-a)*frac;
+  }
+  return out;
+}
+function resampleChannels(channels, fromRate, toRate){
+  var out = [];
+  if(!channels) return out;
+  for(var i=0;i<channels.length;i++) out.push(resampleChannel(channels[i], fromRate, toRate));
+  return out;
+}
+function encodeWAV(channels, sampleRate){
+  var sr = Math.max(1, Math.floor(num(sampleRate,44100)));
+  var ch = channels && channels.length ? channels.length : 1;
+  var len = channels && channels[0] ? channels[0].length : 0;
+  var bytesPerSample = 2;
+  var blockAlign = ch*bytesPerSample;
+  var dataBytes = len*blockAlign;
+  var buf = new ArrayBuffer(44+dataBytes);
+  var v = new DataView(buf);
+  function wstr(off, s){ for(var i=0;i<s.length;i++) v.setUint8(off+i, s.charCodeAt(i)); }
+  wstr(0,'RIFF'); v.setUint32(4, 36+dataBytes, true); wstr(8,'WAVE'); wstr(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,ch,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*blockAlign,true); v.setUint16(32,blockAlign,true); v.setUint16(34,16,true);
+  wstr(36,'data'); v.setUint32(40,dataBytes,true);
+  var off = 44;
+  for(var i=0;i<len;i++){
+    for(var c=0;c<ch;c++){
+      var s = clamp(num(channels[c][i],0),-1,1);
+      v.setInt16(off, Math.round(s<0 ? s*32768 : s*32767), true);
+      off += 2;
+    }
+  }
+  return new Uint8Array(buf);
+}
+function estimateWavBytes(durationSec, sampleRate, channels){
+  var sr = Math.max(1, Math.floor(num(sampleRate,44100)));
+  var ch = Math.max(1, Math.floor(num(channels,1)));
+  return 44 + Math.round(Math.max(0,num(durationSec,0))*sr)*ch*2;
+}
+function extForMime(mime){
+  var m = String(mime||'').toLowerCase();
+  if(m.indexOf('mp4')>=0 || m.indexOf('m4a')>=0) return 'm4a';
+  if(m.indexOf('webm')>=0) return 'webm';
+  if(m.indexOf('ogg')>=0) return 'ogg';
+  if(m.indexOf('wav')>=0) return 'wav';
+  if(m.indexOf('mpeg')>=0 || m.indexOf('mp3')>=0) return 'mp3';
+  return 'audio';
+}
+function pickMime(isSupported){
+  var candidates = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'];
+  if(typeof isSupported==='function'){
+    for(var i=0;i<candidates.length;i++){ try{ if(isSupported(candidates[i])) return {mime:candidates[i], ext:extForMime(candidates[i])}; }catch(e){} }
+  }
+  return {mime:'', ext:'webm'};
+}
+function pickVideoMime(isSupported){
+  var candidates = ['video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+  if(typeof isSupported==='function'){
+    for(var i=0;i<candidates.length;i++){ try{ if(isSupported(candidates[i])) return {mime:candidates[i], ext:(candidates[i].indexOf('mp4')>=0?'mp4':'webm')}; }catch(e){} }
+  }
+  return {mime:'', ext:'webm'};
+}
+function sanitizeRecent(list){
+  var out = [];
+  if(!Array.isArray(list)) return out;
+  for(var i=0;i<list.length && out.length<10;i++){
+    var r = list[i];
+    if(!r || typeof r!=='object') continue;
+    var name = String(r.name||'').slice(0,80);
+    if(name==='') continue;
+    out.push({name:name, detail:String(r.detail||'').slice(0,120), when:String(r.when||'').slice(0,24)});
+  }
+  return out;
+}
+function addRecent(list, entry){
+  var cur = sanitizeRecent(list);
+  var e = sanitizeRecent([entry]);
+  if(e.length===0) return cur;
+  var out = [e[0]];
+  for(var i=0;i<cur.length && out.length<10;i++){ if(cur[i].name!==e[0].name || cur[i].detail!==e[0].detail) out.push(cur[i]); }
+  return out;
+}
+function sampleNotes(){ return [261.63, 329.63, 392.00, 523.25, 392.00, 329.63]; }
+function buildSummary(info){
+  info = info||{};
+  var lines = [];
+  lines.push('Video to Audio Studio - Dark Tech Zone');
+  lines.push('Video: '+(info.videoName||'None loaded'));
+  if(info.videoSize) lines.push('Video size: '+info.videoSize);
+  if(info.duration) lines.push('Length: '+info.duration);
+  if(info.selection) lines.push('Selection: '+info.selection);
+  if(info.sampleRate) lines.push('Sample rate: '+info.sampleRate);
+  if(info.channels) lines.push('Channels: '+info.channels);
+  if(info.output) lines.push('Output: '+info.output);
+  lines.push('Tool: https://darktechzon.site/video-to-audio-studio/');
+  return lines.join('\n');
+}
+function buildReport(info){
+  info = info||{};
+  var lines = [];
+  lines.push('DTZ Video to Audio Studio - Extraction Report');
+  lines.push('============================================');
+  lines.push('Video: '+(info.videoName||'None loaded'));
+  lines.push('Video size: '+(info.videoSize||'-'));
+  lines.push('Video length: '+(info.duration||'-'));
+  lines.push('Selection: '+(info.selection||'-'));
+  lines.push('Sample rate: '+(info.sampleRate||'-'));
+  lines.push('Channels: '+(info.channels||'-'));
+  lines.push('Output file: '+(info.output||'-'));
+  lines.push('Output size: '+(info.outputSize||'-'));
+  lines.push('');
+  lines.push('How it works: the audio was extracted on this device in the browser. Nothing was uploaded.');
+  lines.push('Tool: https://darktechzon.site/video-to-audio-studio/ by Dark Tech Zone');
+  return lines.join('\n');
+}
+return {esc:esc, num:num, clamp:clamp, fmtTime:fmtTime, fmtClock:fmtClock, parseTime:parseTime, fmtBytes:fmtBytes, safeBase:safeBase, slugify:slugify, dateStamp:dateStamp, outputName:outputName, validateVideoFile:validateVideoFile, clampTrim:clampTrim, peakOf:peakOf, peaksFromChannels:peaksFromChannels, normalizeGain:normalizeGain, fadeGainAt:fadeGainAt, sliceChannels:sliceChannels, applyGainFade:applyGainFade, mixToMono:mixToMono, resampleChannel:resampleChannel, resampleChannels:resampleChannels, encodeWAV:encodeWAV, estimateWavBytes:estimateWavBytes, extForMime:extForMime, pickMime:pickMime, pickVideoMime:pickVideoMime, sanitizeRecent:sanitizeRecent, addRecent:addRecent, sampleNotes:sampleNotes, buildSummary:buildSummary, buildReport:buildReport};
+})();
+</script>
+<script>
+'use strict';
+(function(){
+if(typeof document==='undefined') return;
+var H = window.DTZ_V2A;
+function $(id){ return document.getElementById(id); }
+var fileInput=$('fileInput'), dropZone=$('dropZone'), pickBtn=$('pickBtn'), sampleBtn=$('sampleBtn');
+var playerWrap=$('playerWrap'), videoEl=$('videoEl'), fileInfo=$('fileInfo'), supportLine=$('supportLine');
+var extractBtn=$('extractBtn'), captureBtn=$('captureBtn'), statusBox=$('statusBox');
+var audioWrap=$('audioWrap'), wave=$('wave'), audioInfo=$('audioInfo');
+var trimStartText=$('trimStartText'), trimEndText=$('trimEndText'), trimStartRange=$('trimStartRange'), trimEndRange=$('trimEndRange');
+var playSelBtn=$('playSelBtn'), fullBtn=$('fullBtn'), selInfo=$('selInfo');
+var rateSelect=$('rateSelect'), channelSelect=$('channelSelect'), fadeInInput=$('fadeInInput'), fadeOutInput=$('fadeOutInput'), normalizeChk=$('normalizeChk');
+var wavBtn=$('wavBtn'), phoneBtn=$('phoneBtn'), phoneCancelBtn=$('phoneCancelBtn'), exportInfo=$('exportInfo');
+var summaryBtn=$('summaryBtn'), reportBtn=$('reportBtn'), recentList=$('recentList'), clearRecentBtn=$('clearRecentBtn'), toastEl=$('toast');
+var state = {file:null, url:'', duration:0, buffer:null, channels:null, sampleRate:0, trim:{start:0,end:0,duration:0}, lastOutput:'', lastOutputSize:'', audioCtx:null, mediaSource:null, recorder:null, recording:false, sampleBusy:false, clearArm:false};
+function toast(msg){ toastEl.textContent = msg; toastEl.style.display='block'; setTimeout(function(){ toastEl.style.display='none'; }, 3200); }
+function setStatus(kind, msg){ statusBox.className='status '+kind; statusBox.textContent=msg; statusBox.style.display='block'; }
+function pill(label, val){ return '<span class="pill">'+H.esc(label)+' <b>'+H.esc(val)+'</b></span>'; }
+function getCtx(){
+  if(!state.audioCtx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null; state.audioCtx = new AC(); }
+  if(state.audioCtx.state==='suspended') state.audioCtx.resume();
+  return state.audioCtx;
+}
+function recorderSupported(){ return typeof MediaRecorder!=='undefined'; }
+function supportText(){
+  var parts = [];
+  parts.push('Audio engine: '+((window.AudioContext||window.webkitAudioContext)?'available':'not available'));
+  parts.push('Recorder: '+(recorderSupported()?'available':'not available'));
+  var pm = H.pickMime(recorderSupported() ? function(m){ return MediaRecorder.isTypeSupported(m); } : null);
+  parts.push('Phone audio format: '+(pm.ext==='m4a'?'M4A':(pm.ext==='webm'?'WebM':pm.ext.toUpperCase())));
+  return parts.join('. ')+'.';
+}
+supportLine.textContent = supportText();
+function renderRecent(){
+  var list = [];
+  try{ list = H.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-v2a-recent')||'[]')); }catch(e){ list=[]; }
+  if(list.length===0){ recentList.innerHTML = '<p class="empty">No extractions yet. Load a video and extract its audio.</p>'; return; }
+  var html = '';
+  list.forEach(function(r){ html += '<div class="histitem"><span><b>'+H.esc(r.name)+'</b><br>'+H.esc(r.detail)+'</span><span>'+H.esc(r.when)+'</span></div>'; });
+  recentList.innerHTML = html;
+}
+function saveRecent(entry){
+  var list = [];
+  try{ list = H.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-v2a-recent')||'[]')); }catch(e){ list=[]; }
+  list = H.addRecent(list, entry);
+  try{ localStorage.setItem('dtz-v2a-recent', JSON.stringify(list)); }catch(e){}
+  renderRecent();
+}
+renderRecent();
+function currentInfo(){
+  var sel = state.trim.duration>0 ? (H.fmtTime(state.trim.start)+' to '+H.fmtTime(state.trim.end)+' ('+H.fmtTime(state.trim.duration)+')') : '';
+  return {
+    videoName: state.file ? state.file.name : '',
+    videoSize: state.file ? H.fmtBytes(state.file.size) : '',
+    duration: state.duration>0 ? H.fmtTime(state.duration) : '',
+    selection: sel,
+    sampleRate: state.sampleRate>0 ? (state.sampleRate+' Hz') : '',
+    channels: state.channels ? (state.channels.length===1?'Mono':(state.channels.length===2?'Stereo':String(state.channels.length))) : '',
+    output: state.lastOutput,
+    outputSize: state.lastOutputSize
+  };
+}
+function updateExportInfo(){
+  if(!state.buffer){ exportInfo.innerHTML=''; return; }
+  var rate = Number(rateSelect.value)||state.sampleRate;
+  var ch = channelSelect.value==='mono' ? 1 : state.channels.length;
+  var est = H.estimateWavBytes(state.trim.duration, rate, ch);
+  exportInfo.innerHTML = pill('WAV size about', H.fmtBytes(est)) + pill('Selection', H.fmtTime(state.trim.duration));
+}
+function syncTrimUI(){
+  var dur = state.duration||0;
+  var t = H.clampTrim(state.trim.start, state.trim.end, dur);
+  state.trim = t;
+  trimStartText.value = H.fmtClock(t.start);
+  trimEndText.value = H.fmtClock(t.end);
+  if(dur>0){ trimStartRange.value = Math.round(t.start/dur*1000); trimEndRange.value = Math.round(t.end/dur*1000); }
+  selInfo.innerHTML = 'Selection <b>'+H.esc(H.fmtTime(t.duration))+'</b>';
+  updateExportInfo();
+}
+function drawWave(){
+  if(!state.channels) return;
+  var ctx = wave.getContext('2d');
+  var w = wave.width, h = wave.height;
+  ctx.clearRect(0,0,w,h);
+  var peaks = H.peaksFromChannels(state.channels, 160);
+  var styles = getComputedStyle(document.documentElement);
+  var bar = styles.getPropertyValue('--accent').trim() || '#00e5ff';
+  var sel = styles.getPropertyValue('--accent2').trim() || '#ff2e88';
+  var dur = state.duration||1;
+  var x0 = state.trim.start/dur*w, x1 = state.trim.end/dur*w;
+  ctx.fillStyle = bar;
+  var bw = w/peaks.length;
+  for(var i=0;i<peaks.length;i++){
+    var bh = Math.max(2, peaks[i]*(h-8));
+    var x = i*bw;
+    ctx.fillStyle = (x>=x0 && x<=x1) ? sel : bar;
+    ctx.fillRect(x, (h-bh)/2, Math.max(1,bw-1), bh);
+  }
+}
+function onAudioReady(buffer, note){
+  state.buffer = buffer;
+  state.sampleRate = buffer.sampleRate;
+  state.channels = [];
+  for(var i=0;i<buffer.numberOfChannels;i++) state.channels.push(buffer.getChannelData(i));
+  if(!state.duration || !isFinite(state.duration)) state.duration = buffer.duration;
+  state.trim = H.clampTrim(0, state.duration, state.duration);
+  audioWrap.classList.remove('hidden');
+  var peak = 0;
+  state.channels.forEach(function(d){ peak = Math.max(peak, H.peakOf(d)); });
+  audioInfo.innerHTML = pill('Audio length', H.fmtTime(buffer.duration)) + pill('Sample rate', buffer.sampleRate+' Hz') + pill('Channels', buffer.numberOfChannels===1?'Mono':'Stereo') + pill('Peak', Math.round(peak*100)+'%');
+  syncTrimUI();
+  drawWave();
+  wavBtn.disabled = false;
+  phoneBtn.disabled = !recorderSupported();
+  setStatus('ok', note);
+  updateExportInfo();
+}
+function loadFile(file){
+  var v = H.validateVideoFile(file);
+  if(!v.ok){ toast(v.error); return; }
+  if(state.url) URL.revokeObjectURL(state.url);
+  state.file = file;
+  state.buffer = null; state.channels = null; state.sampleRate = 0; state.lastOutput=''; state.lastOutputSize='';
+  audioWrap.classList.add('hidden');
+  wavBtn.disabled = true; phoneBtn.disabled = true;
+  state.url = URL.createObjectURL(file);
+  videoEl.src = state.url;
+  playerWrap.classList.remove('hidden');
+  fileInfo.innerHTML = pill('File', file.name) + pill('Size', H.fmtBytes(file.size));
+  extractBtn.disabled = true; captureBtn.disabled = true;
+  setStatus('warn', 'Loading video. Press Extract Audio when it is ready.');
+}
+videoEl.addEventListener('loadedmetadata', function(){
+  state.duration = isFinite(videoEl.duration) ? videoEl.duration : 0;
+  var dims = (videoEl.videoWidth&&videoEl.videoHeight) ? (videoEl.videoWidth+' x '+videoEl.videoHeight) : '';
+  fileInfo.innerHTML = pill('File', state.file?state.file.name:'') + pill('Size', state.file?H.fmtBytes(state.file.size):'') + pill('Length', H.fmtTime(state.duration)) + (dims?pill('Video', dims):'');
+  extractBtn.disabled = false;
+  captureBtn.disabled = !recorderSupported();
+  setStatus('ok', 'Video ready. Press Extract Audio.');
+});
+videoEl.addEventListener('error', function(){ setStatus('err', 'This browser could not play that video. Try an MP4 or WebM file.'); });
+pickBtn.addEventListener('click', function(){ fileInput.click(); });
+fileInput.addEventListener('change', function(){ if(fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]); fileInput.value=''; });
+['dragover','dragenter'].forEach(function(ev){ dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(ev){ dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.remove('over'); }); });
+dropZone.addEventListener('drop', function(e){ var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if(f) loadFile(f); });
+document.addEventListener('paste', function(e){
+  var items = e.clipboardData && e.clipboardData.files;
+  if(items && items[0]) loadFile(items[0]);
+});
+extractBtn.addEventListener('click', function(){
+  if(!state.file) return;
+  var ctx = getCtx();
+  if(!ctx){ setStatus('err', 'This browser has no audio engine, so extraction is not possible here.'); return; }
+  extractBtn.disabled = true;
+  setStatus('warn', 'Reading the sound track. Large videos can take a little while.');
+  state.file.arrayBuffer().then(function(ab){
+    var copy = ab.slice(0);
+    return ctx.decodeAudioData(copy);
+  }).then(function(buffer){
+    onAudioReady(buffer, 'Audio extracted. Trim it if you like, then download below.');
+  }).catch(function(){
+    setStatus('err', 'Fast extraction could not decode this video codec. Use Capture by Playing instead. It records the sound while the video plays.');
+  }).then(function(){ extractBtn.disabled = false; });
+});
+function ensureMediaSource(ctx){
+  if(state.mediaSource) return state.mediaSource;
+  state.mediaSource = ctx.createMediaElementSource(videoEl);
+  state.mediaSource.connect(ctx.destination);
+  return state.mediaSource;
+}
+function captureSelection(forPhone){
+  return new Promise(function(resolve, reject){
+    var ctx = getCtx();
+    if(!ctx || !recorderSupported()){ reject(new Error('Recorder not available')); return; }
+    var src = ensureMediaSource(ctx);
+    var dest = ctx.createMediaStreamDestination();
+    src.connect(dest);
+    var pick = H.pickMime(function(m){ return MediaRecorder.isTypeSupported(m); });
+    var rec;
+    try{ rec = pick.mime ? new MediaRecorder(dest.stream, {mimeType: pick.mime}) : new MediaRecorder(dest.stream); }
+    catch(e){ try{ rec = new MediaRecorder(dest.stream); }catch(e2){ reject(e2); return; } }
+    var chunks = [];
+    rec.ondataavailable = function(e){ if(e.data && e.data.size>0) chunks.push(e.data); };
+    var startAt = state.trim.start, endAt = state.trim.end;
+    if(!(endAt>startAt)){ startAt = 0; endAt = state.duration||0; }
+    var timer = null, done = false;
+    function finish(ok, err){
+      if(done) return; done = true;
+      if(timer) clearTimeout(timer);
+      videoEl.pause();
+      try{ src.disconnect(dest); }catch(e){}
+      state.recording = false;
+      phoneCancelBtn.classList.add('hidden');
+      if(ok) resolve({blob:new Blob(chunks,{type:rec.mimeType||pick.mime||'audio/webm'}), mime:rec.mimeType||pick.mime||''});
+      else reject(err||new Error('Capture stopped'));
+    }
+    state.recorder = rec;
+    state.recording = true;
+    phoneCancelBtn.classList.remove('hidden');
+    rec.onstop = function(){ if(!done) finish(true); };
+    videoEl.currentTime = startAt;
+    var playPromise = videoEl.play();
+    if(playPromise && playPromise.catch) playPromise.catch(function(){});
+    rec.start(250);
+    var spanMs = Math.max(500, (endAt-startAt)*1000+350);
+    timer = setTimeout(function(){ try{ rec.stop(); }catch(e){ finish(true); } }, spanMs);
+    phoneCancelBtn.onclick = function(){ try{ rec.stop(); }catch(e){} finish(false, new Error('Cancelled')); };
+  });
+}
+captureBtn.addEventListener('click', function(){
+  if(!state.file || state.recording) return;
+  captureBtn.disabled = true;
+  setStatus('warn', 'Playing and recording the sound. Keep this tab open until it finishes.');
+  captureSelection(false).then(function(res){
+    var ctx = getCtx();
+    return res.blob.arrayBuffer().then(function(ab){ return ctx.decodeAudioData(ab.slice(0)); }).then(function(buffer){
+      onAudioReady(buffer, 'Audio captured by playing. Trim it if you like, then download below.');
+    });
+  }).catch(function(e){
+    setStatus('err', 'Capture did not finish. '+(e && e.message ? e.message : 'Try again and keep the tab open.'));
+  }).then(function(){ captureBtn.disabled = false; });
+});
+function processedChannels(){
+  var sliced = H.sliceChannels(state.channels, state.sampleRate, state.trim.start, state.trim.end);
+  var peak = 0;
+  sliced.forEach(function(d){ peak = Math.max(peak, H.peakOf(d)); });
+  var gain = normalizeChk.checked ? H.normalizeGain(peak) : 1;
+  var fi = H.clamp(Number(fadeInInput.value)||0, 0, 5);
+  var fo = H.clamp(Number(fadeOutInput.value)||0, 0, 5);
+  var shaped = H.applyGainFade(sliced, state.sampleRate, gain, fi, fo);
+  if(channelSelect.value==='mono') shaped = H.mixToMono(shaped);
+  var rate = Number(rateSelect.value)||state.sampleRate;
+  if(rate!==state.sampleRate) shaped = H.resampleChannels(shaped, state.sampleRate, rate);
+  return {channels:shaped, rate:rate};
+}
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+wavBtn.addEventListener('click', function(){
+  if(!state.buffer) return;
+  var p = processedChannels();
+  var bytes = H.encodeWAV(p.channels, p.rate);
+  var blob = new Blob([bytes], {type:'audio/wav'});
+  var name = H.outputName(state.file?state.file.name:'video', 'wav');
+  downloadBlob(blob, name);
+  state.lastOutput = name; state.lastOutputSize = H.fmtBytes(blob.size);
+  saveRecent({name:name, detail:'WAV, '+H.fmtTime(state.trim.duration)+', '+H.fmtBytes(blob.size), when:H.dateStamp()});
+  toast('Downloaded '+name);
+});
+phoneBtn.addEventListener('click', function(){
+  if(!state.file || state.recording) return;
+  phoneBtn.disabled = true;
+  setStatus('warn', 'Recording phone audio in real time. Keep this tab open. Press Cancel to stop.');
+  captureSelection(true).then(function(res){
+    var ext = H.extForMime(res.mime);
+    var name = H.outputName(state.file?state.file.name:'video', ext);
+    downloadBlob(res.blob, name);
+    state.lastOutput = name; state.lastOutputSize = H.fmtBytes(res.blob.size);
+    saveRecent({name:name, detail:ext.toUpperCase()+', '+H.fmtTime(state.trim.duration)+', '+H.fmtBytes(res.blob.size), when:H.dateStamp()});
+    setStatus('ok', 'Phone audio downloaded: '+name);
+    toast('Downloaded '+name);
+  }).catch(function(e){
+    setStatus('err', 'Phone audio did not finish. '+(e && e.message ? e.message : 'Try again.'));
+  }).then(function(){ phoneBtn.disabled = false; });
+});
+trimStartRange.addEventListener('input', function(){
+  var dur = state.duration||0;
+  state.trim.start = Number(trimStartRange.value)/1000*dur;
+  syncTrimUI(); drawWave();
+});
+trimEndRange.addEventListener('input', function(){
+  var dur = state.duration||0;
+  state.trim.end = Number(trimEndRange.value)/1000*dur;
+  syncTrimUI(); drawWave();
+});
+trimStartText.addEventListener('change', function(){
+  var v = H.parseTime(trimStartText.value);
+  if(v===null){ toast('Use minutes:seconds, for example 1:30'); syncTrimUI(); return; }
+  state.trim.start = v; syncTrimUI(); drawWave();
+});
+trimEndText.addEventListener('change', function(){
+  var v = H.parseTime(trimEndText.value);
+  if(v===null){ toast('Use minutes:seconds, for example 1:30'); syncTrimUI(); return; }
+  state.trim.end = v; syncTrimUI(); drawWave();
+});
+fullBtn.addEventListener('click', function(){ state.trim = H.clampTrim(0, state.duration, state.duration); syncTrimUI(); drawWave(); });
+playSelBtn.addEventListener('click', function(){
+  videoEl.currentTime = state.trim.start;
+  var p = videoEl.play();
+  if(p && p.catch) p.catch(function(){});
+  var check = setInterval(function(){
+    if(videoEl.paused || videoEl.currentTime>=state.trim.end){ videoEl.pause(); clearInterval(check); }
+  }, 150);
+});
+[rateSelect, channelSelect].forEach(function(el){ el.addEventListener('change', updateExportInfo); });
+summaryBtn.addEventListener('click', function(){
+  var text = H.buildSummary(currentInfo());
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('Summary copied.'); }).catch(function(){ toast(text); });
+  } else toast(text);
+});
+reportBtn.addEventListener('click', function(){
+  var blob = new Blob([H.buildReport(currentInfo())], {type:'text/plain'});
+  downloadBlob(blob, 'dtz-video-to-audio-report.txt');
+  toast('Report downloaded.');
+});
+clearRecentBtn.addEventListener('click', function(){
+  if(!state.clearArm){ state.clearArm = true; clearRecentBtn.textContent = 'Press again to clear'; setTimeout(function(){ state.clearArm=false; clearRecentBtn.textContent='Clear Recent'; }, 3000); return; }
+  state.clearArm = false; clearRecentBtn.textContent = 'Clear Recent';
+  try{ localStorage.removeItem('dtz-v2a-recent'); }catch(e){}
+  renderRecent();
+  toast('Recent list cleared.');
+});
+sampleBtn.addEventListener('click', function(){
+  if(state.sampleBusy) return;
+  if(!recorderSupported() || typeof HTMLCanvasElement==='undefined'){ toast('Sample video needs the browser recorder, which is not available here. Choose a video file instead.'); return; }
+  var ctx = getCtx();
+  if(!ctx){ toast('Sample video needs the audio engine, which is not available here.'); return; }
+  state.sampleBusy = true; sampleBtn.disabled = true;
+  setStatus('warn', 'Making a 6 second sample video with a melody. Please wait.');
+  var canvas = document.createElement('canvas'); canvas.width = 640; canvas.height = 360;
+  var c2 = canvas.getContext('2d');
+  var dest = ctx.createMediaStreamDestination();
+  var notes = H.sampleNotes();
+  var t0 = ctx.currentTime + 0.1;
+  notes.forEach(function(freq, i){
+    var osc = ctx.createOscillator(); var g = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    var start = t0 + i*0.9;
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(0.35, start+0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, start+0.85);
+    osc.connect(g); g.connect(dest);
+    osc.start(start); osc.stop(start+0.9);
+  });
+  var stream = canvas.captureStream(30);
+  dest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+  var pick = H.pickVideoMime(function(m){ return MediaRecorder.isTypeSupported(m); });
+  var rec;
+  try{ rec = pick.mime ? new MediaRecorder(stream, {mimeType:pick.mime}) : new MediaRecorder(stream); }
+  catch(e){ rec = new MediaRecorder(stream); }
+  var chunks = [];
+  rec.ondataavailable = function(e){ if(e.data && e.data.size>0) chunks.push(e.data); };
+  var started = Date.now();
+  var anim = setInterval(function(){
+    var t = (Date.now()-started)/1000;
+    c2.fillStyle = '#121c33'; c2.fillRect(0,0,640,360);
+    c2.fillStyle = '#00e5ff';
+    for(var i=0;i<24;i++){ var h = 40 + Math.abs(Math.sin(t*2+i))*180; c2.fillRect(30+i*24, 300-h, 14, h); }
+    c2.fillStyle = '#eef3fb'; c2.font = 'bold 34px Arial'; c2.textAlign = 'center';
+    c2.fillText('DTZ Sample Video', 320, 70);
+    c2.font = '22px Arial'; c2.fillStyle = '#9fb0c9';
+    c2.fillText('Extract this melody', 320, 105);
+  }, 100);
+  rec.onstop = function(){
+    clearInterval(anim);
+    state.sampleBusy = false; sampleBtn.disabled = false;
+    var blob = new Blob(chunks, {type: rec.mimeType||pick.mime||'video/webm'});
+    var ext = (rec.mimeType && rec.mimeType.indexOf('mp4')>=0) ? 'mp4' : 'webm';
+    var file = new File([blob], 'dtz-sample-video.'+ext, {type: blob.type});
+    loadFile(file);
+    toast('Sample video ready. Press Extract Audio.');
+  };
+  rec.start(250);
+  setTimeout(function(){ try{ rec.stop(); }catch(e){} }, 6000);
+});
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
