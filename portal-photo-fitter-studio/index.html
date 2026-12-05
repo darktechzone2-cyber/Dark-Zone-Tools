@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Portal Photo Fitter - Resize Photo to Exact Size and KB | Dark Tech Zone</title>
+<meta name="description" content="Fit any photo to exact portal size and KB free in your browser. NADRA, passport, job portal and university photo sizes. Nothing uploaded, no signup.">
+<meta property="og:title" content="Free Portal Photo Fitter - Dark Tech Zone">
+<meta property="og:description" content="Resize your photo to the exact dimensions and file size your portal accepts. Free, private, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/portal-photo-fitter-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/portal-photo-fitter-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--checker:#1a2745}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=number]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=number]{width:110px}
+input[type=range]{accent-color:var(--accent)}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button svg{flex:none}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px 14px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.stat .v{font-size:1.02rem;font-weight:700;overflow-wrap:break-word}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.bad{color:var(--danger);border-color:var(--danger)}
+.small{font-size:.87rem;color:var(--muted)}
+.err{color:var(--danger);font-size:.92rem}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--surface2);border-radius:0 10px 10px 0;margin-top:12px;font-size:.92rem}
+canvas#preview{max-width:100%;display:block;margin:12px auto 0;background:var(--checker);border:1px solid var(--border);border-radius:10px;touch-action:none;cursor:grab}
+canvas#preview:active{cursor:grabbing}
+.check-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.check-list li{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.check-list .lab{font-weight:700}
+.check-list .det{color:var(--muted);font-size:.87rem;flex:1 1 180px;min-width:0}
+.hist-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hist-list li{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.9rem}
+ul.tips{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <h1>Portal Photo Fitter Studio</h1>
+  <p class="sub">Fit any photo to the exact size and KB your portal accepts. Works free in your browser, nothing is uploaded, no signup and no key.</p>
+</header>
+
+<section class="card" aria-label="Load a photo">
+  <h2>1. Load your photo</h2>
+  <div class="row">
+    <button type="button" class="primary" id="btn-pick">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      Choose Photo
+    </button>
+    <input type="file" id="file-in" accept="image/*" class="hidden">
+    <button type="button" id="btn-sample">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>
+      Use Sample Portrait
+    </button>
+  </div>
+  <div class="drop" id="drop-zone">Drag and drop a photo here, or paste one with Ctrl+V. JPG, PNG and WebP work best.</div>
+  <p class="small" id="status-line" style="margin-top:12px">No photo loaded yet. Your photo stays on this device, it is never uploaded.</p>
+  <p class="err hidden" id="error-line" role="alert"></p>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><div class="k">Original file</div><div class="v" id="stat-name">-</div></div>
+    <div class="stat"><div class="k">Original size</div><div class="v" id="stat-orig-size">-</div></div>
+    <div class="stat"><div class="k">Original dimensions</div><div class="v" id="stat-orig-dims">-</div></div>
+  </div>
+</section>
+
+<section class="card" aria-label="Choose portal size">
+  <h2>2. Choose the portal size</h2>
+  <div class="row">
+    <label for="preset-sel">Portal preset</label>
+    <select id="preset-sel">
+      <option value="nadra">NADRA / CNIC Style (413 x 531, max 100 KB)</option>
+      <option value="passport-pk">Pakistan Passport Style 2x2 inch (600 x 600, max 200 KB)</option>
+      <option value="job-portal">Job Portal Style (200 x 230, max 50 KB)</option>
+      <option value="university">University Admission (300 x 350, max 100 KB)</option>
+      <option value="visa">Visa Photo 2x2 inch (600 x 600, max 240 KB)</option>
+      <option value="custom">Custom Size (set your own)</option>
+    </select>
+  </div>
+  <p class="small" id="preset-desc" style="margin-top:10px"></p>
+  <div class="row hidden" id="custom-row" style="margin-top:12px">
+    <label for="custom-w">Width px</label>
+    <input type="number" id="custom-w" min="50" max="2000" step="1" value="413">
+    <label for="custom-h">Height px</label>
+    <input type="number" id="custom-h" min="50" max="2000" step="1" value="531">
+    <label for="custom-kb">Max KB</label>
+    <input type="number" id="custom-kb" min="5" max="2000" step="1" value="100">
+    <label for="custom-fmt">Format</label>
+    <select id="custom-fmt">
+      <option value="jpg">JPG</option>
+      <option value="png">PNG</option>
+    </select>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label for="bg-sel">Background</label>
+    <select id="bg-sel">
+      <option value="white">White</option>
+      <option value="blue">Light Blue</option>
+      <option value="transparent">Transparent (PNG only)</option>
+    </select>
+    <span class="small">Background fills empty space when the photo does not cover the full frame.</span>
+  </div>
+  <div class="note">These are common sizes used by portals in Pakistan. Portal rules can change, so always confirm the exact size and KB limit on your portal before you upload. If your portal shows different numbers, pick Custom Size and type them in.</div>
+</section>
+
+<section class="card" aria-label="Adjust photo">
+  <h2>3. Adjust the photo</h2>
+  <p class="small">Drag the photo inside the frame to move it. Use Zoom so the face fills the frame well, with a little space above the head.</p>
+  <canvas id="preview" width="413" height="531" tabindex="0" aria-label="Photo preview. Drag to move the photo."></canvas>
+  <div class="row" style="margin-top:12px">
+    <label for="zoom">Zoom</label>
+    <input type="range" id="zoom" min="100" max="300" step="1" value="100">
+    <span class="pill" id="zoom-val">100%</span>
+    <label for="bright">Brightness</label>
+    <input type="range" id="bright" min="50" max="150" step="1" value="100">
+    <label for="contrast">Contrast</label>
+    <input type="range" id="contrast" min="50" max="150" step="1" value="100">
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="btn-rotate">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+      Rotate 90 Degrees
+    </button>
+    <button type="button" id="btn-center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+      Center Photo
+    </button>
+    <button type="button" id="btn-reset-adjust">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      Reset Adjustments
+    </button>
+  </div>
+</section>
+
+<section class="card" aria-label="Fit and download">
+  <h2>4. Fit and download</h2>
+  <div class="row">
+    <button type="button" class="primary" id="btn-fit">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>
+      Fit Photo to Portal Size
+    </button>
+    <button type="button" id="btn-download" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Download Fitted Photo
+    </button>
+    <button type="button" id="btn-copy-summary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy Summary
+    </button>
+    <button type="button" id="btn-report">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      Download Report
+    </button>
+  </div>
+  <p class="small" id="fit-status" style="margin-top:12px">Load a photo, then tap Fit Photo. The tool resizes to exact pixels and lowers JPG quality step by step until the file is under your KB limit.</p>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><div class="k">Fitted size</div><div class="v" id="stat-fit-size">-</div></div>
+    <div class="stat"><div class="k">Fitted dimensions</div><div class="v" id="stat-fit-dims">-</div></div>
+    <div class="stat"><div class="k">Quality used</div><div class="v" id="stat-quality">-</div></div>
+    <div class="stat"><div class="k">Portal limit</div><div class="v" id="stat-limit">-</div></div>
+  </div>
+  <ul class="check-list" id="check-list"></ul>
+</section>
+
+<section class="card" aria-label="Recent fits">
+  <h2>Recent fits on this device</h2>
+  <p class="small">Only size details are saved here, never your photos. Saved in this browser only.</p>
+  <ul class="hist-list" id="hist-list"></ul>
+  <div class="row" style="margin-top:12px">
+    <button type="button" id="btn-clear-hist">Clear History</button>
+  </div>
+</section>
+
+<section class="card" aria-label="Tips">
+  <h2>Good portal photo tips</h2>
+  <ul class="tips">
+    <li>Use a recent, clear photo with your face looking at the camera and a plain background.</li>
+    <li>Keep a small gap above your head and show your full face and shoulders.</li>
+    <li>Do not use a screenshot, a selfie with filters, or a photo with sunglasses or a cap.</li>
+    <li>If the portal rejects the photo, read its exact error, then set those numbers in Custom Size and fit again.</li>
+    <li>JPG gives the smallest file size. Use PNG only when your portal asks for PNG.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.DTZ_PORTALFIT = (function(){
+  var CANONICAL = 'https://darktechzon.site/portal-photo-fitter-studio/';
+  var PRESETS = {
+    'nadra': { id:'nadra', label:'NADRA / CNIC Style', width:413, height:531, maxKB:100, format:'jpg', desc:'35 x 45 mm at 300 dpi. Common for NADRA and CNIC style photos. Max 100 KB, JPG.' },
+    'passport-pk': { id:'passport-pk', label:'Pakistan Passport Style 2x2 inch', width:600, height:600, maxKB:200, format:'jpg', desc:'2 x 2 inch at 300 dpi, square. Common for passport style photos. Max 200 KB, JPG.' },
+    'job-portal': { id:'job-portal', label:'Job Portal Style', width:200, height:230, maxKB:50, format:'jpg', desc:'Small portal photo, 200 x 230 pixels. Common on job portals. Max 50 KB, JPG.' },
+    'university': { id:'university', label:'University Admission', width:300, height:350, maxKB:100, format:'jpg', desc:'Admission form photo, 300 x 350 pixels. Max 100 KB, JPG.' },
+    'visa': { id:'visa', label:'Visa Photo 2x2 inch', width:600, height:600, maxKB:240, format:'jpg', desc:'2 x 2 inch at 300 dpi, square. Common for visa photos. Max 240 KB, JPG.' }
+  };
+  function esc(s){
+    if(s === null || s === undefined) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function clamp(v, lo, hi){
+    var n = Number(v);
+    if(!isFinite(n)) return lo;
+    if(n < lo) return lo;
+    if(n > hi) return hi;
+    return n;
+  }
+  function safeFilename(name, fallback){
+    var fb = fallback || 'photo';
+    var s = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(!s) s = fb;
+    if(s.length > 60) s = s.slice(0,60).replace(/-+$/,'');
+    if(!s) s = fb;
+    return s;
+  }
+  function fmtBytes(n){
+    var b = Number(n);
+    if(!isFinite(b) || b < 0) return '-';
+    if(b < 1024) return Math.round(b) + ' B';
+    if(b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+    return (b/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function fmtDims(w, h){
+    var a = Math.round(Number(w)), b = Math.round(Number(h));
+    if(!isFinite(a) || !isFinite(b) || a <= 0 || b <= 0) return '-';
+    return a + ' x ' + b + ' px';
+  }
+  function getPreset(id){
+    if(id && PRESETS[id]) {
+      var p = PRESETS[id];
+      return { id:p.id, label:p.label, width:p.width, height:p.height, maxKB:p.maxKB, format:p.format, desc:p.desc };
+    }
+    return null;
+  }
+  function sanitizeCustom(input){
+    var o = input || {};
+    var fmt = String(o.format || 'jpg').toLowerCase();
+    if(fmt !== 'jpg' && fmt !== 'png') fmt = 'jpg';
+    return {
+      id:'custom', label:'Custom Size',
+      width: Math.round(clamp(o.width, 50, 2000)),
+      height: Math.round(clamp(o.height, 50, 2000)),
+      maxKB: Math.round(clamp(o.maxKB, 5, 2000)),
+      format: fmt,
+      desc:'Your own size. Width and height in pixels, max file size in KB.'
+    };
+  }
+  function resolveTarget(presetId, customInput){
+    var p = getPreset(presetId);
+    if(p) return p;
+    return sanitizeCustom(customInput);
+  }
+  function mimeForFormat(fmt){
+    return String(fmt).toLowerCase() === 'png' ? 'image/png' : 'image/jpeg';
+  }
+  function extForFormat(fmt){
+    return String(fmt).toLowerCase() === 'png' ? 'png' : 'jpg';
+  }
+  function isImageType(t){
+    return typeof t === 'string' && t.indexOf('image/') === 0;
+  }
+  function coverRect(srcW, srcH, dstW, dstH, zoomPct, offX, offY){
+    var sw = Number(srcW), sh = Number(srcH), dw = Number(dstW), dh = Number(dstH);
+    if(!isFinite(sw) || !isFinite(sh) || !isFinite(dw) || !isFinite(dh) || sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0){
+      return { dx:0, dy:0, dw:0, dh:0, scale:0 };
+    }
+    var zoom = clamp(zoomPct, 100, 300) / 100;
+    var base = Math.max(dw / sw, dh / sh);
+    var scale = base * zoom;
+    var w = sw * scale, h = sh * scale;
+    var ox = clamp(offX, -2000, 2000), oy = clamp(offY, -2000, 2000);
+    var dx = (dw - w) / 2 + ox;
+    var dy = (dh - h) / 2 + oy;
+    return { dx:dx, dy:dy, dw:w, dh:h, scale:scale };
+  }
+  function clampOffset(off, drawn, frame){
+    var o = Number(off);
+    if(!isFinite(o)) return 0;
+    var slack = Math.max(0, (Number(drawn) - Number(frame)) / 2);
+    if(o < -slack) return -slack;
+    if(o > slack) return slack;
+    return o;
+  }
+  function qualitySteps(){
+    return [0.95, 0.90, 0.85, 0.80, 0.75, 0.70, 0.65, 0.60, 0.55, 0.50, 0.45, 0.40, 0.35, 0.30, 0.25, 0.20, 0.15, 0.10, 0.05];
+  }
+  function pickQuality(sizesByQuality, maxBytes){
+    var steps = qualitySteps();
+    var best = null;
+    for(var i = 0; i < steps.length; i++){
+      var q = steps[i];
+      var size = sizesByQuality ? sizesByQuality[q] : undefined;
+      if(typeof size !== 'number' || !isFinite(size)) continue;
+      if(size <= maxBytes){ best = { quality:q, bytes:size, fits:true }; break; }
+      best = { quality:q, bytes:size, fits:false };
+    }
+    if(!best) return { quality:0.85, bytes:0, fits:false };
+    return best;
+  }
+  function validateFit(actualW, actualH, actualBytes, format, target){
+    var t = target || {};
+    var tw = Number(t.width), th = Number(t.height), maxBytes = Number(t.maxKB) * 1024;
+    var fmtOk = String(format).toLowerCase() === String(t.format || 'jpg').toLowerCase();
+    var dimsOk = Math.round(Number(actualW)) === Math.round(tw) && Math.round(Number(actualH)) === Math.round(th);
+    var sizeOk = isFinite(Number(actualBytes)) && Number(actualBytes) > 0 && Number(actualBytes) <= maxBytes;
+    return [
+      { label:'Dimensions', pass:dimsOk, detail:'Need ' + fmtDims(tw, th) + ', got ' + fmtDims(actualW, actualH) },
+      { label:'File size', pass:sizeOk, detail:'Limit ' + fmtBytes(maxBytes) + ', got ' + fmtBytes(actualBytes) },
+      { label:'Format', pass:fmtOk, detail:'Need ' + String(t.format || 'jpg').toUpperCase() + ', got ' + String(format).toUpperCase() }
+    ];
+  }
+  function allPass(checks){
+    if(!checks || !checks.length) return false;
+    for(var i = 0; i < checks.length; i++){ if(!checks[i].pass) return false; }
+    return true;
+  }
+  function outputName(base, fmt, date){
+    var d = (date && typeof date.getTime === 'function' && isFinite(date.getTime())) ? date : new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    var stamp = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+    return 'dtz-' + safeFilename(base, 'portal-photo') + '-' + stamp + '.' + extForFormat(fmt);
+  }
+  function buildSummary(info){
+    var o = info || {};
+    var lines = [];
+    lines.push('Portal Photo Fitter - Dark Tech Zone');
+    lines.push('Preset: ' + (o.presetLabel || '-'));
+    lines.push('Target: ' + fmtDims(o.targetW, o.targetH) + ', max ' + (o.maxKB || '-') + ' KB, ' + String(o.format || 'jpg').toUpperCase());
+    lines.push('Original: ' + fmtDims(o.origW, o.origH) + ', ' + fmtBytes(o.origBytes));
+    lines.push('Fitted: ' + fmtDims(o.fitW, o.fitH) + ', ' + fmtBytes(o.fitBytes) + ', quality ' + (o.quality !== undefined && o.quality !== null ? Math.round(Number(o.quality)*100) + '%' : '-'));
+    lines.push('Result: ' + (o.pass ? 'Ready to upload - all checks passed' : 'Not ready yet - check the list in the tool'));
+    lines.push('Free tool: ' + CANONICAL);
+    return lines.join('\n');
+  }
+  function buildReport(info, checks){
+    var o = info || {};
+    var lines = [];
+    lines.push('PORTAL PHOTO FITTER REPORT - DARK TECH ZONE');
+    lines.push('==========================================');
+    lines.push('');
+    lines.push(buildSummary(o));
+    lines.push('');
+    lines.push('Checks:');
+    var list = checks || [];
+    for(var i = 0; i < list.length; i++){
+      lines.push('- ' + list[i].label + ': ' + (list[i].pass ? 'PASS' : 'FAIL') + ' (' + list[i].detail + ')');
+    }
+    lines.push('');
+    lines.push('Note: Portal rules can change. Confirm the size and KB limit on your portal before uploading.');
+    lines.push('Nothing was uploaded. The photo was fitted in your browser only.');
+    lines.push('Tool: ' + CANONICAL);
+    return lines.join('\n');
+  }
+  function sanitizeHistory(list){
+    if(!Array.isArray(list)) return [];
+    var out = [];
+    for(var i = 0; i < list.length && out.length < 10; i++){
+      var it = list[i];
+      if(!it || typeof it !== 'object') continue;
+      var label = String(it.presetLabel || '').slice(0, 80);
+      if(!label) continue;
+      out.push({
+        presetLabel: label,
+        fitW: Math.round(clamp(it.fitW, 0, 5000)),
+        fitH: Math.round(clamp(it.fitH, 0, 5000)),
+        fitBytes: Math.round(clamp(it.fitBytes, 0, 50000000)),
+        pass: !!it.pass,
+        when: String(it.when || '').slice(0, 40)
+      });
+    }
+    return out;
+  }
+  function addHistory(list, entry){
+    var clean = sanitizeHistory(list);
+    var one = sanitizeHistory([entry]);
+    if(!one.length) return clean;
+    clean.unshift(one[0]);
+    return clean.slice(0, 10);
+  }
+  function bgColorFor(mode){
+    if(mode === 'blue') return '#dbeafe';
+    if(mode === 'transparent') return null;
+    return '#ffffff';
+  }
+  return {
+    CANONICAL: CANONICAL, PRESETS: PRESETS,
+    esc: esc, clamp: clamp, safeFilename: safeFilename, fmtBytes: fmtBytes, fmtDims: fmtDims,
+    getPreset: getPreset, sanitizeCustom: sanitizeCustom, resolveTarget: resolveTarget,
+    mimeForFormat: mimeForFormat, extForFormat: extForFormat, isImageType: isImageType,
+    coverRect: coverRect, clampOffset: clampOffset, qualitySteps: qualitySteps, pickQuality: pickQuality,
+    validateFit: validateFit, allPass: allPass, outputName: outputName,
+    buildSummary: buildSummary, buildReport: buildReport,
+    sanitizeHistory: sanitizeHistory, addHistory: addHistory, bgColorFor: bgColorFor
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var H = window.DTZ_PORTALFIT;
+  function $(id){ return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+  function showError(msg){
+    var el = $('error-line');
+    if(msg){ el.textContent = msg; el.classList.remove('hidden'); }
+    else { el.textContent = ''; el.classList.add('hidden'); }
+  }
+  var state = {
+    img: null, imgUrl: '', fileName: '', origBytes: 0,
+    zoom: 100, offX: 0, offY: 0, rotation: 0, bright: 100, contrast: 100,
+    fittedBlob: null, fittedInfo: null, fittedChecks: null
+  };
+  var HIST_KEY = 'dtz-portal-fit-history-v1';
+  function loadHistory(){
+    try { return H.sanitizeHistory(JSON.parse(localStorage.getItem(HIST_KEY) || '[]')); }
+    catch(e){ return []; }
+  }
+  function saveHistory(list){
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch(e){}
+  }
+  function renderHistory(){
+    var list = loadHistory();
+    var ul = $('hist-list');
+    ul.innerHTML = '';
+    if(!list.length){
+      var li = document.createElement('li');
+      li.textContent = 'No fits yet on this device.';
+      ul.appendChild(li);
+      return;
+    }
+    list.forEach(function(it){
+      var li = document.createElement('li');
+      li.textContent = it.presetLabel + ' - ' + H.fmtDims(it.fitW, it.fitH) + ', ' + H.fmtBytes(it.fitBytes) + ' - ' + (it.pass ? 'Passed' : 'Did not pass') + (it.when ? ' - ' + it.when : '');
+      ul.appendChild(li);
+    });
+  }
+  function currentTarget(){
+    return H.resolveTarget($('preset-sel').value, {
+      width: $('custom-w').value, height: $('custom-h').value,
+      maxKB: $('custom-kb').value, format: $('custom-fmt').value
+    });
+  }
+  function refreshPresetUI(){
+    var isCustom = $('preset-sel').value === 'custom';
+    $('custom-row').classList.toggle('hidden', !isCustom);
+    var t = currentTarget();
+    $('preset-desc').textContent = t.desc + ' Target: ' + H.fmtDims(t.width, t.height) + ', max ' + t.maxKB + ' KB, ' + t.format.toUpperCase() + '.';
+    $('stat-limit').textContent = t.maxKB + ' KB';
+    var c = $('preview');
+    c.width = t.width; c.height = t.height;
+    drawPreview();
+    clearFit('Size changed. Tap Fit Photo again to make a new fitted file.');
+  }
+  function clearFit(msg){
+    state.fittedBlob = null; state.fittedInfo = null; state.fittedChecks = null;
+    $('btn-download').disabled = true;
+    $('stat-fit-size').textContent = '-';
+    $('stat-fit-dims').textContent = '-';
+    $('stat-quality').textContent = '-';
+    $('check-list').innerHTML = '';
+    if(msg) $('fit-status').textContent = msg;
+  }
+  function rotatedSize(){
+    if(!state.img) return { w:0, h:0 };
+    var w = state.img.naturalWidth, h = state.img.naturalHeight;
+    if(state.rotation % 180 !== 0) return { w:h, h:w };
+    return { w:w, h:h };
+  }
+  function drawInto(ctx, tw, th){
+    var bg = H.bgColorFor($('bg-sel').value);
+    ctx.clearRect(0, 0, tw, th);
+    if(bg){ ctx.fillStyle = bg; ctx.fillRect(0, 0, tw, th); }
+    if(!state.img) return;
+    var rs = rotatedSize();
+    var rect = H.coverRect(rs.w, rs.h, tw, th, state.zoom, state.offX, state.offY);
+    ctx.save();
+    try { ctx.filter = 'brightness(' + state.bright + '%) contrast(' + state.contrast + '%)'; } catch(e){}
+    ctx.translate(rect.dx + rect.dw/2, rect.dy + rect.dh/2);
+    ctx.rotate(state.rotation * Math.PI / 180);
+    var iw = state.img.naturalWidth, ih = state.img.naturalHeight;
+    var scale = rect.dw / rs.w;
+    ctx.drawImage(state.img, -iw*scale/2, -ih*scale/2, iw*scale, ih*scale);
+    ctx.restore();
+  }
+  function drawPreview(){
+    var c = $('preview');
+    var ctx = c.getContext('2d');
+    drawInto(ctx, c.width, c.height);
+    if(!state.img){
+      ctx.fillStyle = '#9fb0c9';
+      ctx.font = '16px Segoe UI, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Your photo preview', c.width/2, c.height/2 - 10);
+      ctx.fillText('will appear here', c.width/2, c.height/2 + 14);
+    }
+  }
+  function setImage(img, name, bytes){
+    state.img = img; state.fileName = name || 'photo'; state.origBytes = bytes || 0;
+    state.zoom = 100; state.offX = 0; state.offY = 0; state.rotation = 0; state.bright = 100; state.contrast = 100;
+    $('zoom').value = '100'; $('zoom-val').textContent = '100%';
+    $('bright').value = '100'; $('contrast').value = '100';
+    $('stat-name').textContent = state.fileName;
+    $('stat-orig-size').textContent = bytes ? H.fmtBytes(bytes) : 'Sample';
+    $('stat-orig-dims').textContent = H.fmtDims(img.naturalWidth, img.naturalHeight);
+    $('status-line').textContent = 'Photo loaded: ' + state.fileName + '. Now check the portal size and adjust the photo.';
+    showError('');
+    drawPreview();
+    clearFit('Photo loaded. Tap Fit Photo to Portal Size.');
+  }
+  function loadFile(file){
+    if(!file) return;
+    if(!H.isImageType(file.type)){
+      showError('That file is not an image. Please choose a JPG, PNG or WebP photo.');
+      return;
+    }
+    if(file.size > 25 * 1024 * 1024){
+      showError('That photo is larger than 25 MB. Please choose a smaller photo.');
+      return;
+    }
+    if(state.imgUrl) URL.revokeObjectURL(state.imgUrl);
+    state.imgUrl = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){ setImage(img, file.name, file.size); };
+    img.onerror = function(){ showError('Could not open that photo. Please try a JPG or PNG file.'); };
+    img.src = state.imgUrl;
+  }
+  function makeSample(){
+    var c = document.createElement('canvas');
+    c.width = 800; c.height = 1000;
+    var x = c.getContext('2d');
+    x.fillStyle = '#dbeafe'; x.fillRect(0,0,800,1000);
+    x.fillStyle = '#1e3a5f'; x.fillRect(0,760,800,240);
+    x.fillStyle = '#f2c9a0';
+    x.beginPath(); x.arc(400,420,150,0,Math.PI*2); x.fill();
+    x.fillStyle = '#2b2118';
+    x.beginPath(); x.arc(400,330,155,Math.PI,Math.PI*2); x.fill();
+    x.fillStyle = '#1e3a5f';
+    x.beginPath(); x.moveTo(150,1000); x.quadraticCurveTo(400,640,650,1000); x.closePath(); x.fill();
+    x.fillStyle = '#ffffff';
+    x.fillRect(360,760,80,120);
+    c.toBlob(function(blob){
+      if(!blob){ showError('Could not make the sample photo.'); return; }
+      if(state.imgUrl) URL.revokeObjectURL(state.imgUrl);
+      state.imgUrl = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function(){ setImage(img, 'sample-portrait.jpg', blob.size); };
+      img.onerror = function(){ showError('Could not open the sample photo.'); };
+      img.src = state.imgUrl;
+    }, 'image/jpeg', 0.92);
+  }
+  function canvasBlob(canvas, mime, quality){
+    return new Promise(function(resolve){
+      if(mime === 'image/png') canvas.toBlob(function(b){ resolve(b); }, mime);
+      else canvas.toBlob(function(b){ resolve(b); }, mime, quality);
+    });
+  }
+  function fitPhoto(){
+    if(!state.img){
+      showError('Please load a photo first, then tap Fit Photo.');
+      toast('Load a photo first');
+      return;
+    }
+    showError('');
+    var t = currentTarget();
+    var bgMode = $('bg-sel').value;
+    var fmt = t.format;
+    if(bgMode === 'transparent' && fmt !== 'png'){
+      toast('Transparent needs PNG. Fitting as JPG with white background.');
+      bgMode = 'white';
+    }
+    var off = document.createElement('canvas');
+    off.width = t.width; off.height = t.height;
+    var ctx = off.getContext('2d');
+    drawInto(ctx, t.width, t.height);
+    var mime = H.mimeForFormat(fmt);
+    var maxBytes = t.maxKB * 1024;
+    $('fit-status').textContent = 'Fitting your photo...';
+    $('btn-fit').disabled = true;
+    function finish(blob, quality){
+      $('btn-fit').disabled = false;
+      if(!blob){
+        $('fit-status').textContent = 'Fitting failed in this browser. Please try again or use a smaller photo.';
+        return;
+      }
+      state.fittedBlob = blob;
+      var checks = H.validateFit(t.width, t.height, blob.size, fmt, t);
+      var pass = H.allPass(checks);
+      state.fittedChecks = checks;
+      state.fittedInfo = {
+        presetLabel: t.label, targetW: t.width, targetH: t.height, maxKB: t.maxKB, format: fmt,
+        origW: state.img.naturalWidth, origH: state.img.naturalHeight, origBytes: state.origBytes,
+        fitW: t.width, fitH: t.height, fitBytes: blob.size, quality: quality, pass: pass
+      };
+      $('stat-fit-size').textContent = H.fmtBytes(blob.size);
+      $('stat-fit-dims').textContent = H.fmtDims(t.width, t.height);
+      $('stat-quality').textContent = fmt === 'png' ? 'PNG (no quality)' : Math.round(quality*100) + '%';
+      var ul = $('check-list');
+      ul.innerHTML = '';
+      checks.forEach(function(ch){
+        var li = document.createElement('li');
+        var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = ch.label;
+        var pill = document.createElement('span'); pill.className = 'pill ' + (ch.pass ? 'ok' : 'bad'); pill.textContent = ch.pass ? 'Pass' : 'Fail';
+        var det = document.createElement('span'); det.className = 'det'; det.textContent = ch.detail;
+        li.appendChild(lab); li.appendChild(pill); li.appendChild(det);
+        ul.appendChild(li);
+      });
+      $('btn-download').disabled = false;
+      if(pass){
+        $('fit-status').textContent = 'Done. Your photo is ready to upload: ' + H.fmtDims(t.width, t.height) + ', ' + H.fmtBytes(blob.size) + '. Tap Download Fitted Photo.';
+        toast('Photo fitted and ready to download');
+      } else if(fmt === 'png' && blob.size > maxBytes){
+        $('fit-status').textContent = 'PNG file is ' + H.fmtBytes(blob.size) + ', over the ' + t.maxKB + ' KB limit. PNG cannot be shrunk by quality. Switch Format to JPG in Custom Size, or raise Max KB.';
+        toast('PNG is over the KB limit. Try JPG.');
+      } else {
+        $('fit-status').textContent = 'Fitted file is ' + H.fmtBytes(blob.size) + ', still over the ' + t.maxKB + ' KB limit even at lowest quality. Try a plainer background, or raise Max KB in Custom Size.';
+        toast('Still over the KB limit');
+      }
+      var when = new Date().toLocaleString('en-GB');
+      saveHistory(H.addHistory(loadHistory(), { presetLabel: t.label, fitW: t.width, fitH: t.height, fitBytes: blob.size, pass: pass, when: when }));
+      renderHistory();
+    }
+    if(fmt === 'png'){
+      canvasBlob(off, mime).then(function(b){ finish(b, null); });
+      return;
+    }
+    var steps = H.qualitySteps();
+    var sizes = {};
+    var blobs = {};
+    var idx = 0;
+    function next(){
+      if(idx >= steps.length){
+        var pick = H.pickQuality(sizes, maxBytes);
+        finish(blobs[pick.quality] || blobs[steps[steps.length-1]], pick.quality);
+        return;
+      }
+      var q = steps[idx];
+      canvasBlob(off, mime, q).then(function(b){
+        if(b){ sizes[q] = b.size; blobs[q] = b; }
+        if(b && b.size <= maxBytes){ finish(b, q); return; }
+        idx++;
+        next();
+      });
+    }
+    next();
+  }
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 800);
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ toast('Copy failed. Please copy from the report download.'); }
+      ta.remove();
+    }
+  }
+  $('btn-pick').addEventListener('click', function(){ $('file-in').click(); });
+  $('file-in').addEventListener('change', function(){ loadFile(this.files && this.files[0]); this.value = ''; });
+  $('btn-sample').addEventListener('click', makeSample);
+  var dz = $('drop-zone');
+  ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('over'); }); });
+  dz.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+  document.addEventListener('paste', function(e){
+    var items = (e.clipboardData && e.clipboardData.items) || [];
+    for(var i = 0; i < items.length; i++){
+      if(items[i].type && items[i].type.indexOf('image/') === 0){ loadFile(items[i].getAsFile()); break; }
+    }
+  });
+  $('preset-sel').addEventListener('change', refreshPresetUI);
+  ['custom-w','custom-h','custom-kb','custom-fmt'].forEach(function(id){
+    $(id).addEventListener('change', refreshPresetUI);
+    $(id).addEventListener('input', refreshPresetUI);
+  });
+  $('bg-sel').addEventListener('change', function(){ drawPreview(); clearFit('Background changed. Tap Fit Photo again.'); });
+  $('zoom').addEventListener('input', function(){
+    state.zoom = Number(this.value);
+    $('zoom-val').textContent = this.value + '%';
+    drawPreview();
+  });
+  $('bright').addEventListener('input', function(){ state.bright = Number(this.value); drawPreview(); });
+  $('contrast').addEventListener('input', function(){ state.contrast = Number(this.value); drawPreview(); });
+  $('btn-rotate').addEventListener('click', function(){
+    state.rotation = (state.rotation + 90) % 360;
+    state.offX = 0; state.offY = 0;
+    drawPreview();
+  });
+  $('btn-center').addEventListener('click', function(){ state.offX = 0; state.offY = 0; drawPreview(); });
+  $('btn-reset-adjust').addEventListener('click', function(){
+    state.zoom = 100; state.offX = 0; state.offY = 0; state.rotation = 0; state.bright = 100; state.contrast = 100;
+    $('zoom').value = '100'; $('zoom-val').textContent = '100%';
+    $('bright').value = '100'; $('contrast').value = '100';
+    drawPreview();
+  });
+  var drag = null;
+  var pc = $('preview');
+  pc.addEventListener('pointerdown', function(e){
+    drag = { x: e.clientX, y: e.clientY, ox: state.offX, oy: state.offY };
+    pc.setPointerCapture(e.pointerId);
+  });
+  pc.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    var scaleX = pc.width / pc.getBoundingClientRect().width;
+    var scaleY = pc.height / pc.getBoundingClientRect().height;
+    state.offX = drag.ox + (e.clientX - drag.x) * scaleX;
+    state.offY = drag.oy + (e.clientY - drag.y) * scaleY;
+    drawPreview();
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){ pc.addEventListener(ev, function(){ drag = null; }); });
+  $('btn-fit').addEventListener('click', fitPhoto);
+  $('btn-download').addEventListener('click', function(){
+    if(!state.fittedBlob || !state.fittedInfo){ toast('Fit the photo first'); return; }
+    var name = H.outputName(state.fileName.replace(/\.[^.]+$/, '') || 'portal-photo', state.fittedInfo.format, new Date());
+    downloadBlob(state.fittedBlob, name);
+    toast('Downloading ' + name);
+  });
+  $('btn-copy-summary').addEventListener('click', function(){
+    if(!state.fittedInfo){ toast('Fit the photo first, then copy the summary'); return; }
+    copyText(H.buildSummary(state.fittedInfo), 'Summary copied');
+  });
+  $('btn-report').addEventListener('click', function(){
+    if(!state.fittedInfo){ toast('Fit the photo first, then download the report'); return; }
+    var blob = new Blob([H.buildReport(state.fittedInfo, state.fittedChecks)], { type:'text/plain' });
+    downloadBlob(blob, 'dtz-portal-photo-report.txt');
+    toast('Downloading dtz-portal-photo-report.txt');
+  });
+  var clearArm = false;
+  $('btn-clear-hist').addEventListener('click', function(){
+    if(!clearArm){
+      clearArm = true;
+      this.textContent = 'Tap again to clear history';
+      var btn = this;
+      setTimeout(function(){ clearArm = false; btn.textContent = 'Clear History'; }, 3500);
+      return;
+    }
+    clearArm = false;
+    this.textContent = 'Clear History';
+    saveHistory([]);
+    renderHistory();
+    toast('History cleared');
+  });
+  refreshPresetUI();
+  renderHistory();
+  drawPreview();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
