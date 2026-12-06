@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Barcode Label Generator - Code 128, EAN-13, UPC and Code 39 Labels | Dark Tech Zone</title>
+<meta name="description" content="Make printable barcode labels free in your browser. Code 128, EAN-13, UPC-A and Code 39 with product name and price, PNG and SVG download, and A4 label sheets. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Barcode Label Generator - Dark Tech Zone">
+<meta property="og:description" content="Create shop-ready barcode labels in your browser: Code 128, EAN-13, UPC-A, Code 39, PNG/SVG download and printable A4 sheets. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/barcode-label-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/barcode-label-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive paper-white label preview and barcode digit tracking (product output, not UI decoration), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--paper:#ffffff;--ink:#101828;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.card h3{font-size:1rem;margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=number],textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+textarea{width:100%;min-height:96px;resize:vertical}
+input[type=text],input[type=number]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill strong{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.err{color:var(--danger);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.okmsg{color:var(--ok);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.labelbox{background:var(--paper);border-radius:10px;padding:10px;margin-top:14px;text-align:center}
+.labelbox canvas{max-width:100%;height:auto;display:block;margin:0 auto}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.sheetlabel{background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;overflow:hidden}
+.sheetlabel .shop{font-size:.7rem;color:var(--ink);opacity:.75}
+.sheetlabel .prod{font-weight:700;font-size:.85rem;color:var(--ink);overflow-wrap:break-word}
+.sheetlabel .price{font-weight:700;font-size:.9rem;color:var(--ink)}
+.sheetlabel .codetext{font-size:.75rem;letter-spacing:1px;color:var(--ink)}
+.sheetlabel svg{width:100%;height:auto;display:block}
+.recent{list-style:none;margin:10px 0 0;padding:0}
+.recent li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-top:8px;background:var(--surface2);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:9999}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+@media print{
+body{background:var(--paper)}
+.wrap>*{display:none!important}
+.wrap>#printArea{display:block!important}
+#printArea .sheetlabel{border:1px dashed var(--ink);break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Barcode Label Studio</h1>
+<p class="sub">Make printable barcode labels for your shop or stock. Everything runs in your browser - nothing is uploaded, no account needed.</p>
+</header>
+
+<section class="card">
+<h2>Make a label</h2>
+<div class="grid">
+<div class="field"><label for="typeSel">Barcode type</label>
+<select id="typeSel">
+<option value="code128">Code 128 - letters and numbers (best for stock / SKU)</option>
+<option value="ean13">EAN-13 - retail products (12 digits)</option>
+<option value="upca">UPC-A - retail products (11 digits)</option>
+<option value="code39">Code 39 - capital letters and numbers</option>
+</select></div>
+<div class="field"><label for="codeInput">Code</label>
+<input type="text" id="codeInput" maxlength="48" placeholder="e.g. DTZ-12345" autocomplete="off"></div>
+<div class="field"><label for="prodInput">Product name (optional)</label>
+<input type="text" id="prodInput" maxlength="60" placeholder="e.g. USB Cable 1m" autocomplete="off"></div>
+<div class="field"><label for="priceInput">Price (optional)</label>
+<input type="text" id="priceInput" maxlength="24" placeholder="e.g. Rs 450" autocomplete="off"></div>
+<div class="field"><label for="shopInput">Shop name (optional)</label>
+<input type="text" id="shopInput" maxlength="40" placeholder="e.g. Dark Tech Zone Store" autocomplete="off"></div>
+<div class="field"><label for="sizeSel">Label size</label>
+<select id="sizeSel">
+<option value="small">Small</option>
+<option value="medium" selected>Medium</option>
+<option value="large">Large</option>
+</select></div>
+</div>
+<div class="field" style="margin-top:12px"><label for="barHeight">Bar height</label>
+<input type="range" id="barHeight" min="40" max="100" value="70"></div>
+<div class="row" style="margin-top:10px">
+<label class="row" style="gap:6px"><input type="checkbox" id="showText" checked> Show code text under bars</label>
+<label class="row" style="gap:6px"><input type="checkbox" id="code39Check"> Code 39: add check character</label>
+</div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="makeBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17 6v12M20 6v12"/></svg>Make Label</button>
+<button type="button" id="sampleBtn">Try Sample Product</button>
+</div>
+<p class="err" id="errMsg" role="alert"></p>
+<div class="labelbox"><canvas id="labelCanvas" width="880" height="520" role="img" aria-label="Barcode label preview"></canvas></div>
+<div class="stat" id="statPills"></div>
+<div class="row" style="margin-top:14px">
+<button type="button" id="pngBtn" disabled>Download Label PNG</button>
+<button type="button" id="svgBtn" disabled>Download Barcode SVG</button>
+<button type="button" id="copyBtn" disabled>Copy Summary</button>
+<button type="button" id="reportBtn" disabled>Download Report</button>
+</div>
+<p class="note">EAN-13 and UPC-A: type the digits without the last check digit - this tool adds it for you. If you type the full code, the check digit is verified.</p>
+</section>
+
+<section class="card">
+<h2>Print a sheet of labels</h2>
+<div class="grid">
+<div class="field"><label for="copiesSel">Copies of this label</label>
+<select id="copiesSel">
+<option value="6">6 labels</option>
+<option value="12" selected>12 labels</option>
+<option value="24">24 labels</option>
+</select></div>
+<div class="field"><label for="batchInput">Or batch list - one code per line (max 60)</label>
+<textarea id="batchInput" placeholder="DTZ-1001&#10;DTZ-1002&#10;DTZ-1003"></textarea></div>
+</div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="sheetBtn">Make Sheet</button>
+<button type="button" id="printBtn" disabled>Print / Save PDF</button>
+</div>
+<p class="err" id="sheetErr" role="alert"></p>
+<div id="printArea"><div class="sheet" id="sheetGrid"></div></div>
+<p class="note">Batch labels use the barcode type, product name, price and shop name from above. Invalid lines are skipped and reported.</p>
+</section>
+
+<section class="card">
+<h2>Recent labels</h2>
+<ul class="recent" id="recentList"></ul>
+<p class="note" id="recentEmpty">No labels yet. Labels you make are remembered on this device only.</p>
+<div class="row" style="margin-top:10px"><button type="button" class="small" id="clearRecentBtn">Clear Recent</button></div>
+</section>
+
+<section class="card">
+<h2>How to use</h2>
+<p class="note">1. Pick a barcode type. Use Code 128 for your own stock and SKU codes - it accepts letters and numbers. Use EAN-13 or UPC-A only for retail products that already have those numbers.</p>
+<p class="note">2. Type the code, add product name and price, then tap Make Label. Download the PNG for one label, or make a sheet and print it.</p>
+<p class="note">3. Always test-scan one printed label with your scanner or phone before printing a full batch. Print at 100% scale - do not use "fit to page", it changes the bar widths.</p>
+<h3>Honest notes</h3>
+<p class="note">Real retail EAN/UPC numbers must come from GS1 registration for your company. A number you invent here will scan, but other shops' systems will not recognise your product. Code 128 and Code 39 are fine for internal stock, shelves and warehouse use.</p>
+<p class="note">Keep the white space around the bars when you print or stick labels - scanners need that quiet zone. Very small labels and shiny paper can fail to scan.</p>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var CANON='https://darktechzon.site/barcode-label-studio/';
+var C128=["11011001100", "11001101100", "11001100110", "10010011000", "10010001100", "10001001100", "10011001000", "10011000100", "10001100100", "11001001000", "11001000100", "11000100100", "10110011100", "10011011100", "10011001110", "10111001100", "10011101100", "10011100110", "11001110010", "11001011100", "11001001110", "11011100100", "11001110100", "11101101110", "11101001100", "11100101100", "11100100110", "11101100100", "11100110100", "11100110010", "11011011000", "11011000110", "11000110110", "10100011000", "10001011000", "10001000110", "10110001000", "10001101000", "10001100010", "11010001000", "11000101000", "11000100010", "10110111000", "10110001110", "10001101110", "10111011000", "10111000110", "10001110110", "11101110110", "11010001110", "11000101110", "11011101000", "11011100010", "11011101110", "11101011000", "11101000110", "11100010110", "11101101000", "11101100010", "11100011010", "11101111010", "11001000010", "11110001010", "10100110000", "10100001100", "10010110000", "10010000110", "10000101100", "10000100110", "10110010000", "10110000100", "10011010000", "10011000010", "10000110100", "10000110010", "11000010010", "11001010000", "11110111010", "11000010100", "10001111010", "10100111100", "10010111100", "10010011110", "10111100100", "10011110100", "10011110010", "11110100100", "11110010100", "11110010010", "11011011110", "11011110110", "11110110110", "10101111000", "10100011110", "10001011110", "10111101000", "10111100010", "11110101000", "11110100010", "10111011110", "10111101110", "11101011110", "11110101110", "11010000100", "11010010000", "11010011100"];
+var C128_STOP='1100011101011';
+var C39_REF="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%";
+var C39=["101000111011101", "111010001010111", "101110001010111", "111011100010101", "101000111010111", "111010001110101", "101110001110101", "101000101110111", "111010001011101", "101110001011101", "111010100010111", "101110100010111", "111011101000101", "101011100010111", "111010111000101", "101110111000101", "101010001110111", "111010100011101", "101110100011101", "101011100011101", "111010101000111", "101110101000111", "111011101010001", "101011101000111", "111010111010001", "101110111010001", "101010111000111", "111010101110001", "101110101110001", "101011101110001", "111000101010111", "100011101010111", "111000111010101", "100010111010111", "111000101110101", "100011101110101", "100010101110111", "111000101011101", "100011101011101", "100010001000101", "100010001010001", "100010100010001", "101000100010001"];
+var C39_STAR='100010111011101';
+var EAN_A=["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"];
+var EAN_B=["0100111", "0110011", "0011011", "0100001", "0011101", "0111001", "0000101", "0010001", "0001001", "0010111"];
+var EAN_C=["1110010", "1100110", "1101100", "1000010", "1011100", "1001110", "1010000", "1000100", "1001000", "1110100"];
+var EAN_LEFT=["AAAAAA", "AABABB", "AABBAB", "AABBBA", "ABAABB", "ABBAAB", "ABBBAA", "ABABAB", "ABABBA", "ABBABA"];
+function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+function cleanText(s,max){if(s===null||s===undefined)return '';s=String(s).replace(/[\u0000-\u001f\u007f]/g,'').trim();return s.slice(0,max||60);}
+function onlyDigits(s){return /^[0-9]+$/.test(s);}
+function ean13CheckDigit(d12){var sum=0;for(var i=0;i<12;i++){var d=Number(d12[i]);sum+= (i%2===0)? d : d*3;}return String((10-(sum%10))%10);}
+function upcaCheckDigit(d11){var sum=0;for(var i=0;i<11;i++){var d=Number(d11[i]);sum+= (i%2===0)? d*3 : d;}return String((10-(sum%10))%10);}
+function encodeEan13(full13){var first=Number(full13[0]);var pat=EAN_LEFT[first];var out='101';var i;for(i=0;i<6;i++){out+= (pat[i]==='A'? EAN_A[Number(full13[1+i])] : EAN_B[Number(full13[1+i])]);}out+='01010';for(i=0;i<6;i++){out+=EAN_C[Number(full13[7+i])];}out+='101';return out;}
+function encodeUpca(full12){var out='101';var i;for(i=0;i<6;i++){out+=EAN_A[Number(full12[i])];}out+='01010';for(i=0;i<6;i++){out+=EAN_C[Number(full12[6+i])];}out+='101';return out;}
+function code39CheckChar(text){var sum=0;for(var i=0;i<text.length;i++){sum+=C39_REF.indexOf(text[i]);}return C39_REF[sum%43];}
+function encodeCode39(text,addCheck){var body=text;if(addCheck)body+=code39CheckChar(text);var parts=[C39_STAR];for(var i=0;i<body.length;i++){parts.push(C39[C39_REF.indexOf(body[i])]);}parts.push(C39_STAR);return parts.join('0');}
+function code128Values(text){
+  var vals=[];var i=0;var n=text.length;
+  function digitRun(pos){var c=0;while(pos+c<n && text[pos+c]>='0' && text[pos+c]<='9')c++;return c;}
+  var firstRun=digitRun(0);
+  var useCStart = firstRun>=4 || (firstRun===n && n>=2);
+  var mode;
+  if(useCStart){vals.push(105);mode='C';}
+  else{vals.push(104);mode='B';}
+  while(i<n){
+    if(mode==='C'){
+      if(i+1<n && text[i]>='0'&&text[i]<='9'&&text[i+1]>='0'&&text[i+1]<='9'){vals.push(Number(text.slice(i,i+2)));i+=2;}
+      else{vals.push(100);mode='B';}
+    }else{
+      var run=digitRun(i);
+      if(run>=4){
+        if(run%2===1){vals.push(text.charCodeAt(i)-32);i+=1;run-=1;}
+        vals.push(99);mode='C';
+      }else{vals.push(text.charCodeAt(i)-32);i+=1;}
+    }
+  }
+  var sum=vals[0];for(var k=1;k<vals.length;k++){sum+=vals[k]*k;}
+  vals.push(sum%103);
+  return vals;
+}
+function encodeCode128(text){var vals=code128Values(text);var out='';for(var i=0;i<vals.length;i++){out+=C128[vals[i]];}out+=C128_STOP;return out;}
+function validateCode(type,raw,code39Check){
+  var code=cleanText(raw,48);
+  if(!code)return {ok:false,error:'Type a code first.'};
+  if(type==='ean13'){
+    if(!onlyDigits(code))return {ok:false,error:'EAN-13 needs digits only (12 digits, or 13 with check digit).'};
+    if(code.length===12){var full=code+ean13CheckDigit(code);return {ok:true,fullCode:full,modules:encodeEan13(full),note:'Check digit '+full[12]+' added.'};}
+    if(code.length===13){var want=ean13CheckDigit(code.slice(0,12));if(code[12]!==want)return {ok:false,error:'Check digit is wrong. For '+code.slice(0,12)+' it should be '+want+'.'};return {ok:true,fullCode:code,modules:encodeEan13(code),note:'Check digit verified.'};}
+    return {ok:false,error:'EAN-13 needs 12 digits (check digit added for you) or 13 digits. You typed '+code.length+'.'};
+  }
+  if(type==='upca'){
+    if(!onlyDigits(code))return {ok:false,error:'UPC-A needs digits only (11 digits, or 12 with check digit).'};
+    if(code.length===11){var full2=code+upcaCheckDigit(code);return {ok:true,fullCode:full2,modules:encodeUpca(full2),note:'Check digit '+full2[11]+' added.'};}
+    if(code.length===12){var want2=upcaCheckDigit(code.slice(0,11));if(code[11]!==want2)return {ok:false,error:'Check digit is wrong. For '+code.slice(0,11)+' it should be '+want2+'.'};return {ok:true,fullCode:code,modules:encodeUpca(code),note:'Check digit verified.'};}
+    return {ok:false,error:'UPC-A needs 11 digits (check digit added for you) or 12 digits. You typed '+code.length+'.'};
+  }
+  if(type==='code39'){
+    var up=code.toUpperCase();
+    for(var i=0;i<up.length;i++){if(C39_REF.indexOf(up[i])<0)return {ok:false,error:'Code 39 cannot use "'+up[i]+'". Use capital letters, numbers and - . space $ / + % only.'};}
+    if(up.length>30)return {ok:false,error:'Code 39 labels get too wide past 30 characters. Shorten the code.'};
+    var full3=code39Check? up+code39CheckChar(up) : up;
+    return {ok:true,fullCode:full3,modules:encodeCode39(up,!!code39Check),note:code39Check? 'Check character added.' : ''};
+  }
+  for(var j=0;j<code.length;j++){var cc=code.charCodeAt(j);if(cc<32||cc>126)return {ok:false,error:'Code 128 here supports standard keyboard characters only. Remove "'+code[j]+'".'};}
+  if(code.length>40)return {ok:false,error:'Code 128 labels get too wide past 40 characters. Shorten the code.'};
+  return {ok:true,fullCode:code,modules:encodeCode128(code),note:''};
+}
+function typeLabel(type){return {code128:'Code 128',ean13:'EAN-13',upca:'UPC-A',code39:'Code 39'}[type]||type;}
+function barcodeSvg(modules,text,showText){
+  var modW=3;var quiet=10;var barH=90;var textH=showText?22:6;
+  var w=(modules.length+quiet*2)*modW;var h=barH+textH+8;
+  var rects='';var x=quiet*modW;
+  for(var i=0;i<modules.length;i++){
+    if(modules[i]==='1'){rects+='<rect x="'+(x+i*modW)+'" y="4" width="'+modW+'" height="'+barH+'" fill="#101828"/>';}
+  }
+  var t=showText? '<text x="'+(w/2)+'" y="'+(barH+20)+'" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" text-anchor="middle" fill="#101828">'+esc(text)+'</text>' : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" fill="#ffffff"/>'+rects+t+'</svg>';
+}
+function safeFilePart(s){var out=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return out? out.slice(0,40) : 'label';}
+function dateStamp(d){var dt=(d && typeof d.getFullYear==='function')? d : new Date();function p(x){return (x<10?'0':'')+x;}return dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate());}
+function labelPngName(code,d){return 'dtz-barcode-'+safeFilePart(code)+'-'+dateStamp(d)+'.png';}
+function labelSvgName(code,d){return 'dtz-barcode-'+safeFilePart(code)+'-'+dateStamp(d)+'.svg';}
+function reportName(d){return 'dtz-barcode-label-report-'+dateStamp(d)+'.txt';}
+function parseBatch(text){
+  var lines=String(text||'').split(/\r?\n/);var out=[];
+  for(var i=0;i<lines.length;i++){var v=cleanText(lines[i],48);if(v)out.push(v);}
+  return out.slice(0,60);
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  for(var i=0;i<list.length && out.length<10;i++){
+    var r=list[i];if(!r||typeof r!=='object')continue;
+    var code=cleanText(r.code,48);var type=cleanText(r.type,10);
+    if(!code||['code128','ean13','upca','code39'].indexOf(type)<0)continue;
+    out.push({code:code,type:type,when:cleanText(r.when,30)});
+  }
+  return out;
+}
+function buildSummary(state){
+  var lines=['Barcode label made with Dark Tech Zone Barcode Label Studio'];
+  lines.push('Type: '+typeLabel(state.type));
+  lines.push('Code: '+state.fullCode);
+  if(state.product)lines.push('Product: '+state.product);
+  if(state.price)lines.push('Price: '+state.price);
+  if(state.shop)lines.push('Shop: '+state.shop);
+  lines.push('Free tool: '+CANON);
+  return lines.join('\n');
+}
+function buildReport(state){
+  var lines=['Dark Tech Zone - Barcode Label Studio report',''];
+  lines.push('Type: '+typeLabel(state.type));
+  lines.push('Code: '+state.fullCode);
+  lines.push('Barcode modules: '+state.modules.length);
+  if(state.product)lines.push('Product: '+state.product);
+  if(state.price)lines.push('Price: '+state.price);
+  if(state.shop)lines.push('Shop: '+state.shop);
+  lines.push('Label size: '+state.size);
+  lines.push('');
+  lines.push('Print at 100% scale and test-scan one label before a full batch.');
+  lines.push('Free tool: '+CANON);
+  return lines.join('\n');
+}
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var typeSel=$('typeSel'),codeInput=$('codeInput'),prodInput=$('prodInput'),priceInput=$('priceInput'),shopInput=$('shopInput'),sizeSel=$('sizeSel'),barHeight=$('barHeight'),showText=$('showText'),code39Check=$('code39Check');
+var errMsg=$('errMsg'),statPills=$('statPills'),canvas=$('labelCanvas');
+var current=null;
+var SIZES={small:[640,400],medium:[880,520],large:[1120,640]};
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function drawLabel(state){
+  var dims=SIZES[state.size]||SIZES.medium;
+  canvas.width=dims[0];canvas.height=dims[1];
+  var ctx=canvas.getContext('2d');var W=dims[0],H=dims[1];
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#101828';ctx.textAlign='center';
+  var y=34;
+  if(state.shop){ctx.font='600 '+Math.round(W*0.028)+'px Arial';ctx.fillText(state.shop,W/2,y);y+=Math.round(W*0.04);}
+  if(state.product){ctx.font='700 '+Math.round(W*0.042)+'px Arial';ctx.fillText(state.product,W/2,y+10);y+=Math.round(W*0.055);}
+  var quiet=10;var total=state.modules.length+quiet*2;
+  var availW=W-60;var modW=availW/total;
+  var barH=Math.round((H-y-110)* (state.barH/100) + 40);
+  var x0=(W-total*modW)/2;
+  ctx.fillStyle='#101828';
+  for(var i=0;i<state.modules.length;i++){
+    if(state.modules[i]==='1'){ctx.fillRect(x0+(quiet+i)*modW,y+10,Math.max(1,modW),barH);}
+  }
+  var ty=y+10+barH;
+  if(state.showText){ctx.font='600 '+Math.round(W*0.032)+'px Arial';ctx.fillText(state.fullCode,W/2,ty+Math.round(W*0.045));ty+=Math.round(W*0.055);}
+  if(state.price){ctx.font='700 '+Math.round(W*0.05)+'px Arial';ctx.fillText(state.price,W/2,ty+Math.round(W*0.05));}
+}
+function readState(){
+  return {
+    type:typeSel.value,
+    product:cleanText(prodInput.value,60),
+    price:cleanText(priceInput.value,24),
+    shop:cleanText(shopInput.value,40),
+    size:sizeSel.value,
+    barH:clamp(barHeight.value,40,100),
+    showText:showText.checked
+  };
+}
+function makeLabel(){
+  errMsg.textContent='';
+  var st=readState();
+  var v=validateCode(st.type,codeInput.value,code39Check.checked);
+  if(!v.ok){errMsg.textContent=v.error;current=null;setDownloads(false);return;}
+  st.fullCode=v.fullCode;st.modules=v.modules;
+  current=st;
+  drawLabel(st);
+  var pills='<span class="pill">Type <strong>'+esc(typeLabel(st.type))+'</strong></span>'
+    +'<span class="pill">Code <strong>'+esc(st.fullCode)+'</strong></span>'
+    +'<span class="pill">Bars <strong>'+st.modules.length+' modules</strong></span>';
+  if(v.note)pills+='<span class="pill"><strong>'+esc(v.note)+'</strong></span>';
+  statPills.innerHTML=pills;
+  setDownloads(true);
+  saveRecent(st);
+  toast('Label ready: '+st.fullCode);
+}
+function setDownloads(on){
+  $('pngBtn').disabled=!on;$('svgBtn').disabled=!on;$('copyBtn').disabled=!on;$('reportBtn').disabled=!on;
+}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function saveRecent(st){
+  try{
+    var list=sanitizeRecent(JSON.parse(localStorage.getItem('dtzBarcodeRecent')||'[]'));
+    list=list.filter(function(r){return !(r.code===st.fullCode&&r.type===st.type);});
+    list.unshift({code:st.fullCode,type:st.type,when:dateStamp()});
+    localStorage.setItem('dtzBarcodeRecent',JSON.stringify(list.slice(0,10)));
+  }catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=[];
+  try{list=sanitizeRecent(JSON.parse(localStorage.getItem('dtzBarcodeRecent')||'[]'));}catch(e){}
+  var ul=$('recentList');ul.innerHTML='';
+  $('recentEmpty').style.display=list.length? 'none':'block';
+  list.forEach(function(r){
+    var li=document.createElement('li');
+    var span=document.createElement('span');
+    span.textContent=typeLabel(r.type)+' - '+r.code+(r.when? ' ('+r.when+')':'');
+    var btn=document.createElement('button');btn.type='button';btn.className='small';btn.textContent='Use Again';
+    btn.addEventListener('click',function(){typeSel.value=r.type;codeInput.value=r.code;makeLabel();window.scrollTo({top:0,behavior:'smooth'});});
+    li.appendChild(span);li.appendChild(btn);ul.appendChild(li);
+  });
+}
+var clearArmed=false;
+$('clearRecentBtn').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear';setTimeout(function(){clearArmed=false;$('clearRecentBtn').textContent='Clear Recent';},3000);return;}
+  try{localStorage.removeItem('dtzBarcodeRecent');}catch(e){}
+  clearArmed=false;this.textContent='Clear Recent';renderRecent();toast('Recent labels cleared.');
+});
+$('makeBtn').addEventListener('click',makeLabel);
+$('sampleBtn').addEventListener('click',function(){
+  typeSel.value='code128';codeInput.value='DTZ-12345';prodInput.value='USB Cable 1m';priceInput.value='Rs 450';shopInput.value='Dark Tech Zone Store';
+  makeLabel();
+});
+$('pngBtn').addEventListener('click',function(){
+  if(!current)return;
+  canvas.toBlob(function(blob){
+    if(!blob)return;
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=labelPngName(current.fullCode);
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+    toast('Downloaded '+labelPngName(current.fullCode));
+  },'image/png');
+});
+$('svgBtn').addEventListener('click',function(){
+  if(!current)return;
+  download(labelSvgName(current.fullCode),barcodeSvg(current.modules,current.fullCode,current.showText),'image/svg+xml');
+  toast('Downloaded '+labelSvgName(current.fullCode));
+});
+$('copyBtn').addEventListener('click',function(){
+  if(!current)return;
+  var text=buildSummary(current);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Summary copied.');},function(){toast('Copy failed on this browser.');});}
+  else toast('Copy is not available on this browser.');
+});
+$('reportBtn').addEventListener('click',function(){
+  if(!current)return;
+  download(reportName(),buildReport(current),'text/plain');
+  toast('Downloaded '+reportName());
+});
+function sheetLabelHtml(st,fullCode,modules){
+  var html='<div class="sheetlabel">';
+  if(st.shop)html+='<div class="shop">'+esc(st.shop)+'</div>';
+  if(st.product)html+='<div class="prod">'+esc(st.product)+'</div>';
+  html+=barcodeSvg(modules,fullCode,false);
+  if(st.showText)html+='<div class="codetext">'+esc(fullCode)+'</div>';
+  if(st.price)html+='<div class="price">'+esc(st.price)+'</div>';
+  html+='</div>';
+  return html;
+}
+$('sheetBtn').addEventListener('click',function(){
+  var sheetErr=$('sheetErr');sheetErr.textContent='';
+  var st=readState();
+  var batch=parseBatch($('batchInput').value);
+  var codes=[];var skipped=[];
+  if(batch.length){
+    batch.forEach(function(c){
+      var v=validateCode(st.type,c,code39Check.checked);
+      if(v.ok)codes.push(v);else skipped.push(c);
+    });
+  }else{
+    var v2=validateCode(st.type,codeInput.value,code39Check.checked);
+    if(!v2.ok){sheetErr.textContent=v2.error;$('printBtn').disabled=true;return;}
+    var copies=clamp($('copiesSel').value,1,60);
+    for(var i=0;i<copies;i++)codes.push(v2);
+  }
+  if(!codes.length){sheetErr.textContent='No valid codes for this sheet. Check the codes and type.';$('printBtn').disabled=true;$('sheetGrid').innerHTML='';return;}
+  var html='';
+  codes.forEach(function(v){html+=sheetLabelHtml(st,v.fullCode,v.modules);});
+  $('sheetGrid').innerHTML=html;
+  $('printBtn').disabled=false;
+  var msg='Sheet ready: '+codes.length+' label(s).';
+  if(skipped.length)msg+=' Skipped '+skipped.length+' invalid line(s): '+skipped.slice(0,3).join(', ')+(skipped.length>3?'...':'');
+  sheetErr.textContent=skipped.length? msg : '';
+  toast(msg);
+});
+$('printBtn').addEventListener('click',function(){window.print();});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
