@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Password Breach Checker - Check If Your Password Was Leaked | Dark Tech Zone</title>
+<meta name="description" content="Check if your password was leaked in a data breach, free in your browser. Your password never leaves your device. Only a tiny hash prefix is sent. No signup.">
+<meta property="og:title" content="Free Password Breach Checker - Dark Tech Zone">
+<meta property="og:description" content="Was your password leaked? Check it privately in seconds. Nothing you type is uploaded. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/password-breach-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/password-breach-checker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--paper:#ffffff;--ink:#1c2b4a}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=number],input[type=password]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text],input[type=number],input[type=password]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--text)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill b{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:12px}
+.status{border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:12px;display:none;background:var(--surface2)}
+.status.ok{border-color:var(--ok);color:var(--ok)}
+.status.warn{border-color:var(--warn);color:var(--warn)}
+.status.err{border-color:var(--danger);color:var(--danger)}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.histitem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:.9rem}
+.empty{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:11px 18px;font-size:.92rem;z-index:9999;display:none;max-width:92vw;text-align:center}
+.hidden{display:none!important}
+.meter{height:10px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:8px}
+.meterbar{height:100%;background:var(--danger);transform-origin:left center;transform:scaleX(0)}
+.meterbar.s1{background:var(--danger)}
+.meterbar.s2{background:var(--warn)}
+.meterbar.s3{background:var(--accent)}
+.meterbar.s4{background:var(--ok)}
+.verdict{border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px;background:var(--surface2)}
+.verdict.found{border-color:var(--danger)}
+.verdict.safe{border-color:var(--ok)}
+.verdict h3{margin:0 0 6px;font-size:1.05rem}
+.verdict.found h3{color:var(--danger)}
+.verdict.safe h3{color:var(--ok)}
+.verdict p{margin:0;color:var(--muted);font-size:.92rem}
+.verdict ol{margin:10px 0 0;padding-left:20px;color:var(--text);font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+.stepbox{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stepbox b{display:block;margin-bottom:6px}
+.stepbox p{margin:0;color:var(--muted);font-size:.9rem}
+.genout{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Password Breach Checker Studio</h1>
+<p class="sub">Check if a password was leaked in a data breach. What you type never leaves this device.</p>
+</header>
+
+<section class="card" aria-label="Check a password">
+<h2>1. Check a password</h2>
+<div class="field">
+<label for="pwInput">Type the password to check</label>
+<input type="password" id="pwInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here. It stays on this device.">
+</div>
+<div class="meter" aria-hidden="true"><div class="meterbar" id="meterBar"></div></div>
+<div class="stat"><span class="pill" id="strengthPill">Strength <b>Not rated yet</b></span><span class="pill" id="lenPill">Length <b>0</b></span></div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="checkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Check Breach</button>
+<button type="button" id="showBtn">Show</button>
+<button type="button" id="leakedBtn">Try a Leaked Sample</button>
+<button type="button" id="strongBtn">Try a Strong Sample</button>
+<button type="button" id="clearPwBtn">Clear</button>
+</div>
+<div class="status" id="statusBox" role="status"></div>
+<div class="verdict hidden" id="resultBox">
+<h3 id="resultTitle">Result</h3>
+<p id="resultText"></p>
+<ol id="resultSteps"></ol>
+<div class="row" style="margin-top:12px">
+<button type="button" id="copyBtn">Copy Summary</button>
+<button type="button" id="reportBtn">Download Report</button>
+</div>
+</div>
+<p class="note" id="supportLine">Checking what this browser can do.</p>
+<p class="note">Privacy first: this page turns what you typed into a hash on this device, then sends only the first 5 characters of that hash to the free breach database. The full password and the full hash are never sent anywhere. The report and summary never contain the password either.</p>
+</section>
+
+<section class="card" aria-label="Make a strong password">
+<h2>2. Make a strong password</h2>
+<div class="field">
+<label for="genLen">Length: <b id="genLenVal">16</b> characters</label>
+<input type="range" id="genLen" min="12" max="32" step="1" value="16">
+</div>
+<div class="row" style="margin-top:10px">
+<label class="check"><input type="checkbox" id="genLower" checked> Small letters</label>
+<label class="check"><input type="checkbox" id="genUpper" checked> Capital letters</label>
+<label class="check"><input type="checkbox" id="genDigits" checked> Numbers</label>
+<label class="check"><input type="checkbox" id="genSymbols" checked> Symbols</label>
+</div>
+<div class="field" style="margin-top:12px">
+<label for="genOut">Generated password</label>
+<input type="text" id="genOut" class="genout" readonly placeholder="Tap Generate. Nothing is saved.">
+</div>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="genBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Generate</button>
+<button type="button" id="genCopyBtn">Copy</button>
+<button type="button" id="genCheckBtn">Check This One</button>
+</div>
+<p class="note">Generated on this device with secure random numbers. Use a different password for every account, and keep them in a password manager like the DTZ Secure Vault Studio.</p>
+</section>
+
+<section class="card" aria-label="Recent checks">
+<h2>3. Recent checks on this device</h2>
+<div class="hist" id="recentList"><p class="empty">No checks yet. Results you check will be listed here without any password.</p></div>
+<div class="row" style="margin-top:12px">
+<button type="button" id="clearRecentBtn">Clear Recent Checks</button>
+</div>
+<p class="note">Only the result, the leak count, the length and the strength are saved in this browser. Passwords and hashes are never saved.</p>
+</section>
+
+<section class="card" aria-label="How it works">
+<h2>How the private check works</h2>
+<div class="steps">
+<div class="stepbox"><b>Step 1. Hash on your device</b><p>Your browser turns the password into a 40 character SHA-1 hash. The password itself is never sent.</p></div>
+<div class="stepbox"><b>Step 2. Send 5 characters only</b><p>Only the first 5 characters of the hash go to the free Pwned Passwords database. Thousands of passwords share the same 5 characters, so nobody can tell which one is yours.</p></div>
+<div class="stepbox"><b>Step 3. Match at home</b><p>The database returns every matching ending with its leak count. Your browser checks the ending locally and shows the result.</p></div>
+</div>
+<p class="note">Honest limits: "Not found" means this password is not in the known breach lists checked here. It is not a promise that the password is safe forever. Attackers also guess weak passwords that were never leaked, so length and uniqueness still matter. Check passwords only on a device you trust.</p>
+<p class="note">Breach data comes from the free Pwned Passwords service by Have I Been Pwned, used here with its privacy method called k-anonymity. Thank you to its maintainers.</p>
+</section>
+
+<footer>
+<p>Dark Tech Zone. Learn. Build. Secure.</p>
+<p><a href="https://darktechzon.site/">All free tools</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+var DTZ_PBC = (function(){
+var CANON = 'https://darktechzon.site/password-breach-checker-studio/';
+var API_BASE = 'https://api.pwnedpasswords.com/range/';
+var MAX_LEN = 256;
+var RECENT_CAP = 10;
+var COMMON = ['password','123456','12345678','123123','111111','abc123','qwerty','letmein','admin','iloveyou','pakistan','cricket','football','monkey','dragon','master','sunshine','princess','welcome','shadow','superman','trustno1'];
+var LOWER = 'abcdefghijklmnopqrstuvwxyz';
+var UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+var DIGITS = '0123456789';
+var SYMBOLS = '!@#$%^&*()-_=+[]{}<>?';
+function esc(s){
+  if(s === null || s === undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function num(v, fb){
+  var n = Number(v);
+  if(!isFinite(n)) return (fb === undefined ? 0 : fb);
+  return n;
+}
+function clamp(v, lo, hi){
+  var n = num(v, lo);
+  if(n < lo) return lo;
+  if(n > hi) return hi;
+  return n;
+}
+function fmtInt(n){
+  var v = Math.floor(Math.abs(num(n, 0)));
+  var s = String(v);
+  var out = '';
+  while(s.length > 3){ out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
+  return s + out;
+}
+function isCommon(pw){
+  var s = String(pw || '').toLowerCase();
+  if(!s) return false;
+  for(var i = 0; i < COMMON.length; i++){
+    if(s === COMMON[i]) return true;
+  }
+  if(s.indexOf('password') >= 0) return true;
+  if(s.indexOf('123456') >= 0) return true;
+  if(s.indexOf('qwerty') >= 0) return true;
+  return false;
+}
+function strengthOf(pw){
+  var s = String(pw || '');
+  var lower = /[a-z]/.test(s);
+  var upper = /[A-Z]/.test(s);
+  var digit = /[0-9]/.test(s);
+  var symbol = /[^A-Za-z0-9]/.test(s);
+  var classes = (lower?1:0) + (upper?1:0) + (digit?1:0) + (symbol?1:0);
+  var common = isCommon(s);
+  var score = 0;
+  if(s.length >= 8) score++;
+  if(s.length >= 12) score++;
+  if(classes >= 3) score++;
+  if(classes === 4) score++;
+  if(s.length < 6) score = 0;
+  if(common && score > 1) score = 1;
+  var labels = ['Very weak','Weak','Fair','Good','Strong'];
+  return { score: score, label: labels[score], length: s.length, lower: lower, upper: upper, digit: digit, symbol: symbol, classes: classes, common: common };
+}
+function validatePw(pw){
+  var s = String(pw || '');
+  if(!s) return { ok: false, error: 'Type a password first, then tap Check Breach.' };
+  if(s.length > MAX_LEN) return { ok: false, error: 'That is longer than 256 characters. Shorten it and try again.' };
+  return { ok: true, error: '' };
+}
+function isHexStr(s, len){
+  if(typeof s !== 'string') return false;
+  if(len && s.length !== len) return false;
+  return /^[0-9A-Fa-f]+$/.test(s);
+}
+function splitHash(hex){
+  if(!isHexStr(hex, 40)) return null;
+  var up = String(hex).toUpperCase();
+  return { prefix: up.slice(0, 5), suffix: up.slice(5) };
+}
+function rangeUrl(prefix){
+  if(!isHexStr(prefix, 5)) return '';
+  return API_BASE + String(prefix).toUpperCase();
+}
+function findCount(text, suffix){
+  if(typeof text !== 'string' || !text) return null;
+  if(!isHexStr(suffix, 35)) return null;
+  var want = String(suffix).toUpperCase();
+  var lines = text.split(/\r?\n/);
+  for(var i = 0; i < lines.length; i++){
+    var line = lines[i].trim();
+    if(!line) continue;
+    var idx = line.lastIndexOf(':');
+    if(idx < 1) continue;
+    var suf = line.slice(0, idx).trim().toUpperCase();
+    if(suf === want){
+      var c = parseInt(line.slice(idx + 1).trim(), 10);
+      if(!isFinite(c) || c < 0) return 0;
+      return c;
+    }
+  }
+  return 0;
+}
+function verdictOf(count){
+  var c = Math.floor(num(count, 0));
+  if(c > 0){
+    return {
+      found: true,
+      level: 'found',
+      title: 'Found in breaches. Change this password.',
+      detail: 'This exact password appears ' + fmtInt(c) + ' times in known breach data. Attackers try leaked passwords first, so treat any account using it as at risk.',
+      steps: [
+        'Change this password everywhere you used it. Start with email, banking and social accounts.',
+        'Make the new one long and different for every account. Use the maker below.',
+        'Turn on two-step verification wherever it is offered.',
+        'Never reuse a leaked password with small changes like adding 1 or ! at the end.'
+      ]
+    };
+  }
+  return {
+    found: false,
+    level: 'safe',
+    title: 'Not found in known breaches.',
+    detail: 'This password does not appear in the breach lists checked here. That is good news, but it is not a lifetime promise. Weak or reused passwords can still be guessed.',
+    steps: [
+      'Keep it unique. Do not use the same password on other accounts.',
+      'Prefer 12 or more characters with mixed types. The maker below can build one.',
+      'Turn on two-step verification for important accounts.',
+      'Check again after big breach news, and change passwords you have reused for years.'
+    ]
+  };
+}
+function errorText(kind){
+  var map = {
+    empty: 'Type a password first, then tap Check Breach.',
+    toolong: 'That is longer than 256 characters. Shorten it and try again.',
+    crypto: 'This browser cannot do the private hash step here. Open this page over HTTPS in a modern browser and try again.',
+    network: 'The breach database could not be reached. Check your internet and tap Check Breach again. Nothing was sent except the 5 character hash prefix.',
+    http: 'The breach database answered with an error. Wait a few seconds and try again.',
+    badreply: 'The breach database sent an answer this page could not read. Try again in a few seconds.'
+  };
+  return map[kind] || 'Something went wrong. Try again.';
+}
+function charsetOf(opts){
+  var o = opts || {};
+  var cs = '';
+  if(o.lower) cs += LOWER;
+  if(o.upper) cs += UPPER;
+  if(o.digits) cs += DIGITS;
+  if(o.symbols) cs += SYMBOLS;
+  if(!cs) cs = LOWER + UPPER + DIGITS;
+  return cs;
+}
+function pickChar(cs, rand){
+  var r = (typeof rand === 'function') ? rand() : Math.random();
+  var i = Math.floor(clamp(r, 0, 0.999999) * cs.length);
+  return cs.charAt(i);
+}
+function generatePw(len, opts, rand){
+  var o = opts || {};
+  var n = Math.floor(clamp(len, 12, 32));
+  var groups = [];
+  if(o.lower) groups.push(LOWER);
+  if(o.upper) groups.push(UPPER);
+  if(o.digits) groups.push(DIGITS);
+  if(o.symbols) groups.push(SYMBOLS);
+  if(!groups.length) groups = [LOWER, UPPER, DIGITS];
+  var cs = groups.join('');
+  var chars = [];
+  var i;
+  for(i = 0; i < groups.length && chars.length < n; i++) chars.push(pickChar(groups[i], rand));
+  while(chars.length < n) chars.push(pickChar(cs, rand));
+  for(i = chars.length - 1; i > 0; i--){
+    var r = (typeof rand === 'function') ? rand() : Math.random();
+    var j = Math.floor(clamp(r, 0, 0.999999) * (i + 1));
+    var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+  }
+  return chars.join('');
+}
+function sanitizeRecent(raw){
+  var out = [];
+  if(!Array.isArray(raw)) return out;
+  for(var i = 0; i < raw.length && out.length < RECENT_CAP; i++){
+    var e = raw[i];
+    if(!e || typeof e !== 'object') continue;
+    var t = num(e.t, 0);
+    var count = Math.floor(num(e.count, -1));
+    var len = Math.floor(num(e.len, 0));
+    var score = Math.floor(clamp(e.score, 0, 4));
+    if(t <= 0 || count < 0 || len < 0 || len > MAX_LEN) continue;
+    out.push({ t: t, found: !!e.found, count: count, len: len, score: score });
+  }
+  out.sort(function(a, b){ return b.t - a.t; });
+  return out.slice(0, RECENT_CAP);
+}
+function addRecent(list, entry){
+  var base = sanitizeRecent(list);
+  var clean = sanitizeRecent([entry]);
+  if(!clean.length) return base;
+  return sanitizeRecent(clean.concat(base));
+}
+function dateStamp(d){
+  var dt = d;
+  if(!dt || typeof dt.getFullYear !== 'function' || typeof dt.getMonth !== 'function' || typeof dt.getDate !== 'function'){
+    dt = new Date();
+  }
+  var y = dt.getFullYear();
+  var m = dt.getMonth() + 1;
+  var day = dt.getDate();
+  return y + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+}
+function reportName(d){
+  return 'dtz-password-check-' + dateStamp(d) + '.txt';
+}
+function cleanResult(res){
+  var r = res || {};
+  var count = Math.floor(num(r.count, 0));
+  if(count < 0) count = 0;
+  var len = Math.floor(clamp(r.len, 0, MAX_LEN));
+  var score = Math.floor(clamp(r.score, 0, 4));
+  var labels = ['Very weak','Weak','Fair','Good','Strong'];
+  return { found: count > 0, count: count, len: len, score: score, label: labels[score] };
+}
+function summaryText(res, d){
+  var r = cleanResult(res);
+  var v = verdictOf(r.count);
+  var lines = [];
+  lines.push('DTZ Password Breach Checker Studio');
+  lines.push('Date: ' + dateStamp(d));
+  lines.push('Result: ' + v.title);
+  lines.push('Leak count: ' + fmtInt(r.count));
+  lines.push('Length checked: ' + r.len + ' characters');
+  lines.push('Strength: ' + r.label + ' (' + r.score + ' of 4)');
+  lines.push('Privacy: the password was never sent or saved. Only a 5 character hash prefix was checked.');
+  lines.push('Tool: ' + CANON);
+  lines.push('Dark Tech Zone. Learn. Build. Secure.');
+  return lines.join('\n');
+}
+function reportText(res, d){
+  var r = cleanResult(res);
+  var v = verdictOf(r.count);
+  var lines = [];
+  lines.push('DTZ PASSWORD BREACH CHECK REPORT');
+  lines.push('Date: ' + dateStamp(d));
+  lines.push('');
+  lines.push('Result: ' + v.title);
+  lines.push(v.detail);
+  lines.push('');
+  lines.push('Leak count: ' + fmtInt(r.count));
+  lines.push('Length checked: ' + r.len + ' characters');
+  lines.push('Strength: ' + r.label + ' (' + r.score + ' of 4)');
+  lines.push('');
+  lines.push('What to do next:');
+  for(var i = 0; i < v.steps.length; i++) lines.push((i + 1) + '. ' + v.steps[i]);
+  lines.push('');
+  lines.push('How privacy was kept: the password was hashed on the device. Only the first 5 characters of the hash were sent to the free Pwned Passwords database. This report contains no password and no hash.');
+  lines.push('Tool: ' + CANON);
+  lines.push('Dark Tech Zone. Learn. Build. Secure.');
+  return lines.join('\n');
+}
+return {
+  CANON: CANON, API_BASE: API_BASE, MAX_LEN: MAX_LEN, RECENT_CAP: RECENT_CAP,
+  esc: esc, num: num, clamp: clamp, fmtInt: fmtInt, isCommon: isCommon,
+  strengthOf: strengthOf, validatePw: validatePw, isHexStr: isHexStr,
+  splitHash: splitHash, rangeUrl: rangeUrl, findCount: findCount,
+  verdictOf: verdictOf, errorText: errorText, charsetOf: charsetOf,
+  generatePw: generatePw, sanitizeRecent: sanitizeRecent, addRecent: addRecent,
+  dateStamp: dateStamp, reportName: reportName, cleanResult: cleanResult,
+  summaryText: summaryText, reportText: reportText
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var H = window.DTZ_PBC;
+var RECENT_KEY = 'dtz-pbc-recent-v1';
+function el(id){ return document.getElementById(id); }
+var pwInput = el('pwInput'), meterBar = el('meterBar'), strengthPill = el('strengthPill'), lenPill = el('lenPill');
+var checkBtn = el('checkBtn'), showBtn = el('showBtn'), leakedBtn = el('leakedBtn'), strongBtn = el('strongBtn'), clearPwBtn = el('clearPwBtn');
+var statusBox = el('statusBox'), resultBox = el('resultBox'), resultTitle = el('resultTitle'), resultText = el('resultText'), resultSteps = el('resultSteps');
+var copyBtn = el('copyBtn'), reportBtn = el('reportBtn'), supportLine = el('supportLine');
+var genLen = el('genLen'), genLenVal = el('genLenVal'), genLower = el('genLower'), genUpper = el('genUpper'), genDigits = el('genDigits'), genSymbols = el('genSymbols');
+var genOut = el('genOut'), genBtn = el('genBtn'), genCopyBtn = el('genCopyBtn'), genCheckBtn = el('genCheckBtn');
+var recentList = el('recentList'), clearRecentBtn = el('clearRecentBtn'), toastEl = el('toast');
+var lastResult = null;
+var checking = false;
+var clearArmed = false;
+var clearTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.style.display = 'block';
+  setTimeout(function(){ toastEl.style.display = 'none'; }, 2600);
+}
+function setStatus(kind, msg){
+  if(!msg){ statusBox.style.display = 'none'; statusBox.textContent = ''; return; }
+  statusBox.className = 'status ' + kind;
+  statusBox.textContent = msg;
+  statusBox.style.display = 'block';
+}
+function secureRand(){
+  var arr = new Uint32Array(1);
+  window.crypto.getRandomValues(arr);
+  return arr[0] / 4294967296;
+}
+function genOpts(){
+  return { lower: !!genLower.checked, upper: !!genUpper.checked, digits: !!genDigits.checked, symbols: !!genSymbols.checked };
+}
+function updateStrength(){
+  var st = H.strengthOf(pwInput.value);
+  var pct = st.score / 4;
+  meterBar.style.transform = 'scaleX(' + pct + ')';
+  meterBar.className = 'meterbar' + (st.score > 0 ? ' s' + st.score : '');
+  strengthPill.innerHTML = 'Strength <b>' + H.esc(pwInput.value ? st.label : 'Not rated yet') + '</b>';
+  lenPill.innerHTML = 'Length <b>' + st.length + '</b>';
+  return st;
+}
+function loadRecent(){
+  try{
+    var raw = window.localStorage.getItem(RECENT_KEY);
+    if(!raw) return [];
+    return H.sanitizeRecent(JSON.parse(raw));
+  }catch(e){ return []; }
+}
+function saveRecent(list){
+  try{ window.localStorage.setItem(RECENT_KEY, JSON.stringify(H.sanitizeRecent(list))); }catch(e){}
+}
+function renderRecent(){
+  var list = loadRecent();
+  if(!list.length){
+    recentList.innerHTML = '<p class="empty">No checks yet. Results you check will be listed here without any password.</p>';
+    return;
+  }
+  var html = '';
+  var labels = ['Very weak','Weak','Fair','Good','Strong'];
+  for(var i = 0; i < list.length; i++){
+    var e = list[i];
+    var when = new Date(e.t);
+    var whenText = H.dateStamp(when);
+    var verdictText = e.found ? ('Found ' + H.fmtInt(e.count) + ' times') : 'Not found';
+    html += '<div class="histitem"><span>' + H.esc(whenText) + ' - ' + H.esc(verdictText) + ' - Length ' + e.len + ' - ' + H.esc(labels[e.score]) + '</span></div>';
+  }
+  recentList.innerHTML = html;
+}
+function renderResult(res){
+  var r = H.cleanResult(res);
+  var v = H.verdictOf(r.count);
+  lastResult = r;
+  resultBox.className = 'verdict ' + v.level;
+  resultTitle.textContent = v.title;
+  resultText.textContent = v.detail;
+  var html = '';
+  for(var i = 0; i < v.steps.length; i++) html += '<li>' + H.esc(v.steps[i]) + '</li>';
+  resultSteps.innerHTML = html;
+  resultBox.classList.remove('hidden');
+}
+function toHex(buf){
+  var bytes = new Uint8Array(buf);
+  var out = '';
+  for(var i = 0; i < bytes.length; i++){
+    var h = bytes[i].toString(16);
+    if(h.length < 2) h = '0' + h;
+    out += h;
+  }
+  return out.toUpperCase();
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy did not work here. Select the text and copy it by hand.'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+function downloadText(name, text){
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+  toast('Downloaded ' + name);
+}
+function runCheck(){
+  if(checking) return;
+  var pwVal = pwInput.value;
+  var v = H.validatePw(pwVal);
+  if(!v.ok){ setStatus('err', v.error); return; }
+  if(!window.crypto || !window.crypto.subtle || !window.crypto.subtle.digest){
+    setStatus('err', H.errorText('crypto'));
+    return;
+  }
+  checking = true;
+  checkBtn.disabled = true;
+  setStatus('warn', 'Checking privately. Only a 5 character hash prefix will be sent.');
+  var enc = new TextEncoder().encode(pwVal);
+  window.crypto.subtle.digest('SHA-1', enc).then(function(buf){
+    var parts = H.splitHash(toHex(buf));
+    if(!parts){ throw { kind: 'badreply' }; }
+    var url = H.rangeUrl(parts.prefix);
+    return fetch(url, { headers: { 'Accept': 'text/plain' } }).then(function(resp){
+      if(!resp.ok){ throw { kind: 'http' }; }
+      return resp.text();
+    }).then(function(text){
+      var count = H.findCount(text, parts.suffix);
+      if(count === null){ throw { kind: 'badreply' }; }
+      var st = H.strengthOf(pwVal);
+      var res = { count: count, len: st.length, score: st.score };
+      renderResult(res);
+      var entry = { t: Date.now(), found: count > 0, count: count, len: st.length, score: st.score };
+      saveRecent(H.addRecent(loadRecent(), entry));
+      renderRecent();
+      if(count > 0){ setStatus('err', 'Check complete. This password was found in breach data. See the steps below.'); }
+      else { setStatus('ok', 'Check complete. This password was not found in known breach data.'); }
+    });
+  }).catch(function(err){
+    var kind = (err && err.kind) ? err.kind : 'network';
+    setStatus('err', H.errorText(kind));
+  }).then(function(){
+    checking = false;
+    checkBtn.disabled = false;
+  });
+}
+function fillAndCheck(val){
+  pwInput.value = val;
+  updateStrength();
+  runCheck();
+}
+checkBtn.addEventListener('click', runCheck);
+pwInput.addEventListener('input', updateStrength);
+pwInput.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ runCheck(); } });
+showBtn.addEventListener('click', function(){
+  if(pwInput.type === 'password'){ pwInput.type = 'text'; showBtn.textContent = 'Hide'; }
+  else { pwInput.type = 'password'; showBtn.textContent = 'Show'; }
+});
+leakedBtn.addEventListener('click', function(){
+  fillAndCheck('pass' + 'word');
+});
+strongBtn.addEventListener('click', function(){
+  fillAndCheck(H.generatePw(18, { lower: true, upper: true, digits: true, symbols: true }, secureRand));
+});
+clearPwBtn.addEventListener('click', function(){
+  pwInput.value = '';
+  updateStrength();
+  setStatus('', '');
+  resultBox.classList.add('hidden');
+  lastResult = null;
+  pwInput.focus();
+});
+copyBtn.addEventListener('click', function(){
+  if(!lastResult){ toast('Run a check first, then copy the summary.'); return; }
+  copyText(H.summaryText(lastResult, new Date()), 'Summary copied. It contains no password.');
+});
+reportBtn.addEventListener('click', function(){
+  if(!lastResult){ toast('Run a check first, then download the report.'); return; }
+  downloadText(H.reportName(new Date()), H.reportText(lastResult, new Date()));
+});
+genLen.addEventListener('input', function(){ genLenVal.textContent = genLen.value; });
+genBtn.addEventListener('click', function(){
+  genOut.value = H.generatePw(Number(genLen.value), genOpts(), secureRand);
+  toast('New strong password made on this device.');
+});
+genCopyBtn.addEventListener('click', function(){
+  if(!genOut.value){ toast('Tap Generate first.'); return; }
+  copyText(genOut.value, 'Generated password copied.');
+});
+genCheckBtn.addEventListener('click', function(){
+  if(!genOut.value){ toast('Tap Generate first.'); return; }
+  fillAndCheck(genOut.value);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+clearRecentBtn.addEventListener('click', function(){
+  if(!clearArmed){
+    clearArmed = true;
+    clearRecentBtn.textContent = 'Tap again to clear all recent checks';
+    clearTimer = setTimeout(function(){ clearArmed = false; clearRecentBtn.textContent = 'Clear Recent Checks'; }, 4000);
+    return;
+  }
+  if(clearTimer) clearTimeout(clearTimer);
+  clearArmed = false;
+  clearRecentBtn.textContent = 'Clear Recent Checks';
+  try{ window.localStorage.removeItem(RECENT_KEY); }catch(e){}
+  renderRecent();
+  toast('Recent checks cleared from this browser.');
+});
+(function init(){
+  var hasCrypto = !!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest);
+  var hasFetch = (typeof fetch === 'function');
+  if(hasCrypto && hasFetch){ supportLine.textContent = 'Ready. Private hash check is available in this browser. Internet is needed only to ask the breach database.'; }
+  else if(!hasCrypto){ supportLine.textContent = 'This browser cannot do the private hash step here. Open this page over HTTPS in a modern browser.'; }
+  else { supportLine.textContent = 'This browser cannot reach the breach database. Try a modern browser with internet.'; }
+  genLenVal.textContent = genLen.value;
+  updateStrength();
+  renderRecent();
+})();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
