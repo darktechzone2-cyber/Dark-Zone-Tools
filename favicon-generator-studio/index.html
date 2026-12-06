@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Favicon Generator - ICO and PNG Icons for Any Website | Dark Tech Zone</title>
+<meta name="description" content="Make a complete favicon set free in your browser from letters or a logo image. ICO plus PNG sizes for browsers, Apple and Android, web manifest and ready HTML code. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Favicon Generator - Dark Tech Zone">
+<meta property="og:description" content="Create favicon.ico and all PNG icon sizes from letters or your logo, with web manifest and copy-ready HTML code. Free in your browser, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/favicon-generator-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/favicon-generator-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive checkerboard and mock chrome colours (product preview, not UI decoration), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--paper:#ffffff;--ink:#101828;--check-a:#2a3550;--check-b:#1a2440;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.card h3{font-size:1rem;margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+textarea{width:100%;min-height:120px;resize:vertical;font-family:var(--mono);font-size:.85rem}
+input[type=text]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+input[type=color]{width:52px;height:42px;padding:2px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.colorrow{display:flex;gap:8px;align-items:center}
+.colorrow input[type=text]{flex:1}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill strong{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.err{color:var(--danger);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.okmsg{color:var(--ok);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.warnmsg{color:var(--warn);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.previewbox{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-top:6px}
+.bigprev{width:192px;height:192px;border-radius:12px;border:1px solid var(--border);background:var(--check-b);background-image:repeating-conic-gradient(var(--check-a) 0% 25%,var(--check-b) 0% 50%);background-size:24px 24px}
+.actualrow{display:flex;gap:16px;align-items:flex-end;margin-top:12px;flex-wrap:wrap}
+.actual{text-align:center;color:var(--muted);font-size:.8rem}
+.actual img{display:block;margin:0 auto 4px;border:1px solid var(--border);background:var(--check-b);image-rendering:pixelated}
+.tabmock{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px 10px 0 0;padding:8px 12px;max-width:320px;margin-top:12px}
+.tabmock img{width:16px;height:16px;flex:none}
+.tabmock span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+.phonemock{text-align:center;margin-top:12px}
+.phonemock img{width:56px;height:56px;border-radius:14px;border:1px solid var(--border);background:var(--check-b)}
+.phonemock div{color:var(--muted);font-size:.8rem;margin-top:4px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.recent{list-style:none;margin:10px 0 0;padding:0}
+.recent li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-top:8px;background:var(--surface2);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:9999}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+ol.steps{margin:8px 0 0;padding-left:22px;color:var(--muted);font-size:.92rem}
+ol.steps li{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Favicon Generator Studio</h1>
+<p class="sub">Make a complete favicon set for any website, free in your browser. Start from letters or your logo image and download ICO, all PNG sizes, the web manifest and ready HTML code. Nothing is uploaded and no account is needed.</p>
+</header>
+
+<section class="card">
+<h2>1. Design your icon</h2>
+<div class="row" role="group" aria-label="Icon source">
+<button type="button" id="modeTextBtn" class="on">Letters</button>
+<button type="button" id="modeImageBtn">Logo image</button>
+</div>
+<div id="textFields">
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="lettersInput">Letters (1 or 2)</label><input type="text" id="lettersInput" maxlength="2" value="D"></div>
+<div class="field"><label for="fontSelect">Font style</label><select id="fontSelect"><option value="bold">Bold</option><option value="serif">Serif</option><option value="mono">Mono</option></select></div>
+<div class="field"><label for="textColor">Letter colour</label><div class="colorrow"><input type="color" id="textColor" value="#00e5ff"><input type="text" id="textColorHex" value="#00E5FF" maxlength="7"></div></div>
+<div class="field"><label for="bgColor">Background colour</label><div class="colorrow"><input type="color" id="bgColor" value="#0d1424"><input type="text" id="bgColorHex" value="#0D1424" maxlength="7"></div></div>
+</div>
+</div>
+<div id="imageFields" hidden>
+<div class="row" style="margin-top:12px">
+<input type="file" id="imageInput" accept="image/*" aria-label="Choose a logo image">
+<button type="button" id="sampleImageBtn">Use sample logo</button>
+</div>
+<div class="drop" id="dropZone">Drop a logo image here, or paste one from the clipboard. Square images work best. The image stays on your device.</div>
+<p class="note" id="imageInfo">No image loaded yet.</p>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="shapeSelect">Shape</label><select id="shapeSelect"><option value="rounded">Rounded square</option><option value="square">Square</option><option value="circle">Circle</option></select></div>
+<div class="field"><label for="paddingRange">Padding: <span id="paddingVal">12%</span></label><input type="range" id="paddingRange" min="0" max="40" value="12"></div>
+<div class="field"><label for="siteNameInput">Website name (for manifest and previews)</label><input type="text" id="siteNameInput" maxlength="60" value="My Website"></div>
+<div class="field"><label for="themeColor">Theme colour</label><div class="colorrow"><input type="color" id="themeColor" value="#0d1424"><input type="text" id="themeColorHex" value="#0D1424" maxlength="7"></div></div>
+</div>
+<div class="row" style="margin-top:12px"><input type="checkbox" id="transparentCheck"><label for="transparentCheck">Transparent background (PNG only, the ICO keeps the background colour)</label></div>
+<p class="warnmsg" id="contrastNote"></p>
+<p class="err" id="errMsg"></p>
+</section>
+
+<section class="card">
+<h2>2. Preview</h2>
+<div class="previewbox">
+<canvas class="bigprev" id="previewCanvas" width="512" height="512" aria-label="Large favicon preview"></canvas>
+<div>
+<p class="note" style="margin-top:0">Actual sizes (what visitors really see):</p>
+<div class="actualrow">
+<div class="actual"><img id="actual16" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" width="16" height="16" alt="16 by 16 preview">16 x 16</div>
+<div class="actual"><img id="actual32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" width="32" height="32" alt="32 by 32 preview">32 x 32</div>
+<div class="actual"><img id="actual48" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" width="48" height="48" alt="48 by 48 preview">48 x 48</div>
+</div>
+<div class="tabmock"><img id="tabIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" alt="Browser tab icon preview"><span id="tabTitle">My Website</span></div>
+<div class="phonemock"><img id="phoneIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" alt="Phone home screen icon preview"><div id="phoneName">My Website</div></div>
+</div>
+</div>
+<div class="stat">
+<span class="pill">PNG sizes <strong id="sizePill">8</strong></span>
+<span class="pill">ICO sizes <strong id="icoPill">16, 32, 48</strong></span>
+<span class="pill">Formats <strong id="formatPill">ICO + PNG + manifest</strong></span>
+</div>
+<p class="note">Tip: check the 16 x 16 preview first. If the letters are hard to read at that size, use one letter and less padding.</p>
+</section>
+
+<section class="card">
+<h2>3. Download and install</h2>
+<div class="row">
+<button type="button" id="dlZip" class="primary">Download full pack (ZIP)</button>
+<button type="button" id="dlIco">Download favicon.ico</button>
+<button type="button" id="dlPng512">Download PNG 512</button>
+<button type="button" id="dlManifest">Download manifest</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button type="button" id="copySnippet">Copy HTML code</button>
+<button type="button" id="copySummary">Copy Summary</button>
+<button type="button" id="dlReport">Download Report</button>
+</div>
+<p class="okmsg" id="okMsg"></p>
+<h3>HTML code for your page head</h3>
+<textarea id="snippetBox" readonly aria-label="HTML code snippet"></textarea>
+<ol class="steps">
+<li>Download the full pack and unzip it.</li>
+<li>Upload all files to the root folder of your website (next to index.html).</li>
+<li>Paste the HTML code above inside the head section of your pages.</li>
+<li>Hard-refresh your site (Ctrl + Shift + R). Browsers cache old favicons, so the new one can take a little while to appear.</li>
+</ol>
+<p class="note">Honest notes: the ICO file contains 16, 32 and 48 pixel images, which is what browsers ask for. Apple uses the 180 pixel PNG and Android uses 192 and 512. With a transparent background, some systems show the icon on white or black, so keep enough contrast in the letters or logo.</p>
+</section>
+
+<section class="card">
+<h2>Recent icons</h2>
+<ul class="recent" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button type="button" id="clearRecent" class="small">Clear recent</button></div>
+<p class="note">Recent entries keep only the date, source and shape on this device. No image is stored.</p>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var CANON='https://darktechzon.site/favicon-generator-studio/';
+var SIZES=[16,32,48,64,128,180,192,512];
+var ICO_SIZES=[16,32,48];
+var FONTS={bold:"700 {px}px 'Segoe UI',Arial,sans-serif",serif:"700 {px}px Georgia,'Times New Roman',serif",mono:"700 {px}px 'Courier New',monospace"};
+function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(v,lo,hi){var n=Number(v);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+function cleanText(s,max){if(s===null||s===undefined)return '';var out=String(s).replace(/[\u0000-\u001F\u007F]/g,'').trim();if(max&&out.length>max)out=out.slice(0,max);return out;}
+function normalizeHex(v){if(v===null||v===undefined)return null;var s=String(v).trim().replace(/^#/,'');if(/^[0-9a-fA-F]{3}$/.test(s))s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];if(!/^[0-9a-fA-F]{6}$/.test(s))return null;return '#'+s.toUpperCase();}
+function hexToRgb(hex){var n=normalizeHex(hex);if(!n)return null;return {r:parseInt(n.slice(1,3),16),g:parseInt(n.slice(3,5),16),b:parseInt(n.slice(5,7),16)};}
+function rgbToHex(r,g,b){function p(x){var v=Math.round(clamp(x,0,255)).toString(16);return v.length<2?'0'+v:v;}return ('#'+p(r)+p(g)+p(b)).toUpperCase();}
+function relLuminance(rgb){function f(c){c=c/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}return 0.2126*f(rgb.r)+0.7152*f(rgb.g)+0.0722*f(rgb.b);}
+function contrastRatio(hexA,hexB){var a=hexToRgb(hexA),b=hexToRgb(hexB);if(!a||!b)return 1;var la=relLuminance(a),lb=relLuminance(b);var hi=Math.max(la,lb),lo=Math.min(la,lb);return (hi+0.05)/(lo+0.05);}
+function validateLetters(s){var t=cleanText(s,2);if(!t)return {ok:false,letters:'',error:'Type 1 or 2 letters for the icon.'};if(/\s/.test(t))return {ok:false,letters:t,error:'Letters cannot contain spaces.'};return {ok:true,letters:t,error:''};}
+function sanitizeSettings(raw){raw=raw||{};var mode=raw.mode==='image'?'image':'text';var lv=validateLetters(raw.letters);var letters=lv.ok?lv.letters:'D';var font=FONTS[raw.font]?raw.font:'bold';var textColor=normalizeHex(raw.textColor)||'#00E5FF';var bgColor=normalizeHex(raw.bgColor)||'#0D1424';var shape=['square','rounded','circle'].indexOf(raw.shape)>=0?raw.shape:'rounded';var padding=Math.round(clamp(raw.padding===undefined?12:raw.padding,0,40));var siteName=cleanText(raw.siteName,60)||'My Website';var themeColor=normalizeHex(raw.themeColor)||bgColor;return {mode:mode,letters:letters,font:font,textColor:textColor,bgColor:bgColor,transparent:raw.transparent===true,shape:shape,padding:padding,siteName:siteName,themeColor:themeColor};}
+function coverRect(sw,sh,size,padPct){sw=Number(sw);sh=Number(sh);size=Number(size);if(!(sw>0)||!(sh>0)||!(size>0))return {x:0,y:0,w:0,h:0};var pad=clamp(padPct,0,40);var inner=size*(1-2*pad/100);var scale=Math.max(inner/sw,inner/sh);var w=sw*scale,h=sh*scale;return {x:Math.round((size-w)/2*100)/100,y:Math.round((size-h)/2*100)/100,w:Math.round(w*100)/100,h:Math.round(h*100)/100};}
+function textFontPx(size,letters,padPct){var pad=clamp(padPct,0,40);var inner=size*(1-2*pad/100);var f=String(letters||'').length>1?0.60:0.78;return Math.max(1,Math.round(inner*f));}
+function pngName(size){if(size===180)return 'apple-touch-icon.png';if(size===192)return 'android-chrome-192x192.png';if(size===512)return 'android-chrome-512x512.png';return 'favicon-'+size+'x'+size+'.png';}
+function safeFilePart(name){var s=cleanText(name,60).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'favicon';}
+function dateStamp(d){var dt=(d&&typeof d.getFullYear==='function'&&typeof d.getMonth==='function')?d:new Date();function p(x){return (x<10?'0':'')+x;}return dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate());}
+function zipName(d){return 'dtz-favicon-pack-'+dateStamp(d)+'.zip';}
+function reportName(d){return 'dtz-favicon-report-'+dateStamp(d)+'.txt';}
+var CRC_TABLE=null;
+function crc32(bytes){if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+function utf8Bytes(str){var out=[];var s=String(str);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c<0x80)out.push(c);else if(c<0x800){out.push(0xC0|(c>>6),0x80|(c&0x3F));}else if(c>=0xD800&&c<0xDC00&&i+1<s.length){var c2=s.charCodeAt(++i);var cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);out.push(0xF0|(cp>>18),0x80|((cp>>12)&0x3F),0x80|((cp>>6)&0x3F),0x80|(cp&0x3F));}else out.push(0xE0|(c>>12),0x80|((c>>6)&0x3F),0x80|(c&0x3F));}return new Uint8Array(out);}
+function dosStamp(){var date=((2026-1980)<<9)|(12<<5)|6;var time=(12<<11)|(0<<5)|0;return {date:date,time:time};}
+function buildZip(files){var stamp=dosStamp();var chunks=[];var central=[];var offset=0;function u16(v){return [v&255,(v>>8)&255];}function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];}for(var i=0;i<files.length;i++){var f=files[i];var nameBytes=utf8Bytes(f.name);var data=(typeof f.data==='string')?utf8Bytes(f.data):f.data;var crc=crc32(data);var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(stamp.time),u16(stamp.date),u32(crc),u32(data.length),u32(data.length),u16(nameBytes.length),u16(0));chunks.push(new Uint8Array(local));chunks.push(nameBytes);chunks.push(data);var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(stamp.time),u16(stamp.date),u32(crc),u32(data.length),u32(data.length),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));central.push(new Uint8Array(cen));central.push(nameBytes);offset+=local.length+nameBytes.length+data.length;}var cenSize=0;for(var j=0;j<central.length;j++)cenSize+=central[j].length;var end=[].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0));var total=offset+cenSize+end.length;var out=new Uint8Array(total);var pos=0;var all=chunks.concat(central);all.push(new Uint8Array(end));for(var k=0;k<all.length;k++){out.set(all[k],pos);pos+=all[k].length;}return out;}
+function buildIco(images){var sorted=images.slice().sort(function(a,b){return a.size-b.size;});var headerSize=6+sorted.length*16;var total=headerSize;var i;for(i=0;i<sorted.length;i++)total+=sorted[i].png.length;var out=new Uint8Array(total);var dv=new DataView(out.buffer);dv.setUint16(0,0,true);dv.setUint16(2,1,true);dv.setUint16(4,sorted.length,true);var off=headerSize;for(i=0;i<sorted.length;i++){var e=6+i*16;var sz=sorted[i].size;out[e]=sz>=256?0:sz;out[e+1]=sz>=256?0:sz;out[e+2]=0;out[e+3]=0;dv.setUint16(e+4,1,true);dv.setUint16(e+6,32,true);dv.setUint32(e+8,sorted[i].png.length,true);dv.setUint32(e+12,off,true);out.set(sorted[i].png,off);off+=sorted[i].png.length;}return out;}
+function buildManifest(s){var st=sanitizeSettings(s);var shortName=st.siteName.slice(0,12);var obj={name:st.siteName,short_name:shortName,icons:[{src:'android-chrome-192x192.png',sizes:'192x192',type:'image/png'},{src:'android-chrome-512x512.png',sizes:'512x512',type:'image/png'}],theme_color:st.themeColor,background_color:st.bgColor,display:'standalone'};return JSON.stringify(obj,null,2);}
+function buildHtmlSnippet(s){var st=sanitizeSettings(s);var lines=['<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">','<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">','<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">','<link rel="manifest" href="/site.webmanifest">','<meta name="theme-color" content="'+st.themeColor+'">'];return lines.join('\n');}
+function sanitizeRecent(list){if(!Array.isArray(list))return [];var out=[];for(var i=0;i<list.length&&out.length<10;i++){var e=list[i];if(!e||typeof e!=='object')continue;var mode=e.mode==='image'?'image':'text';var shape=['square','rounded','circle'].indexOf(e.shape)>=0?e.shape:'rounded';var label=cleanText(e.label,40);var date=cleanText(e.date,20);if(!label||!date)continue;out.push({date:date,mode:mode,label:label,shape:shape});}return out;}
+function modeLabel(mode){return mode==='image'?'Logo image':'Letters';}
+function buildSummary(state){var st=sanitizeSettings(state);var lines=['DTZ Favicon Generator Studio','Source: '+modeLabel(st.mode)+(st.mode==='text'?' ('+st.letters+')':''),'Shape: '+st.shape,'PNG sizes: '+SIZES.join(', '),'ICO sizes: '+ICO_SIZES.join(', '),'Website name: '+st.siteName,'Theme colour: '+st.themeColor,'Tool: '+CANON,'Dark Tech Zone - Learn. Build. Secure.'];return lines.join('\n');}
+function buildReport(state){var st=sanitizeSettings(state);var files=SIZES.map(pngName).concat(['favicon.ico','site.webmanifest','favicon-code.html']);var lines=['DTZ Favicon Generator Studio - Report','Date: '+dateStamp(),'','Files in the full pack:'];files.forEach(function(f){lines.push('- '+f);});lines.push('','HTML code:');lines.push(buildHtmlSnippet(st));lines.push('','How to install:','1. Upload all files to the root folder of your website.','2. Paste the HTML code inside the head section of your pages.','3. Hard-refresh (Ctrl + Shift + R). Browsers cache old favicons.','','Notes:','- The ICO contains 16, 32 and 48 pixel images.','- Apple uses 180, Android uses 192 and 512.','- Transparent PNG icons can appear on white or black backgrounds.','','Tool: '+CANON,'Dark Tech Zone - Learn. Build. Secure.');return lines.join('\n');}
+</script>
+<script>
+(function(){
+var LS_KEY='dtz-favicon-recent-v1';
+var imgEl=null,imgName='';
+function $(id){return document.getElementById(id);}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function readSettings(){return sanitizeSettings({mode:currentMode,letters:$('lettersInput').value,font:$('fontSelect').value,textColor:$('textColorHex').value,bgColor:$('bgColorHex').value,transparent:$('transparentCheck').checked,shape:$('shapeSelect').value,padding:$('paddingRange').value,siteName:$('siteNameInput').value,themeColor:$('themeColorHex').value});}
+var currentMode='text';
+function shapePath(ctx,size,shape){ctx.beginPath();if(shape==='circle'){ctx.arc(size/2,size/2,size/2,0,Math.PI*2);}else if(shape==='rounded'){var r=size*0.22;ctx.moveTo(r,0);ctx.lineTo(size-r,0);ctx.arcTo(size,0,size,r,r);ctx.lineTo(size,size-r);ctx.arcTo(size,size,size-r,size,r);ctx.lineTo(r,size);ctx.arcTo(0,size,0,size-r,r);ctx.lineTo(0,r);ctx.arcTo(0,0,r,0,r);ctx.closePath();}else{ctx.rect(0,0,size,size);}}
+function drawIcon(canvas,size,st,forIco){canvas.width=size;canvas.height=size;var ctx=canvas.getContext('2d');ctx.clearRect(0,0,size,size);var transparent=st.transparent&&!forIco;ctx.save();shapePath(ctx,size,st.shape);ctx.clip();if(!transparent){ctx.fillStyle=st.bgColor;ctx.fillRect(0,0,size,size);}if(st.mode==='image'&&imgEl){var r=coverRect(imgEl.naturalWidth||imgEl.width,imgEl.naturalHeight||imgEl.height,size,st.padding);ctx.drawImage(imgEl,r.x,r.y,r.w,r.h);}else{var px=textFontPx(size,st.letters,st.padding);ctx.font=FONTS[st.font].replace('{px}',px);ctx.fillStyle=st.textColor;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(st.letters,size/2,size/2+size*0.02);}ctx.restore();return canvas;}
+function renderCanvas(size,st,forIco){var c=document.createElement('canvas');return drawIcon(c,size,st,forIco);}
+function pngBytes(size,st,forIco){return new Promise(function(resolve,reject){var c=renderCanvas(size,st,forIco);c.toBlob(function(b){if(!b){reject(new Error('PNG failed'));return;}b.arrayBuffer().then(function(ab){resolve(new Uint8Array(ab));});},'image/png');});}
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function downloadBytes(bytes,name,type){downloadBlob(new Blob([bytes],{type:type||'application/octet-stream'}),name);}
+function copyText(text,msg){function done(){toast(msg);$('okMsg').textContent=msg;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy failed. Select the text and copy it manually.');}ta.remove();}}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem(LS_KEY)||'[]'));}catch(e){return [];}}
+function saveRecent(list){try{localStorage.setItem(LS_KEY,JSON.stringify(list));}catch(e){}}
+function renderRecent(){var list=loadRecent();var ul=$('recentList');ul.innerHTML='';if(!list.length){var li=document.createElement('li');li.textContent='No icons downloaded yet.';ul.appendChild(li);return;}list.forEach(function(e){var li=document.createElement('li');var s=document.createElement('span');s.textContent=e.date+' - '+modeLabel(e.mode)+' - '+e.label+' - '+e.shape;li.appendChild(s);ul.appendChild(li);});}
+var clearArmed=false;
+function pushRecent(st){var list=loadRecent();var label=st.mode==='text'?st.letters:(imgName||'Logo image');list.unshift({date:dateStamp(),mode:st.mode,label:label,shape:st.shape});saveRecent(sanitizeRecent(list));renderRecent();}
+function refresh(){var st=readSettings();$('paddingVal').textContent=st.padding+'%';var err='';if(st.mode==='text'){var v=validateLetters($('lettersInput').value);if(!v.ok)err=v.error;}if(st.mode==='image'&&!imgEl)err='Load a logo image or use the sample logo.';$('errMsg').textContent=err;var ratio=contrastRatio(st.textColor,st.bgColor);$('contrastNote').textContent=(!st.transparent&&st.mode==='text'&&ratio<3)?'Warning: letter and background colours are close (contrast '+ratio.toFixed(1)+':1). The icon may be hard to see at small sizes.':'';drawIcon($('previewCanvas'),512,st,false);[16,32,48].forEach(function(sz){$('actual'+sz).src=renderCanvas(sz,st,false).toDataURL('image/png');});$('tabIcon').src=renderCanvas(16,st,false).toDataURL('image/png');$('phoneIcon').src=renderCanvas(48,st,false).toDataURL('image/png');$('tabTitle').textContent=st.siteName;$('phoneName').textContent=st.siteName;$('snippetBox').value=buildHtmlSnippet(st);var dis=!!err;['dlZip','dlIco','dlPng512','dlManifest'].forEach(function(id){$(id).disabled=dis;});return st;}
+function setMode(m){currentMode=m;$('modeTextBtn').classList.toggle('on',m==='text');$('modeImageBtn').classList.toggle('on',m==='image');$('textFields').hidden=m!=='text';$('imageFields').hidden=m!=='image';refresh();}
+function syncColor(colorId,hexId){var c=$(colorId),h=$(hexId);c.addEventListener('input',function(){h.value=c.value.toUpperCase();refresh();});h.addEventListener('change',function(){var n=normalizeHex(h.value);if(n){h.value=n;c.value=n;}refresh();});}
+function loadImageFile(file){if(!file)return;if(file.type&&file.type.indexOf('image/')!==0){$('errMsg').textContent='That file is not an image.';return;}var url=URL.createObjectURL(file);var im=new Image();im.onload=function(){imgEl=im;imgName=file.name||'Logo image';$('imageInfo').textContent='Loaded: '+imgName+' ('+im.naturalWidth+' x '+im.naturalHeight+').';refresh();};im.onerror=function(){$('errMsg').textContent='Could not read that image.';};im.src=url;}
+function makeSample(){var c=document.createElement('canvas');c.width=512;c.height=512;var x=c.getContext('2d');x.fillStyle='#0D1424';x.fillRect(0,0,512,512);x.strokeStyle='#00E5FF';x.lineWidth=26;x.beginPath();x.arc(256,256,168,0,Math.PI*2);x.stroke();x.fillStyle='#FFFFFF';x.font="700 300px 'Segoe UI',Arial,sans-serif";x.textAlign='center';x.textBaseline='middle';x.fillText('D',256,266);var im=new Image();im.onload=function(){imgEl=im;imgName='Sample logo';$('imageInfo').textContent='Loaded: Sample logo (512 x 512).';refresh();};im.src=c.toDataURL('image/png');}
+$('modeTextBtn').addEventListener('click',function(){setMode('text');});
+$('modeImageBtn').addEventListener('click',function(){setMode('image');});
+['lettersInput','fontSelect','shapeSelect','paddingRange','siteNameInput','transparentCheck'].forEach(function(id){$(id).addEventListener('input',refresh);$(id).addEventListener('change',refresh);});
+syncColor('textColor','textColorHex');syncColor('bgColor','bgColorHex');syncColor('themeColor','themeColorHex');
+$('imageInput').addEventListener('change',function(e){loadImageFile(e.target.files[0]);});
+$('sampleImageBtn').addEventListener('click',makeSample);
+var dz=$('dropZone');
+dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave',function(){dz.classList.remove('over');});
+dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files.length)loadImageFile(e.dataTransfer.files[0]);});
+document.addEventListener('paste',function(e){if(currentMode!=='image')return;var items=e.clipboardData&&e.clipboardData.items;if(!items)return;for(var i=0;i<items.length;i++){if(items[i].type.indexOf('image/')===0){loadImageFile(items[i].getAsFile());break;}}});
+$('dlIco').addEventListener('click',function(){var st=refresh();Promise.all(ICO_SIZES.map(function(sz){return pngBytes(sz,st,true).then(function(png){return {size:sz,png:png};});})).then(function(imgs){downloadBytes(buildIco(imgs),'favicon.ico','image/x-icon');pushRecent(st);toast('Downloaded favicon.ico');$('okMsg').textContent='Downloaded favicon.ico';}).catch(function(){$('errMsg').textContent='Could not build the ICO file in this browser.';});});
+$('dlPng512').addEventListener('click',function(){var st=refresh();pngBytes(512,st,false).then(function(png){downloadBytes(png,pngName(512),'image/png');pushRecent(st);toast('Downloaded '+pngName(512));$('okMsg').textContent='Downloaded '+pngName(512);}).catch(function(){$('errMsg').textContent='Could not build the PNG in this browser.';});});
+$('dlManifest').addEventListener('click',function(){var st=refresh();downloadBytes(utf8Bytes(buildManifest(st)),'site.webmanifest','application/manifest+json');pushRecent(st);toast('Downloaded site.webmanifest');$('okMsg').textContent='Downloaded site.webmanifest';});
+$('dlZip').addEventListener('click',function(){var st=refresh();var jobs=SIZES.map(function(sz){return pngBytes(sz,st,false).then(function(png){return {name:pngName(sz),data:png};});});var icoJob=Promise.all(ICO_SIZES.map(function(sz){return pngBytes(sz,st,true).then(function(png){return {size:sz,png:png};});})).then(function(imgs){return {name:'favicon.ico',data:buildIco(imgs)};});Promise.all(jobs.concat([icoJob])).then(function(files){files.push({name:'site.webmanifest',data:buildManifest(st)});files.push({name:'favicon-code.html',data:buildHtmlSnippet(st)+'\n'});downloadBytes(buildZip(files),zipName(),'application/zip');pushRecent(st);toast('Downloaded '+zipName());$('okMsg').textContent='Downloaded '+zipName()+' with '+files.length+' files.';}).catch(function(){$('errMsg').textContent='Could not build the ZIP pack in this browser.';});});
+$('copySnippet').addEventListener('click',function(){copyText(buildHtmlSnippet(readSettings()),'HTML code copied.');});
+$('copySummary').addEventListener('click',function(){copyText(buildSummary(readSettings()),'Summary copied.');});
+$('dlReport').addEventListener('click',function(){var st=readSettings();downloadBytes(utf8Bytes(buildReport(st)),reportName(),'text/plain');toast('Downloaded '+reportName());$('okMsg').textContent='Downloaded '+reportName();});
+$('clearRecent').addEventListener('click',function(){if(!clearArmed){clearArmed=true;$('clearRecent').textContent='Tap again to clear';setTimeout(function(){clearArmed=false;$('clearRecent').textContent='Clear recent';},3000);return;}clearArmed=false;$('clearRecent').textContent='Clear recent';saveRecent([]);renderRecent();toast('Recent cleared.');});
+renderRecent();
+refresh();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
