@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Color Palette Generator - Palettes From Photos, CSS Export | Dark Tech Zone</title>
+<meta name="description" content="Make color palettes free in your browser. Generate harmonious palettes, pull colors from any photo, check text contrast, build gradients and export CSS or PNG. No signup.">
+<meta property="og:title" content="Free Color Palette Generator - Dark Tech Zone">
+<meta property="og:description" content="Generate palettes, extract colors from photos, check contrast and export CSS. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/color-palette-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/color-palette-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive gradient preview (product output, not UI decoration), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--paper:#ffffff;--ink:#1c2b4a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.card h3{font-size:1rem;margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=number]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text],input[type=number]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=color]{width:46px;height:38px;padding:2px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill strong{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:14px}
+.swatch{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface2);display:flex;flex-direction:column}
+.swatch-color{height:96px;cursor:pointer;border:0;width:100%;padding:0;border-radius:0}
+.swatch-body{padding:10px;display:flex;flex-direction:column;gap:6px}
+.swatch-hex{font-weight:700;font-size:1rem;letter-spacing:.02em}
+.swatch-meta{font-size:.78rem;color:var(--muted);line-height:1.45;word-break:break-all}
+.swatch-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.swatch-actions button{padding:5px 8px;font-size:.78rem;border-radius:7px}
+.locked{border-color:var(--warn)}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.over{border-color:var(--accent);color:var(--text)}
+canvas.preview{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--border);margin-top:12px;display:block}
+.extracted{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ex-item{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.ex-chip{width:44px;height:44px;border-radius:8px;flex:none;border:1px solid var(--border)}
+.ex-text{font-size:.82rem;line-height:1.4}
+.ratio{font-size:2rem;font-weight:800;line-height:1.1}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid var(--border)}
+.badge.pass{background:var(--ok);color:var(--on-ok);border-color:var(--ok)}
+.badge.fail{background:var(--danger);color:var(--on-danger);border-color:var(--danger)}
+.contrast-preview{border-radius:10px;border:1px solid var(--border);padding:16px;margin-top:12px}
+.contrast-preview .big{font-size:1.4rem;font-weight:700}
+.grad-preview{height:120px;border-radius:10px;border:1px solid var(--border);margin-top:12px}
+code.block{display:block;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.82rem;white-space:pre-wrap;word-break:break-all;margin-top:10px}
+.saved-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px}
+.saved-strip{display:flex;flex:1;min-width:140px;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.saved-strip span{flex:1}
+.saved-meta{font-size:.82rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:9999;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+footer p{margin:6px 0}
+ol.steps{margin:8px 0 0;padding-left:22px;color:var(--muted)}
+ol.steps li{margin:6px 0}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Color Palette Studio</h1>
+<p class="sub">Make color palettes free in your browser. Generate harmonious colors, pull a palette from any photo, check text contrast, build gradients and export CSS or PNG. Nothing is uploaded, no account needed.</p>
+</header>
+
+<section class="card" aria-label="Palette generator">
+<h2>Palette Generator</h2>
+<div class="row">
+<div class="field">
+<label for="harmonySelect">Harmony style</label>
+<select id="harmonySelect">
+<option value="vivid">Vivid mix</option>
+<option value="pastel">Pastel soft</option>
+<option value="analogous">Analogous neighbours</option>
+<option value="complementary">Complementary pair</option>
+<option value="triadic">Triadic triangle</option>
+<option value="monochrome">Monochrome shades</option>
+<option value="earth">Earth tones</option>
+<option value="neon">Neon bright</option>
+</select>
+</div>
+<div class="field">
+<label for="countSelect">Colors</label>
+<select id="countSelect">
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5" selected>5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+</select>
+</div>
+<button id="generateBtn" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>Generate Palette</button>
+<button id="savePaletteBtn" type="button">Save Palette</button>
+</div>
+<p class="note">Tip: press the Spacebar for a new palette. Lock a color to keep it while the rest change. Tap a color block to copy its HEX code.</p>
+<div id="swatches" class="swatches" aria-live="polite"></div>
+<div class="row" style="margin-top:14px">
+<button id="copyHexBtn" type="button">Copy HEX List</button>
+<button id="copyCssBtn" type="button">Copy CSS Variables</button>
+<button id="downloadPngBtn" type="button">Download Palette PNG</button>
+<button id="downloadCssBtn" type="button">Download CSS File</button>
+</div>
+</section>
+
+<section class="card" aria-label="Palette from image">
+<h2>Palette From a Photo</h2>
+<p class="note">Load a photo and pull its main colors out. The photo never leaves your device. Tap anywhere on the photo to pick that exact pixel color.</p>
+<div class="row">
+<button id="pickImageBtn" class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Choose Photo</button>
+<button id="sampleImageBtn" type="button">Use Sample Scene</button>
+<input id="imageInput" type="file" accept="image/*" hidden>
+</div>
+<div id="dropZone" class="drop">Drop a photo here, or paste one from your clipboard.</div>
+<canvas id="imageCanvas" class="preview" width="640" height="400" hidden></canvas>
+<div class="stat" id="imageStats" hidden>
+<span class="pill">Photo: <strong id="imageName">-</strong></span>
+<span class="pill">Size: <strong id="imageDims">-</strong></span>
+<span class="pill">Picked pixel: <strong id="pickedPixel">tap the photo</strong></span>
+</div>
+<div class="row" style="margin-top:12px">
+<button id="extractBtn" type="button" disabled>Extract Main Colors</button>
+<button id="useExtractedBtn" type="button" disabled>Use as Palette</button>
+</div>
+<div id="extractedList" class="extracted"></div>
+</section>
+
+<section class="card" aria-label="Contrast checker">
+<h2>Text Contrast Checker</h2>
+<p class="note">Check if text stays readable on a background. A ratio of 4.5 or more passes the AA level for normal text.</p>
+<div class="grid">
+<div class="field">
+<label for="textColorInput">Text color</label>
+<div class="row"><input id="textColorInput" type="color" value="#ffffff"><input id="textHexInput" type="text" value="#FFFFFF" maxlength="7" aria-label="Text color HEX"></div>
+</div>
+<div class="field">
+<label for="bgColorInput">Background color</label>
+<div class="row"><input id="bgColorInput" type="color" value="#264653"><input id="bgHexInput" type="text" value="#264653" maxlength="7" aria-label="Background color HEX"></div>
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<button id="swapContrastBtn" type="button">Swap Colors</button>
+<button id="contrastFromPaletteBtn" type="button">Use Palette First Two</button>
+</div>
+<div class="stat">
+<span class="pill">Ratio: <strong id="ratioValue">-</strong></span>
+<span class="pill">AA normal: <strong id="aaNormal">-</strong></span>
+<span class="pill">AA large: <strong id="aaLarge">-</strong></span>
+<span class="pill">AAA normal: <strong id="aaaNormal">-</strong></span>
+<span class="pill">AAA large: <strong id="aaaLarge">-</strong></span>
+</div>
+<div id="contrastPreview" class="contrast-preview">
+<div class="big">Readable heading sample</div>
+<div>Normal text sample. The quick brown fox jumps over the lazy dog.</div>
+</div>
+</section>
+
+<section class="card" aria-label="Gradient builder">
+<h2>Gradient Builder</h2>
+<p class="note">Turn your palette into a smooth background gradient for posts, thumbnails and web pages.</p>
+<div class="field">
+<label for="angleRange">Angle: <span id="angleValue">135</span> degrees</label>
+<input id="angleRange" type="range" min="0" max="360" step="1" value="135">
+</div>
+<div id="gradPreview" class="grad-preview" role="img" aria-label="Gradient preview"></div>
+<code id="gradCss" class="block">-</code>
+<div class="row" style="margin-top:12px">
+<button id="copyGradientBtn" type="button">Copy Gradient CSS</button>
+</div>
+</section>
+
+<section class="card" aria-label="Saved palettes">
+<h2>Saved Palettes</h2>
+<p class="note">Saved on this device only, up to 20 palettes. Clearing browser data removes them.</p>
+<div id="savedList"></div>
+<p id="savedEmpty" class="note">No saved palettes yet. Generate one above and tap Save Palette.</p>
+<div class="row" style="margin-top:12px">
+<button id="clearSavedBtn" type="button">Clear All Saved</button>
+</div>
+</section>
+
+<section class="card" aria-label="Export">
+<h2>Export and Share</h2>
+<div class="row">
+<button id="copySummaryBtn" type="button">Copy Summary</button>
+<button id="downloadReportBtn" type="button">Download Report</button>
+</div>
+<h3>How it works</h3>
+<ol class="steps">
+<li>Pick a harmony style and tap Generate. Lock the colors you like and generate again.</li>
+<li>Or load a photo and extract its main colors, then use them as your palette.</li>
+<li>Check text contrast, build a gradient, then copy the CSS or download the palette image.</li>
+</ol>
+<p class="note">Honest notes: colors can look slightly different on other screens and in print. Photo extraction uses the most common colors, so tiny details may not appear. Contrast levels follow the WCAG standard used by websites.</p>
+</section>
+
+<footer>
+<p>DTZ Color Palette Studio by Dark Tech Zone. Free for everyone, no signup.</p>
+<p><a href="https://darktechzon.site/">All free tools</a></p>
+</footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* DTZ Color Palette Studio helpers (pure, tested) */
+var CANON = 'https://darktechzon.site/color-palette-studio/';
+var HARMONIES = ['vivid','pastel','analogous','complementary','triadic','monochrome','earth','neon'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clamp(n,min,max){n=Number(n);if(!isFinite(n))return min;if(n<min)return min;if(n>max)return max;return n;}
+function pad2(n){n=Math.round(Number(n)||0);return (n<16?'0':'')+n.toString(16);}
+function rgbToHex(r,g,b){return '#'+pad2(clamp(r,0,255))+pad2(clamp(g,0,255))+pad2(clamp(b,0,255));}
+function normalizeHex(h){
+  if(typeof h!=='string')return null;
+  var s=h.trim().toLowerCase();
+  if(s.charAt(0)==='#')s=s.slice(1);
+  if(/^[0-9a-f]{3}$/.test(s))s=s.charAt(0)+s.charAt(0)+s.charAt(1)+s.charAt(1)+s.charAt(2)+s.charAt(2);
+  if(!/^[0-9a-f]{6}$/.test(s))return null;
+  return '#'+s;
+}
+function isValidHex(h){return normalizeHex(h)!==null;}
+function hexToRgb(h){
+  var n=normalizeHex(h);if(!n)return null;
+  return {r:parseInt(n.slice(1,3),16),g:parseInt(n.slice(3,5),16),b:parseInt(n.slice(5,7),16)};
+}
+function rgbToHsl(r,g,b){
+  r=clamp(r,0,255)/255;g=clamp(g,0,255)/255;b=clamp(b,0,255)/255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+  if(d>0){
+    s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===r)h=((g-b)/d+(g<b?6:0))*60;
+    else if(mx===g)h=((b-r)/d+2)*60;
+    else h=((r-g)/d+4)*60;
+  }
+  return {h:Math.round(h)%360,s:Math.round(s*100),l:Math.round(l*100)};
+}
+function hslToRgb(h,s,l){
+  h=((Number(h)||0)%360+360)%360;s=clamp(s,0,100)/100;l=clamp(l,0,100)/100;
+  var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(((h/60)%2)-1)),m=l-c/2,r=0,g=0,b=0;
+  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}
+  else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  return {r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)};
+}
+function hslToHex(h,s,l){var c=hslToRgb(h,s,l);return rgbToHex(c.r,c.g,c.b);}
+function channelLum(v){v=v/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+function relativeLuminance(hex){
+  var c=hexToRgb(hex);if(!c)return 0;
+  return 0.2126*channelLum(c.r)+0.7152*channelLum(c.g)+0.0722*channelLum(c.b);
+}
+function contrastRatio(a,b){
+  var la=relativeLuminance(a),lb=relativeLuminance(b);
+  var hi=Math.max(la,lb),lo=Math.min(la,lb);
+  return Math.round(((hi+0.05)/(lo+0.05))*100)/100;
+}
+function wcagLevels(ratio){
+  ratio=Number(ratio)||0;
+  return {aaNormal:ratio>=4.5,aaLarge:ratio>=3,aaaNormal:ratio>=7,aaaLarge:ratio>=4.5};
+}
+function bestTextOn(hex){
+  return contrastRatio(hex,'#000000')>=contrastRatio(hex,'#ffffff')?'#000000':'#ffffff';
+}
+function makeRng(seed){
+  var state=(Number(seed)||123456789)>>>0;
+  return function(){
+    state=(state*1664525+1013904223)>>>0;
+    return state/4294967296;
+  };
+}
+function randRange(rng,min,max){return min+rng()*(max-min);}
+function validHarmony(m){return HARMONIES.indexOf(m)>=0?m:'vivid';}
+function generatePalette(mode,count,rng,locked){
+  mode=validHarmony(mode);
+  count=Math.round(clamp(count,3,8));
+  rng=typeof rng==='function'?rng:Math.random;
+  locked=Array.isArray(locked)?locked:[];
+  var baseHue=Math.floor(rng()*360);
+  var out=[];
+  for(var i=0;i<count;i++){
+    if(locked[i]&&isValidHex(locked[i])){out.push(normalizeHex(locked[i]));continue;}
+    var h=baseHue,s=70,l=55;
+    if(mode==='vivid'){h=Math.floor(rng()*360);s=randRange(rng,60,95);l=randRange(rng,42,62);}
+    else if(mode==='pastel'){h=Math.floor(rng()*360);s=randRange(rng,50,80);l=randRange(rng,74,88);}
+    else if(mode==='analogous'){h=baseHue+i*randRange(rng,18,34);s=randRange(rng,55,85);l=randRange(rng,40,65);}
+    else if(mode==='complementary'){h=baseHue+(i%2)*180+randRange(rng,-12,12);s=randRange(rng,55,88);l=randRange(rng,38,68);}
+    else if(mode==='triadic'){h=baseHue+(i%3)*120+randRange(rng,-10,10);s=randRange(rng,55,88);l=randRange(rng,40,66);}
+    else if(mode==='monochrome'){h=baseHue+randRange(rng,-6,6);s=randRange(rng,45,80);l=22+i*((80-22)/Math.max(1,count-1))+randRange(rng,-4,4);}
+    else if(mode==='earth'){var bands=[18,32,85,120];h=bands[Math.floor(rng()*bands.length)]+randRange(rng,-8,8);s=randRange(rng,24,52);l=randRange(rng,28,62);}
+    else if(mode==='neon'){h=Math.floor(rng()*360);s=randRange(rng,92,100);l=randRange(rng,52,66);}
+    out.push(hslToHex(h,s,l));
+  }
+  return out;
+}
+function colorDistance(a,b){
+  var dr=a.r-b.r,dg=a.g-b.g,db=a.b-b.b;
+  return Math.sqrt(dr*dr+dg*dg+db*db);
+}
+function extractColors(data,width,height,count){
+  count=Math.round(clamp(count,3,8));
+  if(!data||!width||!height)return [];
+  var buckets={},total=0,i,r,g,b,a,key;
+  var step=24;
+  for(i=0;i+3<data.length;i+=4){
+    a=data[i+3];if(a<125)continue;
+    r=data[i];g=data[i+1];b=data[i+2];
+    key=Math.floor(r/step)+','+Math.floor(g/step)+','+Math.floor(b/step);
+    if(!buckets[key])buckets[key]={sr:0,sg:0,sb:0,n:0};
+    buckets[key].sr+=r;buckets[key].sg+=g;buckets[key].sb+=b;buckets[key].n++;
+    total++;
+  }
+  if(total===0)return [];
+  var list=Object.keys(buckets).map(function(k){
+    var bk=buckets[k];
+    return {r:Math.round(bk.sr/bk.n),g:Math.round(bk.sg/bk.n),b:Math.round(bk.sb/bk.n),n:bk.n};
+  }).sort(function(x,y){return y.n-x.n;});
+  var picked=[];
+  for(var j=0;j<list.length&&picked.length<count;j++){
+    var c=list[j],far=true;
+    for(var m=0;m<picked.length;m++){
+      if(colorDistance(c,picked[m])<42){far=false;picked[m].n+=c.n;break;}
+    }
+    if(far)picked.push({r:c.r,g:c.g,b:c.b,n:c.n});
+  }
+  return picked.map(function(p){
+    return {hex:rgbToHex(p.r,p.g,p.b),share:Math.round((p.n/total)*1000)/10};
+  });
+}
+function hexList(palette){
+  return (Array.isArray(palette)?palette:[]).map(function(c){return normalizeHex(c);}).filter(Boolean).join(', ');
+}
+function cssVars(palette){
+  var lines=[':root {'];
+  (Array.isArray(palette)?palette:[]).forEach(function(c,i){
+    var n=normalizeHex(c);if(n)lines.push('  --color-'+(i+1)+': '+n+';');
+  });
+  lines.push('}');
+  return lines.join('\n');
+}
+function gradientCss(palette,angle){
+  var cols=(Array.isArray(palette)?palette:[]).map(function(c){return normalizeHex(c);}).filter(Boolean);
+  if(cols.length<2)return 'linear-gradient(135deg, #264653, #2a9d8f)';
+  angle=Math.round(clamp(angle,0,360));
+  return 'linear-gradient('+angle+'deg, '+cols.join(', ')+')';
+}
+function dateStamp(d){
+  var dt=(d&&typeof d.getTime==='function')?d:new Date();
+  function p(n){return (n<10?'0':'')+n;}
+  return dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate());
+}
+function safeFilePart(s){
+  var t=String(s||'palette').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return t||'palette';
+}
+function palettePngName(d){return 'dtz-color-palette-'+dateStamp(d)+'.png';}
+function paletteCssName(d){return 'dtz-color-palette-'+dateStamp(d)+'.css';}
+function reportName(d){return 'dtz-color-palette-report-'+dateStamp(d)+'.txt';}
+function sanitizeSaved(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  list.forEach(function(item){
+    if(!item||typeof item!=='object')return;
+    var cols=(Array.isArray(item.colors)?item.colors:[]).map(function(c){return normalizeHex(c);}).filter(Boolean).slice(0,8);
+    if(cols.length<2)return;
+    out.push({
+      id:String(item.id||('p'+out.length)).slice(0,40),
+      name:String(item.name||'Palette').slice(0,60),
+      harmony:validHarmony(item.harmony),
+      colors:cols,
+      ts:Number(item.ts)||0
+    });
+  });
+  out.sort(function(a,b){return b.ts-a.ts;});
+  return out.slice(0,20);
+}
+function buildSummary(palette,harmony,contrast){
+  var lines=[];
+  lines.push('DTZ Color Palette Studio');
+  lines.push('Harmony: '+validHarmony(harmony));
+  lines.push('Colors: '+hexList(palette));
+  if(contrast&&contrast.ratio){
+    lines.push('Contrast check: '+contrast.text+' on '+contrast.bg+' = '+contrast.ratio+':1');
+  }
+  lines.push('Made free at '+CANON);
+  return lines.join('\n');
+}
+function buildReport(palette,harmony,contrast,extracted,d){
+  var lines=[];
+  lines.push('DTZ Color Palette Studio - Report');
+  lines.push('Date: '+dateStamp(d));
+  lines.push('Harmony: '+validHarmony(harmony));
+  lines.push('');
+  lines.push('Palette colors:');
+  (Array.isArray(palette)?palette:[]).forEach(function(c,i){
+    var n=normalizeHex(c);if(!n)return;
+    var rgb=hexToRgb(n),hsl=rgbToHsl(rgb.r,rgb.g,rgb.b);
+    lines.push((i+1)+'. '+n.toUpperCase()+'  rgb('+rgb.r+', '+rgb.g+', '+rgb.b+')  hsl('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%)');
+  });
+  if(contrast&&contrast.ratio){
+    var lv=wcagLevels(contrast.ratio);
+    lines.push('');
+    lines.push('Contrast: '+contrast.text+' on '+contrast.bg+' = '+contrast.ratio+':1');
+    lines.push('AA normal: '+(lv.aaNormal?'Pass':'Fail')+' | AA large: '+(lv.aaLarge?'Pass':'Fail')+' | AAA normal: '+(lv.aaaNormal?'Pass':'Fail')+' | AAA large: '+(lv.aaaLarge?'Pass':'Fail'));
+  }
+  if(Array.isArray(extracted)&&extracted.length){
+    lines.push('');
+    lines.push('Colors extracted from photo:');
+    extracted.forEach(function(e,i){lines.push((i+1)+'. '+String(e.hex).toUpperCase()+' ('+e.share+'% of photo)');});
+  }
+  lines.push('');
+  lines.push('CSS variables:');
+  lines.push(cssVars(palette));
+  lines.push('');
+  lines.push('Made free with DTZ Color Palette Studio: '+CANON);
+  lines.push('Dark Tech Zone - Learn. Build. Secure.');
+  return lines.join('\n');
+}
+</script>
+<script>
+'use strict';
+(function(){
+function $(id){return document.getElementById(id);}
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},2600);
+}
+function copyText(text,okMsg){
+  function done(){toast(okMsg||'Copied.');}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){toast('Copy failed. Select the text manually.');}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+function downloadBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+
+var state={
+  palette:generatePalette('vivid',5,Math.random,[]),
+  locks:[false,false,false,false,false],
+  extracted:[],
+  imageReady:false,
+  saved:[]
+};
+var LS_KEY='dtz-color-palettes-v1';
+function loadSaved(){
+  try{state.saved=sanitizeSaved(JSON.parse(localStorage.getItem(LS_KEY)||'[]'));}
+  catch(e){state.saved=[];}
+}
+function storeSaved(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state.saved));}catch(e){}
+}
+
+function currentHarmony(){return validHarmony($('harmonySelect').value);}
+function currentCount(){return Math.round(clamp($('countSelect').value,3,8));}
+
+function renderSwatches(){
+  var box=$('swatches');box.innerHTML='';
+  state.palette.forEach(function(hex,i){
+    var rgb=hexToRgb(hex),hsl=rgbToHsl(rgb.r,rgb.g,rgb.b);
+    var card=document.createElement('div');
+    card.className='swatch'+(state.locks[i]?' locked':'');
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='swatch-color';
+    btn.style.background=hex;
+    btn.setAttribute('aria-label','Copy '+hex);
+    btn.title='Tap to copy '+hex.toUpperCase();
+    btn.addEventListener('click',function(){copyText(hex.toUpperCase(),'Copied '+hex.toUpperCase());});
+    var body=document.createElement('div');body.className='swatch-body';
+    var hexEl=document.createElement('div');hexEl.className='swatch-hex';hexEl.textContent=hex.toUpperCase();
+    var meta=document.createElement('div');meta.className='swatch-meta';
+    meta.textContent='rgb('+rgb.r+', '+rgb.g+', '+rgb.b+') hsl('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%)';
+    var actions=document.createElement('div');actions.className='swatch-actions';
+    var lockBtn=document.createElement('button');lockBtn.type='button';
+    lockBtn.textContent=state.locks[i]?'Unlock':'Lock';
+    lockBtn.setAttribute('aria-pressed',state.locks[i]?'true':'false');
+    lockBtn.addEventListener('click',function(){
+      state.locks[i]=!state.locks[i];renderSwatches();
+      toast(state.locks[i]?'Color locked. It will stay on Generate.':'Color unlocked.');
+    });
+    var pick=document.createElement('input');pick.type='color';pick.value=hex;
+    pick.setAttribute('aria-label','Change color '+(i+1));
+    pick.addEventListener('input',function(){
+      var n=normalizeHex(pick.value);if(!n)return;
+      state.palette[i]=n;renderSwatches();updateGradient();
+    });
+    actions.appendChild(lockBtn);actions.appendChild(pick);
+    body.appendChild(hexEl);body.appendChild(meta);body.appendChild(actions);
+    card.appendChild(btn);card.appendChild(body);
+    box.appendChild(card);
+  });
+}
+
+function generate(){
+  var count=currentCount();
+  var locked=state.palette.map(function(c,i){return state.locks[i]?c:null;});
+  state.palette=generatePalette(currentHarmony(),count,Math.random,locked);
+  while(state.locks.length<count)state.locks.push(false);
+  state.locks=state.locks.slice(0,count);
+  renderSwatches();updateGradient();
+}
+
+function updateGradient(){
+  var angle=Math.round(clamp($('angleRange').value,0,360));
+  $('angleValue').textContent=String(angle);
+  var css=gradientCss(state.palette,angle);
+  $('gradPreview').style.background=css;
+  $('gradCss').textContent='background: '+css+';';
+}
+
+function currentContrast(){
+  var t=normalizeHex($('textHexInput').value)||'#ffffff';
+  var b=normalizeHex($('bgHexInput').value)||'#000000';
+  return {text:t,bg:b,ratio:contrastRatio(t,b)};
+}
+function badge(el,pass){
+  el.textContent=pass?'Pass':'Fail';
+  el.className=pass?'badge pass':'badge fail';
+}
+function updateContrast(){
+  var c=currentContrast();
+  $('ratioValue').textContent=c.ratio+':1';
+  var lv=wcagLevels(c.ratio);
+  badge($('aaNormal'),lv.aaNormal);badge($('aaLarge'),lv.aaLarge);
+  badge($('aaaNormal'),lv.aaaNormal);badge($('aaaLarge'),lv.aaaLarge);
+  var prev=$('contrastPreview');
+  prev.style.background=c.bg;prev.style.color=c.text;
+}
+function setContrast(textHex,bgHex){
+  var t=normalizeHex(textHex),b=normalizeHex(bgHex);
+  if(t){$('textColorInput').value=t;$('textHexInput').value=t.toUpperCase();}
+  if(b){$('bgColorInput').value=b;$('bgHexInput').value=b.toUpperCase();}
+  updateContrast();
+}
+
+function renderExtracted(){
+  var box=$('extractedList');box.innerHTML='';
+  state.extracted.forEach(function(e){
+    var item=document.createElement('div');item.className='ex-item';
+    var chip=document.createElement('div');chip.className='ex-chip';chip.style.background=e.hex;
+    var tx=document.createElement('div');tx.className='ex-text';
+    tx.innerHTML='<strong>'+esc(e.hex.toUpperCase())+'</strong><br>'+esc(String(e.share))+'% of photo';
+    var cp=document.createElement('button');cp.type='button';cp.className='small';cp.textContent='Copy';
+    cp.addEventListener('click',function(){copyText(e.hex.toUpperCase(),'Copied '+e.hex.toUpperCase());});
+    item.appendChild(chip);item.appendChild(tx);item.appendChild(cp);
+    box.appendChild(item);
+  });
+  $('useExtractedBtn').disabled=state.extracted.length<2;
+}
+
+function drawSampleScene(ctx,w,h){
+  ctx.fillStyle='#8ecae6';ctx.fillRect(0,0,w,h*0.62);
+  ctx.fillStyle='#ffb703';ctx.beginPath();ctx.arc(w*0.8,h*0.2,h*0.11,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffffff';
+  ctx.beginPath();ctx.ellipse(w*0.22,h*0.18,w*0.11,h*0.06,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(w*0.3,h*0.2,w*0.09,h*0.05,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#5b8c5a';
+  ctx.beginPath();ctx.moveTo(0,h*0.62);ctx.lineTo(w*0.28,h*0.3);ctx.lineTo(w*0.52,h*0.62);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#3e6b48';
+  ctx.beginPath();ctx.moveTo(w*0.4,h*0.62);ctx.lineTo(w*0.68,h*0.34);ctx.lineTo(w,h*0.62);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#7fb069';ctx.fillRect(0,h*0.62,w,h*0.38);
+  ctx.fillStyle='#e76f51';ctx.fillRect(w*0.12,h*0.66,w*0.2,h*0.2);
+  ctx.fillStyle='#9d0208';
+  ctx.beginPath();ctx.moveTo(w*0.09,h*0.66);ctx.lineTo(w*0.22,h*0.56);ctx.lineTo(w*0.35,h*0.66);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#264653';ctx.fillRect(w*0.19,h*0.74,w*0.06,h*0.12);
+  ctx.fillStyle='#2a9d8f';ctx.fillRect(w*0.6,h*0.7,w*0.05,h*0.16);
+  ctx.fillStyle='#40916c';ctx.beginPath();ctx.arc(w*0.625,h*0.66,h*0.09,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ef476f';
+  [0.45,0.52,0.78,0.86].forEach(function(fx){ctx.beginPath();ctx.arc(w*fx,h*0.9,6,0,Math.PI*2);ctx.fill();});
+}
+
+function showCanvas(name){
+  var cv=$('imageCanvas');cv.hidden=false;
+  $('imageStats').hidden=false;
+  $('imageName').textContent=name;
+  $('imageDims').textContent=cv.width+' x '+cv.height;
+  $('extractBtn').disabled=false;
+  state.imageReady=true;
+  state.extracted=[];renderExtracted();
+}
+function loadImageFile(file){
+  if(!file||!/^image\//.test(file.type)){toast('Please choose an image file.');return;}
+  var url=URL.createObjectURL(file);
+  var img=new Image();
+  img.onload=function(){
+    var cv=$('imageCanvas'),ctx=cv.getContext('2d');
+    var scale=Math.min(1,900/img.naturalWidth);
+    cv.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    cv.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);
+    showCanvas(file.name||'photo');
+    toast('Photo loaded. Tap Extract Main Colors.');
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);toast('That photo could not be opened.');};
+  img.src=url;
+}
+
+function renderSaved(){
+  var box=$('savedList');box.innerHTML='';
+  $('savedEmpty').hidden=state.saved.length>0;
+  state.saved.forEach(function(p){
+    var item=document.createElement('div');item.className='saved-item';
+    var strip=document.createElement('div');strip.className='saved-strip';
+    p.colors.forEach(function(c){var s=document.createElement('span');s.style.background=c;strip.appendChild(s);});
+    var meta=document.createElement('div');meta.className='saved-meta';
+    meta.textContent=p.name+' - '+p.colors.length+' colors - '+p.harmony;
+    var load=document.createElement('button');load.type='button';load.className='small';load.textContent='Load';
+    load.addEventListener('click',function(){
+      state.palette=p.colors.slice();
+      state.locks=p.colors.map(function(){return false;});
+      $('countSelect').value=String(clamp(p.colors.length,3,8));
+      $('harmonySelect').value=validHarmony(p.harmony);
+      renderSwatches();updateGradient();
+      toast('Palette loaded.');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    var del=document.createElement('button');del.type='button';del.className='small';del.textContent='Delete';
+    del.addEventListener('click',function(){
+      if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='Tap again to delete';del.classList.add('danger');return;}
+      state.saved=state.saved.filter(function(x){return x.id!==p.id;});
+      storeSaved();renderSaved();toast('Saved palette deleted.');
+    });
+    item.appendChild(strip);item.appendChild(meta);item.appendChild(load);item.appendChild(del);
+    box.appendChild(item);
+  });
+}
+
+function downloadPng(){
+  var cv=document.createElement('canvas');cv.width=1200;cv.height=630;
+  var ctx=cv.getContext('2d');
+  var n=state.palette.length,bw=cv.width/n;
+  state.palette.forEach(function(hex,i){
+    ctx.fillStyle=hex;ctx.fillRect(Math.floor(i*bw),0,Math.ceil(bw),cv.height-90);
+    ctx.fillStyle=bestTextOn(hex);
+    ctx.font='bold 34px Arial';ctx.textAlign='center';
+    ctx.fillText(hex.toUpperCase(),i*bw+bw/2,cv.height-140);
+  });
+  ctx.fillStyle='#0d1424';ctx.fillRect(0,cv.height-90,cv.width,90);
+  ctx.fillStyle='#eef3fb';ctx.font='bold 32px Arial';ctx.textAlign='center';
+  ctx.fillText('Dark Tech Zone Color Palette',cv.width/2,cv.height-34);
+  cv.toBlob(function(blob){
+    if(!blob){toast('PNG export failed on this browser.');return;}
+    downloadBlob(blob,palettePngName());
+    toast('Palette PNG downloaded.');
+  },'image/png');
+}
+
+$('generateBtn').addEventListener('click',generate);
+$('harmonySelect').addEventListener('change',generate);
+$('countSelect').addEventListener('change',generate);
+$('copyHexBtn').addEventListener('click',function(){copyText(hexList(state.palette).toUpperCase(),'HEX list copied.');});
+$('copyCssBtn').addEventListener('click',function(){copyText(cssVars(state.palette),'CSS variables copied.');});
+$('downloadCssBtn').addEventListener('click',function(){
+  downloadBlob(new Blob([cssVars(state.palette)+'\n'],{type:'text/css'}),paletteCssName());
+  toast('CSS file downloaded.');
+});
+$('downloadPngBtn').addEventListener('click',downloadPng);
+$('savePaletteBtn').addEventListener('click',function(){
+  var entry={
+    id:'p'+Date.now(),
+    name:'Palette '+(state.saved.length+1)+' - '+dateStamp(),
+    harmony:currentHarmony(),
+    colors:state.palette.slice(),
+    ts:Date.now()
+  };
+  state.saved=sanitizeSaved([entry].concat(state.saved));
+  storeSaved();renderSaved();
+  toast('Palette saved on this device.');
+});
+$('clearSavedBtn').addEventListener('click',function(){
+  var b=$('clearSavedBtn');
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to clear all';b.classList.add('danger');return;}
+  b.dataset.armed='';b.textContent='Clear All Saved';b.classList.remove('danger');
+  state.saved=[];storeSaved();renderSaved();toast('All saved palettes cleared.');
+});
+
+$('pickImageBtn').addEventListener('click',function(){$('imageInput').click();});
+$('imageInput').addEventListener('change',function(){if(this.files&&this.files[0])loadImageFile(this.files[0]);this.value='';});
+$('sampleImageBtn').addEventListener('click',function(){
+  var cv=$('imageCanvas');cv.width=640;cv.height=400;
+  drawSampleScene(cv.getContext('2d'),640,400);
+  showCanvas('sample-scene');
+  toast('Sample scene ready. Tap Extract Main Colors.');
+});
+var dz=$('dropZone');
+dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave',function(){dz.classList.remove('over');});
+dz.addEventListener('drop',function(e){
+  e.preventDefault();dz.classList.remove('over');
+  if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])loadImageFile(e.dataTransfer.files[0]);
+});
+document.addEventListener('paste',function(e){
+  var items=(e.clipboardData&&e.clipboardData.items)||[];
+  for(var i=0;i<items.length;i++){
+    if(items[i].type&&items[i].type.indexOf('image/')===0){
+      var f=items[i].getAsFile();if(f)loadImageFile(f);break;
+    }
+  }
+});
+$('imageCanvas').addEventListener('click',function(e){
+  var cv=$('imageCanvas'),rect=cv.getBoundingClientRect();
+  var x=Math.floor((e.clientX-rect.left)*(cv.width/rect.width));
+  var y=Math.floor((e.clientY-rect.top)*(cv.height/rect.height));
+  if(x<0||y<0||x>=cv.width||y>=cv.height)return;
+  var px=cv.getContext('2d').getImageData(x,y,1,1).data;
+  var hex=rgbToHex(px[0],px[1],px[2]);
+  $('pickedPixel').textContent=hex.toUpperCase();
+  copyText(hex.toUpperCase(),'Picked and copied '+hex.toUpperCase());
+});
+$('extractBtn').addEventListener('click',function(){
+  var cv=$('imageCanvas');if(!state.imageReady)return;
+  var small=document.createElement('canvas');
+  var scale=Math.min(1,200/Math.max(cv.width,cv.height));
+  small.width=Math.max(1,Math.round(cv.width*scale));
+  small.height=Math.max(1,Math.round(cv.height*scale));
+  var sctx=small.getContext('2d');
+  sctx.drawImage(cv,0,0,small.width,small.height);
+  var data=sctx.getImageData(0,0,small.width,small.height).data;
+  state.extracted=extractColors(data,small.width,small.height,currentCount());
+  renderExtracted();
+  toast(state.extracted.length?('Found '+state.extracted.length+' main colors.'):'No colors found in that photo.');
+});
+$('useExtractedBtn').addEventListener('click',function(){
+  if(state.extracted.length<2)return;
+  state.palette=state.extracted.map(function(e){return e.hex;});
+  state.locks=state.palette.map(function(){return false;});
+  $('countSelect').value=String(clamp(state.palette.length,3,8));
+  renderSwatches();updateGradient();
+  toast('Photo colors are now your palette.');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+$('textColorInput').addEventListener('input',function(){$('textHexInput').value=this.value.toUpperCase();updateContrast();});
+$('bgColorInput').addEventListener('input',function(){$('bgHexInput').value=this.value.toUpperCase();updateContrast();});
+$('textHexInput').addEventListener('change',function(){var n=normalizeHex(this.value);if(n){this.value=n.toUpperCase();$('textColorInput').value=n;}updateContrast();});
+$('bgHexInput').addEventListener('change',function(){var n=normalizeHex(this.value);if(n){this.value=n.toUpperCase();$('bgColorInput').value=n;}updateContrast();});
+$('swapContrastBtn').addEventListener('click',function(){
+  var c=currentContrast();setContrast(c.bg,c.text);
+});
+$('contrastFromPaletteBtn').addEventListener('click',function(){
+  if(state.palette.length>=2)setContrast(state.palette[0],state.palette[1]);
+});
+
+$('angleRange').addEventListener('input',updateGradient);
+$('copyGradientBtn').addEventListener('click',function(){
+  copyText('background: '+gradientCss(state.palette,$('angleRange').value)+';','Gradient CSS copied.');
+});
+$('copySummaryBtn').addEventListener('click',function(){
+  copyText(buildSummary(state.palette,currentHarmony(),currentContrast()),'Summary copied.');
+});
+$('downloadReportBtn').addEventListener('click',function(){
+  var txt=buildReport(state.palette,currentHarmony(),currentContrast(),state.extracted);
+  downloadBlob(new Blob([txt],{type:'text/plain'}),reportName());
+  toast('Report downloaded.');
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.code!=='Space')return;
+  var t=e.target,tag=(t&&t.tagName)||'';
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'||tag==='BUTTON')return;
+  e.preventDefault();generate();
+});
+
+loadSaved();renderSaved();renderSwatches();updateGradient();updateContrast();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
