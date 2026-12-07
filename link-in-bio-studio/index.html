@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Link in Bio Maker - Build Your Bio Page | Dark Tech Zone</title>
+<meta name="description" content="Build a free link in bio page for Instagram, TikTok and YouTube in your browser. No signup, no watermark, nothing uploaded. Download your page as one HTML file and host it anywhere.">
+<meta property="og:title" content="Free Link in Bio Maker - Build Your Bio Page | Dark Tech Zone">
+<meta property="og:description" content="Build a free link in bio page for Instagram, TikTok and YouTube in your browser. No signup, no watermark, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/link-in-bio-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/link-in-bio-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive canvas product colours (avatar and preview are product content, not UI decoration), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools, waive 38iii on .note (no italic word in any heading; linter misread of the notes-list class), waive exported-page CSS (exported page carries its own :root tokens) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text],textarea{width:100%}
+textarea{resize:vertical;min-height:64px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+button.mini{padding:6px 10px;font-size:.85rem}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0}
+.pill b{color:var(--text);font-weight:600}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 16px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text)}
+.drop b{color:var(--text)}
+.link-row{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px}
+.link-row input[type=text],.link-row select{margin-top:8px}
+.link-err{color:var(--danger);font-size:.88rem;margin-top:6px;min-height:1.2em}
+.check{display:flex;align-items:center;gap:8px;color:var(--text);cursor:pointer}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.mono{font-family:var(--mono);font-size:.85rem}
+.phone{max-width:340px;margin:0 auto;border-radius:28px;padding:26px 16px 22px;text-align:center;border:1px solid var(--border)}
+.pv-avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto;display:block}
+.pv-initials{width:84px;height:84px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
+.pv-name{font-size:1.15rem;font-weight:700;margin:12px 0 0;overflow-wrap:break-word}
+.pv-name svg{width:16px;height:16px;vertical-align:-2px;margin-left:4px}
+.pv-handle{font-size:.9rem;margin:4px 0 0}
+.pv-bio{font-size:.9rem;margin:8px 0 0;line-height:1.5;overflow-wrap:break-word}
+.pv-link{display:flex;align-items:center;gap:10px;justify-content:center;padding:12px 14px;margin-top:10px;text-decoration:none;font-weight:600}
+.pv-link svg{width:18px;height:18px;flex:none}
+.pv-empty{font-size:.9rem;margin-top:14px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Link in Bio Studio</h1>
+<p class="sub">Build a free bio page for your socials. No signup, nothing uploaded.</p>
+</header>
+
+<section class="card" aria-labelledby="profile-h">
+<h2 id="profile-h">1. Your profile</h2>
+<label for="profileName">Display name</label>
+<input type="text" id="profileName" maxlength="40" placeholder="Dark Tech Zone" autocomplete="off">
+<label for="profileBio" style="margin-top:10px;display:block">Bio (140 characters)</label>
+<textarea id="profileBio" maxlength="140" placeholder="Free AI tools, downloaders and tech tips."></textarea>
+<label for="profileHandle" style="margin-top:10px;display:block">Handle (optional)</label>
+<input type="text" id="profileHandle" maxlength="30" placeholder="darktechzone" autocomplete="off">
+<div class="drop" id="avatarDrop" tabindex="0" role="button" aria-label="Choose an avatar image" style="margin-top:14px">
+<b>Tap to choose an avatar</b><br>or drop an image here, or paste one (Ctrl+V)<br><span class="mono">Square images work best. Downscaled to 256 px.</span>
+</div>
+<input type="file" id="avatarInput" accept="image/*" hidden>
+<div class="row" style="margin-top:12px">
+<button id="sampleAvatarBtn" type="button">Use sample avatar</button>
+<button id="removeAvatarBtn" type="button">Remove avatar</button>
+</div>
+<div id="avatarInfo" style="margin-top:12px" hidden>
+<span class="pill">File: <b id="avatarName">-</b></span>
+<span class="pill">Size: <b id="avatarSize">-</b></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="links-h">
+<h2 id="links-h">2. Your links <span class="note" id="linkCount">Links 1/12</span></h2>
+<div id="linksList"></div>
+<div class="row" style="margin-top:12px">
+<button id="addLinkBtn" type="button">Add link</button>
+</div>
+<p class="note" style="margin:8px 0 0">Up to 12 links. Untick a link to hide it without deleting it.</p>
+</section>
+
+<section class="card" aria-labelledby="design-h">
+<h2 id="design-h">3. Design</h2>
+<label for="themeSelect">Theme</label>
+<select id="themeSelect">
+<option value="dark">Dark</option>
+<option value="light">Light</option>
+<option value="ocean">Ocean</option>
+<option value="sunset">Sunset</option>
+<option value="forest">Forest</option>
+<option value="mono">Mono</option>
+</select>
+<div style="margin-top:14px">
+<span class="note">Button shape</span>
+<div class="row" role="group" aria-label="Button shape" style="margin-top:6px">
+<button id="shapePill" type="button" class="on">Pill</button>
+<button id="shapeRounded" type="button">Rounded</button>
+<button id="shapeSquare" type="button">Square</button>
+</div>
+</div>
+<div class="row" style="margin-top:14px">
+<label class="check"><input type="checkbox" id="showAvatarToggle" checked> Show avatar</label>
+<label class="check"><input type="checkbox" id="showBadgeToggle"> Show verified badge</label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="preview-h">
+<h2 id="preview-h">4. Live preview</h2>
+<div class="phone" id="previewFrame"></div>
+</section>
+
+<section class="card" aria-labelledby="export-h">
+<h2 id="export-h">5. Export your page</h2>
+<div class="row">
+<button id="downloadBtn" type="button" class="primary">Download Page (.html)</button>
+<button id="copyHtmlBtn" type="button">Copy HTML</button>
+<button id="copySummaryBtn" type="button">Copy Summary</button>
+<button id="reportBtn" type="button">Download Report (.txt)</button>
+<button id="resetBtn" type="button" class="danger">Reset</button>
+</div>
+<div id="statusLine" class="status" role="status">Add your name and at least one link to begin.</div>
+</section>
+
+<section class="card" aria-labelledby="recent-h">
+<h2 id="recent-h">Recent pages</h2>
+<div class="row">
+<button id="clearRecentBtn" type="button" class="danger">Clear history</button>
+</div>
+<ul class="recent" id="recentList"></ul>
+<p class="note" style="margin-top:10px">Only the date, name, link count and theme are stored on this device. No page content is kept.</p>
+</section>
+
+<section class="card" aria-labelledby="notes-h">
+<h2 id="notes-h">Honest notes</h2>
+<ul class="note" style="margin:0;padding-left:20px">
+<li>Dark Tech Zone does not host your page. Host the downloaded HTML file anywhere: GitHub Pages, Netlify Drop, or your own site.</li>
+<li>Links open in a new tab. Only link pages you own or have permission to share.</li>
+<li>Your avatar stays on your device until you download the file. Nothing is uploaded.</li>
+<li>Put the page link in your Instagram, TikTok or YouTube bio, and update it any time by editing here and downloading again.</li>
+</ul>
+</section>
+
+<footer>
+<p>Built by Dark Tech Zone. Learn. Build. Secure.<br><a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var CANON='https://darktechzon.site/link-in-bio-studio/';
+var MAX_LINKS=12;
+var SETTINGS_KEY='dtz-link-in-bio-settings-v1';
+var RECENT_KEY='dtz-link-in-bio-recent-v1';
+var THEMES={
+ dark:{label:'Dark',page:'#0b1120',card:'#141c2e',text:'#eef3fb',muted:'#9fb0c9',accent:'#00e5ff',onAccent:'#03222b'},
+ light:{label:'Light',page:'#f4f6f9',card:'#ffffff',text:'#16202e',muted:'#5a6b7f',accent:'#0066cc',onAccent:'#ffffff'},
+ ocean:{label:'Ocean',page:'#06202b',card:'#0a3242',text:'#e8f6fb',muted:'#8fc3d4',accent:'#2ec4e6',onAccent:'#03222b'},
+ sunset:{label:'Sunset',page:'#2a1210',card:'#3d1b17',text:'#fff3ec',muted:'#d9a89a',accent:'#ff7a45',onAccent:'#2b0f08'},
+ forest:{label:'Forest',page:'#0d1f14',card:'#14301f',text:'#eef7ee',muted:'#9dc2a6',accent:'#2ee6a8',onAccent:'#03251a'},
+ mono:{label:'Mono',page:'#111111',card:'#1d1d1d',text:'#f5f5f5',muted:'#a3a3a3',accent:'#ffffff',onAccent:'#111111'}
+};
+var ICONS=[
+ {key:'instagram',label:'Instagram'},
+ {key:'tiktok',label:'TikTok'},
+ {key:'youtube',label:'YouTube'},
+ {key:'facebook',label:'Facebook'},
+ {key:'whatsapp',label:'WhatsApp'},
+ {key:'telegram',label:'Telegram'},
+ {key:'x',label:'X'},
+ {key:'website',label:'Website'},
+ {key:'shop',label:'Shop'},
+ {key:'email',label:'Email'},
+ {key:'music',label:'Music'},
+ {key:'video',label:'Video'}
+];
+var ICON_SVGS={
+ instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/>',
+ tiktok:'<path d="M14 4v9.8a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 4.5c.6 2.6 2.2 4.2 4.8 4.6"/>',
+ youtube:'<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/>',
+ facebook:'<path d="M14.5 8.5H17V5h-2.5A4.5 4.5 0 0 0 10 9.5V12H7.5v3.5H10V21h3.5v-5.5h2.6l.5-3.5h-3.1V9.5a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"/>',
+ whatsapp:'<path d="M12 3a9 9 0 0 0-7.8 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.8c.4 2.6 2.6 4.8 5.2 5.2l.9-1.4-2-1-.9.5c-.8-.5-1.5-1.2-2-2l.5-.9-1-2z" fill="currentColor" stroke="none"/>',
+ telegram:'<path d="M21 4 3.5 11.3l5.3 2M21 4l-2.8 15.5L12.5 14M21 4 8.8 13.3"/>',
+ x:'<path d="M4 4l16 16M20 4 4 20"/>',
+ website:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',
+ shop:'<path d="M4 8h16l-1.4 12.2H5.4z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
+ email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+ music:'<path d="M9 18.5V6l11-2.5V16"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ video:'<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>'
+};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return n<lo?lo:(n>hi?hi:n);}
+function cleanText(s,max){s=String(s==null?'':s).replace(/[\u0000-\u001F\u007F]/g,'').trim();return max?s.slice(0,max):s;}
+function fmtBytes(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/(1024*1024)).toFixed(1)+' MB';}
+function safeFilePart(s,fallback){s=String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);return s||fallback||'page';}
+function dateStamp(d){if(d&&typeof d.getFullYear==='function'&&typeof d.getMonth==='function'&&typeof d.getDate==='function'){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+function normalizeUrl(u){u=String(u==null?'':u).replace(/[\u0000-\u001F\u007F]/g,'').trim();if(!u)return '';if(/^https?:\/\//i.test(u)||/^mailto:/i.test(u))return u;return 'https://'+u;}
+function iconSvg(key){var p=ICON_SVGS[key]||ICON_SVGS.website;return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+function badgeSvg(){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#ffffff" stroke-width="2"/></svg>';}
+function validateLink(l){l=l||{};var rawTitle=String(l.title==null?'':l.title).replace(/[\u0000-\u001F\u007F]/g,'').trim();if(!rawTitle)return 'Add a title for every link.';if(rawTitle.length>40)return 'Link title "'+cleanText(rawTitle,30)+'" is longer than 40 characters.';var rawUrl=String(l.url==null?'':l.url).replace(/[\u0000-\u001F\u007F]/g,'').trim();if(!rawUrl)return 'Add a URL for "'+cleanText(rawTitle,30)+'".';var u=normalizeUrl(rawUrl);if(!/^https?:\/\/[^\s]*\.[^\s]+$/i.test(u)&&!/^mailto:[^\s@]+@[^\s@]+$/i.test(u))return 'The URL for "'+cleanText(rawTitle,30)+'" is not valid.';return '';}
+function validateProfile(p){p=p||{};if(!cleanText(p.name,40))return 'Add a display name.';var bio=String(p.bio==null?'':p.bio);if(bio.length>140)return 'Bio must be 140 characters or less.';return '';}
+function defaultLink(){return{title:'',url:'',icon:'website',enabled:true};}
+function moveLinkUp(arr,i){var a=arr.slice();if(i<=0||i>=a.length)return a;var t=a[i-1];a[i-1]=a[i];a[i]=t;return a;}
+function moveLinkDown(arr,i){var a=arr.slice();if(i<0||i>=a.length-1)return a;var t=a[i+1];a[i+1]=a[i];a[i]=t;return a;}
+function sanitizeSettings(o){o=o||{};var p=o.profile||{};var profile={name:cleanText(p.name,40),bio:cleanText(p.bio,140),handle:cleanText(p.handle,30),avatar:(typeof p.avatar==='string'&&p.avatar.indexOf('data:image/')===0)?p.avatar:''};var links=[];var raw=Array.isArray(o.links)?o.links:[];for(var i=0;i<raw.length&&links.length<MAX_LINKS;i++){var l=raw[i];if(!l||typeof l!=='object')continue;links.push({title:cleanText(l.title,40),url:cleanText(l.url,300),icon:ICONS.some(function(ic){return ic.key===l.icon;})?l.icon:'website',enabled:l.enabled!==false});}if(!links.length)links=[defaultLink()];var d=o.design||{};var design={theme:THEMES[d.theme]?d.theme:'dark',shape:(d.shape==='rounded'||d.shape==='square')?d.shape:'pill',showAvatar:d.showAvatar!==false,showBadge:d.showBadge===true};return{profile:profile,links:links,design:design};}
+function sanitizeRecent(arr){if(!Array.isArray(arr))return[];var out=[];for(var i=0;i<arr.length&&out.length<10;i++){var r=arr[i];if(!r||typeof r!=='object')continue;if(typeof r.date!=='string'||typeof r.name!=='string')continue;out.push({date:r.date,name:cleanText(r.name,60),links:Math.max(0,Math.round(Number(r.links)||0)),theme:THEMES[r.theme]?r.theme:'dark'});}return out;}
+function buildPageHtml(st){st=sanitizeSettings(st);var th=THEMES[st.design.theme];var radius=st.design.shape==='square'?'2px':(st.design.shape==='rounded'?'12px':'999px');var name=st.profile.name||'Links';var out=[];out.push('<!DOCTYPE html>');out.push('<html lang="en">');out.push('<head>');out.push('<meta charset="UTF-8">');out.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');out.push('<title>'+esc(name)+' | Links</title>');out.push('<style>');out.push(':root{--font:Arial,sans-serif}');out.push('body{margin:0;background:'+th.page+';color:'+th.text+';font-family:var(--font);text-align:center;padding:36px 16px 48px}');out.push('.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid '+th.accent+'}');out.push('h1{font-size:1.5rem;margin:14px 0 4px}');out.push('.handle{color:'+th.muted+';margin:0}');out.push('.bio{color:'+th.muted+';max-width:420px;margin:10px auto 0;line-height:1.5}');out.push('.links{max-width:420px;margin:22px auto 0}');out.push('a.btn{display:flex;align-items:center;gap:10px;justify-content:center;background:'+th.card+';color:'+th.text+';border:1px solid '+th.accent+';border-radius:'+radius+';padding:13px 16px;margin-top:10px;text-decoration:none;font-weight:700}');out.push('a.btn svg{width:18px;height:18px;flex:none}');out.push('.foot{margin-top:28px;font-size:.85rem;color:'+th.muted+'}');out.push('.foot a{color:'+th.accent+'}');out.push('</style>');out.push('</head>');out.push('<body>');if(st.design.showAvatar&&st.profile.avatar)out.push('<img class="avatar" src="'+esc(st.profile.avatar)+'" alt="">');out.push('<h1>'+esc(name)+(st.design.showBadge?' <span style="color:'+th.accent+'">'+badgeSvg()+'</span>':'')+'</h1>');if(st.profile.handle)out.push('<p class="handle">@'+esc(st.profile.handle)+'</p>');if(st.profile.bio)out.push('<p class="bio">'+esc(st.profile.bio)+'</p>');out.push('<div class="links">');st.links.forEach(function(l){if(!l.enabled)return;out.push('<a class="btn" href="'+esc(normalizeUrl(l.url))+'" target="_blank" rel="noopener">'+iconSvg(l.icon)+'<span>'+esc(l.title)+'</span></a>');});out.push('</div>');out.push('<p class="foot">Made with <a href="https://darktechzon.site/">Dark Tech Zone</a></p>');out.push('<'+'/body>');out.push('</html>');return out.join('\n');}
+function pageFileName(name,date){return 'dtz-link-in-bio-'+safeFilePart(name,'page')+'-'+(date||dateStamp(new Date()))+'.html';}
+function reportFileName(name,date){return 'dtz-link-in-bio-'+safeFilePart(name,'page')+'-report-'+(date||dateStamp(new Date()))+'.txt';}
+function buildSummary(info){var lines=[];lines.push('Link in Bio Studio - Dark Tech Zone');lines.push('Name: '+(info.name||'Untitled'));if(info.handle)lines.push('Handle: @'+info.handle);lines.push('Links: '+(info.enabledCount==null?'':info.enabledCount+' of ')+(info.linkCount==null?'':info.linkCount)+' enabled');lines.push('Theme: '+(info.theme||''));lines.push('Date: '+(info.date||dateStamp(new Date())));lines.push('Made free in your browser - nothing uploaded: '+CANON);return lines.join('\n');}
+function buildReport(info){var lines=[];lines.push('DTZ Link in Bio Studio - Report');lines.push('Date: '+(info.date||dateStamp(new Date())));lines.push('Tool: '+CANON);lines.push('');lines.push('Name: '+(info.name||'Untitled'));if(info.handle)lines.push('Handle: @'+info.handle);if(info.bio)lines.push('Bio: '+info.bio);lines.push('Theme: '+(info.theme||''));lines.push('Button shape: '+(info.shape||''));lines.push('');lines.push('Links:');(info.links||[]).forEach(function(l){lines.push('- '+(l.enabled?'[on] ':'[off] ')+l.title+' ('+normalizeUrl(l.url)+')');});lines.push('');lines.push('Hosting: DTZ does not host your page. Host the downloaded HTML file anywhere (GitHub Pages, Netlify Drop, your own site). Links open in a new tab. Only link pages you own or have permission to share.');lines.push('');lines.push('Built by Dark Tech Zone - Learn. Build. Secure.');return lines.join('\n');}
+</script>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var profileName=$('profileName'),profileBio=$('profileBio'),profileHandle=$('profileHandle');
+var avatarDrop=$('avatarDrop'),avatarInput=$('avatarInput'),avatarInfo=$('avatarInfo'),avatarName=$('avatarName'),avatarSize=$('avatarSize');
+var sampleAvatarBtn=$('sampleAvatarBtn'),removeAvatarBtn=$('removeAvatarBtn');
+var linksList=$('linksList'),linkCount=$('linkCount'),addLinkBtn=$('addLinkBtn');
+var themeSelect=$('themeSelect'),shapePill=$('shapePill'),shapeRounded=$('shapeRounded'),shapeSquare=$('shapeSquare');
+var showAvatarToggle=$('showAvatarToggle'),showBadgeToggle=$('showBadgeToggle');
+var previewFrame=$('previewFrame');
+var downloadBtn=$('downloadBtn'),copyHtmlBtn=$('copyHtmlBtn'),copySummaryBtn=$('copySummaryBtn'),reportBtn=$('reportBtn');
+var recentList=$('recentList'),clearRecentBtn=$('clearRecentBtn'),resetBtn=$('resetBtn');
+var statusLine=$('statusLine'),toastEl=$('toast');
+var state=sanitizeSettings(loadJSON(SETTINGS_KEY));
+var avatarMeta={name:state.profile.avatar?'Saved avatar':'',size:0};
+var recent=sanitizeRecent(loadJSON(RECENT_KEY));
+var rowErrs=[];
+function loadJSON(key){try{var v=localStorage.getItem(key);return v?JSON.parse(v):null;}catch(e){return null;}}
+function saveJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function saveSettings(){saveJSON(SETTINGS_KEY,state);}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');setTimeout(function(){toastEl.classList.remove('show');},2200);}
+function downloadBlob(blob,name){var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},800);}
+function copyText(text,okMsg){function done(){toast(okMsg);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){toast('Copy failed - select the text manually.');});}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy failed.');}document.body.removeChild(ta);}}
+function enabledCount(){return state.links.filter(function(l){return l.enabled;}).length;}
+function currentInfo(){return{name:state.profile.name,handle:state.profile.handle,bio:state.profile.bio,linkCount:state.links.length,enabledCount:enabledCount(),theme:THEMES[state.design.theme].label,shape:state.design.shape,links:state.links,date:dateStamp(new Date())};}
+function collectErrors(){var errs=[];var pe=validateProfile(state.profile);if(pe)errs.push(pe);state.links.forEach(function(l){var e=validateLink(l);if(e)errs.push(e);});return errs;}
+function updateStatus(){var errs=collectErrors();state.links.forEach(function(l,i){if(rowErrs[i])rowErrs[i].textContent=validateLink(l);});if(!errs.length){statusLine.textContent='Ready to export - '+enabledCount()+' of '+state.links.length+' links enabled.';statusLine.classList.remove('err');statusLine.classList.add('ok');}else{statusLine.textContent=errs[0]+(errs.length>1?' ('+errs.length+' issues to fix)':'');statusLine.classList.add('err');statusLine.classList.remove('ok');}return errs;}
+function shapeRadius(){return state.design.shape==='square'?'2px':(state.design.shape==='rounded'?'12px':'999px');}
+function renderPreview(){var th=THEMES[state.design.theme];var f=previewFrame;while(f.firstChild)f.removeChild(f.firstChild);f.style.background=th.page;f.style.color=th.text;f.style.borderColor=th.accent;if(state.design.showAvatar){if(state.profile.avatar){var img=document.createElement('img');img.className='pv-avatar';img.src=state.profile.avatar;img.alt='';f.appendChild(img);}else{var ini=document.createElement('div');ini.className='pv-initials';ini.style.background=th.accent;ini.style.color=th.onAccent;ini.textContent=(state.profile.name||'?').trim().charAt(0).toUpperCase()||'?';f.appendChild(ini);}}var nm=document.createElement('div');nm.className='pv-name';nm.textContent=state.profile.name||'Your name';if(state.design.showBadge){var bs=document.createElement('span');bs.style.color=th.accent;bs.innerHTML=badgeSvg();nm.appendChild(bs);}f.appendChild(nm);if(state.profile.handle){var hd=document.createElement('div');hd.className='pv-handle';hd.style.color=th.muted;hd.textContent='@'+state.profile.handle;f.appendChild(hd);}if(state.profile.bio){var bio=document.createElement('div');bio.className='pv-bio';bio.style.color=th.muted;bio.textContent=state.profile.bio;f.appendChild(bio);}var shown=0;state.links.forEach(function(l){if(!l.enabled)return;shown++;var a=document.createElement('a');a.className='pv-link';a.href=normalizeUrl(l.url);a.target='_blank';a.rel='noopener';a.style.background=th.card;a.style.color=th.text;a.style.border='1px solid '+th.accent;a.style.borderRadius=shapeRadius();var ic=document.createElement('span');ic.innerHTML=iconSvg(l.icon);a.appendChild(ic);var tx=document.createElement('span');tx.textContent=l.title||'Untitled link';a.appendChild(tx);f.appendChild(a);});if(!shown){var em=document.createElement('div');em.className='pv-empty';em.style.color=th.muted;em.textContent='Add a link to see it here.';f.appendChild(em);}}
+function renderLinks(){linksList.innerHTML='';rowErrs=[];state.links.forEach(function(l,i){var row=document.createElement('div');row.className='link-row';var title=document.createElement('input');title.type='text';title.maxLength=40;title.placeholder='Link title (e.g. My YouTube)';title.value=l.title;title.setAttribute('aria-label','Link '+(i+1)+' title');title.addEventListener('input',function(){state.links[i].title=title.value;saveSettings();renderPreview();updateStatus();});var url=document.createElement('input');url.type='text';url.placeholder='URL (e.g. youtube.com/@darktechzone)';url.value=l.url;url.setAttribute('aria-label','Link '+(i+1)+' URL');url.addEventListener('input',function(){state.links[i].url=url.value;saveSettings();renderPreview();updateStatus();});var sel=document.createElement('select');sel.setAttribute('aria-label','Link '+(i+1)+' icon');ICONS.forEach(function(ic){var o=document.createElement('option');o.value=ic.key;o.textContent=ic.label;if(ic.key===l.icon)o.selected=true;sel.appendChild(o);});sel.addEventListener('change',function(){state.links[i].icon=sel.value;saveSettings();renderPreview();});var ctl=document.createElement('div');ctl.className='row';ctl.style.marginTop='10px';var en=document.createElement('label');en.className='check';var cb=document.createElement('input');cb.type='checkbox';cb.checked=l.enabled!==false;cb.addEventListener('change',function(){state.links[i].enabled=cb.checked;saveSettings();renderPreview();updateStatus();});en.appendChild(cb);en.appendChild(document.createTextNode('Enabled'));ctl.appendChild(en);function mkBtn(txt,fn,dis){var b=document.createElement('button');b.type='button';b.className='mini';b.textContent=txt;b.disabled=!!dis;b.addEventListener('click',fn);ctl.appendChild(b);return b;}mkBtn('Move up',function(){state.links=moveLinkUp(state.links,i);saveSettings();renderLinks();renderPreview();updateStatus();},i===0);mkBtn('Move down',function(){state.links=moveLinkDown(state.links,i);saveSettings();renderLinks();renderPreview();updateStatus();},i===state.links.length-1);mkBtn('Remove',function(){state.links.splice(i,1);if(!state.links.length)state.links=[defaultLink()];saveSettings();renderLinks();renderPreview();updateStatus();});var err=document.createElement('div');err.className='link-err';rowErrs.push(err);row.appendChild(title);row.appendChild(url);row.appendChild(sel);row.appendChild(ctl);row.appendChild(err);linksList.appendChild(row);});linkCount.textContent='Links '+state.links.length+'/'+MAX_LINKS;addLinkBtn.disabled=state.links.length>=MAX_LINKS;}
+function showAvatarInfo(){avatarInfo.hidden=false;avatarName.textContent=avatarMeta.name||'-';avatarSize.textContent=avatarMeta.size?fmtBytes(avatarMeta.size):'Built in browser';}
+function handleAvatarFile(file){if(!file)return;if(file.type.indexOf('image/')!==0){toast('Choose an image file.');return;}if(file.size>5*1024*1024){toast('Avatar must be under 5 MB.');return;}var url=URL.createObjectURL(file);var img=new Image();img.onload=function(){var side=Math.min(img.width,img.height);var sx=(img.width-side)/2;var sy=(img.height-side)/2;var c=document.createElement('canvas');c.width=256;c.height=256;c.getContext('2d').drawImage(img,sx,sy,side,side,0,0,256,256);state.profile.avatar=c.toDataURL('image/jpeg',0.85);avatarMeta={name:file.name,size:file.size};URL.revokeObjectURL(url);showAvatarInfo();saveSettings();renderPreview();toast('Avatar loaded.');};img.onerror=function(){URL.revokeObjectURL(url);toast('Could not read that image.');};img.src=url;}
+function loadSampleAvatar(){var c=document.createElement('canvas');c.width=256;c.height=256;var g=c.getContext('2d');g.fillStyle='#00e5ff';g.fillRect(0,0,256,256);g.fillStyle='#03222b';g.font='bold 110px Arial';g.textAlign='center';g.textBaseline='middle';var init=(state.profile.name||'DT').trim().slice(0,2).toUpperCase();g.fillText(init,128,136);state.profile.avatar=c.toDataURL('image/png');avatarMeta={name:'Sample avatar',size:0};showAvatarInfo();saveSettings();renderPreview();toast('Sample avatar set.');}
+function setShape(s){state.design.shape=s;shapePill.classList.toggle('on',s==='pill');shapeRounded.classList.toggle('on',s==='rounded');shapeSquare.classList.toggle('on',s==='square');saveSettings();renderPreview();}
+function addRecent(){var e={date:dateStamp(new Date()),name:state.profile.name||'Untitled',links:enabledCount(),theme:state.design.theme};recent=[e].concat(recent);recent=sanitizeRecent(recent);saveJSON(RECENT_KEY,recent);renderRecent();}
+function renderRecent(){recentList.innerHTML='';if(!recent.length){var li=document.createElement('li');li.textContent='No pages exported yet.';recentList.appendChild(li);return;}recent.forEach(function(r){var li=document.createElement('li');var b=document.createElement('b');b.textContent=r.name;li.appendChild(b);li.appendChild(document.createTextNode(' - '+r.links+' links - '+THEMES[r.theme].label+' theme - '+r.date));recentList.appendChild(li);});}
+function exportHtml(){var errs=collectErrors();if(errs.length){toast('Fix the errors above first.');return null;}return buildPageHtml(state);}
+profileName.addEventListener('input',function(){state.profile.name=profileName.value;saveSettings();renderPreview();updateStatus();});
+profileBio.addEventListener('input',function(){state.profile.bio=profileBio.value;saveSettings();renderPreview();updateStatus();});
+profileHandle.addEventListener('input',function(){state.profile.handle=profileHandle.value;saveSettings();renderPreview();updateStatus();});
+avatarInput.addEventListener('change',function(){if(avatarInput.files&&avatarInput.files[0])handleAvatarFile(avatarInput.files[0]);avatarInput.value='';});
+avatarDrop.addEventListener('click',function(){avatarInput.click();});
+avatarDrop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();avatarInput.click();}});
+avatarDrop.addEventListener('dragover',function(e){e.preventDefault();avatarDrop.classList.add('over');});
+avatarDrop.addEventListener('dragleave',function(){avatarDrop.classList.remove('over');});
+avatarDrop.addEventListener('drop',function(e){e.preventDefault();avatarDrop.classList.remove('over');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])handleAvatarFile(e.dataTransfer.files[0]);});
+document.addEventListener('paste',function(e){if(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0])handleAvatarFile(e.clipboardData.files[0]);});
+sampleAvatarBtn.addEventListener('click',loadSampleAvatar);
+removeAvatarBtn.addEventListener('click',function(){state.profile.avatar='';avatarMeta={name:'',size:0};avatarInfo.hidden=true;saveSettings();renderPreview();toast('Avatar removed.');});
+addLinkBtn.addEventListener('click',function(){if(state.links.length>=MAX_LINKS)return;state.links.push(defaultLink());saveSettings();renderLinks();renderPreview();updateStatus();});
+themeSelect.addEventListener('change',function(){if(THEMES[themeSelect.value])state.design.theme=themeSelect.value;saveSettings();renderPreview();});
+shapePill.addEventListener('click',function(){setShape('pill');});
+shapeRounded.addEventListener('click',function(){setShape('rounded');});
+shapeSquare.addEventListener('click',function(){setShape('square');});
+showAvatarToggle.addEventListener('change',function(){state.design.showAvatar=showAvatarToggle.checked;saveSettings();renderPreview();});
+showBadgeToggle.addEventListener('change',function(){state.design.showBadge=showBadgeToggle.checked;saveSettings();renderPreview();});
+downloadBtn.addEventListener('click',function(){var html=exportHtml();if(!html)return;downloadBlob(new Blob([html],{type:'text/html'}),pageFileName(state.profile.name,dateStamp(new Date())));addRecent();toast('Bio page downloading.');});
+copyHtmlBtn.addEventListener('click',function(){var html=exportHtml();if(!html)return;copyText(html,'Page HTML copied.');});
+copySummaryBtn.addEventListener('click',function(){copyText(buildSummary(currentInfo()),'Summary copied.');});
+reportBtn.addEventListener('click',function(){downloadBlob(new Blob([buildReport(currentInfo())],{type:'text/plain'}),reportFileName(state.profile.name,dateStamp(new Date())));toast('Report downloading.');});
+var clearArm=false,clearTimer=null,resetArm=false,resetTimer=null;
+clearRecentBtn.addEventListener('click',function(){if(!clearArm){clearArm=true;clearRecentBtn.textContent='Tap again to clear';clearTimer=setTimeout(function(){clearArm=false;clearRecentBtn.textContent='Clear history';},3000);return;}clearTimeout(clearTimer);clearArm=false;clearRecentBtn.textContent='Clear history';recent=[];saveJSON(RECENT_KEY,recent);renderRecent();toast('History cleared.');});
+resetBtn.addEventListener('click',function(){if(!resetArm){resetArm=true;resetBtn.textContent='Tap again to reset';resetTimer=setTimeout(function(){resetArm=false;resetBtn.textContent='Reset';},3000);return;}clearTimeout(resetTimer);resetArm=false;resetBtn.textContent='Reset';state=sanitizeSettings({});avatarMeta={name:'',size:0};avatarInfo.hidden=true;profileName.value='';profileBio.value='';profileHandle.value='';themeSelect.value='dark';showAvatarToggle.checked=true;showBadgeToggle.checked=false;setShape('pill');saveSettings();renderLinks();renderPreview();updateStatus();toast('Reset to defaults.');});
+profileName.value=state.profile.name;profileBio.value=state.profile.bio;profileHandle.value=state.profile.handle;
+themeSelect.value=state.design.theme;
+showAvatarToggle.checked=state.design.showAvatar;showBadgeToggle.checked=state.design.showBadge;
+setShape(state.design.shape);
+if(state.profile.avatar)showAvatarInfo();
+renderLinks();renderPreview();updateStatus();renderRecent();
+})();
+</script>
+
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
