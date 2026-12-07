@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Slideshow Video Maker - Photos to Status and Reels Video | Dark Tech Zone</title>
+<meta name="description" content="Turn your photos into a slideshow video free in your browser. Status 9:16, YouTube 16:9 and square sizes, fade, slide and zoom effects, captions and music. No signup, no watermark, nothing uploaded.">
+<meta property="og:title" content="Free Slideshow Video Maker - Dark Tech Zone">
+<meta property="og:description" content="Make a video from your photos with transitions, captions and music. Free in your browser, no signup, no watermark, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/slideshow-video-maker/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/slideshow-video-maker/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive canvas product colours (slideshow frames, captions and sample scenes are product content, not UI decoration), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text],input[type=file]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=color]{width:52px;height:42px;padding:2px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select{width:100%}
+.colorrow{display:flex;gap:8px;align-items:center}
+.colorrow input[type=text]{flex:1}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.pill strong{color:var(--text)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.err{color:var(--danger);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.okmsg{color:var(--ok);font-size:.92rem;margin-top:10px;min-height:1.2em}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:16px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.photolist{list-style:none;margin:12px 0 0;padding:0}
+.photolist li{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;background:var(--surface2)}
+.photolist img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--border);flex:none}
+.photolist .cap{flex:1;min-width:0}
+.photolist .cap input{width:100%}
+.photolist .num{color:var(--muted);font-size:.85rem;flex:none;font-variant-numeric:tabular-nums}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface2)}
+.bar{width:100%;height:10px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.result video{max-width:100%;border-radius:12px;border:1px solid var(--border);margin-top:10px}
+.recent{list-style:none;margin:10px 0 0;padding:0}
+.recent li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-top:8px;background:var(--surface2);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:9999}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+ol.steps{margin:8px 0 0;padding-left:22px;color:var(--muted);font-size:.92rem}
+ol.steps li{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Slideshow Video Maker</h1>
+<p class="sub">Turn your photos into a slideshow video, free in your browser. Pick Status, YouTube or square size, add captions and music, preview it live and download the video. Nothing is uploaded, there is no watermark and no account is needed.</p>
+</header>
+
+<section class="card">
+<h2>1. Add photos</h2>
+<div class="row">
+<input type="file" id="photoInput" accept="image/*" multiple aria-label="Choose photos">
+<button type="button" id="sampleBtn">Use sample photos</button>
+<button type="button" id="clearPhotosBtn" class="small">Clear photos</button>
+</div>
+<div class="drop" id="dropZone">Drop photos here, or paste one from the clipboard. Up to 12 photos. They stay on your device.</div>
+<div class="stat">
+<span class="pill">Photos <strong id="photoCount">0</strong></span>
+<span class="pill">Video length <strong id="totalPill">0:00</strong></span>
+</div>
+<ul class="photolist" id="photoList"></ul>
+<p class="note" id="photoNote">Add at least 1 photo to start. Tap the arrows to change the order, and write a caption under any photo if you want text on that slide.</p>
+<p class="err" id="photoErr"></p>
+</section>
+
+<section class="card">
+<h2>2. Video settings</h2>
+<div class="grid">
+<div class="field"><label for="shapeSelect">Video shape</label><select id="shapeSelect"><option value="status">Status / Reels (9:16)</option><option value="wide">YouTube (16:9)</option><option value="square">Square (1:1)</option></select></div>
+<div class="field"><label for="secondsRange">Seconds per photo: <span id="secondsVal">3</span></label><input type="range" id="secondsRange" min="1" max="6" step="0.5" value="3"></div>
+<div class="field"><label for="transitionSelect">Effect between photos</label><select id="transitionSelect"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Slow zoom</option><option value="none">None (hard cut)</option></select></div>
+<div class="field"><label for="fitSelect">Photo fit</label><select id="fitSelect"><option value="fill">Fill the frame (crop edges)</option><option value="fit">Fit whole photo (background shows)</option></select></div>
+<div class="field"><label for="bgColor">Background colour</label><div class="colorrow"><input type="color" id="bgColor" value="#0d1424"><input type="text" id="bgColorHex" value="#0D1424" maxlength="7" aria-label="Background colour hex"></div></div>
+<div class="field"><label for="titleInput">Title on first photo (optional)</label><input type="text" id="titleInput" maxlength="60" placeholder="For example: Eid Memories 2026"></div>
+<div class="field"><label for="musicSelect">Music</label><select id="musicSelect"><option value="builtin">Built-in gentle melody</option><option value="file">My own audio file</option><option value="none">No music</option></select></div>
+<div class="field"><label for="volumeRange">Music volume: <span id="volumeVal">70%</span></label><input type="range" id="volumeRange" min="0" max="100" value="70"></div>
+</div>
+<div class="row" id="musicFileRow" style="margin-top:12px" hidden>
+<input type="file" id="musicInput" accept="audio/*" aria-label="Choose a music file">
+<span class="note" id="musicInfo" style="margin-top:0">No music file loaded yet.</span>
+</div>
+<p class="note" id="supportLine">Checking what this browser can record.</p>
+</section>
+
+<section class="card">
+<h2>3. Preview</h2>
+<div class="stage">
+<canvas id="stageCanvas" width="720" height="1280" aria-label="Slideshow preview"></canvas>
+<div class="bar" aria-hidden="true"><i id="previewBar"></i></div>
+<div class="row">
+<button type="button" id="playBtn" class="primary">Play preview</button>
+<button type="button" id="stopBtn">Stop</button>
+<span class="pill">Time <strong id="timeLabel">0:00 / 0:00</strong></span>
+</div>
+</div>
+<p class="note">Preview plays at the real speed. If music is on, it starts with the preview so you can hear the mix before exporting.</p>
+</section>
+
+<section class="card">
+<h2>4. Export your video</h2>
+<div class="row">
+<button type="button" id="exportBtn" class="primary">Export Video</button>
+<button type="button" id="cancelBtn" class="danger" hidden>Cancel export</button>
+<button type="button" id="posterBtn">Download Poster PNG</button>
+</div>
+<div class="bar" style="margin-top:12px" aria-hidden="true"><i id="exportBar"></i></div>
+<p class="note" id="exportStatus">Export renders in real time: a 30 second slideshow takes about 30 seconds. Keep this tab open while it works.</p>
+<div class="result" id="resultBox" hidden>
+<video id="resultVideo" controls playsinline poster="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg"></video>
+<div class="stat">
+<span class="pill">File <strong id="resultName">-</strong></span>
+<span class="pill">Size <strong id="resultSize">-</strong></span>
+</div>
+<div class="row" style="margin-top:10px"><a id="resultDownload" href="#" download>Download video file</a></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button type="button" id="copySummary">Copy Summary</button>
+<button type="button" id="dlReport">Download Report</button>
+</div>
+<p class="okmsg" id="okMsg"></p>
+<p class="err" id="errMsg"></p>
+</section>
+
+<section class="card">
+<h2>Recent exports</h2>
+<ul class="recent" id="recentList"></ul>
+<p class="note" id="recentEmpty">No exports yet on this device. Only the file name, date and size are remembered here, never your photos.</p>
+<div class="row" style="margin-top:10px"><button type="button" id="clearRecentBtn" class="small">Clear recent list</button></div>
+</section>
+
+<section class="card">
+<h2>How to use</h2>
+<ol class="steps">
+<li>Add up to 12 photos, or tap Use sample photos to try it first.</li>
+<li>Choose the shape: Status / Reels for WhatsApp status and TikTok, YouTube for wide videos, Square for posts.</li>
+<li>Set seconds per photo, pick an effect, and add captions or a title if you want text.</li>
+<li>Tap Play preview to watch it, then Export Video and download the finished file.</li>
+</ol>
+<p class="note">Honest notes: the video format depends on your browser (MP4 on some phones, WebM on others; both play on WhatsApp, TikTok and YouTube). Very large photos use more memory, so 12 photos is the limit. Use only photos and music you own or have the right to share.</p>
+</section>
+
+<footer>
+<p>Made by Dark Tech Zone. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var CANON = 'https://darktechzon.site/slideshow-video-maker/';
+var MAX_PHOTOS = 12;
+var MAX_TOTAL = 60;
+var TRANSITION_SEC = 0.6;
+var SHAPES = {
+  status: { w: 720, h: 1280, label: 'Status / Reels (9:16)' },
+  wide: { w: 1280, h: 720, label: 'YouTube (16:9)' },
+  square: { w: 960, h: 960, label: 'Square (1:1)' }
+};
+var TRANSITIONS = ['fade', 'slide', 'zoom', 'none'];
+var FITS = ['fill', 'fit'];
+var MUSIC_MODES = ['builtin', 'file', 'none'];
+var MIME_PREFS = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+
+function esc(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function clamp(v, lo, hi) {
+  var n = Number(v);
+  if (!isFinite(n)) return lo;
+  return Math.min(hi, Math.max(lo, n));
+}
+function cleanText(s, max) {
+  if (s === null || s === undefined) return '';
+  var out = String(s).replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  var cap = Math.max(0, Math.floor(Number(max) || 0));
+  return cap > 0 ? out.slice(0, cap) : out;
+}
+function normalizeHex(v) {
+  if (typeof v !== 'string') return null;
+  var s = v.trim().replace(/^#/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(function (c) { return c + c; }).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+  return '#' + s.toUpperCase();
+}
+function sanitizeSettings(raw) {
+  var r = (raw && typeof raw === 'object') ? raw : {};
+  var shape = SHAPES[r.shape] ? r.shape : 'status';
+  var seconds = clamp(r.seconds, 1, 6);
+  if (!isFinite(Number(r.seconds))) seconds = 3;
+  var transition = TRANSITIONS.indexOf(r.transition) >= 0 ? r.transition : 'fade';
+  var fit = FITS.indexOf(r.fit) >= 0 ? r.fit : 'fill';
+  var bg = normalizeHex(r.bg) || '#0D1424';
+  var title = cleanText(r.title, 60);
+  var music = MUSIC_MODES.indexOf(r.music) >= 0 ? r.music : 'builtin';
+  var volume = clamp(r.volume, 0, 100);
+  if (!isFinite(Number(r.volume))) volume = 70;
+  return { shape: shape, seconds: seconds, transition: transition, fit: fit, bg: bg, title: title, music: music, volume: Math.round(volume) };
+}
+function shapeDims(shape) {
+  var s = SHAPES[shape] || SHAPES.status;
+  return { w: s.w, h: s.h };
+}
+function effectiveSeconds(count, seconds) {
+  var c = Math.floor(Number(count) || 0);
+  if (c <= 0) return 0;
+  var s = clamp(seconds, 1, 6);
+  if (!isFinite(Number(seconds))) s = 3;
+  return Math.min(s, MAX_TOTAL / c);
+}
+function totalDuration(count, seconds) {
+  var c = Math.floor(Number(count) || 0);
+  if (c <= 0) return 0;
+  return Math.round(c * effectiveSeconds(c, seconds) * 10) / 10;
+}
+function slideAtTime(t, count, seconds) {
+  var c = Math.floor(Number(count) || 0);
+  if (c <= 0) return { index: 0, local: 0, nextIndex: 0, trans: 0, total: 0 };
+  var per = effectiveSeconds(c, seconds);
+  var total = c * per;
+  var time = clamp(t, 0, total);
+  if (!isFinite(Number(t))) time = 0;
+  var index = Math.min(c - 1, Math.floor(time / per));
+  var inSlide = time - index * per;
+  var local = per > 0 ? clamp(inSlide / per, 0, 1) : 0;
+  var win = Math.min(TRANSITION_SEC, per * 0.4);
+  var trans = 0;
+  var nextIndex = index;
+  if (index < c - 1 && win > 0 && inSlide > per - win) {
+    trans = clamp((inSlide - (per - win)) / win, 0, 1);
+    nextIndex = index + 1;
+  }
+  return { index: index, local: local, nextIndex: nextIndex, trans: trans, total: total };
+}
+function coverRect(imgW, imgH, boxW, boxH, zoom) {
+  var iw = Number(imgW), ih = Number(imgH), bw = Number(boxW), bh = Number(boxH);
+  var z = Number(zoom);
+  if (!isFinite(z) || z <= 0) z = 1;
+  if (!(iw > 0 && ih > 0 && bw > 0 && bh > 0)) return { x: 0, y: 0, w: 0, h: 0 };
+  var scale = Math.max(bw / iw, bh / ih) * z;
+  var w = iw * scale, h = ih * scale;
+  return { x: (bw - w) / 2, y: (bh - h) / 2, w: w, h: h };
+}
+function containRect(imgW, imgH, boxW, boxH, zoom) {
+  var iw = Number(imgW), ih = Number(imgH), bw = Number(boxW), bh = Number(boxH);
+  var z = Number(zoom);
+  if (!isFinite(z) || z <= 0) z = 1;
+  if (!(iw > 0 && ih > 0 && bw > 0 && bh > 0)) return { x: 0, y: 0, w: 0, h: 0 };
+  var scale = Math.min(bw / iw, bh / ih) * z;
+  var w = iw * scale, h = ih * scale;
+  return { x: (bw - w) / 2, y: (bh - h) / 2, w: w, h: h };
+}
+function kenBurnsZoom(local, enabled) {
+  if (!enabled) return 1;
+  return 1 + 0.12 * clamp(local, 0, 1);
+}
+function validatePhotos(count) {
+  var c = Math.floor(Number(count) || 0);
+  if (c <= 0) return { ok: false, msg: 'Add at least 1 photo first.' };
+  if (c > MAX_PHOTOS) return { ok: false, msg: 'Too many photos. The limit is ' + MAX_PHOTOS + '.' };
+  return { ok: true, msg: '' };
+}
+function fmtTime(sec) {
+  var s = Math.max(0, Math.round(Number(sec) || 0));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return m + ':' + (r < 10 ? '0' : '') + r;
+}
+function fmtBytes(n) {
+  var v = Number(n) || 0;
+  if (v < 1024) return Math.round(v) + ' B';
+  if (v < 1024 * 1024) return (v / 1024).toFixed(1) + ' KB';
+  return (v / (1024 * 1024)).toFixed(1) + ' MB';
+}
+function safeFilePart(s) {
+  var out = String(s === null || s === undefined ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return out || 'slideshow';
+}
+function dateStamp(d) {
+  try {
+    if (d && typeof d.getFullYear === 'function' && typeof d.getMonth === 'function' && typeof d.getDate === 'function') {
+      var y = d.getFullYear(), mo = d.getMonth() + 1, da = d.getDate();
+      if (isFinite(y) && isFinite(mo) && isFinite(da)) {
+        return y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (da < 10 ? '0' : '') + da;
+      }
+    }
+  } catch (e) { /* fall through */ }
+  var now = new Date();
+  var yy = now.getFullYear(), mm = now.getMonth() + 1, dd = now.getDate();
+  return yy + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+}
+function extForMime(mime) {
+  return String(mime || '').indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+}
+function pickMime(supported) {
+  var list = Array.isArray(supported) ? supported : [];
+  for (var i = 0; i < MIME_PREFS.length; i++) {
+    if (list.indexOf(MIME_PREFS[i]) >= 0) return { mime: MIME_PREFS[i], ext: extForMime(MIME_PREFS[i]) };
+  }
+  if (list.length > 0) return { mime: list[0], ext: extForMime(list[0]) };
+  return null;
+}
+function videoName(date, ext) {
+  var e = (ext === 'mp4' || ext === 'webm') ? ext : 'webm';
+  return 'dtz-slideshow-' + dateStamp(date) + '.' + e;
+}
+function posterName(date) { return 'dtz-slideshow-poster-' + dateStamp(date) + '.png'; }
+function reportName(date) { return 'dtz-slideshow-report-' + dateStamp(date) + '.txt'; }
+function transitionLabel(t) {
+  if (t === 'slide') return 'Slide';
+  if (t === 'zoom') return 'Slow zoom';
+  if (t === 'none') return 'None (hard cut)';
+  return 'Fade';
+}
+function fitLabel(f) { return f === 'fit' ? 'Fit whole photo' : 'Fill the frame'; }
+function musicLabel(m) {
+  if (m === 'file') return 'My own audio file';
+  if (m === 'none') return 'No music';
+  return 'Built-in gentle melody';
+}
+function melodyNotes() {
+  var seq = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 329.63, 392.00, 329.63, 261.63];
+  var notes = [];
+  for (var i = 0; i < seq.length; i++) notes.push({ f: seq[i], t: i * 0.5, d: 0.48 });
+  return notes;
+}
+function sanitizeRecent(list) {
+  if (!Array.isArray(list)) return [];
+  var out = [];
+  for (var i = 0; i < list.length && out.length < 10; i++) {
+    var r = list[i];
+    if (!r || typeof r !== 'object') continue;
+    var name = cleanText(r.name, 80);
+    if (!name) continue;
+    out.push({
+      name: name,
+      date: cleanText(r.date, 20),
+      size: Math.max(0, Math.floor(Number(r.size) || 0)),
+      photos: clamp(r.photos, 0, MAX_PHOTOS),
+      shape: SHAPES[r.shape] ? r.shape : 'status'
+    });
+  }
+  return out;
+}
+function buildSummary(s) {
+  var v = s || {};
+  var lines = [];
+  lines.push('DTZ Slideshow Video Maker - summary');
+  lines.push('Photos: ' + (v.photos || 0));
+  lines.push('Shape: ' + (v.shapeLabel || '-'));
+  lines.push('Seconds per photo: ' + (v.seconds || 0));
+  lines.push('Video length: ' + fmtTime(v.total || 0));
+  lines.push('Effect: ' + (v.transitionLabel || '-'));
+  lines.push('Music: ' + (v.musicLabel || '-'));
+  if (v.fileName) lines.push('File: ' + v.fileName);
+  if (v.fileSize) lines.push('Size: ' + fmtBytes(v.fileSize));
+  lines.push('Made free with Dark Tech Zone: ' + CANON);
+  return lines.join('\n');
+}
+function buildReport(s) {
+  var v = s || {};
+  var lines = [];
+  lines.push('DTZ Slideshow Video Maker - report');
+  lines.push('Date: ' + dateStamp(v.date));
+  lines.push('Photos used: ' + (v.photos || 0));
+  lines.push('Shape: ' + (v.shapeLabel || '-'));
+  lines.push('Seconds per photo: ' + (v.seconds || 0));
+  lines.push('Video length: ' + fmtTime(v.total || 0));
+  lines.push('Effect between photos: ' + (v.transitionLabel || '-'));
+  lines.push('Photo fit: ' + (v.fitLabel || '-'));
+  lines.push('Music: ' + (v.musicLabel || '-'));
+  if (v.title) lines.push('Title on first photo: ' + v.title);
+  if (v.fileName) lines.push('Exported file: ' + v.fileName);
+  if (v.fileSize) lines.push('File size: ' + fmtBytes(v.fileSize));
+  lines.push('');
+  lines.push('Notes: export renders in real time in the browser. Format (MP4 or WebM) depends on the browser. Photos and music never leave the device.');
+  lines.push('Tool: ' + CANON);
+  lines.push('Dark Tech Zone - Learn. Build. Secure.');
+  return lines.join('\n');
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var photoInput = $('photoInput'), sampleBtn = $('sampleBtn'), clearPhotosBtn = $('clearPhotosBtn');
+  var dropZone = $('dropZone'), photoCount = $('photoCount'), totalPill = $('totalPill');
+  var photoList = $('photoList'), photoNote = $('photoNote'), photoErr = $('photoErr');
+  var shapeSelect = $('shapeSelect'), secondsRange = $('secondsRange'), secondsVal = $('secondsVal');
+  var transitionSelect = $('transitionSelect'), fitSelect = $('fitSelect');
+  var bgColor = $('bgColor'), bgColorHex = $('bgColorHex'), titleInput = $('titleInput');
+  var musicSelect = $('musicSelect'), volumeRange = $('volumeRange'), volumeVal = $('volumeVal');
+  var musicFileRow = $('musicFileRow'), musicInput = $('musicInput'), musicInfo = $('musicInfo');
+  var supportLine = $('supportLine');
+  var stageCanvas = $('stageCanvas'), previewBar = $('previewBar');
+  var playBtn = $('playBtn'), stopBtn = $('stopBtn'), timeLabel = $('timeLabel');
+  var exportBtn = $('exportBtn'), cancelBtn = $('cancelBtn'), posterBtn = $('posterBtn');
+  var exportBar = $('exportBar'), exportStatus = $('exportStatus');
+  var resultBox = $('resultBox'), resultVideo = $('resultVideo');
+  var resultName = $('resultName'), resultSize = $('resultSize'), resultDownload = $('resultDownload');
+  var copySummaryBtn = $('copySummary'), dlReportBtn = $('dlReport');
+  var okMsg = $('okMsg'), errMsg = $('errMsg');
+  var recentList = $('recentList'), recentEmpty = $('recentEmpty'), clearRecentBtn = $('clearRecentBtn');
+  var toastEl = $('toast');
+  var ctx = stageCanvas.getContext('2d');
+
+  var SETTINGS_KEY = 'dtz-slideshow-settings';
+  var RECENT_KEY = 'dtz-slideshow-recent';
+  var photos = [];
+  var settings = sanitizeSettings(null);
+  var playing = false, playStart = 0, rafId = 0, currentT = 0;
+  var previewCtx = null, previewSource = null, previewGain = null;
+  var builtinPromise = null, musicFileBuffer = null, musicFileName = '';
+  var exporting = false, exportCancelled = false, recorder = null, chunks = [], exportRaf = 0;
+  var exportAudioCtx = null, exportSource = null, exportMime = null;
+  var lastResult = { fileName: '', fileSize: 0 };
+  var clearArmed = false, recentArmed = false, toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function setPhotoErr(m) { photoErr.textContent = m || ''; }
+  function setErr(m) { errMsg.textContent = m || ''; }
+  function setOk(m) { okMsg.textContent = m || ''; }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) return sanitizeSettings(JSON.parse(raw));
+    } catch (e) { /* ignore */ }
+    return sanitizeSettings(null);
+  }
+  function saveDraft() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+  }
+  function readSettingsFromUI() {
+    return sanitizeSettings({
+      shape: shapeSelect.value,
+      seconds: secondsRange.value,
+      transition: transitionSelect.value,
+      fit: fitSelect.value,
+      bg: bgColor.value,
+      title: titleInput.value,
+      music: musicSelect.value,
+      volume: volumeRange.value
+    });
+  }
+  function applySettingsToUI(s) {
+    shapeSelect.value = s.shape;
+    secondsRange.value = s.seconds;
+    secondsVal.textContent = s.seconds;
+    transitionSelect.value = s.transition;
+    fitSelect.value = s.fit;
+    bgColor.value = s.bg.toLowerCase();
+    bgColorHex.value = s.bg;
+    titleInput.value = s.title;
+    musicSelect.value = s.music;
+    volumeRange.value = s.volume;
+    volumeVal.textContent = s.volume + '%';
+    musicFileRow.hidden = s.music !== 'file';
+    applyShape();
+  }
+  function applyShape() {
+    var d = shapeDims(settings.shape);
+    stageCanvas.width = d.w;
+    stageCanvas.height = d.h;
+    if (settings.shape === 'status') stageCanvas.style.width = 'min(320px, 88vw)';
+    else if (settings.shape === 'square') stageCanvas.style.width = 'min(440px, 92vw)';
+    else stageCanvas.style.width = '100%';
+    stageCanvas.style.height = 'auto';
+  }
+  function updatePills() {
+    photoCount.textContent = photos.length;
+    var total = totalDuration(photos.length, settings.seconds);
+    totalPill.textContent = fmtTime(total);
+    timeLabel.textContent = fmtTime(currentT) + ' / ' + fmtTime(total);
+    if (photos.length > 0) {
+      var rawTotal = photos.length * settings.seconds;
+      if (rawTotal > MAX_TOTAL) {
+        photoNote.textContent = 'Long slideshow: each photo shows for about ' + effectiveSeconds(photos.length, settings.seconds).toFixed(1) + ' seconds so the video stays within 60 seconds.';
+      } else {
+        photoNote.textContent = 'Tap the arrows to change the order. Write a caption under any photo to show text on that slide.';
+      }
+    } else {
+      photoNote.textContent = 'Add at least 1 photo to start. Tap the arrows to change the order, and write a caption under any photo if you want text on that slide.';
+    }
+  }
+
+  function drawPhoto(img, alpha, offsetX, zoom) {
+    var W = stageCanvas.width, H = stageCanvas.height;
+    var r = settings.fit === 'fit' ? containRect(img.naturalWidth, img.naturalHeight, W, H, zoom) : coverRect(img.naturalWidth, img.naturalHeight, W, H, zoom);
+    if (r.w <= 0 || r.h <= 0) return;
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.drawImage(img, r.x + (offsetX || 0), r.y, r.w, r.h);
+    ctx.globalAlpha = 1;
+  }
+  function fitFont(text, maxW, startPx, weight) {
+    var px = startPx;
+    while (px > 12) {
+      ctx.font = weight + ' ' + px + 'px Segoe UI, Arial, sans-serif';
+      if (ctx.measureText(text).width <= maxW) break;
+      px -= 2;
+    }
+    return px;
+  }
+  function drawCaption(text) {
+    var W = stageCanvas.width, H = stageCanvas.height;
+    var px = fitFont(text, W * 0.88, Math.round(W * 0.045), '600');
+    var barH = Math.round(px * 2.1);
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(0, H - barH, W, barH);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, H - barH / 2);
+  }
+  function drawTitle(text) {
+    var W = stageCanvas.width, H = stageCanvas.height;
+    fitFont(text, W * 0.88, Math.round(W * 0.075), '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = Math.round(W * 0.02);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, W / 2, H * 0.5);
+    ctx.shadowBlur = 0;
+  }
+  function drawFrame(t) {
+    var W = stageCanvas.width, H = stageCanvas.height;
+    ctx.fillStyle = settings.bg;
+    ctx.fillRect(0, 0, W, H);
+    if (!photos.length) {
+      ctx.fillStyle = '#9fb0c9';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + Math.round(W * 0.04) + 'px Segoe UI, Arial, sans-serif';
+      ctx.fillText('Add photos to see your slideshow', W / 2, H / 2);
+      return;
+    }
+    var s = slideAtTime(t, photos.length, settings.seconds);
+    var zoomOn = settings.transition === 'zoom';
+    var cur = photos[s.index];
+    drawPhoto(cur.img, 1, 0, kenBurnsZoom(s.local, zoomOn));
+    if (s.trans > 0 && s.nextIndex !== s.index) {
+      var nxt = photos[s.nextIndex];
+      if (settings.transition === 'fade') drawPhoto(nxt.img, s.trans, 0, 1);
+      else if (settings.transition === 'slide') drawPhoto(nxt.img, 1, (1 - s.trans) * W, 1);
+    }
+    if (s.index === 0 && settings.title) drawTitle(settings.title);
+    var capPhoto = (s.trans > 0.5 && s.nextIndex !== s.index) ? photos[s.nextIndex] : cur;
+    if (capPhoto.caption) drawCaption(capPhoto.caption);
+  }
+  function setBar(el, frac) { el.style.transform = 'scaleX(' + clamp(frac, 0, 1) + ')'; }
+
+  function renderList() {
+    photoList.innerHTML = '';
+    photos.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1) + '.';
+      var img = document.createElement('img');
+      img.src = p.url;
+      img.alt = '';
+      var capWrap = document.createElement('div');
+      capWrap.className = 'cap';
+      var cap = document.createElement('input');
+      cap.type = 'text';
+      cap.maxLength = 80;
+      cap.placeholder = 'Caption (optional)';
+      cap.value = p.caption || '';
+      cap.setAttribute('aria-label', 'Caption for photo ' + (i + 1));
+      cap.addEventListener('input', function () {
+        p.caption = cleanText(cap.value, 80);
+        drawFrame(currentT);
+      });
+      capWrap.appendChild(cap);
+      var up = document.createElement('button');
+      up.type = 'button'; up.className = 'small'; up.textContent = 'Up'; up.disabled = i === 0;
+      up.addEventListener('click', function () { movePhoto(i, -1); });
+      var down = document.createElement('button');
+      down.type = 'button'; down.className = 'small'; down.textContent = 'Down'; down.disabled = i === photos.length - 1;
+      down.addEventListener('click', function () { movePhoto(i, 1); });
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'small'; rm.textContent = 'Remove';
+      rm.addEventListener('click', function () {
+        photos.splice(i, 1);
+        afterPhotosChanged();
+      });
+      li.appendChild(num); li.appendChild(img); li.appendChild(capWrap);
+      li.appendChild(up); li.appendChild(down); li.appendChild(rm);
+      photoList.appendChild(li);
+    });
+  }
+  function movePhoto(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= photos.length) return;
+    var tmp = photos[i]; photos[i] = photos[j]; photos[j] = tmp;
+    afterPhotosChanged();
+  }
+  function afterPhotosChanged() {
+    var total = totalDuration(photos.length, settings.seconds);
+    if (currentT > total) currentT = 0;
+    renderList();
+    updatePills();
+    drawFrame(currentT);
+    setBar(previewBar, total > 0 ? currentT / total : 0);
+  }
+  function addFiles(fileList) {
+    var files = [].slice.call(fileList || []).filter(function (f) { return f && f.type && f.type.indexOf('image/') === 0; });
+    if (!files.length) { setPhotoErr('No image files found. Choose JPG, PNG or WebP photos.'); return; }
+    var room = MAX_PHOTOS - photos.length;
+    if (room <= 0) { setPhotoErr('Photo limit reached (' + MAX_PHOTOS + '). Remove one first.'); return; }
+    var take = files.slice(0, room);
+    var skipped = files.length - take.length;
+    var startIdx = photos.length;
+    var pending = take.length;
+    take.forEach(function (f, k) {
+      photos[startIdx + k] = null;
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function () {
+        photos[startIdx + k] = { img: img, url: url, name: f.name || 'photo', caption: '' };
+        pending--;
+        if (pending === 0) {
+          photos = photos.filter(function (p) { return !!p; });
+          afterPhotosChanged();
+          if (skipped > 0) setPhotoErr(skipped + ' photo(s) skipped. The limit is ' + MAX_PHOTOS + '.');
+          else setPhotoErr('');
+        }
+      };
+      img.onerror = function () {
+        pending--;
+        if (pending === 0) {
+          photos = photos.filter(function (p) { return !!p; });
+          afterPhotosChanged();
+        }
+        setPhotoErr('One photo could not be read and was skipped.');
+      };
+      img.src = url;
+    });
+  }
+
+  function sampleScene(kind) {
+    var c = document.createElement('canvas');
+    c.width = 900; c.height = 1200;
+    var g = c.getContext('2d');
+    if (kind === 0) {
+      var sky = g.createLinearGradient(0, 0, 0, 1200);
+      sky.addColorStop(0, '#2b1055'); sky.addColorStop(0.55, '#c94b6d'); sky.addColorStop(1, '#f7a072');
+      g.fillStyle = sky; g.fillRect(0, 0, 900, 1200);
+      g.fillStyle = '#ffd166'; g.beginPath(); g.arc(450, 720, 130, 0, 7); g.fill();
+      g.fillStyle = '#3a2a4d'; g.beginPath(); g.moveTo(0, 1200); g.lineTo(300, 700); g.lineTo(600, 1200); g.closePath(); g.fill();
+      g.fillStyle = '#241a33'; g.beginPath(); g.moveTo(350, 1200); g.lineTo(650, 780); g.lineTo(900, 1200); g.closePath(); g.fill();
+    } else if (kind === 1) {
+      g.fillStyle = '#bfe9ff'; g.fillRect(0, 0, 900, 650);
+      g.fillStyle = '#1b7fa8'; g.fillRect(0, 650, 900, 550);
+      g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(720, 180, 90, 0, 7); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(450, 560); g.lineTo(450, 760); g.lineTo(600, 760); g.closePath(); g.fill();
+      g.fillStyle = '#8a4b2a'; g.fillRect(350, 760, 300, 45);
+      g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 6;
+      for (var i = 0; i < 5; i++) { g.beginPath(); g.moveTo(60, 860 + i * 60); g.lineTo(840, 860 + i * 60); g.stroke(); }
+    } else if (kind === 2) {
+      g.fillStyle = '#16213a'; g.fillRect(0, 0, 900, 1200);
+      g.fillStyle = '#f5f7fa'; g.beginPath(); g.arc(740, 170, 70, 0, 7); g.fill();
+      var widths = [170, 220, 150, 240, 180];
+      var x = 20;
+      for (var b = 0; b < widths.length; b++) {
+        var h = 520 + (b * 137) % 380;
+        g.fillStyle = '#0b1220'; g.fillRect(x, 1200 - h, widths[b], h);
+        for (var r = 0; r < 12; r++) {
+          for (var col = 0; col < 4; col++) {
+            if ((b * 7 + r * 13 + col * 5) % 3 === 0) {
+              g.fillStyle = '#ffd166';
+              g.fillRect(x + 18 + col * 38, 1200 - h + 24 + r * 44, 20, 26);
+            }
+          }
+        }
+        x += widths[b] + 14;
+      }
+    } else {
+      g.fillStyle = '#cdeffd'; g.fillRect(0, 0, 900, 700);
+      g.fillStyle = '#5da85f'; g.fillRect(0, 700, 900, 500);
+      g.fillStyle = '#7a4a21'; g.fillRect(420, 560, 60, 300);
+      g.fillStyle = '#2e7d32';
+      g.beginPath(); g.arc(450, 430, 190, 0, 7); g.fill();
+      g.beginPath(); g.arc(320, 520, 120, 0, 7); g.fill();
+      g.beginPath(); g.arc(580, 520, 120, 0, 7); g.fill();
+      var cols = ['#ff5c7a', '#ffd166', '#ffffff', '#c77dff'];
+      for (var f = 0; f < 24; f++) {
+        g.fillStyle = cols[f % cols.length];
+        g.beginPath(); g.arc(60 + (f * 97) % 780, 820 + (f * 53) % 300, 16, 0, 7); g.fill();
+      }
+    }
+    return c.toDataURL('image/png');
+  }
+  function addSamples() {
+    var room = MAX_PHOTOS - photos.length;
+    if (room <= 0) { setPhotoErr('Photo limit reached (' + MAX_PHOTOS + '). Remove one first.'); return; }
+    var kinds = [0, 1, 2, 3].slice(0, Math.min(4, room));
+    var pending = kinds.length;
+    kinds.forEach(function (k) {
+      var url = sampleScene(k);
+      var img = new Image();
+      img.onload = function () {
+        photos.push({ img: img, url: url, name: 'sample-' + (k + 1), caption: '' });
+        pending--;
+        if (pending === 0) { afterPhotosChanged(); setPhotoErr(''); toast('Sample photos added. Tap Play preview.'); }
+      };
+      img.onerror = function () { pending--; if (pending === 0) afterPhotosChanged(); };
+      img.src = url;
+    });
+  }
+
+  function renderBuiltinBuffer() {
+    var SR = 44100, DUR = 8;
+    var off = new OfflineAudioContext(2, SR * DUR, SR);
+    var master = off.createGain();
+    master.gain.value = 0.5;
+    master.connect(off.destination);
+    melodyNotes().forEach(function (n) {
+      var o = off.createOscillator(), gn = off.createGain();
+      o.type = 'sine'; o.frequency.value = n.f;
+      gn.gain.setValueAtTime(0.0001, n.t);
+      gn.gain.linearRampToValueAtTime(0.35, n.t + 0.03);
+      gn.gain.exponentialRampToValueAtTime(0.001, n.t + n.d);
+      o.connect(gn); gn.connect(master);
+      o.start(n.t); o.stop(n.t + n.d + 0.05);
+    });
+    [130.81, 98.00, 130.81, 98.00].forEach(function (f, i) {
+      var o = off.createOscillator(), gn = off.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      var st = i * 2;
+      gn.gain.setValueAtTime(0.0001, st);
+      gn.gain.linearRampToValueAtTime(0.16, st + 0.05);
+      gn.gain.exponentialRampToValueAtTime(0.001, st + 1.9);
+      o.connect(gn); gn.connect(master);
+      o.start(st); o.stop(st + 2);
+    });
+    return off.startRendering();
+  }
+  function getMusicBuffer() {
+    if (settings.music === 'none') return Promise.resolve(null);
+    if (settings.music === 'file') return Promise.resolve(musicFileBuffer);
+    if (!builtinPromise) builtinPromise = renderBuiltinBuffer();
+    return builtinPromise;
+  }
+  function stopPreviewMusic() {
+    if (previewSource) { try { previewSource.stop(); } catch (e) { /* ignore */ } previewSource = null; }
+  }
+  function startPreviewMusic() {
+    stopPreviewMusic();
+    if (settings.music === 'none') return;
+    getMusicBuffer().then(function (buf) {
+      if (!buf || !playing) return;
+      try {
+        if (!previewCtx) previewCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (previewCtx.state === 'suspended') previewCtx.resume();
+        previewGain = previewCtx.createGain();
+        previewGain.gain.value = settings.volume / 100;
+        previewGain.connect(previewCtx.destination);
+        previewSource = previewCtx.createBufferSource();
+        previewSource.buffer = buf;
+        previewSource.loop = true;
+        previewSource.connect(previewGain);
+        previewSource.start();
+      } catch (e) { /* preview stays silent */ }
+    }).catch(function () { /* preview stays silent */ });
+  }
+
+  function stopPreview(toStart) {
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    stopPreviewMusic();
+    playBtn.textContent = 'Play preview';
+    if (toStart) { currentT = 0; drawFrame(0); setBar(previewBar, 0); }
+    updatePills();
+  }
+  function previewTick(now) {
+    if (!playing) return;
+    var total = totalDuration(photos.length, settings.seconds);
+    var t = currentT + (now - playStart) / 1000;
+    if (t >= total) {
+      currentT = total;
+      drawFrame(total);
+      setBar(previewBar, 1);
+      stopPreview(false);
+      currentT = 0;
+      updatePills();
+      return;
+    }
+    drawFrame(t);
+    setBar(previewBar, total > 0 ? t / total : 0);
+    timeLabel.textContent = fmtTime(t) + ' / ' + fmtTime(total);
+    rafId = requestAnimationFrame(previewTick);
+  }
+  playBtn.addEventListener('click', function () {
+    if (exporting) return;
+    if (playing) {
+      var total = totalDuration(photos.length, settings.seconds);
+      var t = currentT + (performance.now() - playStart) / 1000;
+      currentT = Math.min(t, total);
+      stopPreview(false);
+      drawFrame(currentT);
+      return;
+    }
+    var v = validatePhotos(photos.length);
+    if (!v.ok) { setPhotoErr(v.msg); return; }
+    setPhotoErr('');
+    var tot = totalDuration(photos.length, settings.seconds);
+    if (currentT >= tot) currentT = 0;
+    playing = true;
+    playStart = performance.now();
+    playBtn.textContent = 'Pause preview';
+    startPreviewMusic();
+    rafId = requestAnimationFrame(previewTick);
+  });
+  stopBtn.addEventListener('click', function () { stopPreview(true); });
+
+  function supportedMimes() {
+    return MIME_PREFS.filter(function (m) {
+      try { return typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+    });
+  }
+  function canRecord() {
+    return typeof MediaRecorder !== 'undefined' && typeof stageCanvas.captureStream === 'function' && supportedMimes().length > 0;
+  }
+  function downloadBlob(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function summaryState() {
+    return {
+      photos: photos.length,
+      shapeLabel: (SHAPES[settings.shape] || SHAPES.status).label,
+      seconds: settings.seconds,
+      total: totalDuration(photos.length, settings.seconds),
+      transitionLabel: transitionLabel(settings.transition),
+      fitLabel: fitLabel(settings.fit),
+      musicLabel: musicLabel(settings.music),
+      title: settings.title,
+      fileName: lastResult.fileName,
+      fileSize: lastResult.fileSize,
+      date: new Date()
+    };
+  }
+  function loadRecent() {
+    try {
+      var raw = localStorage.getItem(RECENT_KEY);
+      if (raw) return sanitizeRecent(JSON.parse(raw));
+    } catch (e) { /* ignore */ }
+    return [];
+  }
+  function saveRecent(list) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(sanitizeRecent(list))); } catch (e) { /* ignore */ }
+  }
+  function renderRecent() {
+    var list = loadRecent();
+    recentList.innerHTML = '';
+    recentEmpty.hidden = list.length > 0;
+    list.forEach(function (r) {
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.textContent = r.name + ' - ' + r.photos + ' photos - ' + fmtBytes(r.size);
+      var right = document.createElement('span');
+      right.textContent = r.date;
+      li.appendChild(left); li.appendChild(right);
+      recentList.appendChild(li);
+    });
+  }
+  function addRecent(name, size) {
+    var list = loadRecent();
+    list.unshift({ name: name, date: dateStamp(new Date()), size: size, photos: photos.length, shape: settings.shape });
+    saveRecent(list);
+    renderRecent();
+  }
+
+  function finishExport(blob, mime) {
+    exporting = false;
+    exportBtn.disabled = false;
+    cancelBtn.hidden = true;
+    var ext = extForMime(mime);
+    var name = videoName(new Date(), ext);
+    lastResult = { fileName: name, fileSize: blob.size };
+    var url = URL.createObjectURL(blob);
+    try { resultVideo.poster = stageCanvas.toDataURL('image/png'); } catch (e) { /* keep logo poster */ }
+    resultVideo.src = url;
+    resultDownload.href = url;
+    resultDownload.setAttribute('download', name);
+    resultName.textContent = name;
+    resultSize.textContent = fmtBytes(blob.size);
+    resultBox.hidden = false;
+    exportStatus.textContent = 'Done. Your video is ready below. Tap Download video file to save it.';
+    setBar(exportBar, 1);
+    setOk('Video exported: ' + name + ' (' + fmtBytes(blob.size) + ').');
+    addRecent(name, blob.size);
+    toast('Video ready: ' + name);
+  }
+  function cleanupExportAudio() {
+    if (exportSource) { try { exportSource.stop(); } catch (e) { /* ignore */ } exportSource = null; }
+    if (exportAudioCtx) { try { exportAudioCtx.close(); } catch (e) { /* ignore */ } exportAudioCtx = null; }
+  }
+  function doExport() {
+    setErr(''); setOk('');
+    var v = validatePhotos(photos.length);
+    if (!v.ok) { setPhotoErr(v.msg); return; }
+    if (settings.music === 'file' && !musicFileBuffer) {
+      setErr('Choose a music file first, or switch Music to Built-in gentle melody or No music.');
+      return;
+    }
+    if (!canRecord()) {
+      setErr('This browser cannot record video. You can still preview and download a poster PNG. Try Chrome or Edge for video export.');
+      return;
+    }
+    stopPreview(true);
+    var pick = pickMime(supportedMimes());
+    if (!pick) { setErr('No supported video format found in this browser.'); return; }
+    exportMime = pick.mime;
+    var total = totalDuration(photos.length, settings.seconds);
+    getMusicBuffer().then(function (buf) {
+      try {
+        var stream = stageCanvas.captureStream(30);
+        var tracks = stream.getVideoTracks().slice();
+        if (buf) {
+          exportAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          var dest = exportAudioCtx.createMediaStreamDestination();
+          var gn = exportAudioCtx.createGain();
+          gn.gain.value = settings.volume / 100;
+          gn.connect(dest);
+          exportSource = exportAudioCtx.createBufferSource();
+          exportSource.buffer = buf;
+          exportSource.loop = true;
+          exportSource.connect(gn);
+          tracks = tracks.concat(dest.stream.getAudioTracks());
+        }
+        var mixed = new MediaStream(tracks);
+        chunks = [];
+        exportCancelled = false;
+        recorder = new MediaRecorder(mixed, { mimeType: exportMime, videoBitsPerSecond: 5000000 });
+        recorder.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = function () {
+          cleanupExportAudio();
+          if (exportCancelled) {
+            exporting = false;
+            exportBtn.disabled = false;
+            cancelBtn.hidden = true;
+            exportStatus.textContent = 'Export cancelled. Nothing was saved.';
+            setBar(exportBar, 0);
+            return;
+          }
+          var blob = new Blob(chunks, { type: exportMime });
+          if (!blob.size) {
+            exporting = false;
+            exportBtn.disabled = false;
+            cancelBtn.hidden = true;
+            setErr('Export produced an empty file. Try again, or use fewer photos.');
+            return;
+          }
+          finishExport(blob, exportMime);
+        };
+        exporting = true;
+        exportBtn.disabled = true;
+        cancelBtn.hidden = false;
+        resultBox.hidden = true;
+        exportStatus.textContent = 'Rendering... keep this tab open. About ' + Math.ceil(total) + ' seconds.';
+        recorder.start(250);
+        if (exportSource) exportSource.start();
+        var startTs = performance.now();
+        var step = function (now) {
+          if (exportCancelled) return;
+          var t = (now - startTs) / 1000;
+          if (t >= total) {
+            drawFrame(total);
+            setBar(exportBar, 1);
+            try { recorder.stop(); } catch (e) { /* ignore */ }
+            return;
+          }
+          drawFrame(t);
+          setBar(exportBar, t / total);
+          exportStatus.textContent = 'Rendering... ' + fmtTime(t) + ' / ' + fmtTime(total) + '. Keep this tab open.';
+          exportRaf = requestAnimationFrame(step);
+        };
+        exportRaf = requestAnimationFrame(step);
+      } catch (e) {
+        exporting = false;
+        exportBtn.disabled = false;
+        cancelBtn.hidden = true;
+        cleanupExportAudio();
+        setErr('Export could not start in this browser. Try Chrome or Edge, or download a poster PNG instead.');
+      }
+    }).catch(function () {
+      setErr('Music could not be prepared. Switch Music to No music and try again.');
+    });
+  }
+  exportBtn.addEventListener('click', doExport);
+  cancelBtn.addEventListener('click', function () {
+    if (!exporting) return;
+    exportCancelled = true;
+    if (exportRaf) cancelAnimationFrame(exportRaf);
+    try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (e) { /* ignore */ }
+  });
+  posterBtn.addEventListener('click', function () {
+    var v = validatePhotos(photos.length);
+    if (!v.ok) { setPhotoErr(v.msg); return; }
+    drawFrame(currentT);
+    stageCanvas.toBlob(function (blob) {
+      if (!blob) { setErr('Poster could not be created in this browser.'); return; }
+      downloadBlob(blob, posterName(new Date()));
+      setOk('Poster PNG downloaded.');
+      toast('Poster PNG downloaded.');
+    }, 'image/png');
+  });
+  copySummaryBtn.addEventListener('click', function () {
+    var text = buildSummary(summaryState());
+    function done() { toast('Summary copied.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    ta.remove();
+  }
+  dlReportBtn.addEventListener('click', function () {
+    var blob = new Blob([buildReport(summaryState())], { type: 'text/plain' });
+    downloadBlob(blob, reportName(new Date()));
+    toast('Report downloaded.');
+  });
+
+  photoInput.addEventListener('change', function () {
+    addFiles(photoInput.files);
+    photoInput.value = '';
+  });
+  sampleBtn.addEventListener('click', addSamples);
+  clearPhotosBtn.addEventListener('click', function () {
+    if (!photos.length) { toast('No photos to clear.'); return; }
+    if (!clearArmed) {
+      clearArmed = true;
+      clearPhotosBtn.textContent = 'Tap again to clear all photos';
+      setTimeout(function () { clearArmed = false; clearPhotosBtn.textContent = 'Clear photos'; }, 3500);
+      return;
+    }
+    clearArmed = false;
+    clearPhotosBtn.textContent = 'Clear photos';
+    stopPreview(true);
+    photos = [];
+    afterPhotosChanged();
+    toast('Photos cleared.');
+  });
+  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('over'); });
+  dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('over'); });
+  dropZone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    dropZone.classList.remove('over');
+    if (e.dataTransfer) addFiles(e.dataTransfer.files);
+  });
+  document.addEventListener('paste', function (e) {
+    if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) addFiles(e.clipboardData.files);
+  });
+
+  function onSettingsChanged() {
+    settings = readSettingsFromUI();
+    secondsVal.textContent = settings.seconds;
+    volumeVal.textContent = settings.volume + '%';
+    bgColorHex.value = settings.bg;
+    musicFileRow.hidden = settings.music !== 'file';
+    applyShape();
+    var total = totalDuration(photos.length, settings.seconds);
+    if (currentT > total) currentT = 0;
+    updatePills();
+    drawFrame(currentT);
+    saveDraft();
+  }
+  [shapeSelect, secondsRange, transitionSelect, fitSelect, titleInput, musicSelect, volumeRange].forEach(function (el) {
+    el.addEventListener('input', onSettingsChanged);
+    el.addEventListener('change', onSettingsChanged);
+  });
+  bgColor.addEventListener('input', onSettingsChanged);
+  bgColorHex.addEventListener('change', function () {
+    var n = normalizeHex(bgColorHex.value);
+    if (n) { bgColor.value = n.toLowerCase(); onSettingsChanged(); }
+    else { bgColorHex.value = settings.bg; }
+  });
+  musicInput.addEventListener('change', function () {
+    var f = musicInput.files && musicInput.files[0];
+    musicInput.value = '';
+    if (!f) return;
+    musicInfo.textContent = 'Loading ' + (f.name || 'music file') + '...';
+    f.arrayBuffer().then(function (ab) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var tmp = new AC();
+      return tmp.decodeAudioData(ab).then(function (buf) {
+        musicFileBuffer = buf;
+        musicFileName = f.name || 'music';
+        musicInfo.textContent = 'Loaded: ' + musicFileName + ' (' + fmtTime(buf.duration) + '). It will loop if the video is longer.';
+        tmp.close();
+      });
+    }).catch(function () {
+      musicFileBuffer = null;
+      musicInfo.textContent = 'That audio file could not be read. Try an MP3 or M4A file.';
+    });
+  });
+  clearRecentBtn.addEventListener('click', function () {
+    if (!recentArmed) {
+      recentArmed = true;
+      clearRecentBtn.textContent = 'Tap again to clear the list';
+      setTimeout(function () { recentArmed = false; clearRecentBtn.textContent = 'Clear recent list'; }, 3500);
+      return;
+    }
+    recentArmed = false;
+    clearRecentBtn.textContent = 'Clear recent list';
+    saveRecent([]);
+    renderRecent();
+    toast('Recent list cleared.');
+  });
+
+  settings = loadDraft();
+  applySettingsToUI(settings);
+  if (canRecord()) {
+    var p = pickMime(supportedMimes());
+    supportLine.textContent = 'This browser can export video (' + (p ? p.ext.toUpperCase() : 'WebM') + '). Preview and poster PNG always work. Photos never leave your device.';
+  } else {
+    supportLine.textContent = 'This browser cannot record video, so Export Video will not work here. Preview and poster PNG still work. Try Chrome or Edge for video export.';
+  }
+  updatePills();
+  drawFrame(0);
+  renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
