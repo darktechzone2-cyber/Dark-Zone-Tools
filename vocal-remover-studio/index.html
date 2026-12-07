@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Vocal Remover &amp; Karaoke Maker - Remove Vocals Online | Dark Tech Zone</title>
+<meta name="description" content="Remove vocals from any song free in your browser and make a karaoke track, or keep only the vocals for an acapella. No signup, no watermark, nothing uploaded.">
+<meta property="og:title" content="Free Vocal Remover &amp; Karaoke Maker - Dark Tech Zone">
+<meta property="og:description" content="Turn any song into a karaoke track or an acapella, free in your browser. No signup, no watermark, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/vocal-remover-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/vocal-remover-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive canvas product colours (waveforms and meter are product content, not UI decoration), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+input[type=text]{min-width:0}
+input[type=range]{accent-color:var(--accent);width:100%}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0}
+.pill b{color:var(--text);font-weight:600}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:26px 16px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text)}
+.drop b{color:var(--text)}
+.meter{height:12px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.meter>i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+canvas.wave{width:100%;height:150px;display:block;background:var(--surface2);border:1px solid var(--border);border-radius:10px}
+.progress{height:8px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress>i{display:block;height:100%;width:100%;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.mono{font-family:var(--mono);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.meter>i,.progress>i,#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Vocal Remover Studio</h1>
+<p class="sub">Turn any song into karaoke or acapella. Free, no signup, nothing uploaded.</p>
+</header>
+
+<section class="card" aria-labelledby="load-h">
+<h2 id="load-h">1. Load a song</h2>
+<div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Choose an audio file">
+<b>Tap to choose a song</b><br>or drop an audio file here, or paste one (Ctrl+V)<br><span class="mono">MP3, WAV, M4A, OGG, FLAC, MP4 audio, up to 5 minutes, 100 MB</span>
+</div>
+<input type="file" id="fileInput" accept="audio/*,video/mp4,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" hidden>
+<div class="row" style="margin-top:12px">
+<button id="sampleBtn" type="button">Use sample song</button>
+<span class="note">The sample song is built in your browser: a centred vocal melody with music panned left and right, so you can hear the separation work.</span>
+</div>
+<div id="fileInfo" style="margin-top:12px" hidden>
+<span class="pill">File: <b id="fileName">-</b></span>
+<span class="pill">Size: <b id="fileSize">-</b></span>
+<span class="pill">Length: <b id="fileLength">-</b></span>
+<span class="pill">Channels: <b id="fileChannels">-</b></span>
+<span class="pill">Sample rate: <b id="fileRate">-</b></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="mode-h">
+<h2 id="mode-h">2. Choose what to keep</h2>
+<div class="row" role="group" aria-label="Output mode">
+<button id="modeKaraoke" type="button" class="on">Karaoke (Instrumental)</button>
+<button id="modeVocals" type="button">Vocals Only (Acapella)</button>
+<button id="modeOriginal" type="button">Original (Compare)</button>
+</div>
+<div style="margin-top:16px">
+<label for="strengthRange">Separation strength: <b id="strengthVal" style="color:var(--text)">100%</b></label>
+<input type="range" id="strengthRange" min="0" max="100" step="5" value="100">
+<p class="note" style="margin:6px 0 0">100% removes the centred sound completely. Lower it if the music sounds thin. Some centre instruments (kick, bass) will come back too.</p>
+</div>
+<div class="row" style="margin-top:16px">
+<button id="separateBtn" type="button" class="primary" disabled>Separate vocals</button>
+</div>
+<div id="statusLine" class="status" role="status">Load a song or use the sample song to begin.</div>
+</section>
+
+<section class="card" id="resultCard" aria-labelledby="result-h" hidden>
+<h2 id="result-h">3. Result</h2>
+<div>
+<label>Center content: <b id="centerVal" style="color:var(--text)">-</b></label>
+<div class="meter" aria-hidden="true"><i id="centerFill"></i></div>
+<p class="note" id="centerHint" style="margin:4px 0 0">The centre of a stereo song usually holds the lead vocal. A higher centre share means cleaner removal.</p>
+</div>
+<canvas class="wave" id="waveCanvas" width="860" height="150" aria-label="Waveform of original and separated audio"></canvas>
+<p class="note" style="margin:6px 0 0"><span style="color:var(--accent)">Top: original</span> &nbsp; <span style="color:var(--accent2)">Bottom: separated</span></p>
+<div class="row" style="margin-top:14px">
+<button id="playOrigBtn" type="button">Play original</button>
+<button id="playProcBtn" type="button">Play separated</button>
+<button id="stopBtn" type="button">Stop</button>
+<span class="pill">Playing: <b id="playLabel">-</b></span>
+<span class="pill">Time: <b id="playTime">0:00 / 0:00</b></span>
+</div>
+<div class="progress" aria-hidden="true"><i id="playFill"></i></div>
+<div class="row" style="margin-top:14px">
+<button id="dlKaraokeBtn" type="button">Download Karaoke WAV</button>
+<button id="dlVocalsBtn" type="button">Download Vocals WAV</button>
+</div>
+<p class="note" style="margin:8px 0 0">WAV is lossless and works everywhere. Both stems are made in one pass, so both downloads are ready.</p>
+</section>
+
+<section class="card" aria-labelledby="sum-h">
+<h2 id="sum-h">Summary and history</h2>
+<div class="row">
+<button id="copySummaryBtn" type="button">Copy summary</button>
+<button id="reportBtn" type="button">Download report (.txt)</button>
+<button id="clearRecentBtn" type="button" class="danger">Clear history</button>
+</div>
+<ul class="recent" id="recentList"></ul>
+<p class="note" style="margin-top:10px">History stays on this device only (file name, mode, strength, length). No audio is ever stored or uploaded.</p>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+<h2 id="how-h">How it works</h2>
+<ol class="note" style="margin:0;padding-left:20px">
+<li><b style="color:var(--text)">Load a song.</b> The file is decoded inside this tab. Nothing is uploaded to any server.</li>
+<li><b style="color:var(--text)">Separate.</b> In a stereo mix the lead vocal usually sits in the centre, identical in the left and right channels, while instruments sit left or right. The tool takes the centre out for a karaoke track, or keeps only the centre for an acapella. No AI model is downloaded; it is instant stereo maths.</li>
+<li><b style="color:var(--text)">Listen and download.</b> Compare the result with the original, then download either stem as a WAV file.</li>
+</ol>
+<h2 style="margin-top:16px">Honest notes</h2>
+<ul class="note" style="margin:0;padding-left:20px">
+<li>Works best on stereo studio recordings with a centred lead vocal. Mono files cannot be separated. The tool will tell you.</li>
+<li>Reverb, backing vocals and centred instruments (kick, bass) may partly remain. This is a limitation of the centre-channel method, not a bug.</li>
+<li>Long songs use memory: the limit is 5 minutes and 100 MB. On a phone, prefer songs under 3 minutes.</li>
+<li>Only separate songs you own or have the right to use, for karaoke, practice, study and your own covers.</li>
+</ul>
+</section>
+
+<footer>
+<p>Built by Dark Tech Zone. Learn. Build. Secure.<br><a href="https://darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var CANON='https://darktechzon.site/vocal-remover-studio/';
+var MAX_DURATION_SEC=300;
+var MAX_FILE_BYTES=100*1024*1024;
+var MODES=['karaoke','vocals','original'];
+var SAMPLE_SECONDS=8;
+var RECENT_KEY='dtz-vocal-remover-recent-v1';
+var SETTINGS_KEY='dtz-vocal-remover-settings-v1';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return n<lo?lo:(n>hi?hi:n);}
+function cleanText(s,max){s=String(s==null?'':s).replace(/[\u0000-\u001F\u007F]/g,'').trim();return max?s.slice(0,max):s;}
+function fmtTime(sec){sec=Math.max(0,Math.round(Number(sec)||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function fmtBytes(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/(1024*1024)).toFixed(1)+' MB';}
+function safeFilePart(s,fallback){s=String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);return s||fallback||'song';}
+function dateStamp(d){if(d&&typeof d.getFullYear==='function'&&typeof d.getMonth==='function'&&typeof d.getDate==='function'){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+function centerSide(left,right){var n=Math.min(left.length,right.length);var c=new Float32Array(n);var s=new Float32Array(n);for(var i=0;i<n;i++){c[i]=(left[i]+right[i])/2;s[i]=(left[i]-right[i])/2;}return{ center:c,side:s };}
+function karaokeOut(left,right,k){var cs=centerSide(left,right);var n=cs.center.length;var ol=new Float32Array(n);var orr=new Float32Array(n);for(var i=0;i<n;i++){ol[i]=left[i]-k*cs.center[i];orr[i]=right[i]-k*cs.center[i];}return{ left:ol,right:orr };}
+function vocalsOut(left,right,k){var cs=centerSide(left,right);var n=cs.center.length;var ol=new Float32Array(n);var orr=new Float32Array(n);for(var i=0;i<n;i++){ol[i]=(1-k)*left[i]+k*cs.center[i];orr[i]=(1-k)*right[i]+k*cs.center[i];}return{ left:ol,right:orr };}
+function energyStats(left,right){var cs=centerSide(left,right);var n=cs.center.length;var cE=0,sE=0,peak=0,sum=0;for(var i=0;i<n;i++){cE+=cs.center[i]*cs.center[i];sE+=cs.side[i]*cs.side[i];var a=Math.abs(left[i]);if(a>peak)peak=a;var b=Math.abs(right[i]);if(b>peak)peak=b;sum+=left[i]*left[i]+right[i]*right[i];}var total=cE+sE;return{ centerShare:total>0?cE/total:0,peak:peak,rms:n>0?Math.sqrt(sum/(2*n)):0 };}
+function peaksForWaveform(ch,count){count=Math.max(1,Math.floor(count)||1);var out=[];var n=ch.length;if(n===0){for(var z=0;z<count;z++)out.push(0);return out;}var per=n/count;for(var b=0;b<count;b++){var start=Math.floor(b*per);var end=Math.min(n,Math.floor((b+1)*per));if(end<=start)end=start+1;var p=0;for(var i=start;i<end;i++){var a=Math.abs(ch[i]);if(a>p)p=a;}out.push(p);}return out;}
+function validateAudio(info){if(!info||info.channels==null||info.duration==null||info.size==null)return{ ok:false,msg:'Could not read this file.' };if(info.channels<2)return{ ok:false,msg:'This file is mono (1 channel). Vocal removal needs a stereo file. The vocal lives in the centre between left and right.' };if(!(info.duration>0)||!isFinite(info.duration))return{ ok:false,msg:'Could not read the length of this file.' };if(info.duration>MAX_DURATION_SEC)return{ ok:false,msg:'This song is longer than '+fmtTime(MAX_DURATION_SEC)+'. Please use a shorter song (up to 5 minutes).' };if(info.size>MAX_FILE_BYTES)return{ ok:false,msg:'This file is larger than 100 MB. Please use a smaller file.' };return{ ok:true,msg:'' };}
+function encodeWav(left,right,sampleRate){var frames=Math.min(left.length,right.length);var dataBytes=frames*4;var buf=new ArrayBuffer(44+dataBytes);var v=new DataView(buf);function wstr(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i));}
+wstr(0,'RIFF');v.setUint32(4,36+dataBytes,true);wstr(8,'WAVE');wstr(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sampleRate,true);v.setUint32(28,sampleRate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);wstr(36,'data');v.setUint32(40,dataBytes,true);
+for(var i=0;i<frames;i++){var a=clamp(left[i],-1,1);var b=clamp(right[i],-1,1);v.setInt16(44+i*4,a<0?a*32768:a*32767,true);v.setInt16(44+i*4+2,b<0?b*32768:b*32767,true);}return new Uint8Array(buf);}
+function sampleSong(sampleRate){var sr=sampleRate>0?Math.floor(sampleRate):44100;var total=sr*SAMPLE_SECONDS;var left=new Float32Array(total);var right=new Float32Array(total);var mel=[659.25,783.99,880.00,783.99,659.25,587.33,523.25,587.33];var bass=[130.81,98.00,110.00,98.00,87.31,98.00,130.81,98.00];var arp=[523.25,659.25,783.99,1046.50,783.99,659.25,587.33,698.46];function env(t,a,r){if(t<a)return t/a;if(t>1-r)return Math.max(0,(1-t)/r);return 1;}
+for(var i=0;i<total;i++){var t=i/sr;var sec=Math.min(7,Math.floor(t));var lt=t-sec;var m=mel[sec];var mv=(Math.sin(2*Math.PI*m*t)+0.3*Math.sin(4*Math.PI*m*t))*0.28*env(lt,0.05,0.2);var b=bass[sec];var bv=(Math.sin(2*Math.PI*b*t)+0.15*Math.sin(6*Math.PI*b*t))*0.55*env(lt,0.05,0.2);var step=Math.min(31,Math.floor(t*4));var st=t*4-step;var af=arp[step%8];var av=Math.sin(2*Math.PI*af*t)*0.42*env(st,0.08,0.4);left[i]=mv+bv;right[i]=mv+av;}
+return{ left:left,right:right,sampleRate:sr,duration:SAMPLE_SECONDS };}
+function sanitizeSettings(o){o=o||{};var mode=MODES.indexOf(o.mode)>=0?o.mode:'karaoke';var st=clamp(Math.round(Number(o.strength)||100),0,100);return{ mode:mode,strength:st };}
+function sanitizeRecent(arr){if(!Array.isArray(arr))return[];var out=[];for(var i=0;i<arr.length&&out.length<10;i++){var r=arr[i];if(!r||typeof r!=='object')continue;if(typeof r.name!=='string'||typeof r.date!=='string')continue;out.push({ date:r.date,name:cleanText(r.name,60),mode:MODES.indexOf(r.mode)>=0?r.mode:'karaoke',strength:clamp(Math.round(Number(r.strength)||100),0,100),duration:Math.max(0,Number(r.duration)||0),size:Math.max(0,Number(r.size)||0) });}return out;}
+function karaokeName(base,date){return 'dtz-'+safeFilePart(base,'song')+'-karaoke-'+(date||dateStamp(new Date()))+'.wav';}
+function vocalsName(base,date){return 'dtz-'+safeFilePart(base,'song')+'-vocals-'+(date||dateStamp(new Date()))+'.wav';}
+function reportName(base,date){return 'dtz-'+safeFilePart(base,'song')+'-vocal-remover-report-'+(date||dateStamp(new Date()))+'.txt';}
+function modeLabel(mode){return mode==='vocals'?'Vocals Only (Acapella)':(mode==='original'?'Original (Compare)':'Karaoke (Instrumental)');}
+function buildSummary(info){var lines=[];lines.push('Vocal Remover Studio - Dark Tech Zone');lines.push('File: '+info.name+' ('+fmtBytes(info.size)+', '+fmtTime(info.duration)+', '+info.channels+' channels, '+info.sampleRate+' Hz)');lines.push('Center content: '+Math.round(info.centerShare*100)+'% - '+info.centerHint);lines.push('Mode: '+modeLabel(info.mode)+' - separation strength '+info.strength+'%');lines.push('Stems ready: Karaoke WAV + Vocals WAV');lines.push('Made free in your browser - nothing uploaded: '+CANON);return lines.join('\n');}
+function buildReport(info){var lines=[];lines.push('DTZ Vocal Remover Studio - Report');lines.push('Date: '+(info.date||dateStamp(new Date())));lines.push('Tool: '+CANON);lines.push('');lines.push('File: '+info.name);lines.push('Size: '+fmtBytes(info.size));lines.push('Length: '+fmtTime(info.duration));lines.push('Channels: '+info.channels);lines.push('Sample rate: '+info.sampleRate+' Hz');lines.push('Center content: '+Math.round(info.centerShare*100)+'% - '+info.centerHint);lines.push('Mode: '+modeLabel(info.mode));lines.push('Separation strength: '+info.strength+'%');lines.push('');lines.push('Method: center-channel separation. The lead vocal usually sits in the center of a stereo mix (identical in left and right). Karaoke keeps the side signal (left minus right); Acapella keeps the center signal. No AI model, no upload, no account.');lines.push('');lines.push('Honest notes: works best on stereo studio recordings with a centered lead vocal. Reverb, backing vocals and centered instruments may partly remain. Only separate songs you own or have the right to use.');lines.push('');lines.push('Built by Dark Tech Zone - Learn. Build. Secure.');return lines.join('\n');}
+</script>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var fileInput=$('fileInput'),dropZone=$('dropZone'),sampleBtn=$('sampleBtn'),fileInfo=$('fileInfo');
+var fileName=$('fileName'),fileSize=$('fileSize'),fileLength=$('fileLength'),fileChannels=$('fileChannels'),fileRate=$('fileRate');
+var modeKaraoke=$('modeKaraoke'),modeVocals=$('modeVocals'),modeOriginal=$('modeOriginal');
+var strengthRange=$('strengthRange'),strengthVal=$('strengthVal'),separateBtn=$('separateBtn'),statusLine=$('statusLine');
+var resultCard=$('resultCard'),centerVal=$('centerVal'),centerFill=$('centerFill'),centerHint=$('centerHint'),waveCanvas=$('waveCanvas');
+var playOrigBtn=$('playOrigBtn'),playProcBtn=$('playProcBtn'),stopBtn=$('stopBtn'),playLabel=$('playLabel'),playTime=$('playTime'),playFill=$('playFill');
+var dlKaraokeBtn=$('dlKaraokeBtn'),dlVocalsBtn=$('dlVocalsBtn'),copySummaryBtn=$('copySummaryBtn'),reportBtn=$('reportBtn');
+var recentList=$('recentList'),clearRecentBtn=$('clearRecentBtn'),toastEl=$('toast');
+var ctx=null,state={name:'',size:0,left:null,right:null,sampleRate:44100,duration:0,channels:0,karaoke:null,vocals:null,mode:'karaoke',strength:100,separated:false};
+var playSrc=null,playTimer=null,playStartCtx=0,playDur=0,playWhich='';
+var recent=sanitizeRecent(loadJSON(RECENT_KEY));
+var settings=sanitizeSettings(loadJSON(SETTINGS_KEY));
+function loadJSON(key){try{var v=localStorage.getItem(key);return v?JSON.parse(v):null;}catch(e){return null;}}
+function saveJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function getCtx(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();}if(ctx.state==='suspended'){ctx.resume();}return ctx;}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');setTimeout(function(){toastEl.classList.remove('show');},2200);}
+function setStatus(msg,isErr,isOk){statusLine.textContent=msg;statusLine.classList.toggle('err',!!isErr);statusLine.classList.toggle('ok',!!isOk);}
+function downloadBlob(blob,name){var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},800);}
+function bufferFrom(left,right,sr){var c=getCtx();var buf=c.createBuffer(2,left.length,sr);buf.copyToChannel(left,0);buf.copyToChannel(right,1);return buf;}
+function centerHintText(share){if(share>=0.6)return 'Strong center - vocals should separate cleanly.';if(share>=0.3)return 'Mixed center - separation should work, though some centered instruments may stay.';return 'Little center content - removal may be weak. The vocal may be panned, or the mix may be unusual.';}
+function currentInfo(){return{ name:state.name,size:state.size,duration:state.duration,channels:state.channels,sampleRate:state.sampleRate,centerShare:state.centerShare||0,centerHint:centerHintText(state.centerShare||0),mode:state.mode,strength:state.strength,date:dateStamp(new Date()) };}
+function setMode(mode){state.mode=mode;modeKaraoke.classList.toggle('on',mode==='karaoke');modeVocals.classList.toggle('on',mode==='vocals');modeOriginal.classList.toggle('on',mode==='original');saveJSON(SETTINGS_KEY,{mode:state.mode,strength:state.strength});if(state.separated)drawWave();}
+function setStrength(v){state.strength=clamp(Math.round(Number(v)||0),0,100);strengthVal.textContent=state.strength+'%';strengthRange.value=String(state.strength);saveJSON(SETTINGS_KEY,{mode:state.mode,strength:state.strength});}
+function showFileInfo(){fileInfo.hidden=false;fileName.textContent=state.name;fileSize.textContent=fmtBytes(state.size);fileLength.textContent=fmtTime(state.duration);fileChannels.textContent=String(state.channels);fileRate.textContent=state.sampleRate+' Hz';}
+function loadChannels(name,size,left,right,sampleRate){stopPlay();var v=validateAudio({channels:2,duration:left.length/sampleRate,size:size});if(!v.ok){setStatus(v.msg,true,false);return false;}
+state.name=name;state.size=size;state.left=left;state.right=right;state.sampleRate=sampleRate;state.duration=left.length/sampleRate;state.channels=2;state.separated=false;showFileInfo();separateBtn.disabled=false;separate();return true;}
+function loadFile(file){if(!file)return;if(file.size>MAX_FILE_BYTES){setStatus('This file is larger than 100 MB. Please use a smaller file.',true,false);return;}
+var c=getCtx();file.arrayBuffer().then(function(ab){return c.decodeAudioData(ab);}).then(function(buf){if(buf.numberOfChannels<2){setStatus('This file is mono (1 channel). Vocal removal needs a stereo file.',true,false);return;}
+var left=new Float32Array(buf.getChannelData(0));var right=new Float32Array(buf.getChannelData(1));loadChannels(file.name,file.size,left,right,buf.sampleRate);}).catch(function(){setStatus('Could not decode this file. Try an MP3, WAV, M4A, OGG or FLAC file.',true,false);});}
+function loadSample(){var s=sampleSong(44100);loadChannels('DTZ Sample Song',s.left.length*4,s.left,s.right,s.sampleRate);setStatus('Sample song loaded - a centred vocal melody with music panned left and right.',false,true);}
+function selectedStem(){if(state.mode==='vocals')return state.vocals;if(state.mode==='original')return{ left:state.left,right:state.right };return state.karaoke;}
+function separate(){if(!state.left){setStatus('Load a song first.',true,false);return;}
+stopPlay();var k=state.strength/100;state.karaoke=karaokeOut(state.left,state.right,k);state.vocals=vocalsOut(state.left,state.right,k);var stats=energyStats(state.left,state.right);state.centerShare=stats.centerShare;state.separated=true;
+centerVal.textContent=Math.round(stats.centerShare*100)+'%';centerFill.style.transform='scaleX('+stats.centerShare+')';centerHint.textContent=centerHintText(stats.centerShare);
+resultCard.hidden=false;drawWave();dlKaraokeBtn.disabled=false;dlVocalsBtn.disabled=false;
+setStatus('Done - both stems are ready. Play the separated track, then download the Karaoke or Vocals WAV.',false,true);
+addRecent();}
+function drawWave(){if(!state.left)return;var c=waveCanvas.getContext('2d');var W=waveCanvas.width,H=waveCanvas.height;c.clearRect(0,0,W,H);c.fillStyle='#121c33';c.fillRect(0,0,W,H);
+var top=peaksForWaveform(state.left,Math.floor(W/2));var stem=selectedStem();var bot=stem?peaksForWaveform(stem.left,Math.floor(W/2)):[];
+c.fillStyle='#00e5ff';for(var i=0;i<top.length;i++){var h=Math.max(1,top[i]*(H/2-8));var x=i*2;c.fillRect(x,H/4-h/2,1.4,h);}
+c.fillStyle='#ff2e88';for(var j=0;j<bot.length;j++){var h2=Math.max(1,bot[j]*(H/2-8));var x2=j*2;c.fillRect(x2,H*0.75-h2/2,1.4,h2);}
+c.fillStyle='#223357';c.fillRect(0,H/2-0.5,W,1);}
+function stopPlay(){if(playSrc){try{playSrc.stop();}catch(e){}playSrc=null;}if(playTimer){cancelAnimationFrame(playTimer);playTimer=null;}playWhich='';playLabel.textContent='-';playTime.textContent='0:00 / '+fmtTime(state.duration||0);playFill.style.transform='scaleX(0)';}
+function play(which){if(!state.left)return;stopPlay();var stem=which==='orig'?{left:state.left,right:state.right}:selectedStem();if(!stem)return;var c=getCtx();var buf=bufferFrom(stem.left,stem.right,state.sampleRate);var src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);playSrc=src;playWhich=which;playDur=buf.duration;playStartCtx=c.currentTime;playLabel.textContent=which==='orig'?'Original':'Separated ('+modeLabel(state.mode)+')';src.onended=function(){if(playSrc===src)stopPlay();};src.start();tickPlay();}
+function tickPlay(){if(!playSrc)return;var c=getCtx();var el=c.currentTime-playStartCtx;if(el>=playDur){stopPlay();return;}playTime.textContent=fmtTime(el)+' / '+fmtTime(playDur);playFill.style.transform='scaleX('+(el/playDur)+')';playTimer=requestAnimationFrame(tickPlay);}
+function addRecent(){var entry={date:dateStamp(new Date()),name:state.name,mode:state.mode,strength:state.strength,duration:state.duration,size:state.size};recent=[entry].concat(recent.filter(function(r){return r.name!==entry.name||r.date!==entry.date;}));recent=sanitizeRecent(recent);saveJSON(RECENT_KEY,recent);renderRecent();}
+function renderRecent(){recentList.innerHTML='';if(!recent.length){var li=document.createElement('li');li.textContent='No separations yet.';recentList.appendChild(li);return;}
+recent.forEach(function(r){var li=document.createElement('li');var b=document.createElement('b');b.textContent=r.name;li.appendChild(b);li.appendChild(document.createTextNode(' - '+modeLabel(r.mode)+' - strength '+r.strength+'% - '+fmtTime(r.duration)+' - '+fmtBytes(r.size)+' - '+r.date));recentList.appendChild(li);});}
+var clearArm=false,clearTimer=null;
+modeKaraoke.addEventListener('click',function(){setMode('karaoke');});
+modeVocals.addEventListener('click',function(){setMode('vocals');});
+modeOriginal.addEventListener('click',function(){setMode('original');});
+strengthRange.addEventListener('input',function(){setStrength(strengthRange.value);if(state.separated){clearTimeout(strengthRange._t);strengthRange._t=setTimeout(separate,200);}});
+separateBtn.addEventListener('click',separate);
+sampleBtn.addEventListener('click',loadSample);
+fileInput.addEventListener('change',function(){if(fileInput.files&&fileInput.files[0])loadFile(fileInput.files[0]);fileInput.value='';});
+dropZone.addEventListener('click',function(){fileInput.click();});
+dropZone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+dropZone.addEventListener('dragover',function(e){e.preventDefault();dropZone.classList.add('over');});
+dropZone.addEventListener('dragleave',function(){dropZone.classList.remove('over');});
+dropZone.addEventListener('drop',function(e){e.preventDefault();dropZone.classList.remove('over');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);});
+document.addEventListener('paste',function(e){if(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0])loadFile(e.clipboardData.files[0]);});
+playOrigBtn.addEventListener('click',function(){play('orig');});
+playProcBtn.addEventListener('click',function(){play('proc');});
+stopBtn.addEventListener('click',stopPlay);
+dlKaraokeBtn.addEventListener('click',function(){if(!state.karaoke)return;var bytes=encodeWav(state.karaoke.left,state.karaoke.right,state.sampleRate);downloadBlob(new Blob([bytes],{type:'audio/wav'}),karaokeName(state.name,dateStamp(new Date())));toast('Karaoke WAV downloading.');});
+dlVocalsBtn.addEventListener('click',function(){if(!state.vocals)return;var bytes=encodeWav(state.vocals.left,state.vocals.right,state.sampleRate);downloadBlob(new Blob([bytes],{type:'audio/wav'}),vocalsName(state.name,dateStamp(new Date())));toast('Vocals WAV downloading.');});
+copySummaryBtn.addEventListener('click',function(){if(!state.separated){toast('Separate a song first.');return;}var s=buildSummary(currentInfo());function done(){toast('Summary copied.');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){toast('Copy failed - select the text manually.');});}else{var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy failed.');}document.body.removeChild(ta);}});
+reportBtn.addEventListener('click',function(){if(!state.separated){toast('Separate a song first.');return;}downloadBlob(new Blob([buildReport(currentInfo())],{type:'text/plain'}),reportName(state.name,dateStamp(new Date())));toast('Report downloading.');});
+clearRecentBtn.addEventListener('click',function(){if(!clearArm){clearArm=true;clearRecentBtn.textContent='Tap again to clear';clearTimer=setTimeout(function(){clearArm=false;clearRecentBtn.textContent='Clear history';},3000);return;}clearTimeout(clearTimer);clearArm=false;clearRecentBtn.textContent='Clear history';recent=[];saveJSON(RECENT_KEY,recent);renderRecent();toast('History cleared.');});
+setMode(settings.mode);setStrength(settings.strength);renderRecent();
+})();
+</script>
+
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
