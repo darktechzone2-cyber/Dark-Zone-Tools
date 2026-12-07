@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Domain WHOIS Lookup - Owner, Registrar and Expiry | Dark Tech Zone</title>
+<meta name="description" content="Look up any domain's WHOIS record free in your browser: registrar, registration and expiry dates, nameservers and status codes. Live RDAP data from the registry, no signup, nothing uploaded.">
+<meta property="og:title" content="Free Domain WHOIS Lookup - Owner, Registrar and Expiry | Dark Tech Zone">
+<meta property="og:description" content="Look up any domain's WHOIS record free in your browser: registrar, registration and expiry dates, nameservers and status codes. Live RDAP data from the registry, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/domain-whois-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/domain-whois-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools, waive exported-page CSS (report is plain text, no exported CSS) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem;width:100%}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.mini{padding:6px 10px;font-size:.85rem}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0}
+.pill b{color:var(--text);font-weight:600}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+.pill.good b{color:var(--ok)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.warn b{color:var(--warn)}
+.pill.bad{border-color:var(--danger);color:var(--danger)}
+.pill.bad b{color:var(--danger)}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word;cursor:pointer}
+ul.recent li:hover{border-color:var(--accent)}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.mono{font-family:var(--mono);font-size:.85rem}
+dl.facts{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+dl.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--border)}
+dl.facts div:first-child{border-top:0}
+dl.facts dt{color:var(--muted);font-size:.92rem}
+dl.facts dd{margin:0;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+dl.facts dd .mono{font-size:.9rem}
+ul.codes{list-style:none;margin:6px 0 0;padding:0}
+ul.codes li{padding:6px 0;border-top:1px solid var(--border);font-size:.92rem;overflow-wrap:break-word}
+ul.codes li:first-child{border-top:0}
+ul.codes code{font-family:var(--mono);font-size:.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;margin-right:8px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}dl.facts div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Domain WHOIS Studio</h1>
+<p class="sub">See who owns any domain and when it expires.</p>
+</header>
+
+<section class="card" aria-labelledby="lookup-h">
+<h2 id="lookup-h">1. Look up a domain</h2>
+<label for="domainInput">Domain name</label>
+<input type="text" id="domainInput" maxlength="253" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="row" style="margin-top:12px">
+<button id="lookupBtn" type="button" class="primary">Look up</button>
+<button id="sampleGoogleBtn" type="button">Try google.com</button>
+<button id="sampleDtzBtn" type="button">Try darktechzon.site</button>
+<button id="sampleGithubBtn" type="button">Try github.com</button>
+</div>
+<div id="statusLine" class="status" role="status"></div>
+</section>
+
+<section class="card" id="resultsCard" aria-labelledby="results-h" hidden>
+<h2 id="results-h">2. Registration record</h2>
+<div id="resultPills"></div>
+<div id="resultBody" style="margin-top:8px"></div>
+</section>
+
+<section class="card" aria-labelledby="actions-h">
+<h2 id="actions-h">3. Save and recent lookups</h2>
+<div class="row">
+<button id="copyBtn" type="button" disabled>Copy summary</button>
+<button id="reportBtn" type="button" disabled>Download report (.txt)</button>
+<button id="clearRecentBtn" type="button" class="danger" disabled>Clear history</button>
+</div>
+<ul class="recent" id="recentList"></ul>
+<p class="note" id="recentEmpty">No lookups yet. Your last 10 lookups stay in this browser only.</p>
+</section>
+
+<section class="card" aria-labelledby="notes-h">
+<h2 id="notes-h">Good to know</h2>
+<ul class="note">
+<li>Records come live from the domain registry through RDAP, the public registration database. Nothing you type is sent anywhere except the registry lookup.</li>
+<li>Some domain endings publish no RDAP service (for example .pk). For those, the registry returns no record and the tool says so plainly.</li>
+<li>Owner names and emails are often hidden by privacy protection or the law. A hidden contact does not mean the domain is unregistered.</li>
+<li>Dates are shown in UTC as the registry reports them. Expiry day counts use your device clock.</li>
+<li>A free domain does not mean a safe website. Check the record, then judge the site itself.</li>
+</ul>
+</section>
+
+<footer>
+<p>Made with Dark Tech Zone &middot; <a href="https://darktechzon.site/domain-whois-studio/">darktechzon.site/domain-whois-studio/</a></p>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const CANON = 'https://darktechzon.site/domain-whois-studio/';
+const RDAP_BASE = 'https://rdap.org/domain/';
+const RECENT_KEY = 'dtz-whois-recent-v1';
+const MAX_RECENT = 10;
+const SAMPLE_DOMAINS = ['google.com', 'darktechzon.site', 'github.com'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const STATUS_MEANINGS = {
+  'add period': 'Grace period after registration, the domain can still be deleted',
+  'auto renew period': 'Grace period after automatic renewal',
+  'client delete prohibited': 'Registrar lock, the domain cannot be deleted',
+  'client hold': 'On hold by the registrar, the domain does not resolve',
+  'client renew prohibited': 'Renewal blocked by the registrar',
+  'client transfer prohibited': 'Transfer lock, the domain cannot move to another registrar',
+  'client update prohibited': 'Update lock, contact and nameserver changes are blocked',
+  'inactive': 'Inactive, no nameservers assigned',
+  'ok': 'Active, no locks on the domain',
+  'pending delete': 'Deletion is in progress',
+  'pending renew': 'Renewal is in progress',
+  'pending restore': 'Restoration from the redemption period is in progress',
+  'pending transfer': 'A transfer to another registrar is in progress',
+  'pending update': 'An update is in progress',
+  'redemption period': 'Expired and in the redemption grace period',
+  'renew period': 'Grace period after a renewal',
+  'server delete prohibited': 'Registry lock, the domain cannot be deleted',
+  'server hold': 'On hold at the registry, the domain does not resolve',
+  'server renew prohibited': 'Renewal blocked at the registry',
+  'server transfer prohibited': 'Registry transfer lock, the domain cannot move',
+  'server update prohibited': 'Registry update lock, changes are blocked',
+  'transfer period': 'Grace period after a transfer'
+};
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function clamp(n, lo, hi) {
+  n = Number(n);
+  if (!isFinite(n)) return lo;
+  return Math.max(lo, Math.min(hi, n));
+}
+function cleanText(v, max) {
+  var s = String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  return s.slice(0, max);
+}
+function safeFilePart(s) {
+  var out = String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return out || 'domain';
+}
+function dateStamp(d) {
+  var dt = (d && typeof d.getFullYear === 'function') ? d : new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
+}
+function normalizeDomain(input) {
+  var s = String(input == null ? '' : input).trim().toLowerCase();
+  s = s.replace(/^https?:\/\//, '').replace(/^\/\//, '');
+  s = s.split('/')[0].split('?')[0].split('#')[0];
+  s = s.replace(/^www\./, '').replace(/\.$/, '').replace(/:\d+$/, '').replace(/\.$/, '');
+  return s;
+}
+function validateDomain(d) {
+  if (!d) return 'Type a domain name first.';
+  if (d.length > 253) return 'That domain is too long (over 253 characters).';
+  if (d.indexOf(' ') >= 0 || d.indexOf('_') >= 0) return 'A domain cannot contain spaces or underscores.';
+  if (d.indexOf('..') >= 0) return 'A domain cannot contain two dots in a row.';
+  var labels = d.split('.');
+  if (labels.length < 2) return 'A domain needs a dot and an ending, like example.com.';
+  for (var i = 0; i < labels.length; i++) {
+    var lab = labels[i];
+    if (!lab) return 'A domain cannot start or end with a dot, or have an empty part.';
+    if (lab.length > 63) return 'One part of the domain is over 63 characters.';
+    if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(lab)) return 'Domain parts can only use letters, numbers and hyphens, and cannot start or end with a hyphen.';
+  }
+  var tld = labels[labels.length - 1];
+  if (!/^[a-z]{2,63}$/.test(tld)) return 'The domain ending must be letters only, at least 2 characters.';
+  return '';
+}
+function rdapUrl(domain) {
+  return RDAP_BASE + encodeURIComponent(domain);
+}
+function vcardValue(vcardArray, prop) {
+  if (!vcardArray || !Array.isArray(vcardArray[1])) return '';
+  for (var i = 0; i < vcardArray[1].length; i++) {
+    var row = vcardArray[1][i];
+    if (row && row[0] === prop && typeof row[3] === 'string') return row[3];
+  }
+  return '';
+}
+function entityByRole(entities, role) {
+  var list = Array.isArray(entities) ? entities : [];
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    if (e && Array.isArray(e.roles) && e.roles.indexOf(role) >= 0) {
+      var fn = vcardValue(e.vcardArray, 'fn');
+      var org = vcardValue(e.vcardArray, 'org');
+      return fn || org || 'Redacted';
+    }
+  }
+  return '';
+}
+function parseRdap(data) {
+  var d = data && typeof data === 'object' ? data : {};
+  var events = {};
+  var evs = Array.isArray(d.events) ? d.events : [];
+  for (var i = 0; i < evs.length; i++) {
+    var ev = evs[i];
+    if (ev && ev.eventAction && ev.eventDate && !events[ev.eventAction]) events[ev.eventAction] = ev.eventDate;
+  }
+  var remarks = [];
+  var rems = Array.isArray(d.remarks) ? d.remarks : [];
+  for (var j = 0; j < rems.length; j++) {
+    var desc = rems[j] && Array.isArray(rems[j].description) ? rems[j].description : [];
+    for (var k = 0; k < desc.length && remarks.length < 3; k++) {
+      var t = cleanText(desc[k], 200);
+      if (t) remarks.push(t);
+    }
+  }
+  var dnssec = null;
+  if (d.secureDNS && typeof d.secureDNS.delegationSigned === 'boolean') dnssec = d.secureDNS.delegationSigned;
+  return {
+    domain: d.ldhName || d.handle || '',
+    registrar: entityByRole(d.entities, 'registrar'),
+    registrant: entityByRole(d.entities, 'registrant'),
+    admin: entityByRole(d.entities, 'administrative'),
+    tech: entityByRole(d.entities, 'technical'),
+    registration: events['registration'] || '',
+    expiration: events['expiration'] || '',
+    lastChanged: events['last changed'] || '',
+    lastUpdated: events['last update of RDAP database'] || '',
+    status: Array.isArray(d.status) ? d.status.slice() : [],
+    nameservers: (Array.isArray(d.nameservers) ? d.nameservers : []).map(function (n) { return n && n.ldhName ? n.ldhName : ''; }).filter(Boolean),
+    dnssec: dnssec,
+    remarks: remarks,
+    errorTitle: d.errorCode ? (d.title || '') : ''
+  };
+}
+function fmtDate(iso) {
+  var ms = Date.parse(iso);
+  if (!isFinite(ms)) return 'Unknown';
+  var dt = new Date(ms);
+  return dt.getUTCDate() + ' ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+}
+function daysUntil(iso, nowMs) {
+  var ms = Date.parse(iso);
+  if (!isFinite(ms)) return null;
+  var now = (typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : Date.now();
+  return Math.floor((ms - now) / 86400000);
+}
+function domainAge(regIso, nowMs) {
+  var reg = Date.parse(regIso);
+  if (!isFinite(reg)) return null;
+  var now = (typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : Date.now();
+  if (now < reg) return null;
+  var r = new Date(reg);
+  var n = new Date(now);
+  var years = n.getUTCFullYear() - r.getUTCFullYear();
+  var anniv = Date.UTC(n.getUTCFullYear(), r.getUTCMonth(), r.getUTCDate());
+  var annivThisYear = Date.UTC(r.getUTCFullYear() + years, r.getUTCMonth(), r.getUTCDate());
+  if (now < annivThisYear) years -= 1;
+  var base = Date.UTC(r.getUTCFullYear() + years, r.getUTCMonth(), r.getUTCDate());
+  var days = Math.floor((now - base) / 86400000);
+  return { years: years, days: days };
+}
+function ageText(age) {
+  if (!age) return 'Unknown';
+  if (age.years <= 0) return age.days + (age.days === 1 ? ' day' : ' days');
+  return age.years + (age.years === 1 ? ' year' : ' years') + ', ' + age.days + (age.days === 1 ? ' day' : ' days');
+}
+function expiryState(expiryIso, nowMs) {
+  var left = daysUntil(expiryIso, nowMs);
+  if (left === null) return { state: 'unknown', daysLeft: null };
+  if (left < 0) return { state: 'expired', daysLeft: left };
+  if (left <= 60) return { state: 'expiring', daysLeft: left };
+  return { state: 'active', daysLeft: left };
+}
+function statusMeaning(code) {
+  return STATUS_MEANINGS[String(code).toLowerCase()] || 'Registry status code';
+}
+function lookupErrorMessage(status, data) {
+  var title = data && typeof data.title === 'string' ? data.title : '';
+  if (status === 0) return 'Could not reach the RDAP service. Check your connection and try again.';
+  if (status === 404) {
+    if (/no rdap service/i.test(title)) return 'This domain ending has no public RDAP service, so no record can be fetched here.';
+    return 'No record found. The domain may not be registered, or its registry does not publish this record.';
+  }
+  if (status === 403) return 'The registry refused this lookup. Try again later.';
+  if (status === 429) return 'The registry is rate-limiting lookups. Wait a minute and try again.';
+  return 'The registry returned HTTP ' + status + '. Try again later.';
+}
+function buildSummary(p, nowMs) {
+  var st = expiryState(p.expiration, nowMs);
+  var lines = [];
+  lines.push('Domain: ' + (p.domain || ''));
+  lines.push('Registrar: ' + (p.registrar || 'Not shown'));
+  lines.push('Registered: ' + fmtDate(p.registration));
+  lines.push('Expires: ' + fmtDate(p.expiration));
+  if (st.daysLeft !== null) lines.push('Days until expiry: ' + st.daysLeft + ' (' + st.state + ')');
+  lines.push('Domain age: ' + ageText(domainAge(p.registration, nowMs)));
+  lines.push('Status: ' + (p.status.length ? p.status.join(', ') : 'Not shown'));
+  lines.push('Nameservers: ' + (p.nameservers.length ? p.nameservers.join(', ') : 'Not shown'));
+  lines.push('DNSSEC: ' + (p.dnssec === null ? 'Not shown' : (p.dnssec ? 'Signed' : 'Not signed')));
+  lines.push('Checked with Dark Tech Zone - ' + CANON);
+  return lines.join('\n');
+}
+function buildReport(p, nowMs) {
+  var out = [];
+  out.push('DTZ Domain WHOIS Report');
+  out.push('Checked: ' + dateStamp(new Date(typeof nowMs === 'number' ? nowMs : Date.now())));
+  out.push('');
+  out.push(buildSummary(p, nowMs));
+  out.push('');
+  if (p.registrant) out.push('Registrant: ' + p.registrant);
+  if (p.admin) out.push('Admin contact: ' + p.admin);
+  if (p.tech) out.push('Technical contact: ' + p.tech);
+  if (p.lastChanged) out.push('Last changed: ' + fmtDate(p.lastChanged));
+  if (p.remarks.length) { out.push(''); out.push('Registry notes:'); p.remarks.forEach(function (r) { out.push('- ' + r); }); }
+  out.push('');
+  out.push('Source: live RDAP record from the domain registry (rdap.org).');
+  out.push('Note: some domain endings publish no RDAP service; contact details are often redacted.');
+  out.push('Made with Dark Tech Zone - ' + CANON);
+  return out.join('\n');
+}
+function reportFileName(domain, d) {
+  return 'dtz-whois-' + safeFilePart(domain) + '-' + dateStamp(d) + '.txt';
+}
+function sanitizeRecent(list) {
+  if (!Array.isArray(list)) return [];
+  var out = [];
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    if (!it || typeof it.domain !== 'string' || !it.domain) continue;
+    out.push({
+      domain: cleanText(it.domain, 253),
+      registrar: cleanText(it.registrar || '', 120),
+      expiry: cleanText(it.expiry || '', 40),
+      ts: (typeof it.ts === 'number' && isFinite(it.ts)) ? it.ts : 0
+    });
+  }
+  out.sort(function (a, b) { return b.ts - a.ts; });
+  return out.slice(0, MAX_RECENT);
+}
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('domainInput');
+  var lookupBtn = $('lookupBtn');
+  var statusLine = $('statusLine');
+  var resultsCard = $('resultsCard');
+  var resultPills = $('resultPills');
+  var resultBody = $('resultBody');
+  var copyBtn = $('copyBtn');
+  var reportBtn = $('reportBtn');
+  var clearRecentBtn = $('clearRecentBtn');
+  var recentList = $('recentList');
+  var recentEmpty = $('recentEmpty');
+  var toastEl = $('toast');
+  var current = null;
+  var busy = false;
+  var clearArmed = false;
+  var clearTimer = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg, kind) {
+    statusLine.textContent = msg || '';
+    statusLine.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function loadRecent() {
+    try { return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')); } catch (e) { return []; }
+  }
+  function saveRecent(list) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(sanitizeRecent(list))); } catch (e) {}
+  }
+  function renderRecent() {
+    var list = loadRecent();
+    recentList.innerHTML = '';
+    recentEmpty.hidden = list.length > 0;
+    clearRecentBtn.disabled = list.length === 0;
+    list.forEach(function (it) {
+      var li = document.createElement('li');
+      li.innerHTML = '<b>' + esc(it.domain) + '</b>' + (it.registrar ? ' &middot; ' + esc(it.registrar) : '') + (it.expiry ? ' &middot; expires ' + esc(fmtDate(it.expiry)) : '') + ' &middot; ' + esc(dateStamp(new Date(it.ts)));
+      li.title = 'Look up ' + it.domain + ' again';
+      li.addEventListener('click', function () { input.value = it.domain; doLookup(); });
+      recentList.appendChild(li);
+    });
+  }
+  function pill(label, value, cls) {
+    return '<span class="pill' + (cls ? ' ' + cls : '') + '">' + esc(label) + ': <b>' + esc(value) + '</b></span>';
+  }
+  function renderResult(p) {
+    var st = expiryState(p.expiration);
+    var age = domainAge(p.registration);
+    var pills = '';
+    pills += pill('Domain', p.domain || '');
+    pills += pill('Registrar', p.registrar || 'Not shown');
+    pills += pill('Registered', fmtDate(p.registration));
+    pills += pill('Expires', fmtDate(p.expiration));
+    pills += pill('Age', ageText(age));
+    if (st.daysLeft !== null) {
+      var cls = st.state === 'expired' ? 'bad' : (st.state === 'expiring' ? 'warn' : 'good');
+      var lbl = st.state === 'expired' ? 'Expired ' + Math.abs(st.daysLeft) + ' days ago' : (st.daysLeft + (st.daysLeft === 1 ? ' day' : ' days') + ' left');
+      pills += pill('Expiry', lbl, cls);
+    }
+    resultPills.innerHTML = pills;
+    var h = '<dl class="facts">';
+    h += '<div><dt>Registrar</dt><dd>' + esc(p.registrar || 'Not shown') + '</dd></div>';
+    h += '<div><dt>Registered</dt><dd>' + esc(fmtDate(p.registration)) + '</dd></div>';
+    h += '<div><dt>Expires</dt><dd>' + esc(fmtDate(p.expiration)) + '</dd></div>';
+    h += '<div><dt>Last changed</dt><dd>' + esc(fmtDate(p.lastChanged)) + '</dd></div>';
+    h += '<div><dt>Domain age</dt><dd>' + esc(ageText(age)) + '</dd></div>';
+    h += '<div><dt>DNSSEC</dt><dd>' + (p.dnssec === null ? 'Not shown' : (p.dnssec ? 'Signed' : 'Not signed')) + '</dd></div>';
+    h += '<div><dt>Nameservers</dt><dd>' + (p.nameservers.length ? p.nameservers.map(function (n) { return '<span class="mono">' + esc(n) + '</span>'; }).join('<br>') : 'Not shown') + '</dd></div>';
+    h += '<div><dt>Registrant</dt><dd>' + esc(p.registrant || 'Not shown') + '</dd></div>';
+    h += '<div><dt>Admin contact</dt><dd>' + esc(p.admin || 'Not shown') + '</dd></div>';
+    h += '<div><dt>Technical contact</dt><dd>' + esc(p.tech || 'Not shown') + '</dd></div>';
+    h += '</dl>';
+    if (p.status.length) {
+      h += '<h3 style="margin:18px 0 4px;font-size:1rem">Status codes</h3><ul class="codes">';
+      p.status.forEach(function (c) {
+        h += '<li><code>' + esc(c) + '</code>' + esc(statusMeaning(c)) + '</li>';
+      });
+      h += '</ul>';
+    }
+    if (p.remarks.length) {
+      h += '<h3 style="margin:18px 0 4px;font-size:1rem">Registry notes</h3><ul class="note">';
+      p.remarks.forEach(function (r) { h += '<li>' + esc(r) + '</li>'; });
+      h += '</ul>';
+    }
+    resultBody.innerHTML = h;
+    resultsCard.hidden = false;
+    copyBtn.disabled = false;
+    reportBtn.disabled = false;
+  }
+  function doLookup() {
+    if (busy) return;
+    var domain = normalizeDomain(input.value);
+    var err = validateDomain(domain);
+    if (err) { setStatus(err, 'err'); return; }
+    input.value = domain;
+    busy = true;
+    lookupBtn.disabled = true;
+    setStatus('Looking up ' + domain + ' in the registry...', '');
+    resultsCard.hidden = true;
+    fetch(rdapUrl(domain), { headers: { 'Accept': 'application/rdap+json' } })
+      .then(function (res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+          if (!res.ok) {
+            var m = lookupErrorMessage(res.status, data);
+            throw new Error(m);
+          }
+          return data;
+        });
+      })
+      .then(function (data) {
+        var p = parseRdap(data);
+        if (!p.domain && !p.registrar && !p.registration) throw new Error('The registry returned an empty record for this domain.');
+        current = p;
+        renderResult(p);
+        var list = loadRecent();
+        list = list.filter(function (it) { return it.domain !== p.domain; });
+        list.unshift({ domain: p.domain, registrar: p.registrar || '', expiry: p.expiration || '', ts: Date.now() });
+        saveRecent(list);
+        renderRecent();
+        setStatus('Record found for ' + p.domain + '.', 'ok');
+      })
+      .catch(function (e) {
+        setStatus(e && e.message ? e.message : 'Lookup failed. Try again.', 'err');
+      })
+      .finally(function () {
+        busy = false;
+        lookupBtn.disabled = false;
+      });
+  }
+  function downloadText(name, text) {
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  lookupBtn.addEventListener('click', doLookup);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') doLookup(); });
+  $('sampleGoogleBtn').addEventListener('click', function () { input.value = 'google.com'; doLookup(); });
+  $('sampleDtzBtn').addEventListener('click', function () { input.value = 'darktechzon.site'; doLookup(); });
+  $('sampleGithubBtn').addEventListener('click', function () { input.value = 'github.com'; doLookup(); });
+  copyBtn.addEventListener('click', function () {
+    if (!current) return;
+    var text = buildSummary(current);
+    function done() { toast('Summary copied.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  reportBtn.addEventListener('click', function () {
+    if (!current) return;
+    downloadText(reportFileName(current.domain || 'domain'), buildReport(current));
+    toast('Report downloaded.');
+  });
+  clearRecentBtn.addEventListener('click', function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      clearRecentBtn.textContent = 'Tap again to clear';
+      clearTimer = setTimeout(function () {
+        clearArmed = false;
+        clearRecentBtn.textContent = 'Clear history';
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    clearRecentBtn.textContent = 'Clear history';
+    saveRecent([]);
+    renderRecent();
+    toast('History cleared.');
+  });
+  renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
