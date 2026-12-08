@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Signature Maker - Draw or Type a Signature, Download Transparent PNG | Dark Tech Zone</title>
+<meta name="description" content="Make your signature free in your browser: draw it with finger or mouse, or type your name in a handwriting style, then download a transparent PNG.">
+<meta property="og:title" content="Free Signature Maker - Draw or Type a Signature, Download Transparent PNG | Dark Tech Zone">
+<meta property="og:description" content="Make your signature free in your browser: draw it with finger or mouse, or type your name in a handwriting style, then download a transparent PNG.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/signature-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/signature-maker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + uppercase tracked + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--paper:#fbfcfe;--ink-black:#111827;--ink-blue:#1d4ed8;--ink-navy:#172554;--checker:#dbe4f0;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type="text"],input[type="range"]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+input[type="text"]{width:100%}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.settings .field{display:flex;flex-direction:column;gap:6px}
+#padWrap{background:var(--paper);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+#pad{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair}
+#previewWrap{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--checker);text-align:center}
+#previewImg{max-width:100%;height:auto;display:none}
+.swatches{display:flex;gap:8px;align-items:center}
+.swatch{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--border)}
+.swatch.active{border-color:var(--accent)}
+.swatch[data-ink="black"]{background:var(--ink-black)}
+.swatch[data-ink="blue"]{background:var(--ink-blue)}
+.swatch[data-ink="navy"]{background:var(--ink-navy)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}#pad{height:240px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Signature Maker Studio</h1>
+<p class="sub">Draw or type your signature. Download a transparent PNG.</p>
+</header>
+
+<div class="card">
+<h2>1. Make your signature</h2>
+<div class="row" role="group" aria-label="Signature mode">
+<button type="button" id="btnModeDraw" class="active">Draw it</button>
+<button type="button" id="btnModeType">Type my name</button>
+<button type="button" id="btnSample">Use sample signature</button>
+</div>
+
+<div id="drawPanel" style="margin-top:14px">
+<div id="padWrap"><canvas id="pad" width="1200" height="450" aria-label="Signature drawing pad. Draw with your finger, mouse or pen."></canvas></div>
+<div class="row" style="margin-top:12px">
+<span class="swatches" role="group" aria-label="Ink colour">
+<button type="button" class="swatch active" data-ink="black" aria-label="Black ink"></button>
+<button type="button" class="swatch" data-ink="blue" aria-label="Blue ink"></button>
+<button type="button" class="swatch" data-ink="navy" aria-label="Navy ink"></button>
+</span>
+<label for="penRange">Pen thickness <b id="penVal">4</b></label>
+<input type="range" id="penRange" min="2" max="10" step="1" value="4">
+<button type="button" id="btnUndo" disabled>Undo stroke</button>
+<button type="button" id="btnClear" class="danger" disabled>Clear</button>
+</div>
+<p class="note">Sign inside the white box with your finger, mouse or pen. The guide line is not included in the download.</p>
+</div>
+
+<div id="typePanel" style="margin-top:14px" hidden>
+<label for="nameInput">Your name</label>
+<input type="text" id="nameInput" maxlength="40" placeholder="For example: Hassnain Ali" autocomplete="off">
+<div class="settings" style="margin-top:12px">
+<div class="field"><label for="styleSelect">Handwriting style</label>
+<select id="styleSelect">
+<option value="script">Classic script</option>
+<option value="cursive">Flowing cursive</option>
+<option value="hand">Casual hand</option>
+<option value="italic">Slanted italic</option>
+</select></div>
+<div class="field"><label for="slantRange">Slant</label>
+<input type="range" id="slantRange" min="-20" max="20" step="2" value="-8"></div>
+</div>
+<p class="note">Typed signatures use handwriting fonts already on your device, so the exact look can differ between phones.</p>
+</div>
+<p class="status" id="status">Draw your signature above, or tap Use sample signature to try it.</p>
+<div id="pills"></div>
+</div>
+
+<div class="card">
+<h2>2. Download</h2>
+<div class="settings">
+<div class="field"><label for="bgSelect">Background</label>
+<select id="bgSelect">
+<option value="transparent">Transparent (best for documents)</option>
+<option value="white">White</option>
+</select></div>
+<div class="field"><label for="scaleSelect">Image size</label>
+<select id="scaleSelect">
+<option value="1">Normal (1x)</option>
+<option value="2" selected>Large (2x, sharper)</option>
+<option value="3">Extra large (3x)</option>
+</select></div>
+<div class="field"><label for="trimSelect">Crop</label>
+<select id="trimSelect">
+<option value="trim" selected>Trim empty space</option>
+<option value="full">Full box</option>
+</select></div>
+</div>
+<div id="previewWrap"><span class="note" id="previewEmpty">Your finished signature preview will appear here.</span><img id="previewImg" alt="Signature preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row" style="margin-top:14px">
+<button type="button" id="btnDownload" class="primary" disabled>Download PNG</button>
+<button type="button" id="btnCopyImg" disabled>Copy image</button>
+<button type="button" id="btnCopySummary" disabled>Copy summary</button>
+<button type="button" id="btnReport" disabled>Download report</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Recent signatures</h2>
+<p class="note">Only the mode, ink and size are remembered on this device. Your signature image itself is never stored or uploaded.</p>
+<ul class="recent" id="recentList"></ul>
+<div class="row" style="margin-top:12px"><button type="button" id="btnClearRecent" class="danger">Clear recent</button></div>
+</div>
+
+<div class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Everything happens in your browser. Nothing is uploaded, and there is no account.</li>
+<li>Transparent PNG is best for pasting onto invoices, forms and letters.</li>
+<li>Only make and use your own signature, or one you have clear permission to use. Never sign for someone else.</li>
+<li>Some banks and offices only accept a signature made in front of them. Check before relying on a digital copy.</li>
+</ul>
+</div>
+
+<footer>Made with <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var INKS={black:"#111827",blue:"#1d4ed8",navy:"#172554"};
+var STYLES={script:"'Segoe Script','Brush Script MT','Apple Chancery',cursive",cursive:"'Lucida Handwriting','Segoe Script',cursive",hand:"'Comic Sans MS','Segoe Print',cursive",italic:"Georgia,'Times New Roman',serif"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+function cleanText(s,max){return String(s==null?"":s).replace(/\s+/g," ").trim().slice(0,max||80);}
+function safeFilePart(s){var t=cleanText(s,40).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t||"signature";}
+function dateStamp(d){d=d||new Date();function p(n){return String(n).padStart(2,"0");}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function bboxFromPoints(strokes){var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,count=0;
+ (strokes||[]).forEach(function(st){(st.points||[]).forEach(function(pt){count++;if(pt.x<minX)minX=pt.x;if(pt.y<minY)minY=pt.y;if(pt.x>maxX)maxX=pt.x;if(pt.y>maxY)maxY=pt.y;});});
+ if(!count)return null;return{minX:minX,minY:minY,maxX:maxX,maxY:maxY,points:count};}
+function trimBox(box,pad,W,H){if(!box)return null;var x=Math.max(0,Math.floor(box.minX-pad)),y=Math.max(0,Math.floor(box.minY-pad));
+ var x2=Math.min(W,Math.ceil(box.maxX+pad)),y2=Math.min(H,Math.ceil(box.maxY+pad));
+ return{x:x,y:y,w:Math.max(1,x2-x),h:Math.max(1,y2-y)};}
+function validateName(s){var t=cleanText(s,40);if(t.length<2)return{ok:false,error:"Type at least 2 characters of your name."};return{ok:true,name:t};}
+function sanitizeSettings(o){o=o&&typeof o==="object"?o:{};
+ return{mode:o.mode==="type"?"type":"draw",ink:INKS[o.ink]?o.ink:"black",pen:clamp(o.pen==null?4:o.pen,2,10),
+ style:STYLES[o.style]?o.style:"script",slant:clamp(o.slant==null?-8:o.slant,-20,20),
+ bg:o.bg==="white"?"white":"transparent",scale:[1,2,3].indexOf(Number(o.scale))>=0?Number(o.scale):2,
+ trim:o.trim==="full"?"full":"trim",name:cleanText(o.name,40)};}
+function sanitizeRecent(a){if(!Array.isArray(a))return[];return a.filter(function(r){return r&&typeof r==="object"&&(r.mode==="draw"||r.mode==="type");})
+ .slice(0,10).map(function(r){return{mode:r.mode,ink:INKS[r.ink]?r.ink:"black",w:clamp(r.w,1,10000),h:clamp(r.h,1,10000),date:cleanText(r.date,20)};});}
+function fileName(name,d){return "dtz-signature-"+safeFilePart(name)+"-"+dateStamp(d)+".png";}
+function summaryText(s){return "Signature made with Dark Tech Zone Signature Maker Studio\nMode: "+(s.mode==="type"?"Typed name":"Hand drawn")+
+ "\nInk: "+s.ink+"\nBackground: "+s.bg+"\nImage size: "+s.w+" x "+s.h+" px\nFile: "+s.file+
+ "\nTool: https://darktechzon.site/signature-maker-studio/";}
+function reportText(s){return summaryText(s)+"\n\nNotes: made locally in the browser, nothing uploaded. Only use your own signature or one you have permission to use.\n";}
+window.DTZ_SIG={esc:esc,clamp:clamp,cleanText:cleanText,safeFilePart:safeFilePart,dateStamp:dateStamp,bboxFromPoints:bboxFromPoints,
+ trimBox:trimBox,validateName:validateName,sanitizeSettings:sanitizeSettings,sanitizeRecent:sanitizeRecent,fileName:fileName,
+ summaryText:summaryText,reportText:reportText,INKS:INKS,STYLES:STYLES};
+</script>
+<script>
+"use strict";
+(function(){
+var H=window.DTZ_SIG;
+var $=function(id){return document.getElementById(id);};
+var pad=$("pad"),ctx=pad.getContext("2d");
+var settings=H.sanitizeSettings(JSON.parse(localStorage.getItem("dtz-sig-settings")||"{}"));
+var strokes=[],drawing=null,lastSummary=null,clearArmed=false;
+function saveSettings(){try{localStorage.setItem("dtz-sig-settings",JSON.stringify(settings));}catch(e){}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(msg,kind){var s=$("status");s.textContent=msg;s.className="status"+(kind?" "+kind:"");}
+function drawGuide(){ctx.save();ctx.strokeStyle="#c7d2e4";ctx.lineWidth=2;ctx.setLineDash([10,8]);
+ ctx.beginPath();ctx.moveTo(40,pad.height-90);ctx.lineTo(pad.width-40,pad.height-90);ctx.stroke();
+ ctx.setLineDash([]);ctx.fillStyle="#94a3b8";ctx.font="28px sans-serif";ctx.fillText("x",46,pad.height-104);ctx.restore();}
+function strokePath(st){if(st.points.length<2){ctx.beginPath();ctx.arc(st.points[0].x,st.points[0].y,st.width/2,0,Math.PI*2);ctx.fill();return;}
+ ctx.beginPath();ctx.moveTo(st.points[0].x,st.points[0].y);
+ for(var i=1;i<st.points.length-1;i++){var mx=(st.points[i].x+st.points[i+1].x)/2,my=(st.points[i].y+st.points[i+1].y)/2;
+  ctx.quadraticCurveTo(st.points[i].x,st.points[i].y,mx,my);}
+ ctx.lineTo(st.points[st.points.length-1].x,st.points[st.points.length-1].y);ctx.stroke();}
+function renderPad(){ctx.clearRect(0,0,pad.width,pad.height);drawGuide();
+ strokes.forEach(function(st){ctx.save();ctx.strokeStyle=H.INKS[st.ink];ctx.fillStyle=H.INKS[st.ink];
+  ctx.lineWidth=st.width*3;ctx.lineCap="round";ctx.lineJoin="round";strokePath(st);ctx.restore();});
+ refresh();}
+function pos(e){var r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height};}
+pad.addEventListener("pointerdown",function(e){e.preventDefault();pad.setPointerCapture(e.pointerId);
+ drawing={ink:settings.ink,width:settings.pen,points:[pos(e)]};strokes.push(drawing);renderPad();});
+pad.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e),last=drawing.points[drawing.points.length-1];
+ if(Math.hypot(p.x-last.x,p.y-last.y)>2){drawing.points.push(p);renderPad();}});
+function endStroke(){if(drawing&&drawing.points.length===1){drawing.points.push({x:drawing.points[0].x+1,y:drawing.points[0].y});}
+ drawing=null;renderPad();}
+pad.addEventListener("pointerup",endStroke);pad.addEventListener("pointercancel",endStroke);
+function typedCanvas(){var v=H.validateName($("nameInput").value);if(!v.ok)return null;
+ var c=document.createElement("canvas");c.width=1200;c.height=450;var g=c.getContext("2d");
+ var size=150;g.font=(settings.style==="italic"?"italic ":"")+size+"px "+H.STYLES[settings.style];
+ while(g.measureText(v.name).width>1040&&size>40){size-=10;g.font=(settings.style==="italic"?"italic ":"")+size+"px "+H.STYLES[settings.style];}
+ g.save();g.translate(600,290);g.transform(1,0,Math.tan(settings.slant*Math.PI/180),1,0,0);
+ g.fillStyle=H.INKS[settings.ink];g.textAlign="center";g.textBaseline="middle";g.fillText(v.name,0,0);g.restore();
+ c._name=v.name;return c;}
+function sourceCanvas(){if(settings.mode==="type")return typedCanvas();
+ if(!strokes.length)return null;
+ var c=document.createElement("canvas");c.width=pad.width;c.height=pad.height;var g=c.getContext("2d");
+ strokes.forEach(function(st){g.save();g.strokeStyle=H.INKS[st.ink];g.fillStyle=H.INKS[st.ink];g.lineWidth=st.width*3;
+  g.lineCap="round";g.lineJoin="round";
+  if(st.points.length<2){g.beginPath();g.arc(st.points[0].x,st.points[0].y,st.width*1.5,0,Math.PI*2);g.fill();}
+  else{g.beginPath();g.moveTo(st.points[0].x,st.points[0].y);
+   for(var i=1;i<st.points.length-1;i++){var mx=(st.points[i].x+st.points[i+1].x)/2,my=(st.points[i].y+st.points[i+1].y)/2;
+    g.quadraticCurveTo(st.points[i].x,st.points[i].y,mx,my);}
+   g.lineTo(st.points[st.points.length-1].x,st.points[st.points.length-1].y);g.stroke();}
+  g.restore();});
+ c._name="my-signature";return c;}
+function alphaBox(c){var g=c.getContext("2d"),d=g.getImageData(0,0,c.width,c.height).data;
+ var minX=c.width,minY=c.height,maxX=-1,maxY=-1;
+ for(var y=0;y<c.height;y++)for(var x=0;x<c.width;x++){if(d[(y*c.width+x)*4+3]>8){
+  if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}}
+ if(maxX<0)return null;return{minX:minX,minY:minY,maxX:maxX,maxY:maxY};}
+function buildOutput(){var src=sourceCanvas();if(!src)return null;
+ var box=settings.trim==="trim"?H.trimBox(alphaBox(src),24,src.width,src.height):{x:0,y:0,w:src.width,h:src.height};
+ if(!box)return null;
+ var out=document.createElement("canvas");out.width=box.w*settings.scale;out.height=box.h*settings.scale;
+ var g=out.getContext("2d");if(settings.bg==="white"){g.fillStyle="#ffffff";g.fillRect(0,0,out.width,out.height);}
+ g.imageSmoothingEnabled=true;g.drawImage(src,box.x,box.y,box.w,box.h,0,0,out.width,out.height);
+ out._name=src._name;return out;}
+function refresh(){var out=buildOutput();
+ $("btnUndo").disabled=!strokes.length;$("btnClear").disabled=!strokes.length;
+ var ready=!!out;
+ ["btnDownload","btnCopyImg","btnCopySummary","btnReport"].forEach(function(id){$(id).disabled=!ready;});
+ if(!ready){$("previewImg").style.display="none";$("previewEmpty").style.display="block";$("pills").innerHTML="";lastSummary=null;return;}
+ var img=$("previewImg");img.src=out.toDataURL("image/png");img.style.display="inline-block";$("previewEmpty").style.display="none";
+ lastSummary={mode:settings.mode,ink:settings.ink,bg:settings.bg,w:out.width,h:out.height,file:H.fileName(out._name)};
+ $("pills").innerHTML='<span class="pill">Mode <b>'+(settings.mode==="type"?"Typed":"Hand drawn")+'</b></span>'+
+  '<span class="pill">Size <b>'+out.width+" x "+out.height+' px</b></span>'+
+  '<span class="pill">Background <b>'+H.esc(settings.bg)+'</b></span>';
+ setStatus("Signature ready. Download the PNG below.","ok");}
+function setMode(m){settings.mode=m;saveSettings();
+ $("btnModeDraw").classList.toggle("active",m==="draw");$("btnModeType").classList.toggle("active",m==="type");
+ $("drawPanel").hidden=m!=="draw";$("typePanel").hidden=m!=="type";
+ if(m==="type"&&!H.validateName($("nameInput").value).ok)setStatus("Type your name to see the signature.","");
+ refresh();}
+$("btnModeDraw").addEventListener("click",function(){setMode("draw");});
+$("btnModeType").addEventListener("click",function(){setMode("type");});
+$("btnSample").addEventListener("click",function(){setMode("draw");strokes=[];
+ var pts=[];for(var i=0;i<=60;i++){var t=i/60;pts.push({x:180+t*760,y:300-Math.sin(t*Math.PI*3)*95-t*40});}
+ strokes.push({ink:settings.ink,width:settings.pen,points:pts});
+ var pts2=[];for(var j=0;j<=30;j++){var u=j/30;pts2.push({x:220+u*680,y:360-Math.sin(u*Math.PI)*36});}
+ strokes.push({ink:settings.ink,width:Math.max(2,settings.pen-1),points:pts2});
+ renderPad();toast("Sample signature added. Clear it and draw your own when ready.");});
+document.querySelectorAll(".swatch").forEach(function(b){b.addEventListener("click",function(){
+ settings.ink=b.getAttribute("data-ink");saveSettings();
+ document.querySelectorAll(".swatch").forEach(function(x){x.classList.toggle("active",x===b);});
+ strokes.forEach(function(st){st.ink=settings.ink;});renderPad();});});
+$("penRange").addEventListener("input",function(){settings.pen=Number(this.value);$("penVal").textContent=this.value;saveSettings();});
+$("nameInput").addEventListener("input",function(){settings.name=this.value;saveSettings();refresh();});
+$("styleSelect").addEventListener("change",function(){settings.style=this.value;saveSettings();refresh();});
+$("slantRange").addEventListener("input",function(){settings.slant=Number(this.value);saveSettings();refresh();});
+$("bgSelect").addEventListener("change",function(){settings.bg=this.value;saveSettings();refresh();});
+$("scaleSelect").addEventListener("change",function(){settings.scale=Number(this.value);saveSettings();refresh();});
+$("trimSelect").addEventListener("change",function(){settings.trim=this.value;saveSettings();refresh();});
+$("btnUndo").addEventListener("click",function(){strokes.pop();renderPad();});
+$("btnClear").addEventListener("click",function(){strokes=[];renderPad();setStatus("Cleared. Draw your signature above.","");});
+function recordRecent(){if(!lastSummary)return;
+ var list=H.sanitizeRecent(JSON.parse(localStorage.getItem("dtz-sig-recent")||"[]"));
+ list.unshift({mode:lastSummary.mode,ink:lastSummary.ink,w:lastSummary.w,h:lastSummary.h,date:H.dateStamp()});
+ try{localStorage.setItem("dtz-sig-recent",JSON.stringify(list.slice(0,10)));}catch(e){}
+ renderRecent();}
+function renderRecent(){var list=H.sanitizeRecent(JSON.parse(localStorage.getItem("dtz-sig-recent")||"[]"));
+ $("recentList").innerHTML=list.length?list.map(function(r){return "<li><b>"+(r.mode==="type"?"Typed":"Hand drawn")+
+  "</b> signature, "+H.esc(r.ink)+" ink, "+r.w+" x "+r.h+" px, "+H.esc(r.date)+"</li>";}).join("")
+  :'<li>No signatures downloaded yet on this device.</li>';}
+$("btnClearRecent").addEventListener("click",function(){
+ if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";setTimeout(function(){clearArmed=false;$("btnClearRecent").textContent="Clear recent";},3000);return;}
+ localStorage.removeItem("dtz-sig-recent");clearArmed=false;this.textContent="Clear recent";renderRecent();toast("Recent signatures cleared.");});
+$("btnDownload").addEventListener("click",function(){var out=buildOutput();if(!out)return;
+ out.toBlob(function(blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=H.fileName(out._name);document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);recordRecent();toast("Signature PNG downloaded.");},"image/png");});
+$("btnCopyImg").addEventListener("click",function(){var out=buildOutput();if(!out)return;
+ if(!navigator.clipboard||!window.ClipboardItem){toast("Copy image is not supported in this browser. Use Download PNG.");return;}
+ out.toBlob(function(blob){navigator.clipboard.write([new ClipboardItem({"image/png":blob})])
+  .then(function(){toast("Signature image copied. Paste it into your document.");})
+  .catch(function(){toast("Copy was blocked. Use Download PNG instead.");});},"image/png");});
+$("btnCopySummary").addEventListener("click",function(){if(!lastSummary)return;
+ navigator.clipboard.writeText(H.summaryText(lastSummary)).then(function(){toast("Summary copied.");})
+ .catch(function(){toast("Copy was blocked by the browser.");});});
+$("btnReport").addEventListener("click",function(){if(!lastSummary)return;
+ var blob=new Blob([H.reportText(lastSummary)],{type:"text/plain"});var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="dtz-signature-report-"+H.dateStamp()+".txt";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ toast("Report downloaded.");});
+$("penRange").value=settings.pen;$("penVal").textContent=settings.pen;
+$("nameInput").value=settings.name;$("styleSelect").value=settings.style;$("slantRange").value=settings.slant;
+$("bgSelect").value=settings.bg;$("scaleSelect").value=String(settings.scale);$("trimSelect").value=settings.trim;
+document.querySelectorAll(".swatch").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-ink")===settings.ink);});
+renderRecent();setMode(settings.mode);renderPad();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
