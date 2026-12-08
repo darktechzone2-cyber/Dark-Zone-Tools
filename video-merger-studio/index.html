@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Video Merger - Join Multiple Videos Into One MP4 Online | Dark Tech Zone</title>
+<meta name="description" content="Join two or more video clips into one video free in your browser: reorder, trim, pick a transition, and export one MP4. Nothing uploaded, no watermark.">
+<meta property="og:title" content="Free Video Merger - Join Multiple Videos Into One MP4 Online | Dark Tech Zone">
+<meta property="og:description" content="Join two or more video clips into one video free in your browser: reorder, trim, pick a transition, and export one MP4. Nothing uploaded, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/video-merger-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/video-merger-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + uppercase tracked + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools, waive video poster (result video gets its src after a merge; merge video is hidden off-screen) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--ink-black:#010409;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.card h3{font-size:1rem;margin:18px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type="number"]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem;font-variant-numeric:tabular-nums}
+input[type="number"]{width:86px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.mini{padding:6px 10px;font-size:.85rem}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0}
+.pill b{color:var(--text);font-weight:600}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+.pill.good b{color:var(--ok)}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.mono{font-family:var(--mono);font-size:.85rem}
+#dropZone{border:2px dashed var(--border);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer}
+#dropZone.over{border-color:var(--accent);color:var(--text)}
+#dropZone b{color:var(--text)}
+.clip{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-top:12px;background:var(--surface2)}
+.clip canvas,.clip img{width:96px;height:54px;object-fit:cover;border-radius:8px;background:var(--ink-black);display:block}
+.clip .cname{font-weight:600;overflow-wrap:break-word}
+.clip .cmeta{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.clip .ccontrols{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.clip .ccontrols label{font-size:.85rem}
+.clip .ccontrols input[type="number"]{width:74px;padding:6px 8px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--accent);width:0%;transform-origin:left}
+video.result{width:100%;border-radius:10px;background:var(--ink-black);margin-top:12px;max-height:420px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.settings .field{display:flex;flex-direction:column;gap:6px}
+.settings .field label{font-size:.9rem}
+.settings .field select{width:100%}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}.clip{grid-template-columns:72px minmax(0,1fr)}.clip canvas,.clip img{width:72px;height:41px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Video Merger Studio</h1>
+<p class="sub">Join clips into one video, free in your browser.</p>
+</header>
+
+<div class="card">
+<h2>1. Add your clips</h2>
+<div id="dropZone" tabindex="0" role="button" aria-label="Add video clips">
+<b>Drop video files here</b><br>or tap to choose. MP4, WebM, MOV.<br>2 or more clips. Nothing uploaded.
+</div>
+<input type="file" id="fileInput" accept="video/*" multiple hidden>
+<div class="row" style="margin-top:12px">
+<button type="button" id="btnAdd">Choose videos</button>
+<button type="button" id="btnSamples">Use sample clips</button>
+<button type="button" id="btnClearClips" class="danger" disabled>Clear all</button>
+</div>
+<p class="note" id="clipCount">No clips yet. Add at least 2 videos to merge.</p>
+<div id="clipList"></div>
+</div>
+
+<div class="card">
+<h2>2. Output settings</h2>
+<div class="settings">
+<div class="field"><label for="resSelect">Output size</label>
+<select id="resSelect">
+<option value="first">Same as first clip</option>
+<option value="1280x720">1280 &times; 720 (HD)</option>
+<option value="854x480">854 &times; 480</option>
+<option value="640x360">640 &times; 360 (small file)</option>
+</select></div>
+<div class="field"><label for="fitSelect">Clips of a different shape</label>
+<select id="fitSelect">
+<option value="fit">Fit (black bars, whole picture)</option>
+<option value="fill">Fill (crop edges, no bars)</option>
+</select></div>
+<div class="field"><label for="transSelect">Between clips</label>
+<select id="transSelect">
+<option value="cut">Straight cut</option>
+<option value="fade">Fade to black (0.5s)</option>
+</select></div>
+<div class="field"><label for="qualitySelect">Quality</label>
+<select id="qualitySelect">
+<option value="2500000">Standard (2.5 Mbps)</option>
+<option value="5000000" selected>High (5 Mbps)</option>
+<option value="8000000">Best (8 Mbps)</option>
+</select></div>
+</div>
+<p class="note" id="formatNote">Output format is picked by your browser: MP4 in Safari, WebM in Chrome, Edge and Firefox.</p>
+</div>
+
+<div class="card">
+<h2>3. Merge</h2>
+<p class="note">Merging plays your clips back to back and records them into one file, so a merge takes about as long as the video itself. Keep this tab open until it finishes.</p>
+<div class="row">
+<button type="button" id="btnMerge" class="primary" disabled>Merge videos</button>
+<button type="button" id="btnCancel" class="danger" disabled>Cancel</button>
+</div>
+<div class="progress" id="progressWrap" hidden><i id="progressBar"></i></div>
+<p class="status" id="mergeStatus" role="status"></p>
+<div id="resultWrap" hidden>
+<video id="resultVideo" class="result" controls playsinline></video>
+<p class="note" id="resultMeta"></p>
+<div class="row" style="margin-top:10px">
+<button type="button" id="btnDownload" class="primary">Download merged video</button>
+<button type="button" id="btnSummary">Copy summary</button>
+<button type="button" id="btnReport">Download report</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Recent merges</h2>
+<p class="note">Only the file name, clip count and length are kept on this device. Your videos are never stored.</p>
+<ul class="recent" id="recentList"></ul>
+<div class="row" style="margin-top:10px">
+<button type="button" id="btnClearRecent" class="mini danger">Clear history</button>
+<button type="button" id="btnReset" class="mini">Reset settings</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Merging is real time: a 60 second merge takes about 60 seconds, plus a few seconds to save.</li>
+<li>Clips are re-recorded, so the result is a little softer than the originals. Use Best quality for important videos.</li>
+<li>Clips with different sizes, shapes and frame rates can be mixed. Silent clips merge fine.</li>
+<li>Very long merges on a phone can be slow. For long videos, merge on a computer.</li>
+<li>Only merge videos you recorded yourself or have the right to use.</li>
+</ul>
+<p class="note">Made with <a href="https://darktechzon.site/">Dark Tech Zone</a>. Free, no account, nothing uploaded.</p>
+</div>
+
+<footer>Dark Tech Zone, Video Merger Studio, <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<video id="mergeVideo" playsinline preload="auto" style="position:fixed;left:-9999px;top:0;width:320px;height:180px" aria-hidden="true"></video>
+<canvas id="mergeCanvas" style="position:fixed;left:-9999px;top:0" aria-hidden="true"></canvas>
+<script>
+/* DTZ Video Merger Studio — pure helpers (no DOM). Tested by test/test.mjs */
+var CANON = 'https://darktechzon.site/video-merger-studio/';
+var RECENT_KEY = 'dtz-video-merger-recent-v1';
+var SETTINGS_KEY = 'dtz-video-merger-settings-v1';
+var MAX_RECENT = 10;
+var MAX_CLIPS = 10;
+var MAX_FILE_BYTES = 500 * 1024 * 1024;
+var MAX_CLIP_SECONDS = 600;
+var MAX_TOTAL_SECONDS = 1800;
+var FADE_SECONDS = 0.5;
+var SAMPLE_SECONDS = 3;
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function clamp(v, lo, hi) {
+  v = Number(v);
+  if (!isFinite(v)) return lo;
+  return Math.min(hi, Math.max(lo, v));
+}
+function cleanText(v, max) {
+  var s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return s.slice(0, max);
+}
+function safeFilePart(v) {
+  var s = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return s || 'video';
+}
+function dateStamp(d) {
+  d = (d && typeof d.getFullYear === 'function') ? d : new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function fmtTime(s) {
+  s = Number(s);
+  if (!isFinite(s) || s < 0) return '';
+  s = Math.round(s * 10) / 10;
+  var m = Math.floor(s / 60), sec = s - m * 60;
+  if (m === 0) return (Math.round(sec * 10) / 10) + 's';
+  return m + ':' + (sec < 10 ? '0' : '') + (Math.round(sec * 10) / 10);
+}
+function fmtBytes(b) {
+  b = Number(b);
+  if (!isFinite(b) || b < 0) return '';
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (Math.round(b / 102.4) / 10) + ' KB';
+  if (b < 1024 * 1024 * 1024) return (Math.round(b / 104857.6) / 10) + ' MB';
+  return (Math.round(b / 107374182.4) / 10) + ' GB';
+}
+function fmtDuration(total) {
+  total = Math.round(Number(total));
+  if (!isFinite(total) || total < 0) return '';
+  if (total < 60) return total + (total === 1 ? ' second' : ' seconds');
+  var m = Math.floor(total / 60), s = total % 60;
+  var h = Math.floor(m / 60);
+  var out = '';
+  if (h) out += h + (h === 1 ? ' hour' : ' hours');
+  if (m % 60) out += (out ? ' ' : '') + (m % 60) + ((m % 60) === 1 ? ' minute' : ' minutes');
+  if (s && !h) out += (out ? ' ' : '') + s + (s === 1 ? ' second' : ' seconds');
+  return out || '0 seconds';
+}
+/* Fit a source frame into a destination frame. mode 'fit' keeps the whole
+   picture (letterbox), 'fill' crops the edges (no bars). */
+function fitRect(srcW, srcH, dstW, dstH, mode) {
+  srcW = Number(srcW); srcH = Number(srcH); dstW = Number(dstW); dstH = Number(dstH);
+  if (!isFinite(srcW) || !isFinite(srcH) || !isFinite(dstW) || !isFinite(dstH) || srcW <= 0 || srcH <= 0 || dstW <= 0 || dstH <= 0) return null;
+  var scale = mode === 'fill'
+    ? Math.max(dstW / srcW, dstH / srcH)
+    : Math.min(dstW / srcW, dstH / srcH);
+  var w = srcW * scale, h = srcH * scale;
+  return { x: (dstW - w) / 2, y: (dstH - h) / 2, w: w, h: h };
+}
+function validateClipFile(file) {
+  if (!file || typeof file !== 'object') return { ok: false, reason: 'Not a file.' };
+  var type = String(file.type || '');
+  if (type && type.indexOf('video/') !== 0) return { ok: false, reason: 'Not a video file.' };
+  if (!type && !/\.(mp4|webm|mov|m4v|mkv|avi|3gp)$/i.test(String(file.name || ''))) return { ok: false, reason: 'Not a video file.' };
+  if (Number(file.size) > MAX_FILE_BYTES) return { ok: false, reason: 'Over the 500 MB limit.' };
+  return { ok: true, reason: '' };
+}
+function clampTrim(start, end, duration) {
+  duration = Number(duration);
+  if (!isFinite(duration) || duration <= 0) return null;
+  var s = clamp(start, 0, duration), e = clamp(end, 0, duration);
+  if (e - s < 0.1) return null;
+  return { start: Math.round(s * 10) / 10, end: Math.round(e * 10) / 10 };
+}
+function clipSeconds(clip) {
+  if (!clip) return 0;
+  var t = clampTrim(clip.trimStart, clip.trimEnd, clip.duration);
+  return t ? t.end - t.start : 0;
+}
+function totalSeconds(clips) {
+  if (!Array.isArray(clips)) return 0;
+  var sum = 0;
+  for (var i = 0; i < clips.length; i++) sum += clipSeconds(clips[i]);
+  return Math.round(sum * 10) / 10;
+}
+function resolveOutputSize(mode, firstW, firstH) {
+  if (mode === '1280x720') return { w: 1280, h: 720 };
+  if (mode === '854x480') return { w: 854, h: 480 };
+  if (mode === '640x360') return { w: 640, h: 360 };
+  var w = Math.round(Number(firstW) || 0), h = Math.round(Number(firstH) || 0);
+  if (w <= 0 || h <= 0) return { w: 1280, h: 720 };
+  w -= w % 2; h -= h % 2;
+  if (w > 1920) { h = Math.round(h * 1920 / w); h -= h % 2; w = 1920; }
+  if (h > 1080) { w = Math.round(w * 1080 / h); w -= w % 2; h = 1080; }
+  return { w: Math.max(2, w), h: Math.max(2, h) };
+}
+function pickMimeType(isSupported) {
+  var candidates = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  for (var i = 0; i < candidates.length; i++) {
+    try { if (isSupported(candidates[i])) return candidates[i]; } catch (e) { /* ignore */ }
+  }
+  return '';
+}
+function mimeExtension(mime) {
+  return String(mime || '').indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+}
+function mergeFileName(ext, d) {
+  return 'dtz-merged-video-' + dateStamp(d) + '.' + (ext || 'webm');
+}
+function reportFileName(d) {
+  return 'dtz-video-merger-report-' + dateStamp(d) + '.txt';
+}
+var DEFAULT_SETTINGS = { res: 'first', fit: 'fit', trans: 'cut', quality: '5000000' };
+function sanitizeSettings(raw) {
+  var out = { res: DEFAULT_SETTINGS.res, fit: DEFAULT_SETTINGS.fit, trans: DEFAULT_SETTINGS.trans, quality: DEFAULT_SETTINGS.quality };
+  if (!raw || typeof raw !== 'object') return out;
+  if (['first', '1280x720', '854x480', '640x360'].indexOf(raw.res) !== -1) out.res = raw.res;
+  if (['fit', 'fill'].indexOf(raw.fit) !== -1) out.fit = raw.fit;
+  if (['cut', 'fade'].indexOf(raw.trans) !== -1) out.trans = raw.trans;
+  if (['2500000', '5000000', '8000000'].indexOf(String(raw.quality)) !== -1) out.quality = String(raw.quality);
+  return out;
+}
+function sanitizeRecent(raw) {
+  if (!Array.isArray(raw)) return [];
+  var out = [];
+  for (var i = 0; i < raw.length && out.length < MAX_RECENT; i++) {
+    var r = raw[i];
+    if (!r || typeof r !== 'object') continue;
+    var name = cleanText(r.name, 80);
+    var clips = clamp(r.clips, 0, MAX_CLIPS);
+    var seconds = clamp(r.seconds, 0, MAX_TOTAL_SECONDS);
+    if (!name || !clips || !seconds) continue;
+    out.push({ name: name, clips: clips, seconds: seconds, size: clamp(r.size, 0, 1e12), date: cleanText(r.date, 10) });
+  }
+  return out;
+}
+function sampleSpec(i) {
+  var specs = [
+    { label: 'Sample clip 1', text: 'CLIP 1', bg1: '#0b3b4a', bg2: '#00e5ff', freq: 440 },
+    { label: 'Sample clip 2', text: 'CLIP 2', bg1: '#3a0b33', bg2: '#ff2e88', freq: 660 }
+  ];
+  return specs[i % specs.length];
+}
+function buildSummary(o) {
+  var lines = [];
+  lines.push('Merged video: ' + o.name);
+  lines.push('Clips: ' + o.clips.length + ' (' + o.clips.map(function (c) { return c.name; }).join(', ') + ')');
+  lines.push('Total length: ' + fmtDuration(o.seconds) + ' (' + o.seconds + 's)');
+  lines.push('Output: ' + o.size.w + 'x' + o.size.h + ', ' + o.fit + ', ' + (o.trans === 'fade' ? 'fade to black' : 'straight cut') + ', ' + o.ext.toUpperCase());
+  lines.push('File size: ' + fmtBytes(o.bytes));
+  lines.push('Made with Dark Tech Zone Video Merger Studio: ' + CANON);
+  return lines.join('\n');
+}
+function buildReport(o) {
+  var lines = [];
+  lines.push('DARK TECH ZONE - VIDEO MERGER REPORT');
+  lines.push('Date: ' + dateStamp(new Date(o.when || Date.now())));
+  lines.push('');
+  lines.push('Merged file: ' + o.name);
+  lines.push('File size: ' + fmtBytes(o.bytes) + ' (' + o.bytes + ' bytes)');
+  lines.push('Total length: ' + fmtDuration(o.seconds) + ' (' + o.seconds + 's)');
+  lines.push('Output size: ' + o.size.w + 'x' + o.size.h);
+  lines.push('Fit: ' + o.fit + ' | Transition: ' + (o.trans === 'fade' ? 'fade to black (0.5s)' : 'straight cut'));
+  lines.push('Format: ' + o.ext.toUpperCase() + ' | Quality: ' + (Number(o.quality) / 1000000) + ' Mbps');
+  lines.push('');
+  lines.push('CLIPS (' + o.clips.length + '):');
+  o.clips.forEach(function (c, i) {
+    lines.push((i + 1) + '. ' + c.name + ' - ' + fmtDuration(c.seconds) + ' used of ' + fmtDuration(c.duration) + ' (' + c.trimStart + 's to ' + c.trimEnd + 's), ' + c.w + 'x' + c.h + ', ' + fmtBytes(c.size));
+  });
+  lines.push('');
+  lines.push('Method: clips played back to back in the browser and re-recorded into one file. Merging runs in real time.');
+  lines.push('Made with Dark Tech Zone Video Merger Studio: ' + CANON);
+  return lines.join('\n');
+}
+</script>
+<script>
+(function () {
+'use strict';
+function $(id) { return document.getElementById(id); }
+var fileInput = $('fileInput'), dropZone = $('dropZone'), clipList = $('clipList'),
+  clipCount = $('clipCount'), btnAdd = $('btnAdd'), btnSamples = $('btnSamples'),
+  btnClearClips = $('btnClearClips'), resSelect = $('resSelect'), fitSelect = $('fitSelect'),
+  transSelect = $('transSelect'), qualitySelect = $('qualitySelect'),
+  btnMerge = $('btnMerge'), btnCancel = $('btnCancel'), progressWrap = $('progressWrap'),
+  progressBar = $('progressBar'), mergeStatus = $('mergeStatus'), resultWrap = $('resultWrap'),
+  resultVideo = $('resultVideo'), resultMeta = $('resultMeta'), btnDownload = $('btnDownload'),
+  btnSummary = $('btnSummary'), btnReport = $('btnReport'), recentList = $('recentList'),
+  btnClearRecent = $('btnClearRecent'), btnReset = $('btnReset'), toastEl = $('toast'),
+  mergeVideo = $('mergeVideo'), mergeCanvas = $('mergeCanvas');
+
+var clips = [];
+var clipSeq = 0;
+var merging = false, cancelFlag = false, sampleBusy = false;
+var resultBlob = null, resultInfo = null, resultUrl = null;
+var confirmClearRecent = false, confirmClearClips = false, confirmReset = false;
+var audioCtx = null, mediaSource = null;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+}
+function setStatus(msg, kind) {
+  mergeStatus.textContent = msg || '';
+  mergeStatus.className = 'status' + (kind ? ' ' + kind : '');
+}
+function loadSettings() {
+  try { return sanitizeSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null')); }
+  catch (e) { return sanitizeSettings(null); }
+}
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+}
+function loadRecent() {
+  try { return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || 'null')); }
+  catch (e) { return []; }
+}
+function saveRecent(list) {
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
+}
+var settings = loadSettings();
+resSelect.value = settings.res; fitSelect.value = settings.fit;
+transSelect.value = settings.trans; qualitySelect.value = settings.quality;
+[resSelect, fitSelect, transSelect, qualitySelect].forEach(function (el) {
+  el.addEventListener('change', function () {
+    settings = { res: resSelect.value, fit: fitSelect.value, trans: transSelect.value, quality: qualitySelect.value };
+    saveSettings();
+  });
+});
+if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported) {
+  var fmt = pickMimeType(function (m) { return MediaRecorder.isTypeSupported(m); });
+  $('formatNote').textContent = fmt.indexOf('mp4') !== -1
+    ? 'Your browser will export MP4.'
+    : 'Your browser will export WebM (MP4 in Safari).';
+}
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function ensureMediaSource() {
+  if (mediaSource) return mediaSource;
+  var ctx = getAudioCtx();
+  if (!ctx) return null;
+  mediaSource = ctx.createMediaElementSource(mergeVideo);
+  return mediaSource;
+}
+
+function readMeta(file) {
+  return new Promise(function (resolve) {
+    var url = URL.createObjectURL(file);
+    var v = document.createElement('video');
+    v.preload = 'metadata';
+    v.muted = true;
+    var done = false;
+    function finish(ok) {
+      if (done) return; done = true;
+      if (ok) resolve({ url: url, duration: v.duration, width: v.videoWidth, height: v.videoHeight });
+      else { URL.revokeObjectURL(url); resolve(null); }
+    }
+    v.onloadedmetadata = function () {
+      if (!isFinite(v.duration) || v.duration <= 0) { finish(false); return; }
+      finish(true);
+    };
+    v.onerror = function () { finish(false); };
+    setTimeout(function () { finish(false); }, 15000);
+    v.src = url;
+  });
+}
+function captureThumb(clip) {
+  return new Promise(function (resolve) {
+    var v = document.createElement('video');
+    v.preload = 'auto';
+    v.muted = true;
+    v.src = clip.url;
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      try {
+        var c = document.createElement('canvas');
+        c.width = 96; c.height = 54;
+        var g = c.getContext('2d');
+        var r = fitRect(v.videoWidth || 16, v.videoHeight || 9, 96, 54, 'fill') || { x: 0, y: 0, w: 96, h: 54 };
+        g.fillStyle = '#000'; g.fillRect(0, 0, 96, 54);
+        g.drawImage(v, r.x, r.y, r.w, r.h);
+        resolve(c.toDataURL('image/jpeg', 0.7));
+      } catch (e) { resolve(''); }
+    }
+    v.onseeked = finish;
+    v.onerror = function () { resolve(''); };
+    setTimeout(function () { resolve(''); }, 8000);
+    v.currentTime = Math.min(0.1, (clip.duration || 1) / 2);
+  });
+}
+function addFiles(list) {
+  var files = Array.prototype.slice.call(list || []);
+  if (!files.length) return;
+  var added = 0, skipped = [];
+  var queue = files.slice();
+  function next() {
+    if (!queue.length) {
+      renderClips();
+      if (added) toast(added + (added === 1 ? ' clip added.' : ' clips added.'));
+      if (skipped.length) setStatus('Skipped: ' + skipped.join(' '), 'err');
+      return;
+    }
+    var file = queue.shift();
+    var check = validateClipFile(file);
+    if (!check.ok) { skipped.push(cleanText(file.name, 30) + ' (' + check.reason + ')'); next(); return; }
+    if (clips.length >= MAX_CLIPS) { skipped.push('Clip limit is ' + MAX_CLIPS + '.'); next(); return; }
+    readMeta(file).then(function (meta) {
+      if (!meta) { skipped.push(cleanText(file.name, 30) + ' (could not read video)'); next(); return; }
+      if (meta.duration > MAX_CLIP_SECONDS) { skipped.push(cleanText(file.name, 30) + ' (over 10 minutes)'); URL.revokeObjectURL(meta.url); next(); return; }
+      var clip = {
+        id: ++clipSeq, file: file, name: file.name, url: meta.url,
+        duration: Math.round(meta.duration * 10) / 10,
+        width: meta.width, height: meta.height, size: file.size,
+        trimStart: 0, trimEnd: Math.round(meta.duration * 10) / 10, thumb: ''
+      };
+      clips.push(clip); added++;
+      captureThumb(clip).then(function (dataUrl) {
+        clip.thumb = dataUrl;
+        var img = document.querySelector('[data-thumb="' + clip.id + '"]');
+        if (img && dataUrl) img.src = dataUrl;
+      });
+      next();
+    });
+  }
+  next();
+}
+function renderClips() {
+  clipList.innerHTML = '';
+  clips.forEach(function (clip, idx) {
+    var row = document.createElement('div');
+    row.className = 'clip';
+    var thumb = document.createElement('img');
+    thumb.alt = '';
+    thumb.setAttribute('data-thumb', String(clip.id));
+    if (clip.thumb) thumb.src = clip.thumb;
+    row.appendChild(thumb);
+    var body = document.createElement('div');
+    var name = document.createElement('div');
+    name.className = 'cname';
+    name.textContent = clip.name;
+    body.appendChild(name);
+    var meta = document.createElement('div');
+    meta.className = 'cmeta';
+    meta.textContent = fmtTime(clip.duration) + '  ·  ' + fmtBytes(clip.size) + '  ·  ' + clip.width + 'x' + clip.height + '  ·  clip ' + (idx + 1) + ' of ' + clips.length;
+    body.appendChild(meta);
+    var ctrls = document.createElement('div');
+    ctrls.className = 'ccontrols';
+    var labS = document.createElement('label');
+    labS.textContent = 'Start ';
+    var inS = document.createElement('input');
+    inS.type = 'number'; inS.min = '0'; inS.max = String(clip.duration); inS.step = '0.1'; inS.value = String(clip.trimStart);
+    inS.setAttribute('aria-label', 'Trim start seconds for ' + clip.name);
+    inS.addEventListener('change', function () {
+      var t = clampTrim(Number(inS.value), clip.trimEnd, clip.duration);
+      if (!t) { inS.value = String(clip.trimStart); setStatus('Trim needs at least 0.1s of video.', 'err'); return; }
+      clip.trimStart = t.start; inS.value = String(t.start); updateCounts();
+    });
+    labS.appendChild(inS);
+    var labE = document.createElement('label');
+    labE.textContent = 'End ';
+    var inE = document.createElement('input');
+    inE.type = 'number'; inE.min = '0'; inE.max = String(clip.duration); inE.step = '0.1'; inE.value = String(clip.trimEnd);
+    inE.setAttribute('aria-label', 'Trim end seconds for ' + clip.name);
+    inE.addEventListener('change', function () {
+      var t = clampTrim(clip.trimStart, Number(inE.value), clip.duration);
+      if (!t) { inE.value = String(clip.trimEnd); setStatus('Trim needs at least 0.1s of video.', 'err'); return; }
+      clip.trimEnd = t.end; inE.value = String(t.end); updateCounts();
+    });
+    labE.appendChild(inE);
+    ctrls.appendChild(labS); ctrls.appendChild(labE);
+    function mkBtn(label, title, fn, dis) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mini'; b.textContent = label; b.title = title;
+      b.disabled = !!dis;
+      b.addEventListener('click', fn);
+      return b;
+    }
+    ctrls.appendChild(mkBtn('Up', 'Move clip earlier', function () { moveClip(idx, -1); }, idx === 0));
+    ctrls.appendChild(mkBtn('Down', 'Move clip later', function () { moveClip(idx, 1); }, idx === clips.length - 1));
+    ctrls.appendChild(mkBtn('Remove', 'Remove this clip', function () { removeClip(idx); }, false));
+    body.appendChild(ctrls);
+    row.appendChild(body);
+    clipList.appendChild(row);
+  });
+  updateCounts();
+}
+function moveClip(idx, dir) {
+  var j = idx + dir;
+  if (j < 0 || j >= clips.length) return;
+  var tmp = clips[idx]; clips[idx] = clips[j]; clips[j] = tmp;
+  renderClips();
+}
+function removeClip(idx) {
+  var clip = clips[idx];
+  if (clip) URL.revokeObjectURL(clip.url);
+  clips.splice(idx, 1);
+  renderClips();
+  toast('Clip removed.');
+}
+function updateCounts() {
+  var total = totalSeconds(clips);
+  if (!clips.length) clipCount.textContent = 'No clips yet. Add at least 2 videos to merge.';
+  else clipCount.textContent = clips.length + (clips.length === 1 ? ' clip' : ' clips') + '  ·  total ' + fmtDuration(total) + ' (' + fmtTime(total) + ')' + (clips.length < 2 ? '  ·  add one more clip to merge' : '');
+  btnMerge.disabled = merging || clips.length < 2 || total <= 0 || total > MAX_TOTAL_SECONDS;
+  btnClearClips.disabled = merging || !clips.length;
+  if (total > MAX_TOTAL_SECONDS) setStatus('Total length is over 30 minutes. Trim clips or remove some.', 'err');
+}
+function renderRecent() {
+  var list = loadRecent();
+  recentList.innerHTML = '';
+  if (!list.length) {
+    var li = document.createElement('li');
+    li.textContent = 'No merges yet.';
+    recentList.appendChild(li);
+    return;
+  }
+  list.forEach(function (r) {
+    var li = document.createElement('li');
+    var b = document.createElement('b');
+    b.textContent = r.name;
+    li.appendChild(b);
+    li.appendChild(document.createTextNode('  ·  ' + r.clips + ' clips  ·  ' + fmtDuration(r.seconds) + '  ·  ' + fmtBytes(r.size) + '  ·  ' + r.date));
+    recentList.appendChild(li);
+  });
+}
+function downloadBlob(blob, name) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+}
+function downloadText(text, name) {
+  downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), name);
+}
+
+function makeSampleClip(spec) {
+  return new Promise(function (resolve, reject) {
+    var ctx = getAudioCtx();
+    if (!ctx || typeof MediaRecorder === 'undefined') { reject(new Error('Sample clips need the browser recorder.')); return; }
+    var canvas = document.createElement('canvas');
+    canvas.width = 640; canvas.height = 360;
+    var g = canvas.getContext('2d');
+    var dest = ctx.createMediaStreamDestination();
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = spec.freq;
+    var t0 = ctx.currentTime + 0.05;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.25, t0 + 0.1);
+    gain.gain.setValueAtTime(0.25, t0 + SAMPLE_SECONDS - 0.2);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + SAMPLE_SECONDS);
+    osc.connect(gain); gain.connect(dest);
+    osc.start(t0); osc.stop(t0 + SAMPLE_SECONDS + 0.05);
+    var stream = canvas.captureStream(30);
+    dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+    var mime = pickMimeType(function (m) { return MediaRecorder.isTypeSupported(m); });
+    var rec;
+    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e) { reject(e); return; }
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    var started = Date.now();
+    var anim = setInterval(function () {
+      var t = (Date.now() - started) / 1000;
+      g.fillStyle = spec.bg1; g.fillRect(0, 0, 640, 360);
+      g.fillStyle = spec.bg2;
+      for (var i = 0; i < 8; i++) {
+        var x = 60 + i * 70 + Math.sin(t * 2 + i) * 12;
+        var h = 60 + Math.abs(Math.sin(t * 2 + i)) * 150;
+        g.fillRect(x, 300 - h, 34, h);
+      }
+      g.fillStyle = '#ffffff'; g.font = 'bold 44px Arial'; g.textAlign = 'center';
+      g.fillText(spec.text, 320, 80);
+      g.font = '20px Arial'; g.fillStyle = '#eef3fb';
+      g.fillText('Dark Tech Zone sample', 320, 115);
+    }, 100);
+    rec.onstop = function () {
+      clearInterval(anim);
+      var blob = new Blob(chunks, { type: rec.mimeType || mime || 'video/webm' });
+      resolve(new File([blob], spec.label.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webm', { type: blob.type }));
+    };
+    rec.start();
+    setTimeout(function () { try { rec.stop(); } catch (e) {} }, SAMPLE_SECONDS * 1000 + 300);
+  });
+}
+btnSamples.addEventListener('click', function () {
+  if (sampleBusy || merging) return;
+  if (typeof MediaRecorder === 'undefined') { toast('Sample clips need the browser recorder, which is not available here.'); return; }
+  sampleBusy = true; btnSamples.disabled = true;
+  setStatus('Making 2 sample clips (3 seconds each). Please wait.', '');
+  var p = makeSampleClip(sampleSpec(0)).then(function (f1) {
+    return makeSampleClip(sampleSpec(1)).then(function (f2) { return [f1, f2]; });
+  });
+  p.then(function (files) { addFiles(files); })
+    .catch(function () { setStatus('Could not make sample clips in this browser. Choose video files instead.', 'err'); })
+    .then(function () { sampleBusy = false; btnSamples.disabled = false; setStatus('', ''); });
+});
+
+function waitFor(el, event, timeoutMs) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    function ok() { if (!done) { done = true; cleanup(); resolve(); } }
+    function bad() { if (!done) { done = true; cleanup(); reject(new Error(event + ' failed')); } }
+    function cleanup() { el.removeEventListener(event, ok); el.removeEventListener('error', bad); clearTimeout(t); }
+    var t = setTimeout(bad, timeoutMs || 15000);
+    el.addEventListener(event, ok);
+    el.addEventListener('error', bad);
+  });
+}
+function seekTo(video, t) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    function ok() { if (!done) { done = true; video.removeEventListener('seeked', ok); clearTimeout(tm); resolve(); } }
+    var tm = setTimeout(function () { if (!done) { done = true; video.removeEventListener('seeked', ok); reject(new Error('seek timeout')); } }, 10000);
+    video.addEventListener('seeked', ok);
+    try { video.currentTime = t; } catch (e) { ok(); }
+  });
+}
+function drawFrame(video, ctx, rect, fadeAlpha) {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, mergeCanvas.width, mergeCanvas.height);
+  if (rect && video.readyState >= 2) {
+    try { ctx.drawImage(video, rect.x, rect.y, rect.w, rect.h); } catch (e) {}
+  }
+  if (fadeAlpha > 0) {
+    ctx.fillStyle = 'rgba(0,0,0,' + fadeAlpha.toFixed(3) + ')';
+    ctx.fillRect(0, 0, mergeCanvas.width, mergeCanvas.height);
+  }
+}
+function mergeAll() {
+  if (merging) return;
+  if (typeof MediaRecorder === 'undefined') { setStatus('This browser cannot record video. Try Chrome, Edge, Firefox or Safari.', 'err'); return; }
+  var ctx = getAudioCtx();
+  if (!ctx) { setStatus('This browser cannot mix audio. Try another browser.', 'err'); return; }
+  var total = totalSeconds(clips);
+  if (clips.length < 2 || total <= 0) { setStatus('Add at least 2 clips first.', 'err'); return; }
+  if (total > MAX_TOTAL_SECONDS) { setStatus('Total length is over 30 minutes. Trim clips or remove some.', 'err'); return; }
+  merging = true; cancelFlag = false;
+  btnMerge.disabled = true; btnCancel.disabled = false;
+  btnAdd.disabled = true; btnSamples.disabled = true; btnClearClips.disabled = true;
+  resultWrap.hidden = true;
+  progressWrap.hidden = false; progressBar.style.width = '0%';
+  setStatus('Starting merge…', '');
+  var outSize = resolveOutputSize(settings.res, clips[0].width, clips[0].height);
+  mergeCanvas.width = outSize.w; mergeCanvas.height = outSize.h;
+  var g = mergeCanvas.getContext('2d');
+  var dest = ctx.createMediaStreamDestination();
+  var src = ensureMediaSource();
+  if (src) { try { src.disconnect(); } catch (e) {} src.connect(dest); }
+  var stream = mergeCanvas.captureStream(30);
+  dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+  var mime = pickMimeType(function (m) { return MediaRecorder.isTypeSupported(m); });
+  var ext = mimeExtension(mime);
+  var rec;
+  try {
+    rec = mime
+      ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: Number(settings.quality), audioBitsPerSecond: 128000 })
+      : new MediaRecorder(stream, { videoBitsPerSecond: Number(settings.quality), audioBitsPerSecond: 128000 });
+  } catch (e) {
+    try { rec = new MediaRecorder(stream); } catch (e2) { merging = false; resetMergeButtons(); setStatus('This browser cannot start the recorder. Try another browser.', 'err'); return; }
+  }
+  var chunks = [];
+  rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+  var stopped = new Promise(function (resolve) { rec.onstop = resolve; });
+  var elapsedBase = 0;
+  var rafId = 0, currentClip = null, currentRect = null, currentStart = 0, currentEnd = 0, currentIdx = 0;
+  var failed = null;
+  function frameLoop() {
+    if (!merging) return;
+    if (!currentClip) return;
+    var pos = mergeVideo.currentTime;
+    var used = clamp(pos - currentStart, 0, currentEnd - currentStart);
+    var alpha = 0;
+    if (settings.trans === 'fade') {
+      var half = FADE_SECONDS / 2;
+      if (currentIdx > 0 && used < half) alpha = 1 - used / half;
+      else if (currentIdx < clips.length - 1 && (currentEnd - currentStart) - used < half) alpha = 1 - ((currentEnd - currentStart) - used) / half;
+    }
+    drawFrame(mergeVideo, g, currentRect, alpha);
+    var done = elapsedBase + used;
+    progressBar.style.width = Math.min(100, (done / total) * 100) + '%';
+    mergeStatus.textContent = 'Merging clip ' + (currentIdx + 1) + ' of ' + clips.length + ' — ' + fmtTime(done) + ' of ' + fmtTime(total) + '. Keep this tab open.';
+    rafId = requestAnimationFrame(frameLoop);
+  }
+  function playClip(i) {
+    if (cancelFlag) return Promise.resolve(false);
+    currentIdx = i;
+    currentClip = clips[i];
+    var t = clampTrim(currentClip.trimStart, currentClip.trimEnd, currentClip.duration);
+    if (!t) return Promise.resolve(false);
+    currentStart = t.start; currentEnd = t.end;
+    currentRect = fitRect(currentClip.width, currentClip.height, outSize.w, outSize.h, settings.fit);
+    mergeVideo.src = currentClip.url;
+    return waitFor(mergeVideo, 'loadedmetadata').then(function () {
+      return seekTo(mergeVideo, currentStart);
+    }).then(function () {
+      var playFailed = false;
+      var playP = mergeVideo.play();
+      if (playP && playP.catch) playP.catch(function () { playFailed = true; });
+      frameLoop();
+      return new Promise(function (resolve, reject) {
+        var iv = setInterval(function () {
+          if (playFailed) { clearInterval(iv); reject(new Error('The browser blocked playback. Tap Merge again.')); return; }
+          if (cancelFlag) { clearInterval(iv); resolve(false); return; }
+          if (mergeVideo.ended || mergeVideo.currentTime >= currentEnd - 0.05) {
+            clearInterval(iv);
+            elapsedBase += currentEnd - currentStart;
+            resolve(true);
+          }
+        }, 120);
+      });
+    });
+  }
+  function finish(ok) {
+    cancelAnimationFrame(rafId);
+    try { mergeVideo.pause(); } catch (e) {}
+    if (src) { try { src.disconnect(dest); } catch (e) {} }
+    merging = false;
+    resetMergeButtons();
+    if (!ok) {
+      progressWrap.hidden = true;
+      setStatus('Merge cancelled. Your clips are still here.', 'err');
+      return;
+    }
+    stopped.then(function () {
+      var blob = new Blob(chunks, { type: rec.mimeType || mime || 'video/webm' });
+      var name = mergeFileName(ext);
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      resultUrl = URL.createObjectURL(blob);
+      resultBlob = blob;
+      resultInfo = {
+        name: name, bytes: blob.size, seconds: total, size: outSize,
+        fit: settings.fit, trans: settings.trans, quality: settings.quality, ext: ext,
+        clips: clips.map(function (c) {
+          var tr = clampTrim(c.trimStart, c.trimEnd, c.duration) || { start: 0, end: 0 };
+          return { name: c.name, seconds: Math.round((tr.end - tr.start) * 10) / 10, duration: c.duration, trimStart: tr.start, trimEnd: tr.end, w: c.width, h: c.height, size: c.size };
+        })
+      };
+      resultVideo.src = resultUrl;
+      resultMeta.textContent = name + '  ·  ' + fmtDuration(total) + '  ·  ' + outSize.w + 'x' + outSize.h + '  ·  ' + fmtBytes(blob.size);
+      resultWrap.hidden = false;
+      progressBar.style.width = '100%';
+      setStatus('Merge complete. Play it above, then download.', 'ok');
+      var recent = loadRecent();
+      recent.unshift({ name: name, clips: clips.length, seconds: total, size: blob.size, date: dateStamp(new Date()) });
+      saveRecent(sanitizeRecent(recent));
+      renderRecent();
+      toast('Merged video ready.');
+    });
+  }
+  function resetMergeButtons() {
+    btnMerge.disabled = false; btnCancel.disabled = true;
+    btnAdd.disabled = false; btnSamples.disabled = false; btnClearClips.disabled = false;
+    updateCounts();
+  }
+  rec.start(500);
+  var chain = Promise.resolve(true);
+  for (var i = 0; i < clips.length; i++) {
+    (function (idx) {
+      chain = chain.then(function (ok) {
+        if (!ok || cancelFlag) return false;
+        return playClip(idx);
+      });
+    })(i);
+  }
+  chain.then(function (ok) {
+    if (!ok || cancelFlag) { try { rec.stop(); } catch (e) {} finish(false); return; }
+    cancelAnimationFrame(rafId);
+    try { mergeVideo.pause(); } catch (e) {}
+    try { rec.stop(); } catch (e) {}
+    finish(true);
+  }).catch(function (err) {
+    failed = err;
+    try { rec.stop(); } catch (e) {}
+    cancelAnimationFrame(rafId);
+    merging = false;
+    resetMergeButtons();
+    progressWrap.hidden = true;
+    setStatus('Merge stopped: ' + (err && err.message ? err.message : 'the video could not be played.'), 'err');
+  });
+  btnCancel.addEventListener('click', function () { cancelFlag = true; });
+}
+btnMerge.addEventListener('click', mergeAll);
+btnDownload.addEventListener('click', function () {
+  if (resultBlob && resultInfo) { downloadBlob(resultBlob, resultInfo.name); toast('Downloading merged video.'); }
+});
+btnSummary.addEventListener('click', function () {
+  if (!resultInfo) return;
+  var text = buildSummary(resultInfo);
+  function done() { toast('Summary copied.'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+btnReport.addEventListener('click', function () {
+  if (!resultInfo) return;
+  downloadText(buildReport(Object.assign({}, resultInfo, { when: Date.now() })), reportFileName(new Date()));
+  toast('Report downloaded.');
+});
+btnClearRecent.addEventListener('click', function () {
+  if (!confirmClearRecent) {
+    confirmClearRecent = true;
+    btnClearRecent.textContent = 'Tap again to confirm clear';
+    setTimeout(function () { confirmClearRecent = false; btnClearRecent.textContent = 'Clear history'; }, 4000);
+    return;
+  }
+  confirmClearRecent = false;
+  btnClearRecent.textContent = 'Clear history';
+  saveRecent([]);
+  renderRecent();
+  toast('Recent list cleared.');
+});
+btnClearClips.addEventListener('click', function () {
+  if (merging) return;
+  if (!confirmClearClips) {
+    confirmClearClips = true;
+    btnClearClips.textContent = 'Tap again to confirm';
+    setTimeout(function () { confirmClearClips = false; btnClearClips.textContent = 'Clear all'; }, 4000);
+    return;
+  }
+  confirmClearClips = false;
+  btnClearClips.textContent = 'Clear all';
+  clips.forEach(function (c) { URL.revokeObjectURL(c.url); });
+  clips = [];
+  renderClips();
+  toast('All clips cleared.');
+});
+btnReset.addEventListener('click', function () {
+  if (!confirmReset) {
+    confirmReset = true;
+    btnReset.textContent = 'Tap again to confirm reset';
+    setTimeout(function () { confirmReset = false; btnReset.textContent = 'Reset settings'; }, 4000);
+    return;
+  }
+  confirmReset = false;
+  btnReset.textContent = 'Reset settings';
+  settings = sanitizeSettings(null);
+  resSelect.value = settings.res; fitSelect.value = settings.fit;
+  transSelect.value = settings.trans; qualitySelect.value = settings.quality;
+  saveSettings();
+  toast('Settings reset.');
+});
+btnAdd.addEventListener('click', function () { fileInput.click(); });
+dropZone.addEventListener('click', function () { fileInput.click(); });
+dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+fileInput.addEventListener('change', function () { addFiles(fileInput.files); fileInput.value = ''; });
+['dragenter', 'dragover'].forEach(function (ev) {
+  dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.remove('over'); });
+});
+dropZone.addEventListener('drop', function (e) {
+  if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+});
+document.addEventListener('paste', function (e) {
+  if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) addFiles(e.clipboardData.files);
+});
+renderRecent();
+updateCounts();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
