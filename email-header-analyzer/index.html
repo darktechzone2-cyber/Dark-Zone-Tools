@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Email Header Analyzer - Trace Where an Email Really Came From | Dark Tech Zone</title>
+<meta name="description" content="Paste any email's headers and see where it really came from: every server hop with timings, SPF, DKIM and DMARC results, and a plain verdict. Free in your browser, nothing uploaded.">
+<meta property="og:title" content="Free Email Header Analyzer - Trace Where an Email Really Came From | Dark Tech Zone">
+<meta property="og:description" content="Paste any email's headers and see where it really came from: every server hop with timings, SPF, DKIM and DMARC results, and a plain verdict. Free in your browser, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/email-header-analyzer/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/email-header-analyzer/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + uppercase tracked + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffc857;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#03251a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.card h3{font-size:1rem;margin:18px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:.85rem;width:100%;min-height:180px;resize:vertical}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.mini{padding:6px 10px;font-size:.85rem}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0}
+.pill b{color:var(--text);font-weight:600}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+.pill.good b{color:var(--ok)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.warn b{color:var(--warn)}
+.pill.bad{border-color:var(--danger);color:var(--danger)}
+.pill.bad b{color:var(--danger)}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.recent{list-style:none;margin:10px 0 0;padding:0}
+ul.recent li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.recent li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.mono{font-family:var(--mono);font-size:.85rem}
+dl.facts{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+dl.facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--border)}
+dl.facts div:first-child{border-top:0}
+dl.facts dt{color:var(--muted);font-size:.92rem}
+dl.facts dd{margin:0;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+dl.facts dd .mono{font-size:.9rem}
+table.hops{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px;font-variant-numeric:tabular-nums}
+table.hops th,table.hops td{text-align:left;padding:8px 8px;border-top:1px solid var(--border);vertical-align:top;overflow-wrap:break-word}
+table.hops th{color:var(--muted);font-weight:600}
+table.hops td.num{font-variant-numeric:tabular-nums}
+.verdict{font-size:1.05rem;font-weight:700}
+.verdict.trusted{color:var(--ok)}
+.verdict.suspicious{color:var(--danger)}
+.verdict.unknown{color:var(--warn)}
+ul.reasons{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+ul.reasons li{margin:5px 0}
+ul.reasons li b{color:var(--text)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:560px){h1{font-size:1.4rem}.card{padding:14px}dl.facts div{grid-template-columns:1fr;gap:2px}table.hops{font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo" width="74" height="74">
+<h1>Email Header Analyzer</h1>
+<p class="sub">Trace where an email really came from before you trust it.</p>
+</header>
+
+<section class="card" aria-labelledby="paste-h">
+<h2 id="paste-h">1. Paste the email headers</h2>
+<p class="note" style="margin-top:0">In Gmail, open the email, tap the three dots, then “Show original” and copy the headers. In Outlook, open the email, tap the three dots, then “View message source”. Only the headers are read here, in your browser. Nothing is uploaded.</p>
+<label for="headerInput">Email headers (or a full .eml file)</label>
+<textarea id="headerInput" spellcheck="false" placeholder="Received: from mail.example.com ...&#10;Authentication-Results: ...&#10;From: ..."></textarea>
+<div class="row" style="margin-top:12px">
+<button id="analyzeBtn" type="button" class="primary">Analyze headers</button>
+<button id="sampleGenuineBtn" type="button">Try a genuine sample</button>
+<button id="sampleSpoofBtn" type="button">Try a suspicious sample</button>
+<button id="loadEmlBtn" type="button">Load a .eml file</button>
+</div>
+<input type="file" id="emlInput" accept=".eml,.txt,message/rfc822,text/plain" hidden>
+<div id="statusLine" class="status" role="status"></div>
+</section>
+
+<section class="card" id="verdictCard" aria-labelledby="verdict-h" hidden>
+<h2 id="verdict-h">2. Verdict</h2>
+<p class="verdict" id="verdictLine"></p>
+<ul class="reasons" id="verdictReasons"></ul>
+</section>
+
+<section class="card" id="authCard" aria-labelledby="auth-h" hidden>
+<h2 id="auth-h">3. Sender checks</h2>
+<div id="authPills"></div>
+<div id="authBody" style="margin-top:8px"></div>
+</section>
+
+<section class="card" id="journeyCard" aria-labelledby="journey-h" hidden>
+<h2 id="journey-h">4. The email’s journey</h2>
+<div id="journeyPills"></div>
+<div id="journeyBody" style="margin-top:8px"></div>
+</section>
+
+<section class="card" aria-labelledby="actions-h">
+<h2 id="actions-h">5. Save and recent checks</h2>
+<div class="row">
+<button id="copyBtn" type="button" disabled>Copy summary</button>
+<button id="reportBtn" type="button" disabled>Download report (.txt)</button>
+<button id="clearRecentBtn" type="button" class="danger" disabled>Clear history</button>
+</div>
+<ul class="recent" id="recentList"></ul>
+<p class="note" id="recentEmpty">No checks yet. Your last 10 checks stay in this browser only, with subjects and verdicts, never the headers.</p>
+</section>
+
+<section class="card" aria-labelledby="notes-h">
+<h2 id="notes-h">Good to know</h2>
+<ul class="note">
+<li>The “From” name on an email means nothing by itself. Anyone can write any name there. What matters is the sending domain, the authentication results, and the servers in the Received chain.</li>
+<li>Headers can be forged. Only trust the hops added by your own mail provider (the first Received lines). Treat everything below them as a claim, not proof.</li>
+<li>A real bank or payment service passes SPF, DKIM and DMARC, and its reply address uses the same domain. A failed check, or a reply address on a different domain, is a strong warning sign.</li>
+<li>Never open links or attachments from a suspicious email to “check” them. If an email asks for a password, a code or a payment, go to the service yourself instead of tapping the link.</li>
+<li>This tool reads headers only in your browser. Paste headers, not passwords or codes, and only check emails you received yourself.</li>
+</ul>
+</section>
+
+<footer>
+<p>Made with Dark Tech Zone &middot; <a href="https://darktechzon.site/email-header-analyzer/">darktechzon.site/email-header-analyzer/</a></p>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const CANON = 'https://darktechzon.site/email-header-analyzer/';
+const RECENT_KEY = 'dtz-email-header-recent-v1';
+const MAX_RECENT = 10;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SAMPLE_GENUINE = ['Delivered-To: hassnain@example.com', 'Received: from mail-yb1-xb29.google.com (mail-yb1-xb29.google.com. [2607:f8b0:4864:20::b29])', '        by mx.google.com with ESMTPS id abc123def456', '        for <hassnain@example.com>;', '        Mon, 07 Dec 2026 18:32:10 -0800 (PST)', 'Received: from mail.bankexample.pk (mail.bankexample.pk. [203.0.113.45])', '        by mail-yb1-xb29.google.com with ESMTPS id xyz789qrs012', '        for <hassnain@example.com>;', '        Mon, 07 Dec 2026 18:31:55 -0800 (PST)', 'Received: from internal-smtp.bankexample.pk ([10.0.0.12])', '        by mail.bankexample.pk with ESMTP id qqq111www222', '        for <hassnain@example.com>;', '        Mon, 07 Dec 2026 18:31:40 -0800 (PST)', 'Authentication-Results: mx.google.com;', '       dkim=pass header.i=@bankexample.pk header.s=selector1 header.b=AbCdEfGh;', '       spf=pass (google.com: domain of noreply@bankexample.pk designates 203.0.113.45 as permitted sender) smtp.mailfrom=noreply@bankexample.pk;', '       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=bankexample.pk', 'Return-Path: <noreply@bankexample.pk>', 'From: Bank Example <noreply@bankexample.pk>', 'Reply-To: Bank Example Support <support@bankexample.pk>', 'Subject: Your payment of Rs 5,000 was received', 'Date: Mon, 07 Dec 2026 18:31:40 -0800 (PST)', 'Message-ID: <payment-98765@mail.bankexample.pk>', 'X-Mailer: BankExample Mailer 2.1', 'Content-Type: text/plain; charset="UTF-8"'].join('\n');
+const SAMPLE_SPOOF = ['Received: from mail-yb1-xb29.google.com (mail-yb1-xb29.google.com. [2607:f8b0:4864:20::b29])', '        by mx.google.com with ESMTPS id zzz999yyy888', '        for <hassnain@example.com>;', '        Mon, 07 Dec 2026 09:14:22 -0800 (PST)', 'Received: from mail.suspicious-example.net (mail.suspicious-example.net. [198.51.100.23])', '        by mail-yb1-xb29.google.com with ESMTPS id aaa111bbb222', '        for <hassnain@example.com>;', '        Mon, 07 Dec 2026 09:14:05 -0800 (PST)', 'Authentication-Results: mx.google.com;', '       dkim=fail header.i=@bankexample.pk header.s=selector1;', '       spf=fail (google.com: domain of noreply@bankexample.pk does not designate 198.51.100.23 as permitted sender) smtp.mailfrom=noreply@bankexample.pk;', '       dmarc=fail (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=bankexample.pk', 'Return-Path: <bounce@suspicious-example.net>', 'From: Bank Example <noreply@bankexample.pk>', 'Reply-To: Urgent Support <helpdesk@other-example.org>', 'Subject: URGENT: Verify your account now or it will be closed', 'Date: Mon, 07 Dec 2026 09:14:05 -0800 (PST)', 'Message-ID: <urgent-0001@mail.suspicious-example.net>'].join('\n');
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function clamp(n, lo, hi) {
+  n = Number(n);
+  if (!isFinite(n)) return lo;
+  return Math.max(lo, Math.min(hi, n));
+}
+function cleanText(v, max) {
+  var s = String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  return s.slice(0, max);
+}
+function safeFilePart(s) {
+  var out = String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return out || 'email';
+}
+function dateStamp(d) {
+  var dt = (d && typeof d.getFullYear === 'function') ? d : new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
+}
+function fmtDuration(sec) {
+  sec = Math.round(Number(sec));
+  if (!isFinite(sec) || sec < 0) return '';
+  if (sec < 60) return sec + (sec === 1 ? ' second' : ' seconds');
+  var m = Math.floor(sec / 60);
+  var s = sec % 60;
+  if (m < 60) return m + (m === 1 ? ' minute' : ' minutes') + (s ? ' ' + s + (s === 1 ? ' second' : ' seconds') : '');
+  var h = Math.floor(m / 60);
+  var rm = m % 60;
+  return h + (h === 1 ? ' hour' : ' hours') + (rm ? ' ' + rm + (rm === 1 ? ' minute' : ' minutes') : '');
+}
+function parseHeaderDate(str) {
+  var s = cleanText(str, 120).replace(/\([^)]*\)/g, '').trim();
+  if (!s) return null;
+  var ms = Date.parse(s);
+  return isFinite(ms) ? ms : null;
+}
+function unfoldHeaders(text) {
+  var src = String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  var lines = src.split('\n');
+  var out = [];
+  var cur = null;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    if (line === '') break;
+    if ((line.charAt(0) === ' ' || line.charAt(0) === '\t') && cur) {
+      cur.value += ' ' + line.trim();
+      continue;
+    }
+    var m = line.match(/^([A-Za-z0-9-]+):[ \t]?(.*)$/);
+    if (m) {
+      cur = { name: m[1].toLowerCase(), value: m[2] };
+      out.push(cur);
+    } else {
+      cur = null;
+    }
+  }
+  return out;
+}
+function getHeader(headers, name) {
+  for (var i = 0; i < headers.length; i++) {
+    if (headers[i].name === name) return headers[i].value;
+  }
+  return '';
+}
+function getAllHeaders(headers, name) {
+  var out = [];
+  for (var i = 0; i < headers.length; i++) {
+    if (headers[i].name === name) out.push(headers[i].value);
+  }
+  return out;
+}
+function parseReceived(value) {
+  var v = String(value || '');
+  var dateStr = '';
+  var dateMs = null;
+  var semi = v.lastIndexOf(';');
+  if (semi >= 0) {
+    dateStr = v.slice(semi + 1).trim();
+    dateMs = parseHeaderDate(dateStr);
+  }
+  var fromHost = '';
+  var fm = v.match(/from\s+([^\s(]+)/i);
+  if (fm) fromHost = fm[1];
+  var fromIp = '';
+  var ipM = v.match(/\[([0-9a-fA-F:.]+)\]/);
+  if (ipM) fromIp = ipM[1];
+  var byHost = '';
+  var bm = v.match(/by\s+([^\s(]+)/i);
+  if (bm) byHost = bm[1];
+  var proto = '';
+  var pm = v.match(/with\s+([A-Za-z0-9]+)/i);
+  if (pm) proto = pm[1].toUpperCase();
+  return { fromHost: fromHost, fromIp: fromIp, byHost: byHost, proto: proto, dateStr: dateStr, dateMs: dateMs, raw: cleanText(v, 500) };
+}
+function parseAuthResults(value) {
+  var v = String(value || '');
+  var out = { dkim: '', spf: '', dmarc: '', headerFrom: '', mailFrom: '' };
+  var re = /(dkim|spf|dmarc)\s*=\s*([a-z]+)/gi;
+  var m;
+  while ((m = re.exec(v)) !== null) {
+    var key = m[1].toLowerCase();
+    if (!out[key]) out[key] = m[2].toLowerCase();
+  }
+  var hf = v.match(/header\.from=([A-Za-z0-9.-]+)/i);
+  if (hf) out.headerFrom = hf[1].toLowerCase();
+  var mf = v.match(/smtp\.mailfrom=([^\s;]+)/i);
+  if (mf) out.mailFrom = mf[1].toLowerCase();
+  return out;
+}
+function extractEmailAddr(value) {
+  var v = String(value || '');
+  var m = v.match(/<([^<>]+)>/);
+  var addr = m ? m[1] : v;
+  addr = addr.trim().replace(/^["']|["']$/g, '');
+  var at = addr.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  return at ? at[0].toLowerCase() : '';
+}
+function domainOf(addr) {
+  var a = String(addr || '');
+  var i = a.lastIndexOf('@');
+  if (i < 0 || i === a.length - 1) return '';
+  return a.slice(i + 1).toLowerCase();
+}
+function parseEmailHeaders(text) {
+  var headers = unfoldHeaders(text);
+  if (!headers.length) return { error: 'Paste email headers first. Open the email, choose “Show original” or “View message source”, and copy the headers here.' };
+  var received = getAllHeaders(headers, 'received').map(parseReceived);
+  var auth = parseAuthResults(getHeader(headers, 'authentication-results'));
+  return {
+    error: '',
+    headers: headers,
+    received: received,
+    auth: auth,
+    from: getHeader(headers, 'from'),
+    returnPath: getHeader(headers, 'return-path'),
+    replyTo: getHeader(headers, 'reply-to'),
+    subject: getHeader(headers, 'subject'),
+    date: getHeader(headers, 'date'),
+    messageId: getHeader(headers, 'message-id'),
+    xMailer: getHeader(headers, 'x-mailer')
+  };
+}
+function authLabel(result) {
+  if (!result) return 'Not shown';
+  if (result === 'pass') return 'Pass';
+  if (result === 'fail' || result === 'softfail') return 'Fail';
+  if (result === 'none') return 'None';
+  return result.charAt(0).toUpperCase() + result.slice(1);
+}
+function analyzeHeaders(p) {
+  var reasons = [];
+  var chrono = p.received.slice().reverse();
+  var hops = [];
+  for (var i = 0; i < chrono.length; i++) {
+    var h = chrono[i];
+    var delay = null;
+    if (i > 0 && h.dateMs !== null && chrono[i - 1].dateMs !== null) delay = Math.round((h.dateMs - chrono[i - 1].dateMs) / 1000);
+    hops.push({ n: i + 1, fromHost: h.fromHost, fromIp: h.fromIp, byHost: h.byHost, proto: h.proto, dateStr: h.dateStr, dateMs: h.dateMs, delaySec: delay });
+  }
+  var totalTransitSec = null;
+  if (hops.length >= 2 && hops[0].dateMs !== null && hops[hops.length - 1].dateMs !== null) totalTransitSec = Math.round((hops[hops.length - 1].dateMs - hops[0].dateMs) / 1000);
+  var origin = hops.length ? { host: hops[0].fromHost, ip: hops[0].fromIp } : { host: '', ip: '' };
+  var authRows = [
+    { name: 'SPF', result: p.auth.spf },
+    { name: 'DKIM', result: p.auth.dkim },
+    { name: 'DMARC', result: p.auth.dmarc }
+  ];
+  var hasAuth = !!(p.auth.spf || p.auth.dkim || p.auth.dmarc);
+  var fromAddr = extractEmailAddr(p.from);
+  var fromDomain = domainOf(fromAddr);
+  var returnAddr = extractEmailAddr(p.returnPath);
+  var returnDomain = domainOf(returnAddr);
+  var replyAddr = extractEmailAddr(p.replyTo);
+  var replyDomain = domainOf(replyAddr);
+  var fails = [];
+  authRows.forEach(function (r) { if (r.result === 'fail' || r.result === 'softfail') fails.push(r.name); });
+  if (fails.length) reasons.push({ title: 'Authentication failed', text: fails.join(' and ') + ' failed for this email. The sender was not verified as the owner of the domain it claims to be from.' });
+  if (hasAuth && !fails.length) reasons.push({ title: 'Authentication passed', text: 'SPF, DKIM and DMARC all passed. The sending server was allowed to send for the claimed domain.' });
+  if (!hasAuth) reasons.push({ title: 'No authentication results', text: 'These headers carry no SPF, DKIM or DMARC results, so the sender could not be verified at all.' });
+  if (fromDomain && returnDomain && fromDomain !== returnDomain) reasons.push({ title: 'Sender address mismatch', text: 'The email claims to be from ' + fromDomain + ' but its return address uses ' + returnDomain + '. Real senders use the same domain for both.' });
+  if (fromDomain && replyDomain && replyDomain !== fromDomain) reasons.push({ title: 'Reply address is different', text: 'Replies would go to ' + replyDomain + ', not to ' + fromDomain + '. Scam emails do this so victims answer the scammer, not the real service.' });
+  if (!p.received.length) reasons.push({ title: 'No delivery path', text: 'No Received lines were found, so the servers this email passed through cannot be traced.' });
+  if (p.received.length && !origin.ip && !origin.host) reasons.push({ title: 'Origin unclear', text: 'The first server in the chain could not be read from these headers.' });
+  var verdict = 'unknown';
+  var label = 'Cannot verify this email';
+  if (fails.length || (fromDomain && returnDomain && fromDomain !== returnDomain) || (fromDomain && replyDomain && replyDomain !== fromDomain)) {
+    verdict = 'suspicious';
+    label = 'Suspicious - do not trust this email';
+  } else if (hasAuth && !fails.length && p.received.length) {
+    verdict = 'trusted';
+    label = 'Looks genuine';
+  }
+  return {
+    verdict: verdict, label: label, reasons: reasons, hops: hops,
+    totalTransitSec: totalTransitSec, origin: origin, authRows: authRows,
+    hasAuth: hasAuth, fromAddr: fromAddr, fromDomain: fromDomain,
+    returnAddr: returnAddr, returnDomain: returnDomain,
+    replyAddr: replyAddr, replyDomain: replyDomain
+  };
+}
+function buildSummary(a, p) {
+  var lines = [];
+  lines.push('Subject: ' + (p.subject || 'Not shown'));
+  lines.push('From: ' + (p.from || 'Not shown'));
+  lines.push('Date: ' + (p.date || 'Not shown'));
+  lines.push('Verdict: ' + a.label);
+  lines.push('SPF: ' + authLabel(p.auth.spf) + ' / DKIM: ' + authLabel(p.auth.dkim) + ' / DMARC: ' + authLabel(p.auth.dmarc));
+  lines.push('Servers in the chain: ' + a.hops.length);
+  if (a.origin.host || a.origin.ip) lines.push('First server: ' + (a.origin.host || '') + (a.origin.ip ? ' [' + a.origin.ip + ']' : ''));
+  if (a.totalTransitSec !== null) lines.push('Total delivery time: ' + fmtDuration(a.totalTransitSec));
+  lines.push('Checked with Dark Tech Zone - ' + CANON);
+  return lines.join('\n');
+}
+function buildReport(a, p, nowMs) {
+  var out = [];
+  out.push('DTZ Email Header Report');
+  out.push('Checked: ' + dateStamp(new Date(typeof nowMs === 'number' ? nowMs : Date.now())));
+  out.push('');
+  out.push(buildSummary(a, p));
+  out.push('');
+  out.push('Why:');
+  a.reasons.forEach(function (r) { out.push('- ' + r.title + ': ' + r.text); });
+  out.push('');
+  if (a.hops.length) {
+    out.push('Delivery path (oldest first):');
+    a.hops.forEach(function (h) {
+      out.push(h.n + '. ' + (h.fromHost || 'Unknown server') + (h.fromIp ? ' [' + h.fromIp + ']' : '') + ' -> ' + (h.byHost || 'unknown') + (h.dateStr ? ' at ' + h.dateStr : '') + (h.delaySec !== null ? ' (' + fmtDuration(h.delaySec) + ' after the previous hop)' : ''));
+    });
+    out.push('');
+  }
+  if (p.messageId) out.push('Message-ID: ' + p.messageId);
+  if (p.xMailer) out.push('Mailer: ' + p.xMailer);
+  out.push('');
+  out.push('Note: headers can be forged. Only trust the hops added by your own mail provider. This tool reads headers only in your browser; nothing was uploaded.');
+  out.push('Made with Dark Tech Zone - ' + CANON);
+  return out.join('\n');
+}
+function reportFileName(subject, d) {
+  return 'dtz-email-header-' + safeFilePart(subject || 'email') + '-' + dateStamp(d) + '.txt';
+}
+function sanitizeRecent(list) {
+  if (!Array.isArray(list)) return [];
+  var out = [];
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    if (!it || typeof it.subject !== 'string' || !it.subject) continue;
+    out.push({
+      subject: cleanText(it.subject, 120),
+      from: cleanText(it.from || '', 120),
+      verdict: cleanText(it.verdict || '', 60),
+      ts: (typeof it.ts === 'number' && isFinite(it.ts)) ? it.ts : 0
+    });
+  }
+  out.sort(function (a, b) { return b.ts - a.ts; });
+  return out.slice(0, MAX_RECENT);
+}
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var headerInput = $('headerInput');
+  var analyzeBtn = $('analyzeBtn');
+  var sampleGenuineBtn = $('sampleGenuineBtn');
+  var sampleSpoofBtn = $('sampleSpoofBtn');
+  var loadEmlBtn = $('loadEmlBtn');
+  var emlInput = $('emlInput');
+  var statusLine = $('statusLine');
+  var verdictCard = $('verdictCard');
+  var verdictLine = $('verdictLine');
+  var verdictReasons = $('verdictReasons');
+  var authCard = $('authCard');
+  var authPills = $('authPills');
+  var authBody = $('authBody');
+  var journeyCard = $('journeyCard');
+  var journeyPills = $('journeyPills');
+  var journeyBody = $('journeyBody');
+  var copyBtn = $('copyBtn');
+  var reportBtn = $('reportBtn');
+  var clearRecentBtn = $('clearRecentBtn');
+  var recentList = $('recentList');
+  var recentEmpty = $('recentEmpty');
+  var toastEl = $('toast');
+  var current = null;
+  var clearArmed = false;
+  var clearTimer = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg, kind) {
+    statusLine.textContent = msg || '';
+    statusLine.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function loadRecent() {
+    try { return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')); } catch (e) { return []; }
+  }
+  function saveRecent(list) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(sanitizeRecent(list))); } catch (e) {}
+  }
+  function renderRecent() {
+    var list = loadRecent();
+    recentList.innerHTML = '';
+    recentEmpty.hidden = list.length > 0;
+    clearRecentBtn.disabled = list.length === 0;
+    list.forEach(function (it) {
+      var li = document.createElement('li');
+      li.innerHTML = '<b>' + esc(it.subject) + '</b>' + (it.from ? ' &middot; ' + esc(it.from) : '') + ' &middot; ' + esc(it.verdict) + ' &middot; ' + esc(dateStamp(new Date(it.ts)));
+      recentList.appendChild(li);
+    });
+  }
+  function pill(label, value, cls) {
+    return '<span class="pill' + (cls ? ' ' + cls : '') + '">' + esc(label) + ': <b>' + esc(value) + '</b></span>';
+  }
+  function factRow(label, valueHtml) {
+    return '<div><dt>' + esc(label) + '</dt><dd>' + valueHtml + '</dd></div>';
+  }
+  function authCls(result) {
+    if (result === 'pass') return 'good';
+    if (result === 'fail' || result === 'softfail') return 'bad';
+    return 'warn';
+  }
+  function renderResult(a, p) {
+    verdictLine.textContent = a.label;
+    verdictLine.className = 'verdict ' + a.verdict;
+    var rh = '';
+    a.reasons.forEach(function (x) { rh += '<li><b>' + esc(x.title) + ':</b> ' + esc(x.text) + '</li>'; });
+    verdictReasons.innerHTML = rh;
+    verdictCard.hidden = false;
+    var pills = '';
+    a.authRows.forEach(function (r) { pills += pill(r.name, authLabel(r.result), authCls(r.result)); });
+    authPills.innerHTML = pills;
+    var h = '<dl class="facts">';
+    if (p.from) h += factRow('From', esc(p.from));
+    if (p.returnPath) h += factRow('Return-Path', esc(p.returnPath));
+    if (p.replyTo) h += factRow('Reply-To', esc(p.replyTo));
+    if (a.fromDomain) h += factRow('Sender domain', '<span class="mono">' + esc(a.fromDomain) + '</span>');
+    if (a.returnDomain) h += factRow('Return domain', '<span class="mono">' + esc(a.returnDomain) + '</span>' + (a.fromDomain && a.returnDomain !== a.fromDomain ? ' <b style="color:var(--danger)">Different from the sender domain</b>' : ''));
+    if (a.replyDomain) h += factRow('Reply domain', '<span class="mono">' + esc(a.replyDomain) + '</span>' + (a.fromDomain && a.replyDomain !== a.fromDomain ? ' <b style="color:var(--danger)">Different from the sender domain</b>' : ''));
+    if (p.subject) h += factRow('Subject', esc(p.subject));
+    if (p.date) h += factRow('Date', esc(p.date));
+    if (p.messageId) h += factRow('Message-ID', '<span class="mono">' + esc(p.messageId) + '</span>');
+    if (p.xMailer) h += factRow('Mailer', esc(p.xMailer));
+    h += '</dl>';
+    authBody.innerHTML = h;
+    authCard.hidden = false;
+    var jp = '';
+    jp += pill('Servers in the chain', String(a.hops.length));
+    if (a.totalTransitSec !== null) jp += pill('Total delivery time', fmtDuration(a.totalTransitSec));
+    if (a.origin.host || a.origin.ip) jp += pill('First server', (a.origin.host || '') + (a.origin.ip ? ' [' + a.origin.ip + ']' : ''));
+    journeyPills.innerHTML = jp;
+    var jh = '';
+    if (a.hops.length) {
+      jh += '<table class="hops"><thead><tr><th>Hop</th><th>From</th><th>Received by</th><th>Time</th><th>Delay</th></tr></thead><tbody>';
+      a.hops.forEach(function (hop) {
+        jh += '<tr><td class="num">' + hop.n + '</td><td>' + esc(hop.fromHost || 'Unknown') + (hop.fromIp ? '<br><span class="mono">' + esc(hop.fromIp) + '</span>' : '') + '</td><td>' + esc(hop.byHost || 'Unknown') + (hop.proto ? ' <span class="mono">' + esc(hop.proto) + '</span>' : '') + '</td><td class="num">' + esc(hop.dateStr || 'No date') + '</td><td class="num">' + (hop.delaySec === null ? (hop.n === 1 ? 'Start' : 'Unknown') : fmtDuration(hop.delaySec)) + '</td></tr>';
+      });
+      jh += '</tbody></table>';
+      jh += '<p class="note" style="margin-top:10px">Hop 1 is the first server that handled the email. The last hop is your mail provider. Times come from the headers themselves, so a wrong clock on any server shifts its own line.</p>';
+    } else {
+      jh += '<p class="note">No Received lines were found in these headers, so the delivery path cannot be shown.</p>';
+    }
+    journeyBody.innerHTML = jh;
+    journeyCard.hidden = false;
+    copyBtn.disabled = false;
+    reportBtn.disabled = false;
+  }
+  function doAnalyze() {
+    var text = headerInput.value;
+    if (!text.trim()) { setStatus('Paste email headers first.', 'err'); return; }
+    var p = parseEmailHeaders(text);
+    if (p.error) {
+      setStatus(p.error, 'err');
+      verdictCard.hidden = true;
+      authCard.hidden = true;
+      journeyCard.hidden = true;
+      copyBtn.disabled = true;
+      reportBtn.disabled = true;
+      current = null;
+      return;
+    }
+    var a = analyzeHeaders(p);
+    current = { a: a, p: p };
+    renderResult(a, p);
+    var list = loadRecent();
+    list = list.filter(function (it) { return it.subject !== (p.subject || 'No subject'); });
+    list.unshift({ subject: p.subject || 'No subject', from: p.from || '', verdict: a.label, ts: Date.now() });
+    saveRecent(list);
+    renderRecent();
+    setStatus(a.hops.length + ' server hop' + (a.hops.length === 1 ? '' : 's') + ' traced. Verdict: ' + a.label + '.', a.verdict === 'suspicious' ? 'err' : 'ok');
+  }
+  analyzeBtn.addEventListener('click', doAnalyze);
+  sampleGenuineBtn.addEventListener('click', function () { headerInput.value = SAMPLE_GENUINE; doAnalyze(); });
+  sampleSpoofBtn.addEventListener('click', function () { headerInput.value = SAMPLE_SPOOF; doAnalyze(); });
+  loadEmlBtn.addEventListener('click', function () { emlInput.click(); });
+  emlInput.addEventListener('change', function () {
+    var f = emlInput.files && emlInput.files[0];
+    if (!f) return;
+    if (f.size > 1024 * 1024) { setStatus('That file is over 1 MB. Paste the headers instead.', 'err'); emlInput.value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      headerInput.value = String(reader.result || '');
+      emlInput.value = '';
+      doAnalyze();
+    };
+    reader.onerror = function () { setStatus('Could not read that file.', 'err'); emlInput.value = ''; };
+    reader.readAsText(f);
+  });
+  copyBtn.addEventListener('click', function () {
+    if (!current) return;
+    var text = buildSummary(current.a, current.p);
+    function done() { toast('Summary copied.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  reportBtn.addEventListener('click', function () {
+    if (!current) return;
+    var blob = new Blob([buildReport(current.a, current.p)], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var aEl = document.createElement('a');
+    aEl.href = url;
+    aEl.download = reportFileName(current.p.subject);
+    document.body.appendChild(aEl);
+    aEl.click();
+    aEl.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Report downloaded.');
+  });
+  clearRecentBtn.addEventListener('click', function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      clearRecentBtn.textContent = 'Tap again to clear';
+      clearTimer = setTimeout(function () {
+        clearArmed = false;
+        clearRecentBtn.textContent = 'Clear history';
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    clearRecentBtn.textContent = 'Clear history';
+    saveRecent([]);
+    renderRecent();
+    toast('History cleared.');
+  });
+  renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
