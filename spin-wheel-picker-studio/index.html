@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Spin Wheel Name Picker - Random Winner Wheel Online | Dark Tech Zone</title>
+<meta name="description" content="Spin a free name wheel in your browser: paste names, spin, and pick a fair random winner for giveaways, classes and games. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Spin Wheel Name Picker - Random Winner Wheel Online | Dark Tech Zone">
+<meta property="og:description" content="Paste names, spin the wheel, and pick a fair random winner for giveaways, classes and games. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/spin-wheel-picker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/spin-wheel-picker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet + canvas wheel segment palette literals (canvas cannot read CSS tokens per segment) + uppercase tracked + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+textarea{width:100%;min-height:190px;resize:vertical;line-height:1.6}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700;font-size:1.05rem;padding:13px 30px}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.wheelBox{position:relative;max-width:520px;margin:0 auto}
+#wheel{display:block;width:100%;height:auto}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid var(--accent2);z-index:2}
+.winner{display:none;text-align:center;border:1px solid var(--ok);border-radius:12px;padding:14px;margin-top:14px;background:var(--surface2)}
+.winner.show{display:block}
+.winner .big{font-size:1.6rem;font-weight:800;overflow-wrap:break-word}
+.winner .small{color:var(--muted);font-size:.9rem}
+.check{display:inline-flex;gap:7px;align-items:center;color:var(--muted);font-size:.92rem;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--accent)}
+.center{text-align:center}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Spin Wheel Picker Studio</h1>
+<p class="sub">Paste names, spin the wheel, pick a fair winner.</p>
+<div style="margin-top:10px"><span class="pill"><b>Free</b> no signup</span><span class="pill"><b>Private</b> nothing uploaded</span><span class="pill"><b>Fair</b> crypto random</span></div>
+</header>
+
+<div class="grid">
+<section class="card">
+<h2>1. Names</h2>
+<label for="namesInput">One name per line (2 to 200 names)</label>
+<textarea id="namesInput" placeholder="Ahmed&#10;Fatima&#10;Bilal&#10;Ayesha"></textarea>
+<div class="row" style="margin-top:10px">
+<button id="btnSample" type="button">Use sample names</button>
+<button id="btnShuffle" type="button">Shuffle</button>
+<button id="btnSort" type="button">Sort A to Z</button>
+<button id="btnClearNames" type="button">Clear</button>
+</div>
+<div class="row" style="margin-top:12px">
+<label class="check"><input type="checkbox" id="dedupeCheck" checked> Remove duplicate names</label>
+<label class="check"><input type="checkbox" id="soundCheck" checked> Tick sound</label>
+<label>Spin time <select id="durationSelect"><option value="4">4 seconds</option><option value="6" selected>6 seconds</option><option value="9">9 seconds</option></select></label>
+</div>
+<p class="status" id="countStatus"></p>
+</section>
+
+<section class="card">
+<h2>2. Spin</h2>
+<div class="wheelBox">
+<div class="pointer" aria-hidden="true"></div>
+<canvas id="wheel" width="640" height="640" aria-label="Name wheel"></canvas>
+<canvas id="confetti" width="640" height="640" aria-hidden="true"></canvas>
+</div>
+<div class="center" style="margin-top:14px">
+<button id="btnSpin" class="primary" type="button">Spin the wheel</button>
+</div>
+<div class="winner" id="winnerBox">
+<div class="small">Winner</div>
+<div class="big" id="winnerName"></div>
+<div class="row" style="justify-content:center;margin-top:10px">
+<button id="btnRemoveWinner" type="button">Remove winner and spin again</button>
+<button id="btnCopyWinner" type="button">Copy winner</button>
+</div>
+</div>
+<p class="status center" id="status"></p>
+</section>
+</div>
+
+<section class="card">
+<h2>Winners this session</h2>
+<div class="row">
+<button id="btnCopySummary" type="button">Copy summary</button>
+<button id="btnDownloadReport" type="button">Download report</button>
+<button id="btnClearWinners" type="button">Clear winners</button>
+</div>
+<ul class="plain" id="winnersList"></ul>
+<p class="note" id="winnersEmpty">No winners yet. Spin the wheel to pick the first one.</p>
+</section>
+
+<section class="card">
+<h2>Recent draws</h2>
+<ul class="plain" id="recentList"></ul>
+<p class="note" id="recentEmpty">Your last 10 draws will show here. Only the winner, name count and date are saved in this browser.</p>
+<div class="row" style="margin-top:10px"><button id="btnClearRecent" type="button">Clear recent draws</button></div>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Every name gets an equal slice, so every name has the same chance. The winning slice is chosen with your browser crypto random generator before the wheel stops.</li>
+<li>For a giveaway, paste each entrant once. Turn on Remove duplicate names so nobody gets extra chances by entering twice.</li>
+<li>Picking more than one winner? Use Remove winner and spin again after each draw, so the same person cannot win twice.</li>
+<li>Names never leave your device. Nothing is uploaded and no account is needed.</li>
+</ul>
+</section>
+
+<footer>Made by <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var COLORS=["#00b8d9","#ff2e88","#7c4dff","#00c853","#ff9100","#2962ff","#d500f9","#00bfa5","#ff5252","#64dd17","#ffd600","#536dfe"];
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))return lo;return Math.min(hi,Math.max(lo,v));}
+function cleanText(s,max){return String(s==null?"":s).replace(/\s+/g," ").trim().slice(0,max||60);}
+function parseNames(text,dedupe){
+  var seen={},out=[];
+  String(text==null?"":text).split(/\r?\n/).forEach(function(line){
+    var name=cleanText(line,60);if(!name)return;
+    var key=name.toLowerCase();
+    if(dedupe&&seen[key])return;
+    seen[key]=1;if(out.length<200)out.push(name);
+  });
+  return out;
+}
+function validateNames(names){
+  if(!names||names.length<2)return{ok:false,msg:"Add at least 2 names, one per line."};
+  if(names.length>200)return{ok:false,msg:"Too many names. Keep it to 200 or fewer."};
+  return{ok:true,msg:names.length+" names on the wheel. Each name has a 1 in "+names.length+" chance."};
+}
+function segmentAngle(n){return 360/Math.max(1,n);}
+function norm360(deg){var d=deg%360;return d<0?d+360:d;}
+function winnerIndexAt(rotationDeg,n){
+  if(n<1)return -1;
+  var rel=norm360(270-rotationDeg);
+  return Math.min(n-1,Math.floor(rel/segmentAngle(n)));
+}
+function targetRotation(currentDeg,winnerIdx,n,fullSpins,jitter01){
+  var seg=segmentAngle(n);
+  var margin=seg*0.18;
+  var inside=margin+clamp(jitter01,0,0.999)*(seg-2*margin);
+  var wanted=norm360(270-(winnerIdx*seg+inside));
+  var base=currentDeg+fullSpins*360;
+  var delta=norm360(wanted-norm360(base));
+  return base+delta;
+}
+function easeOutCubic(t){t=clamp(t,0,1);return 1-Math.pow(1-t,3);}
+function shuffle(arr,randFn){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(clamp(randFn(),0,0.999999)*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function pickIndex(n,randUint){return n<1?-1:Math.abs(Math.floor(randUint))%n;}
+function colorFor(i){return COLORS[Math.abs(i)%COLORS.length];}
+function dateStamp(d){d=d||new Date();function p(x){return String(x).padStart(2,"0");}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function sanitizeSettings(o){o=o||{};return{
+  duration:[4,6,9].indexOf(Number(o.duration))>=0?Number(o.duration):6,
+  sound:o.sound!==false,dedupe:o.dedupe!==false,
+  names:typeof o.names==="string"?o.names.slice(0,12000):""
+};}
+function sanitizeRecent(arr){
+  if(!Array.isArray(arr))return[];
+  return arr.filter(function(r){return r&&typeof r.winner==="string"&&r.winner;}).slice(0,10).map(function(r){
+    return{winner:cleanText(r.winner,60),count:clamp(r.count,0,200),date:cleanText(r.date,20)};
+  });
+}
+function summaryText(winners,count){
+  var lines=["DTZ Spin Wheel Picker Studio - draw result"];
+  if(winners&&winners.length)winners.forEach(function(w,i){lines.push((i+1)+". "+w);});
+  else lines.push("No winners yet.");
+  lines.push("Names on the wheel: "+count);
+  lines.push("Picked free at darktechzon.site/spin-wheel-picker-studio");
+  return lines.join("\n");
+}
+function reportText(winners,count,dateStr){
+  return summaryText(winners,count)+"\nDate: "+(dateStr||dateStamp())+"\nMethod: equal slices, winner chosen with crypto random. Names were never uploaded.\n";
+}
+function reportFileName(d){return "dtz-spin-wheel-winners-"+dateStamp(d)+".txt";}
+window.DTZ_WHEEL={COLORS:COLORS,esc:esc,clamp:clamp,cleanText:cleanText,parseNames:parseNames,validateNames:validateNames,segmentAngle:segmentAngle,norm360:norm360,winnerIndexAt:winnerIndexAt,targetRotation:targetRotation,easeOutCubic:easeOutCubic,shuffle:shuffle,pickIndex:pickIndex,colorFor:colorFor,dateStamp:dateStamp,sanitizeSettings:sanitizeSettings,sanitizeRecent:sanitizeRecent,summaryText:summaryText,reportText:reportText,reportFileName:reportFileName};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var H=window.DTZ_WHEEL;
+var $=function(id){return document.getElementById(id);};
+var namesInput=$("namesInput"),wheel=$("wheel"),ctx=wheel.getContext("2d");
+var conf=$("confetti"),cctx=conf.getContext("2d");
+var rotation=0,spinning=false,winners=[],lastWinner=null,lastWinnerIdx=-1,audioCtx=null,lastTickSeg=-1;
+var SAMPLE=["Ahmed","Fatima","Bilal","Ayesha","Usman","Maryam","Hamza","Zainab"];
+var settings=H.sanitizeSettings(load("dtz-wheel-settings",{}));
+var recent=H.sanitizeRecent(load("dtz-wheel-recent",[]));
+function load(k,f){try{var v=JSON.parse(localStorage.getItem(k));return v==null?f:v;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(msg,kind){var s=$("status");s.textContent=msg||"";s.className="status center"+(kind?" "+kind:"");}
+function names(){return H.parseNames(namesInput.value,$("dedupeCheck").checked);}
+function persist(){
+  settings=H.sanitizeSettings({duration:$("durationSelect").value,sound:$("soundCheck").checked,dedupe:$("dedupeCheck").checked,names:namesInput.value});
+  save("dtz-wheel-settings",settings);
+}
+function draw(){
+  var list=names();var n=Math.max(list.length,1);var seg=H.segmentAngle(n);
+  var cx=320,cy=320,r=300;
+  ctx.clearRect(0,0,640,640);
+  if(list.length<2){
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle="#121c33";ctx.fill();
+    ctx.lineWidth=4;ctx.strokeStyle="#223357";ctx.stroke();
+    ctx.fillStyle="#9fb0c9";ctx.font="600 30px 'Segoe UI',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("Add names to",cx,cy-20);ctx.fillText("build your wheel",cx,cy+22);
+  }else{
+    for(var i=0;i<n;i++){
+      var a0=(rotation+i*seg)*Math.PI/180,a1=(rotation+(i+1)*seg)*Math.PI/180;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a0,a1);ctx.closePath();
+      ctx.fillStyle=H.colorFor(i);ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle="#070b14";ctx.stroke();
+      ctx.save();ctx.translate(cx,cy);ctx.rotate((rotation+(i+0.5)*seg)*Math.PI/180);
+      ctx.fillStyle="#ffffff";ctx.textAlign="right";ctx.textBaseline="middle";
+      var fs=n>40?15:n>24?18:n>14?22:27;
+      ctx.font="700 "+fs+"px 'Segoe UI',sans-serif";
+      var label=list[i].length>18?list[i].slice(0,17)+"…":list[i];
+      ctx.fillText(label,r-18,0);ctx.restore();
+    }
+  }
+  ctx.beginPath();ctx.arc(cx,cy,58,0,Math.PI*2);ctx.fillStyle="#0d1424";ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle="#00e5ff";ctx.stroke();
+  ctx.fillStyle="#eef3fb";ctx.font="800 24px 'Segoe UI',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("DTZ",cx,cy);
+  var v=H.validateNames(list);
+  var cs=$("countStatus");cs.textContent=v.msg;cs.className="status"+(v.ok?" ok":" err");
+  $("btnSpin").disabled=spinning||!v.ok;
+}
+function tick(){
+  if(!$("soundCheck").checked)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=900;g.gain.setValueAtTime(0.06,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.06);
+  }catch(e){}
+}
+function confettiBurst(){
+  var parts=[],i;
+  for(i=0;i<110;i++)parts.push({x:320,y:300,vx:(Math.random()-0.5)*11,vy:-Math.random()*10-3,g:0.32,s:5+Math.random()*6,c:H.colorFor(i),r:Math.random()*Math.PI});
+  var start=performance.now();
+  function frame(now){
+    var t=(now-start)/1600;cctx.clearRect(0,0,640,640);
+    if(t>=1)return;
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=0.12;
+      cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.r);cctx.globalAlpha=1-t;cctx.fillStyle=p.c;
+      cctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);cctx.restore();});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function cryptoUint(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0];}
+function renderWinners(){
+  var ul=$("winnersList");ul.innerHTML="";
+  winners.forEach(function(w,i){var li=document.createElement("li");li.innerHTML="<b>"+(i+1)+". "+H.esc(w)+"</b>";ul.appendChild(li);});
+  $("winnersEmpty").style.display=winners.length?"none":"block";
+}
+function renderRecent(){
+  var ul=$("recentList");ul.innerHTML="";
+  recent.forEach(function(r){var li=document.createElement("li");
+    li.innerHTML="<b>"+H.esc(r.winner)+"</b> - picked from "+r.count+" names on "+H.esc(r.date);ul.appendChild(li);});
+  $("recentEmpty").style.display=recent.length?"none":"block";
+}
+function spin(){
+  var list=names();var v=H.validateNames(list);
+  if(spinning||!v.ok){setStatus(v.msg,"err");return;}
+  spinning=true;lastWinner=null;$("winnerBox").classList.remove("show");draw();
+  var idx=H.pickIndex(list.length,cryptoUint());
+  var jitter=cryptoUint()/4294967296;
+  var from=rotation;
+  var to=H.targetRotation(from,idx,list.length,5+Math.floor(cryptoUint()%3),jitter);
+  var dur=Number($("durationSelect").value)*1000;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced)dur=60;
+  var start=performance.now();lastTickSeg=-1;
+  setStatus("Spinning. Good luck to all "+list.length+" names.");
+  function frame(now){
+    var t=Math.min(1,(now-start)/dur);
+    rotation=from+(to-from)*H.easeOutCubic(t);
+    var segIdx=H.winnerIndexAt(rotation,list.length);
+    if(segIdx!==lastTickSeg){lastTickSeg=segIdx;if(t<0.98)tick();}
+    draw();
+    if(t<1){requestAnimationFrame(frame);return;}
+    rotation=to;spinning=false;
+    lastWinnerIdx=H.winnerIndexAt(rotation,list.length);
+    lastWinner=list[lastWinnerIdx];
+    winners.push(lastWinner);renderWinners();
+    recent.unshift({winner:lastWinner,count:list.length,date:H.dateStamp()});
+    recent=H.sanitizeRecent(recent);save("dtz-wheel-recent",recent);renderRecent();
+    $("winnerName").textContent=lastWinner;
+    $("winnerBox").classList.add("show");
+    setStatus("Winner picked from "+list.length+" names.","ok");
+    confettiBurst();draw();
+  }
+  requestAnimationFrame(frame);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("Copy failed. Select the text manually.");}ta.remove();}
+}
+namesInput.addEventListener("input",function(){persist();draw();});
+$("dedupeCheck").addEventListener("change",function(){persist();draw();});
+$("soundCheck").addEventListener("change",persist);
+$("durationSelect").addEventListener("change",persist);
+$("btnSample").addEventListener("click",function(){namesInput.value=SAMPLE.join("\n");persist();draw();toast("Sample names added. Tap Spin.");});
+$("btnShuffle").addEventListener("click",function(){var l=H.shuffle(names(),function(){return cryptoUint()/4294967296;});namesInput.value=l.join("\n");persist();draw();toast("Names shuffled.");});
+$("btnSort").addEventListener("click",function(){namesInput.value=names().sort(function(a,b){return a.localeCompare(b);}).join("\n");persist();draw();});
+$("btnClearNames").addEventListener("click",function(){namesInput.value="";persist();draw();});
+$("btnSpin").addEventListener("click",spin);
+$("btnRemoveWinner").addEventListener("click",function(){
+  if(!lastWinner)return;
+  var list=names();var i=list.indexOf(lastWinner);
+  if(i>=0)list.splice(i,1);
+  namesInput.value=list.join("\n");lastWinner=null;$("winnerBox").classList.remove("show");
+  persist();draw();
+  if(list.length>=2)spin();else setStatus("Only "+list.length+" name left. Add more names to spin again.","err");
+});
+$("btnCopyWinner").addEventListener("click",function(){if(lastWinner)copyText("Winner: "+lastWinner+"\nPicked with DTZ Spin Wheel Picker Studio - darktechzon.site/spin-wheel-picker-studio","Winner copied.");});
+$("btnCopySummary").addEventListener("click",function(){copyText(H.summaryText(winners,names().length),"Summary copied.");});
+$("btnDownloadReport").addEventListener("click",function(){
+  var blob=new Blob([H.reportText(winners,names().length)],{type:"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=H.reportFileName();
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast("Report downloaded.");
+});
+var clearArm=false;
+$("btnClearWinners").addEventListener("click",function(){
+  if(!clearArm){clearArm=true;this.textContent="Tap again to clear winners";var b=this;setTimeout(function(){clearArm=false;b.textContent="Clear winners";},3000);return;}
+  clearArm=false;this.textContent="Clear winners";winners=[];renderWinners();toast("Winners cleared.");
+});
+var recentArm=false;
+$("btnClearRecent").addEventListener("click",function(){
+  if(!recentArm){recentArm=true;this.textContent="Tap again to clear recent draws";var b=this;setTimeout(function(){recentArm=false;b.textContent="Clear recent draws";},3000);return;}
+  recentArm=false;this.textContent="Clear recent draws";recent=[];save("dtz-wheel-recent",recent);renderRecent();toast("Recent draws cleared.");
+});
+$("durationSelect").value=String(settings.duration);
+$("soundCheck").checked=settings.sound;
+$("dedupeCheck").checked=settings.dedupe;
+namesInput.value=settings.names||SAMPLE.join("\n");
+renderWinners();renderRecent();draw();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
