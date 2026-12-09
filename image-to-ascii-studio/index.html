@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Image to ASCII Art Converter - Photo to Text Art | Dark Tech Zone</title>
+<meta name="description" content="Turn any photo into ASCII text art free in your browser. Pick width and style, copy the text or download TXT and PNG. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Image to ASCII Art Converter - Photo to Text Art | Dark Tech Zone">
+<meta property="og:description" content="Convert a photo into ASCII art in your browser. Copy it for chats and README files, or download TXT and PNG. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/image-to-ascii-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/image-to-ascii-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + canvas sample palette (canvas cannot read CSS tokens), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--art-bg:#05080f;--art-text:#d7f6ff}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=range]{accent-color:var(--accent)}
+select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700;font-size:1.02rem;padding:12px 24px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.center{text-align:center}
+#previewWrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--art-bg);padding:12px;margin-top:12px;max-height:70vh}
+#art{font-family:var(--mono);font-size:8px;line-height:1.05;letter-spacing:0;color:var(--art-text);margin:0;white-space:pre}
+#srcThumb{max-width:180px;max-height:140px;border:1px solid var(--border);border-radius:10px;display:none}
+.val{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Image to ASCII Art Studio</h1>
+<p class="sub">Turn any photo into text art you can paste anywhere.</p>
+<div style="margin-top:10px">
+<span class="pill"><b>Free</b> no signup</span>
+<span class="pill"><b>Private</b> nothing uploaded</span>
+<span class="pill"><b>Export</b> copy, TXT, PNG</span>
+</div>
+</header>
+
+<section class="card">
+<h2>1. Add a photo</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add an image">
+<strong>Tap to choose an image</strong><br>
+<span>or drag and drop it here, or paste with Ctrl+V</span>
+</div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+<div class="row" style="margin-top:12px">
+<button id="sampleBtn" type="button">Use sample photo</button>
+<img id="srcThumb" alt="Your source photo preview">
+<span id="srcInfo" class="note">No photo yet. The sample works instantly.</span>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Style the art</h2>
+<div class="row">
+<label for="widthRange">Width <span class="val" id="widthVal">100</span> characters</label>
+<input type="range" id="widthRange" min="40" max="200" step="5" value="100">
+<label for="styleSel">Style</label>
+<select id="styleSel">
+<option value="classic">Classic (@%#*+=-:.)</option>
+<option value="blocks">Blocks (shaded blocks)</option>
+<option value="detailed">Detailed (70 shades)</option>
+<option value="binary">Binary (0 and 1)</option>
+</select>
+<label for="colorSel">Colour</label>
+<select id="colorSel">
+<option value="mono">Plain text</option>
+<option value="color">Coloured preview and PNG</option>
+</select>
+</div>
+<div class="row" style="margin-top:10px">
+<label for="brightRange">Brightness <span class="val" id="brightVal">0</span></label>
+<input type="range" id="brightRange" min="-60" max="60" step="5" value="0">
+<label for="contrastRange">Contrast <span class="val" id="contrastVal">0</span></label>
+<input type="range" id="contrastRange" min="-60" max="60" step="5" value="0">
+<label><input type="checkbox" id="invertChk"> Invert (for light backgrounds)</label>
+</div>
+<p class="status" id="status" role="status"></p>
+<div id="previewWrap"><pre id="art">Your ASCII art will appear here.</pre></div>
+<div id="metaPills" style="margin-top:10px"></div>
+</section>
+
+<section class="card">
+<h2>3. Take it with you</h2>
+<div class="row">
+<button class="primary" id="copyBtn" type="button" disabled>Copy ASCII art</button>
+<button id="txtBtn" type="button" disabled>Download .txt</button>
+<button id="pngBtn" type="button" disabled>Download PNG</button>
+<button id="summaryBtn" type="button" disabled>Copy summary</button>
+<button id="reportBtn" type="button" disabled>Download report</button>
+</div>
+<p class="note">Tip: width 60 to 80 fits most chat apps. Width 120 or more shows fine detail in a text file or README. Coloured art keeps its colour in the PNG; copied text is always plain.</p>
+</section>
+
+<section class="card">
+<h2>Recent art</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button id="clearRecentBtn" type="button">Clear recent</button></div>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Your photo never leaves this device. Conversion runs fully in your browser.</li>
+<li>Bold shapes and clear light and dark areas convert best. Busy photos need a larger width.</li>
+<li>Only convert photos you own or have permission to share.</li>
+<li>Free forever, no account and no watermark, from <a href="https://darktechzon.site/">Dark Tech Zone</a>.</li>
+</ul>
+</section>
+
+<footer>DTZ Image to ASCII Art Studio by Dark Tech Zone. Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script id="helpers">
+var DTZ_ASCII = (function(){
+"use strict";
+var RAMPS = {
+  classic: "@%#*+=-:.",
+  blocks: "\u2588\u2593\u2592\u2591 ",
+  detailed: "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ",
+  binary: "10"
+};
+function clamp(n, lo, hi){ n = Number(n); if(!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function luminance(r, g, b){ return 0.2126*r + 0.7152*g + 0.0722*b; }
+function adjust(v, brightness, contrast){
+  var c = clamp(contrast, -60, 60) / 100;
+  var f = (1 + c) / (1 - c || 0.0001);
+  return clamp(f * (v - 128) + 128 + clamp(brightness, -60, 60), 0, 255);
+}
+function charFor(lum, ramp, invert){
+  var t = clamp(lum, 0, 255) / 255;
+  if(invert) t = 1 - t;
+  var idx = Math.floor(t * ramp.length);
+  if(idx >= ramp.length) idx = ramp.length - 1;
+  return ramp.charAt(idx);
+}
+function rowsFor(srcW, srcH, cols){
+  if(!(srcW > 0) || !(srcH > 0) || !(cols > 0)) return 0;
+  return Math.max(1, Math.round(cols * (srcH / srcW) * 0.5));
+}
+function validateImageFile(f){
+  if(!f) return {ok:false, error:"No file selected."};
+  if(f.type && f.type.indexOf("image/") !== 0) return {ok:false, error:"That file is not an image."};
+  if(f.size > 25 * 1024 * 1024) return {ok:false, error:"Image is larger than 25 MB. Pick a smaller one."};
+  return {ok:true};
+}
+function sanitizeSettings(s){
+  s = (s && typeof s === "object") ? s : {};
+  return {
+    width: Math.round(clamp(s.width == null ? 100 : s.width, 40, 200)),
+    style: RAMPS[s.style] ? s.style : "classic",
+    color: s.color === "color" ? "color" : "mono",
+    brightness: Math.round(clamp(s.brightness || 0, -60, 60)),
+    contrast: Math.round(clamp(s.contrast || 0, -60, 60)),
+    invert: !!s.invert
+  };
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(x){ return x && typeof x === "object" && x.name; }).slice(0, 10).map(function(x){
+    return { name: String(x.name).slice(0, 80), cols: Math.round(clamp(x.cols || 0, 0, 200)),
+      rows: Math.round(clamp(x.rows || 0, 0, 400)), style: RAMPS[x.style] ? x.style : "classic",
+      when: String(x.when || "").slice(0, 40) };
+  });
+}
+function safeFilePart(name){
+  var base = String(name || "photo").replace(/\.[^.]*$/, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  return base || "photo";
+}
+function dateStamp(d){
+  d = (d && typeof d.getFullYear === "function") ? d : new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function fileName(kind, srcName, d){
+  return "dtz-ascii-" + safeFilePart(srcName) + "-" + dateStamp(d) + "." + kind;
+}
+function summaryText(m){
+  return "DTZ Image to ASCII Art Studio: " + m.name + " converted to " + m.cols + " x " + m.rows +
+    " characters (" + m.style + " style). Made free at https://darktechzon.site/image-to-ascii-studio/";
+}
+function reportText(m){
+  return ["DTZ Image to ASCII Art Studio - Report", "",
+    "Source photo: " + m.name,
+    "Art size: " + m.cols + " characters wide, " + m.rows + " lines",
+    "Style: " + m.style,
+    "Colour: " + (m.color === "color" ? "coloured PNG" : "plain text"),
+    "Inverted: " + (m.invert ? "yes" : "no"),
+    "", "Made free with Dark Tech Zone: https://darktechzon.site/image-to-ascii-studio/"].join("\n");
+}
+return { RAMPS:RAMPS, clamp:clamp, esc:esc, luminance:luminance, adjust:adjust, charFor:charFor,
+  rowsFor:rowsFor, validateImageFile:validateImageFile, sanitizeSettings:sanitizeSettings,
+  sanitizeRecent:sanitizeRecent, safeFilePart:safeFilePart, dateStamp:dateStamp,
+  fileName:fileName, summaryText:summaryText, reportText:reportText };
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var H = DTZ_ASCII;
+var $ = function(id){ return document.getElementById(id); };
+var els = { drop:$("drop"), file:$("fileInput"), sample:$("sampleBtn"), thumb:$("srcThumb"),
+  srcInfo:$("srcInfo"), width:$("widthRange"), widthVal:$("widthVal"), style:$("styleSel"),
+  color:$("colorSel"), bright:$("brightRange"), brightVal:$("brightVal"),
+  contrast:$("contrastRange"), contrastVal:$("contrastVal"), invert:$("invertChk"),
+  status:$("status"), art:$("art"), meta:$("metaPills"), copy:$("copyBtn"), txt:$("txtBtn"),
+  png:$("pngBtn"), summary:$("summaryBtn"), report:$("reportBtn"),
+  recent:$("recentList"), clearRecent:$("clearRecentBtn"), toast:$("toast") };
+var img = null, srcName = "", lastArt = "", lastMeta = null, lastCells = null;
+var SET_KEY = "dtz-ascii-settings", REC_KEY = "dtz-ascii-recent";
+
+function toast(msg){ els.toast.textContent = msg; els.toast.classList.add("show");
+  setTimeout(function(){ els.toast.classList.remove("show"); }, 2400); }
+function setStatus(msg, kind){ els.status.textContent = msg || "";
+  els.status.className = "status" + (kind ? " " + kind : ""); }
+function settings(){ return H.sanitizeSettings({ width:+els.width.value, style:els.style.value,
+  color:els.color.value, brightness:+els.bright.value, contrast:+els.contrast.value,
+  invert:els.invert.checked }); }
+function saveSettings(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(settings())); }catch(e){} }
+function loadSettings(){ try{ var s = H.sanitizeSettings(JSON.parse(localStorage.getItem(SET_KEY) || "{}"));
+  els.width.value = s.width; els.style.value = s.style; els.color.value = s.color;
+  els.bright.value = s.brightness; els.contrast.value = s.contrast; els.invert.checked = s.invert;
+  }catch(e){} syncLabels(); }
+function syncLabels(){ els.widthVal.textContent = els.width.value;
+  els.brightVal.textContent = els.bright.value; els.contrastVal.textContent = els.contrast.value; }
+function getRecent(){ try{ return H.sanitizeRecent(JSON.parse(localStorage.getItem(REC_KEY) || "[]")); }catch(e){ return []; } }
+function renderRecent(){ var list = getRecent();
+  els.recent.innerHTML = list.length ? list.map(function(x){
+    return "<li><span><b>" + H.esc(x.name) + "</b> - " + x.cols + " x " + x.rows + ", " +
+      H.esc(x.style) + "</span><span>" + H.esc(x.when) + "</span></li>"; }).join("")
+    : "<li>No art yet. Convert a photo and it will be listed here (name and size only, never the photo).</li>"; }
+function addRecent(m){ var list = getRecent();
+  list.unshift({ name:m.name, cols:m.cols, rows:m.rows, style:m.style,
+    when:new Date().toLocaleString() });
+  try{ localStorage.setItem(REC_KEY, JSON.stringify(H.sanitizeRecent(list))); }catch(e){}
+  renderRecent(); }
+
+function convert(){
+  if(!img) return;
+  var s = settings(), cols = s.width;
+  var rows = H.rowsFor(img.naturalWidth || img.width, img.naturalHeight || img.height, cols);
+  var cv = document.createElement("canvas"); cv.width = cols; cv.height = rows;
+  var ctx = cv.getContext("2d", { willReadFrequently:true });
+  ctx.drawImage(img, 0, 0, cols, rows);
+  var data;
+  try{ data = ctx.getImageData(0, 0, cols, rows).data; }
+  catch(e){ setStatus("This image could not be read in the browser. Try a JPG or PNG.", "err"); return; }
+  var ramp = H.RAMPS[s.style], lines = [], cells = [];
+  for(var y = 0; y < rows; y++){ var line = "", rowCells = [];
+    for(var x = 0; x < cols; x++){ var i = (y * cols + x) * 4;
+      var r = data[i], g = data[i+1], b = data[i+2], a = data[i+3] / 255;
+      var lum = H.adjust(H.luminance(r, g, b) * a + 255 * (1 - a), s.brightness, s.contrast);
+      var ch = H.charFor(lum, ramp, s.invert);
+      line += ch; rowCells.push({ ch:ch, r:r, g:g, b:b }); }
+    lines.push(line); cells.push(rowCells); }
+  lastArt = lines.join("\n"); lastCells = cells;
+  lastMeta = { name:srcName, cols:cols, rows:rows, style:s.style, color:s.color, invert:s.invert };
+  if(s.color === "color"){
+    els.art.innerHTML = cells.map(function(row){ return row.map(function(c){
+      return '<span style="color:rgb(' + c.r + "," + c.g + "," + c.b + ')">' + H.esc(c.ch) + "</span>";
+    }).join(""); }).join("\n");
+  } else { els.art.textContent = lastArt; }
+  els.art.style.fontSize = Math.max(4, Math.min(11, Math.floor(900 / cols))) + "px";
+  els.meta.innerHTML = '<span class="pill"><b>' + cols + " x " + rows + '</b> characters</span>' +
+    '<span class="pill">Style <b>' + H.esc(s.style) + '</b></span>' +
+    '<span class="pill"><b>' + lastArt.length.toLocaleString() + '</b> characters total</span>';
+  [els.copy, els.txt, els.png, els.summary, els.report].forEach(function(b){ b.disabled = false; });
+  setStatus("Done. Copy it, or download the TXT or PNG below.", "ok");
+  saveSettings();
+}
+function loadImage(src, name){
+  var im = new Image();
+  im.onload = function(){ img = im; srcName = name;
+    els.thumb.src = src; els.thumb.style.display = "inline-block";
+    els.srcInfo.textContent = name + " - " + (im.naturalWidth || im.width) + " x " +
+      (im.naturalHeight || im.height) + " px";
+    convert(); addRecent(lastMeta); };
+  im.onerror = function(){ setStatus("That image could not be opened. Try a JPG or PNG photo.", "err"); };
+  im.src = src;
+}
+function handleFile(f){ var v = H.validateImageFile(f);
+  if(!v.ok){ setStatus(v.error, "err"); return; }
+  var rd = new FileReader();
+  rd.onload = function(){ loadImage(rd.result, f.name || "photo"); };
+  rd.onerror = function(){ setStatus("The file could not be read. Try again.", "err"); };
+  rd.readAsDataURL(f); }
+
+els.drop.addEventListener("click", function(){ els.file.click(); });
+els.drop.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); els.file.click(); } });
+els.file.addEventListener("change", function(){ if(els.file.files[0]) handleFile(els.file.files[0]); els.file.value = ""; });
+["dragover","dragenter"].forEach(function(ev){ els.drop.addEventListener(ev, function(e){ e.preventDefault(); els.drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ els.drop.addEventListener(ev, function(e){ e.preventDefault(); els.drop.classList.remove("over"); }); });
+els.drop.addEventListener("drop", function(e){ var f = e.dataTransfer.files && e.dataTransfer.files[0]; if(f) handleFile(f); });
+document.addEventListener("paste", function(e){ var items = (e.clipboardData || {}).items || [];
+  for(var i = 0; i < items.length; i++){ if(items[i].type.indexOf("image/") === 0){
+    var f = items[i].getAsFile(); if(f){ handleFile(f); toast("Pasted image loaded"); } break; } } });
+
+els.sample.addEventListener("click", function(){
+  var cv = document.createElement("canvas"); cv.width = 640; cv.height = 480;
+  var c = cv.getContext("2d");
+  c.fillStyle = "#0b1e3a"; c.fillRect(0, 0, 640, 480);
+  c.fillStyle = "#f5c542"; c.beginPath(); c.arc(500, 110, 58, 0, 7); c.fill();
+  c.fillStyle = "#123f2a"; c.beginPath(); c.moveTo(0, 480); c.lineTo(200, 210); c.lineTo(420, 480); c.fill();
+  c.fillStyle = "#1d5c3d"; c.beginPath(); c.moveTo(260, 480); c.lineTo(470, 250); c.lineTo(640, 480); c.fill();
+  c.fillStyle = "#eef3fb"; c.beginPath(); c.moveTo(168, 252); c.lineTo(200, 210); c.lineTo(232, 252);
+  c.lineTo(214, 240); c.lineTo(200, 254); c.lineTo(186, 240); c.fill();
+  c.fillStyle = "#ffffff";
+  for(var i = 0; i < 70; i++){ c.fillRect((i * 173) % 640, (i * 97) % 200, 3, 3); }
+  c.fillStyle = "#0a2e4f"; c.fillRect(0, 430, 640, 50);
+  loadImage(cv.toDataURL("image/png"), "sample-mountain.png");
+});
+
+[els.width, els.bright, els.contrast].forEach(function(el){
+  el.addEventListener("input", function(){ syncLabels(); convert(); }); });
+[els.style, els.color, els.invert].forEach(function(el){
+  el.addEventListener("change", convert); });
+
+function download(blob, name){ var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400); }
+function copyText(text, msg){
+  function fallback(){ var ta = document.createElement("textarea"); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(msg); }catch(e){ setStatus("Copy failed. Download the TXT instead.", "err"); }
+    ta.remove(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fallback);
+  } else fallback(); }
+
+els.copy.addEventListener("click", function(){ if(lastArt) copyText(lastArt, "ASCII art copied. Paste it anywhere."); });
+els.summary.addEventListener("click", function(){ if(lastMeta) copyText(H.summaryText(lastMeta), "Summary copied."); });
+els.txt.addEventListener("click", function(){ if(lastArt){
+  download(new Blob([lastArt], {type:"text/plain"}), H.fileName("txt", srcName)); toast("TXT downloaded."); } });
+els.report.addEventListener("click", function(){ if(lastMeta){
+  download(new Blob([H.reportText(lastMeta)], {type:"text/plain"}),
+    "dtz-ascii-report-" + H.dateStamp() + ".txt"); toast("Report downloaded."); } });
+els.png.addEventListener("click", function(){
+  if(!lastCells || !lastMeta) return;
+  try{
+    var s = settings(), cw = 9, chh = 15;
+    var cv = document.createElement("canvas");
+    cv.width = lastMeta.cols * cw + 24; cv.height = lastMeta.rows * chh + 24;
+    var c = cv.getContext("2d");
+    c.fillStyle = s.invert ? "#ffffff" : "#05080f"; c.fillRect(0, 0, cv.width, cv.height);
+    c.font = "13px Consolas, 'Courier New', monospace"; c.textBaseline = "top";
+    for(var y = 0; y < lastCells.length; y++) for(var x = 0; x < lastCells[y].length; x++){
+      var cell = lastCells[y][x];
+      c.fillStyle = s.color === "color" ? "rgb(" + cell.r + "," + cell.g + "," + cell.b + ")"
+        : (s.invert ? "#111111" : "#d7f6ff");
+      c.fillText(cell.ch, 12 + x * cw, 12 + y * chh); }
+    cv.toBlob(function(blob){ if(blob){ download(blob, H.fileName("png", srcName)); toast("PNG downloaded."); }
+      else setStatus("PNG export failed in this browser. Download the TXT instead.", "err"); }, "image/png");
+  }catch(e){ setStatus("PNG export failed: " + e.message, "err"); } });
+
+var clearArm = false;
+els.clearRecent.addEventListener("click", function(){
+  if(!clearArm){ clearArm = true; els.clearRecent.textContent = "Tap again to clear";
+    setTimeout(function(){ clearArm = false; els.clearRecent.textContent = "Clear recent"; }, 3000); return; }
+  clearArm = false; els.clearRecent.textContent = "Clear recent";
+  try{ localStorage.removeItem(REC_KEY); }catch(e){} renderRecent(); toast("Recent art cleared."); });
+
+loadSettings(); renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
