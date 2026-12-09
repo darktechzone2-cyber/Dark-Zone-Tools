@@ -354,7 +354,7 @@ $("btnClearBoxes").addEventListener("click",function(){
 });
 function exportCanvas(){
   var c=document.createElement("canvas");c.width=img.width;c.height=img.height;
-  paint(c,img.width,img.height,1,false);return c;
+  paint(c.getContext("2d"),img.width,img.height,1,false);return c;
 }
 function recordRecent(){
   var recent=[];try{recent=H.sanitizeRecent(JSON.parse(localStorage.getItem("dtz-redact-recent")||"[]"));}catch(e){}
