@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free HAR File Analyzer - Network Waterfall Viewer | Dark Tech Zone</title>
+<meta name="description" content="Analyze a HAR file free in your browser. See the request waterfall, slowest requests, errors and timing breakdown. No signup, nothing uploaded.">
+<meta property="og:title" content="Free HAR File Analyzer - Network Waterfall Viewer | Dark Tech Zone">
+<meta property="og:description" content="Open a HAR file and find slow requests, errors, large files and third-party domains. Free, no signup, and the file never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/har-analyzer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/har-analyzer-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared snippet, same as shipped DTZ tools), waive stamp-line check (stamp is first line of the style block) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffd166;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b;--bar:#2563eb;--bar-slow:#ff2e88;--bar-err:#ff5c7a}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+select,input[type=text]{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.stat .num{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.stat .lbl{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat.bad .num{color:var(--danger)}
+.stat.warn .num{color:var(--warn)}
+.stat.good .num{color:var(--ok)}
+.finding{border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.92rem;color:var(--muted);overflow-wrap:break-word}
+.finding.bad{border-color:var(--danger)}
+.finding.good{border-color:var(--ok)}
+.finding b{color:var(--text)}
+#rows{margin-top:12px}
+.req{display:block;width:100%;text-align:left;margin-top:6px;padding:8px 10px}
+.req .top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.88rem;font-variant-numeric:tabular-nums}
+.req .url{font-family:var(--mono);font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.code{font-weight:800}
+.code.ok{color:var(--ok)}.code.redir{color:var(--warn)}.code.err{color:var(--danger)}
+.track{position:relative;height:10px;background:var(--bg);border:1px solid var(--border);border-radius:999px;margin-top:6px;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:999px;min-width:3px}
+.fill.slow{background:var(--bar-slow)}
+.fill.err{background:var(--bar-err)}
+#detail{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.82rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px;max-height:50vh;overflow:auto}
+.timing{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ HAR File Analyzer Studio</h1>
+<p class="sub">Find why a page loaded slowly, from its HAR file.</p>
+<div style="margin-top:10px">
+<span class="pill"><b>Free</b> no signup</span>
+<span class="pill"><b>Private</b> nothing uploaded</span>
+<span class="pill"><b>Safe</b> cookies redacted</span>
+</div>
+</header>
+
+<section class="card">
+<h2>1. Open a HAR file</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Open a HAR file">
+<strong>Tap to choose a .har file</strong><br>
+<span>or drag and drop it here, or paste HAR JSON with Ctrl+V</span>
+</div>
+<input type="file" id="fileInput" accept=".har,.json,application/json" hidden>
+<div class="row" style="margin-top:12px">
+<button id="sampleBtn" type="button">Use sample HAR</button>
+<span id="srcInfo" class="note">No file yet. The sample works instantly. In Chrome: DevTools, Network tab, right-click, Save all as HAR.</span>
+</div>
+<p class="status" id="status" role="status"></p>
+</section>
+
+<section class="card">
+<h2>2. What the capture shows</h2>
+<div class="stats" id="stats"></div>
+<div id="findings"></div>
+<h2 style="margin-top:18px">Where the time went</h2>
+<div class="timing" id="timing"></div>
+<p class="note">Wait is the server thinking. Receive is the download itself. DNS, connect and SSL are the cost of opening new connections.</p>
+</section>
+
+<section class="card">
+<h2>3. Request waterfall</h2>
+<div class="row">
+<label for="searchInput">Search</label>
+<input type="text" id="searchInput" placeholder="URL or domain">
+<label for="statusSel">Status</label>
+<select id="statusSel">
+<option value="all">All</option>
+<option value="ok">2xx success</option>
+<option value="redir">3xx redirect</option>
+<option value="err">4xx, 5xx and failed</option>
+<option value="slow">Slow (over 1 second)</option>
+</select>
+<label for="sortSel">Sort</label>
+<select id="sortSel">
+<option value="start">Start order (waterfall)</option>
+<option value="slow">Slowest first</option>
+<option value="size">Largest first</option>
+</select>
+</div>
+<div id="rows"><p class="note">Open a HAR file or use the sample, and every request will appear here. Tap a request to see its headers, with cookie and authorization values hidden.</p></div>
+<div id="detail" hidden></div>
+</section>
+
+<section class="card">
+<h2>4. Take the report with you</h2>
+<div class="row">
+<button id="copyBtn" type="button" class="primary" disabled>Copy summary</button>
+<button id="reportBtn" type="button" disabled>Download report</button>
+</div>
+<h2 style="margin-top:18px">Recent analyses</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button id="clearRecentBtn" type="button">Clear recent</button></div>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>A HAR file can contain cookies, tokens and page content. This tool reads it only in your tab, and hides cookie and authorization values on screen and in reports. Still, treat the original file like a password and do not share it publicly.</li>
+<li>Sizes come from the capture. Some browsers record compressed transfer size, others record the full content size, so totals can differ between tools.</li>
+<li>A request marked failed (status 0) usually means it was blocked, cancelled, or never reached the server.</li>
+<li>Only analyze captures from sites you own or have permission to debug.</li>
+</ul>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. - <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/*PURE-START*/
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cleanText(s,max){var t=String(s==null?'':s).replace(/\s+/g,' ').trim();return max&&t.length>max?t.slice(0,max):t;}
+function fmtMs(ms){if(!isFinite(ms)||ms<0)return '-';if(ms<1000)return Math.round(ms)+' ms';return (ms/1000).toFixed(2)+' s';}
+function fmtBytes(n){if(!isFinite(n)||n<0)return '-';if(n<1024)return Math.round(n)+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+function dateStamp(d){var x=d instanceof Date?d:new Date();function p(v){return (v<10?'0':'')+v;}return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());}
+function hostOf(url){try{return new URL(String(url)).hostname||'(unknown)';}catch(e){return '(unknown)';}}
+function pathOf(url){try{var u=new URL(String(url));return u.pathname+(u.search?'?...':'');}catch(e){return String(url||'');}}
+function entrySize(e){var r=(e&&e.response)||{};if(typeof r.bodySize==='number'&&r.bodySize>=0)return r.bodySize;var c=r.content||{};if(typeof c.size==='number'&&c.size>=0)return c.size;return 0;}
+function entryType(e){var r=(e&&e.response)||{};var m=((r.content||{}).mimeType||'').toLowerCase();var u=String(((e||{}).request||{}).url||'').toLowerCase().split('?')[0];
+if(m.indexOf('html')>-1)return 'Document';if(m.indexOf('javascript')>-1||/\.m?js$/.test(u))return 'Script';if(m.indexOf('css')>-1||/\.css$/.test(u))return 'Style';
+if(m.indexOf('image')>-1||/\.(png|jpe?g|gif|webp|svg|ico|avif)$/.test(u))return 'Image';if(m.indexOf('font')>-1||/\.(woff2?|ttf|otf)$/.test(u))return 'Font';
+if(m.indexOf('json')>-1)return 'JSON / API';if(m.indexOf('video')>-1||m.indexOf('audio')>-1)return 'Media';return 'Other';}
+var SECRET_HEADERS={'cookie':1,'set-cookie':1,'authorization':1,'proxy-authorization':1,'x-api-key':1,'api-key':1};
+function redactHeaders(list){return (Array.isArray(list)?list:[]).map(function(h){var name=String((h&&h.name)||'');var secret=!!SECRET_HEADERS[name.toLowerCase()];return {name:name,value:secret?'[hidden by DTZ]':cleanText(h&&h.value,300)};});}
+function hasHeader(list,name){return (Array.isArray(list)?list:[]).some(function(h){return String((h&&h.name)||'').toLowerCase()===name;});}
+function parseHar(text){var data;try{data=JSON.parse(String(text));}catch(e){return {ok:false,error:'That is not valid JSON. Export the capture again as a .har file.'};}
+var entries=data&&data.log&&data.log.entries;if(!Array.isArray(entries)||!entries.length)return {ok:false,error:'No requests found. A HAR file needs log.entries with at least one request.'};
+return {ok:true,har:data,entries:entries};}
+function analyzeHar(entries){
+var rows=entries.map(function(e,i){var req=e.request||{},res=e.response||{};var start=Date.parse(e.startedDateTime||'');var time=typeof e.time==='number'&&e.time>=0?e.time:0;
+return {i:i,method:String(req.method||'GET'),url:String(req.url||''),host:hostOf(req.url),path:pathOf(req.url),status:typeof res.status==='number'?res.status:0,
+statusText:String(res.statusText||''),start:isFinite(start)?start:0,time:time,size:entrySize(e),type:entryType(e),timings:e.timings||{},
+reqHeaders:req.headers||[],resHeaders:res.headers||[],redirect:String(res.redirectURL||'')};});
+var t0=Math.min.apply(null,rows.map(function(r){return r.start||Infinity;}));if(!isFinite(t0))t0=0;
+rows.forEach(function(r){r.offset=r.start?r.start-t0:0;});
+var span=Math.max.apply(null,rows.map(function(r){return r.offset+r.time;}));
+var totalSize=rows.reduce(function(a,r){return a+r.size;},0);
+var errors=rows.filter(function(r){return r.status===0||r.status>=400;});
+var redirects=rows.filter(function(r){return r.status>=300&&r.status<400;});
+var slow=rows.filter(function(r){return r.time>1000;});
+var large=rows.filter(function(r){return r.size>512000;});
+var slowest=rows.slice().sort(function(a,b){return b.time-a.time;})[0];
+var largest=rows.slice().sort(function(a,b){return b.size-a.size;})[0];
+var hosts={};rows.forEach(function(r){hosts[r.host]=(hosts[r.host]||0)+1;});
+var hostList=Object.keys(hosts).map(function(h){return {host:h,count:hosts[h]};}).sort(function(a,b){return b.count-a.count;});
+var types={};rows.forEach(function(r){if(!types[r.type])types[r.type]={type:r.type,count:0,size:0};types[r.type].count++;types[r.type].size+=r.size;});
+var typeList=Object.keys(types).map(function(k){return types[k];}).sort(function(a,b){return b.size-a.size;});
+var phases=['blocked','dns','connect','ssl','send','wait','receive'];var timing={};
+phases.forEach(function(p){timing[p]=rows.reduce(function(a,r){var v=r.timings[p];return a+(typeof v==='number'&&v>0?v:0);},0);});
+var uncompressed=rows.filter(function(r){return r.size>51200&&/Document|Script|Style|JSON/.test(r.type)&&!hasHeader(r.resHeaders,'content-encoding');});
+var findings=[];
+if(errors.length)findings.push({level:'bad',title:errors.length+' failed or error request'+(errors.length>1?'s':''),body:'First: '+errors[0].method+' '+errors[0].host+errors[0].path+' returned '+(errors[0].status||'no response')+'. Check these before anything else, a failed script or API call can break the page.'});
+if(slow.length)findings.push({level:'warn',title:slow.length+' slow request'+(slow.length>1?'s':'')+' over 1 second',body:'Slowest: '+slowest.host+slowest.path+' took '+fmtMs(slowest.time)+'. Look at its Wait time to see if the server or the download is the problem.'});
+if(large.length)findings.push({level:'warn',title:large.length+' large file'+(large.length>1?'s':'')+' over 500 KB',body:'Largest: '+largest.host+largest.path+' at '+fmtBytes(largest.size)+'. Compressing or lazy-loading it is usually the fastest win.'});
+if(uncompressed.length)findings.push({level:'warn',title:uncompressed.length+' text file'+(uncompressed.length>1?'s':'')+' sent without compression',body:'No content-encoding header on files like '+uncompressed[0].host+uncompressed[0].path+'. Turning on gzip or brotli on the server can cut text files by most of their size.'});
+if(hostList.length>5)findings.push({level:'warn',title:hostList.length+' different domains',body:'Every new domain can add DNS, connect and SSL time. Busiest: '+hostList.slice(0,3).map(function(h){return h.host+' ('+h.count+')';}).join(', ')+'.'});
+if(redirects.length)findings.push({level:'warn',title:redirects.length+' redirect'+(redirects.length>1?'s':'')+' in the chain',body:'Each redirect is a full extra round trip before the real file starts loading. Link directly to the final URL where you can.'});
+if(!findings.length)findings.push({level:'good',title:'No big problems found',body:'No errors, no request over 1 second, and no file over 500 KB in this capture.'});
+return {rows:rows,count:rows.length,span:span,totalSize:totalSize,errors:errors.length,redirects:redirects.length,slow:slow.length,large:large.length,
+slowest:slowest,largest:largest,hosts:hostList,types:typeList,timing:timing,findings:findings};}
+function filterRows(rows,query,status,sort){var q=String(query||'').toLowerCase();var out=rows.filter(function(r){
+if(q&&r.url.toLowerCase().indexOf(q)<0)return false;
+if(status==='ok')return r.status>=200&&r.status<300;if(status==='redir')return r.status>=300&&r.status<400;
+if(status==='err')return r.status===0||r.status>=400;if(status==='slow')return r.time>1000;return true;});
+if(sort==='slow')out.sort(function(a,b){return b.time-a.time;});else if(sort==='size')out.sort(function(a,b){return b.size-a.size;});
+else out.sort(function(a,b){return a.offset-b.offset;});return out;}
+function buildSummary(a,name){return 'DTZ HAR analysis of '+name+': '+a.count+' requests, '+fmtBytes(a.totalSize)+' total, page span '+fmtMs(a.span)+', '+
+a.errors+' errors, '+a.slow+' slow (over 1s). Slowest: '+a.slowest.host+a.slowest.path+' ('+fmtMs(a.slowest.time)+'). Largest: '+a.largest.host+a.largest.path+' ('+fmtBytes(a.largest.size)+'). Domains: '+a.hosts.length+'.';}
+function buildReport(a,name,when){var lines=['DTZ HAR File Analyzer Studio - report','File: '+name,'Date: '+dateStamp(when),'','SUMMARY',buildSummary(a,name),'','FINDINGS'];
+a.findings.forEach(function(f){lines.push('- '+f.title+': '+f.body);});
+lines.push('','TIMING TOTALS');['blocked','dns','connect','ssl','send','wait','receive'].forEach(function(p){lines.push(p+': '+fmtMs(a.timing[p]));});
+lines.push('','BY TYPE');a.types.forEach(function(t){lines.push(t.type+': '+t.count+' requests, '+fmtBytes(t.size));});
+lines.push('','DOMAINS');a.hosts.forEach(function(h){lines.push(h.host+': '+h.count+' requests');});
+lines.push('','SLOWEST 10');a.rows.slice().sort(function(x,y){return y.time-x.time;}).slice(0,10).forEach(function(r){lines.push(fmtMs(r.time)+'  '+(r.status||'failed')+'  '+r.method+' '+r.host+r.path);});
+lines.push('','ERRORS');var errs=a.rows.filter(function(r){return r.status===0||r.status>=400;});
+if(errs.length)errs.forEach(function(r){lines.push((r.status||'failed')+'  '+r.method+' '+r.host+r.path);});else lines.push('None.');
+lines.push('','Cookie and authorization values are never included in this report.','Made with Dark Tech Zone - https://darktechzon.site/har-analyzer-studio/');
+return lines.join('\n');}
+function reportFileName(name,when){var base=cleanText(String(name||'capture').replace(/\.(har|json)$/i,''),40).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'capture';
+return 'dtz-har-'+base+'-'+dateStamp(when)+'.txt';}
+function sanitizeRecent(list){if(!Array.isArray(list))return [];return list.filter(function(x){return x&&typeof x.name==='string'&&typeof x.count==='number';}).slice(0,10)
+.map(function(x){return {name:cleanText(x.name,80),count:x.count,size:typeof x.size==='number'?x.size:0,errors:typeof x.errors==='number'?x.errors:0,at:cleanText(x.at,30)};});}
+function sampleHar(){var base=Date.parse('2026-12-09T08:00:00.000Z');
+function e(off,method,url,status,time,size,mime,wait,extra){var en={startedDateTime:new Date(base+off).toISOString(),time:time,
+request:{method:method,url:url,headers:[{name:'Accept',value:'*/*'},{name:'Cookie',value:'session=sample-not-real'}]},
+response:{status:status,statusText:status===200?'OK':status===404?'Not Found':status===301?'Moved':'Error',bodySize:size,content:{size:size,mimeType:mime},
+headers:[{name:'Content-Type',value:mime}].concat(extra||[])},
+timings:{blocked:5,dns:20,connect:40,ssl:30,send:2,wait:wait,receive:Math.max(1,time-wait-97)}};return en;}
+return {log:{version:'1.2',creator:{name:'DTZ sample',version:'1'},entries:[
+e(0,'GET','https://shop.example.pk/',200,640,48200,'text/html',420,[{name:'Content-Encoding',value:'gzip'}]),
+e(120,'GET','https://shop.example.pk/assets/app.css',200,210,96000,'text/css',60),
+e(150,'GET','https://shop.example.pk/assets/app.js',200,380,214000,'application/javascript',90,[{name:'Content-Encoding',value:'gzip'}]),
+e(300,'GET','https://cdn.example.net/banner.jpg',200,1450,842000,'image/jpeg',300),
+e(420,'GET','https://shop.example.pk/api/products',200,1180,38600,'application/json',1050,[{name:'Content-Encoding',value:'gzip'}]),
+e(500,'GET','https://fonts.example.com/font.woff2',200,260,54200,'font/woff2',80),
+e(700,'GET','https://shop.example.pk/old-page',301,180,0,'text/html',150),
+e(900,'GET','https://shop.example.pk/api/track',404,240,1200,'application/json',200),
+e(1000,'POST','https://shop.example.pk/api/cart',500,860,900,'application/json',800),
+e(1100,'GET','https://analytics.example.org/collect',0,0,0,'text/plain',0)
+]}};}
+/*PURE-END*/
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var state={analysis:null,name:'',rows:[]};
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function setStatus(msg,kind){var s=$('status');s.textContent=msg;s.className='status'+(kind?' '+kind:'');}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem('dtz-har-recent')||'[]'));}catch(e){return[];}}
+function renderRecent(){var list=loadRecent();var ul=$('recentList');ul.innerHTML='';
+if(!list.length){ul.innerHTML='<li>No analyses yet on this device.</li>';return;}
+list.forEach(function(x){var li=document.createElement('li');li.innerHTML='<span><b>'+esc(x.name)+'</b> - '+x.count+' requests, '+esc(fmtBytes(x.size))+', '+x.errors+' errors</span><span>'+esc(x.at)+'</span>';ul.appendChild(li);});}
+function saveRecent(){if(!state.analysis)return;var list=loadRecent();list.unshift({name:state.name,count:state.analysis.count,size:state.analysis.totalSize,errors:state.analysis.errors,at:dateStamp(new Date())});
+try{localStorage.setItem('dtz-har-recent',JSON.stringify(sanitizeRecent(list)));}catch(e){}renderRecent();}
+function stat(num,lbl,cls){return '<div class="stat '+(cls||'')+'"><div class="num">'+esc(num)+'</div><div class="lbl">'+esc(lbl)+'</div></div>';}
+function render(){
+var a=state.analysis;if(!a)return;
+$('stats').innerHTML=stat(String(a.count),'requests')+stat(fmtBytes(a.totalSize),'total size')+stat(fmtMs(a.span),'page span')+
+stat(String(a.errors),'errors',a.errors?'bad':'good')+stat(String(a.slow),'slow over 1s',a.slow?'warn':'good')+stat(String(a.hosts.length),'domains',a.hosts.length>5?'warn':'');
+$('findings').innerHTML=a.findings.map(function(f){return '<div class="finding '+(f.level==='bad'?'bad':f.level==='good'?'good':'')+'"><b>'+esc(f.title)+'.</b> '+esc(f.body)+'</div>';}).join('');
+var labels={blocked:'Blocked',dns:'DNS',connect:'Connect',ssl:'SSL',send:'Send',wait:'Wait (server)',receive:'Receive'};
+$('timing').innerHTML=Object.keys(labels).map(function(p){return stat(fmtMs(a.timing[p]),labels[p]);}).join('');
+renderRows();
+$('copyBtn').disabled=false;$('reportBtn').disabled=false;
+}
+function renderRows(){
+var a=state.analysis;if(!a)return;
+var rows=filterRows(a.rows,$('searchInput').value,$('statusSel').value,$('sortSel').value);
+var box=$('rows');box.innerHTML='';
+if(!rows.length){box.innerHTML='<p class="note">No requests match that filter.</p>';return;}
+var shown=rows.slice(0,200);
+shown.forEach(function(r){
+var b=document.createElement('button');b.type='button';b.className='req';
+var cls=r.status===0||r.status>=400?'err':r.status>=300?'redir':'ok';
+var left=a.span>0?(r.offset/a.span*100):0;var width=a.span>0?Math.max(0.6,r.time/a.span*100):100;
+b.innerHTML='<span class="top"><span><span class="code '+cls+'">'+(r.status||'failed')+'</span> '+esc(r.method)+' '+esc(r.type)+'</span><span>'+esc(fmtMs(r.time))+' - '+esc(fmtBytes(r.size))+'</span></span>'+
+'<span class="url">'+esc(r.host+r.path)+'</span>'+
+'<span class="track"><span class="fill '+(cls==='err'?'err':r.time>1000?'slow':'')+'" style="left:'+left.toFixed(2)+'%;width:'+Math.min(100-left,width).toFixed(2)+'%"></span></span>';
+b.addEventListener('click',function(){showDetail(r);});
+box.appendChild(b);});
+if(rows.length>shown.length){var p=document.createElement('p');p.className='note';p.textContent='Showing first '+shown.length+' of '+rows.length+' matching requests. Use search or filters to narrow down.';box.appendChild(p);}
+}
+function showDetail(r){
+var d=$('detail');d.hidden=false;
+var lines=[r.method+' '+r.url,'Status: '+(r.status||'failed')+' '+r.statusText,'Type: '+r.type+'   Size: '+fmtBytes(r.size)+'   Time: '+fmtMs(r.time)+'   Started at: +'+fmtMs(r.offset),'','Request headers:'];
+redactHeaders(r.reqHeaders).forEach(function(h){lines.push('  '+h.name+': '+h.value);});
+lines.push('','Response headers:');
+redactHeaders(r.resHeaders).forEach(function(h){lines.push('  '+h.name+': '+h.value);});
+if(r.redirect)lines.push('','Redirects to: '+r.redirect);
+d.textContent=lines.join('\n');
+d.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function useHar(text,name){
+var parsed=parseHar(text);
+if(!parsed.ok){setStatus(parsed.error,'err');toast('Could not read that HAR file');return;}
+state.analysis=analyzeHar(parsed.entries);state.name=name||'capture.har';
+$('srcInfo').textContent=state.name+' - '+state.analysis.count+' requests found.';
+$('detail').hidden=true;
+render();saveRecent();
+setStatus('Analysis ready. '+state.analysis.errors+' errors, '+state.analysis.slow+' slow requests. Cookie and authorization values are hidden.','ok');
+}
+function readFile(file){
+if(!file)return;
+if(file.size>52428800){setStatus('That file is over 50 MB. Export a smaller capture, or filter the Network tab before saving.','err');return;}
+var reader=new FileReader();
+reader.onload=function(){useHar(String(reader.result||''),file.name);};
+reader.onerror=function(){setStatus('The file could not be read on this device.','err');};
+reader.readAsText(file);
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+input.addEventListener('change',function(){readFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];readFile(f);});
+document.addEventListener('paste',function(e){
+var t=e.clipboardData&&e.clipboardData.getData('text');
+if(t&&t.trim().charAt(0)==='{'){useHar(t,'pasted-capture.har');}});
+$('sampleBtn').addEventListener('click',function(){useHar(JSON.stringify(sampleHar()),'sample-shop.har');toast('Sample HAR loaded');});
+['searchInput','statusSel','sortSel'].forEach(function(id){$(id).addEventListener('input',renderRows);$(id).addEventListener('change',renderRows);});
+$('copyBtn').addEventListener('click',function(){
+if(!state.analysis)return;var text=buildSummary(state.analysis,state.name);
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Summary copied');},function(){toast('Copy blocked by the browser');});}
+else toast('Copy is not available in this browser');});
+$('reportBtn').addEventListener('click',function(){
+if(!state.analysis)return;
+var blob=new Blob([buildReport(state.analysis,state.name,new Date())],{type:'text/plain'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=reportFileName(state.name,new Date());
+document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+toast('Report downloaded');});
+var clearArmed=false;
+$('clearRecentBtn').addEventListener('click',function(){
+if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear';setTimeout(function(){clearArmed=false;$('clearRecentBtn').textContent='Clear recent';},3000);return;}
+try{localStorage.removeItem('dtz-har-recent');}catch(e){}clearArmed=false;this.textContent='Clear recent';renderRecent();toast('Recent analyses cleared');});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
