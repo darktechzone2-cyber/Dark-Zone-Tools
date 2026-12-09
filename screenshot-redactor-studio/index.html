@@ -386,16 +386,27 @@ function needImage(){
 }
 $("btnDownload").addEventListener("click",function(){
   if(needImage())return;
+  setStatus("exportStatus","Preparing your safe image...");
   var type=settings.format==="jpg"?"image/jpeg":"image/png";
-  exportCanvas().toBlob(function(blob){
-    if(!blob){setStatus("exportStatus","Download failed in this browser. Try PNG format.","err");return;}
+  function save(blob){
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download=H.exportFileName(imgName,settings.format);a.click();
+    a.download=H.exportFileName(imgName,settings.format);
+    document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
     recordRecent();
     setStatus("exportStatus","Safe image downloaded ("+H.fmtBytes(blob.size)+"). Check it at full zoom before sharing.","ok");
     toast("Safe image downloaded.");
-  },type,0.92);
+  }
+  try{
+    var canvas=exportCanvas();
+    if(canvas.toBlob){canvas.toBlob(function(blob){
+      if(blob){save(blob);return;}
+      try{var bin=atob(canvas.toDataURL(type,0.92).split(",")[1]);var arr=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);save(new Blob([arr],{type:type}));}
+      catch(e){setStatus("exportStatus","Download failed in this browser. Try Copy image instead.","err");}
+    },type,0.92);}
+    else{setStatus("exportStatus","Download is not supported in this browser. Try Copy image instead.","err");}
+  }catch(e){setStatus("exportStatus","Download failed: "+e.message,"err");}
 });
 $("btnCopyImage").addEventListener("click",function(){
   if(needImage())return;
@@ -415,7 +426,7 @@ $("btnCopySummary").addEventListener("click",function(){
 $("btnReport").addEventListener("click",function(){
   if(!img){setStatus("exportStatus","Add a screenshot first.","err");return;}
   var blob=new Blob([H.reportText(imgName,boxes,img.width,img.height)],{type:"text/plain"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=H.reportFileName(imgName);a.click();
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=H.reportFileName(imgName);document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},4000);toast("Report downloaded.");
 });
 applySettings();render();renderRecent();
