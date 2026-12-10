@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Voice Changer - Robot, Chipmunk and Deep Voice Online | Dark Tech Zone</title>
+<meta name="description" content="Change your voice free in your browser: record or upload audio, pick robot, chipmunk, deep, demon, alien, radio or echo effects, preview and download WAV. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Voice Changer - Robot, Chipmunk and Deep Voice Online | Dark Tech Zone">
+<meta property="og:description" content="Record your voice, add robot, chipmunk, deep or demon effects and download the changed audio. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/voice-changer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/voice-changer-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre playful, theme custom DTZ dark, waive splash-snippet literals + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-ok:#04231a;--wave:#00e5ff;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text],select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.good{background:var(--ok);color:var(--on-ok);border-color:var(--ok);font-weight:700}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+button.recording{border-color:var(--danger);color:var(--danger);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+#wave{width:100%;height:140px;display:block;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.sliderRow{display:grid;grid-template-columns:130px minmax(0,1fr) 64px;gap:10px;align-items:center;margin-top:12px}
+.sliderRow output{font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
+@media(max-width:560px){.sliderRow{grid-template-columns:96px minmax(0,1fr) 56px}}
+@media(prefers-reduced-motion:reduce){#toast,button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Voice Changer Studio</h1>
+<p class="sub">Record your voice, add a robot or chipmunk effect, and download it.</p>
+<div style="margin-top:10px"><span class="pill"><b>Free</b> no signup</span><span class="pill"><b>Private</b> nothing uploaded</span><span class="pill"><b>Export</b> WAV audio</span></div>
+</header>
+
+<section class="card">
+<h2>1. Add your voice</h2>
+<div class="row">
+<button id="btnRecord" class="primary" type="button">Record with microphone</button>
+<button id="btnUpload" type="button">Upload audio file</button>
+<input type="file" id="audioInput" accept="audio/*" style="display:none">
+<button id="btnSample" type="button">Use sample voice</button>
+<span class="pill" id="sourcePill">No audio yet</span>
+</div>
+<canvas id="wave" width="920" height="140" style="margin-top:14px" aria-label="Audio waveform preview"></canvas>
+<div class="row" style="margin-top:12px">
+<button id="btnPlayOriginal" type="button" disabled>Play original</button>
+<button id="btnStop" type="button" disabled>Stop</button>
+</div>
+<p class="status" id="status" role="status">Record a short line, upload a voice note, or try the sample voice.</p>
+</section>
+
+<section class="card">
+<h2>2. Pick a voice effect</h2>
+<div class="presets" id="presetRow" role="group" aria-label="Voice effect presets"></div>
+<div class="sliderRow"><label for="pitchRange">Pitch</label><input type="range" id="pitchRange" min="-12" max="12" step="1" value="0"><output id="pitchOut">0</output></div>
+<div class="sliderRow"><label for="robotRange">Robot ring</label><input type="range" id="robotRange" min="0" max="100" step="1" value="0"><output id="robotOut">0%</output></div>
+<div class="sliderRow"><label for="echoRange">Echo</label><input type="range" id="echoRange" min="0" max="100" step="1" value="0"><output id="echoOut">0%</output></div>
+<div class="sliderRow"><label for="gritRange">Grit</label><input type="range" id="gritRange" min="0" max="100" step="1" value="0"><output id="gritOut">0%</output></div>
+<p class="note">Pitch up makes a chipmunk voice, pitch down makes a deep voice. Moving pitch also changes speed, like a real voice changer. Mix the sliders to make your own character.</p>
+</section>
+
+<section class="card">
+<h2>3. Preview and download</h2>
+<div class="row">
+<label for="voiceName">Name</label>
+<input type="text" id="voiceName" maxlength="60" placeholder="For example: robot-voice" style="flex:1;min-width:160px">
+<button id="btnPreview" class="primary" type="button" disabled>Play changed voice</button>
+<button id="btnDownload" class="good" type="button" disabled>Download WAV</button>
+</div>
+<div class="row" style="margin-top:12px">
+<button id="btnCopySummary" type="button">Copy summary</button>
+<button id="btnReport" type="button">Download report</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Recent voice changes</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:12px"><button id="btnClearRecent" type="button">Clear recent</button></div>
+<p class="note">Only names, effects and lengths are remembered on this device. Your audio itself is never stored or uploaded.</p>
+</section>
+
+<section class="card">
+<h2>Honest notes</h2>
+<ul class="note">
+<li>Everything runs in your browser with the Web Audio API. Recording needs microphone permission; uploading and the sample need no permission.</li>
+<li>Download is a WAV file, which WhatsApp and Telegram accept as an audio file or document. It is bigger than MP3 but keeps full quality.</li>
+<li>Only change voices you own or have permission to use. Do not use a changed voice to pretend to be another real person.</li>
+<li>Short, clear recordings in a quiet room give the best robot and demon results.</li>
+</ul>
+</section>
+
+<footer>
+<p>Made by <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure.</p>
+<p><a href="https://darktechzon.site/voice-changer-studio/">darktechzon.site/voice-changer-studio</a></p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var DTZ_VC = (function () {
+  'use strict';
+  var PRESETS = [
+    { id: 'normal', label: 'Normal', pitch: 0, robot: 0, echo: 0, grit: 0, filter: 'none' },
+    { id: 'robot', label: 'Robot', pitch: -2, robot: 85, echo: 10, grit: 25, filter: 'none' },
+    { id: 'chipmunk', label: 'Chipmunk', pitch: 9, robot: 0, echo: 0, grit: 0, filter: 'none' },
+    { id: 'deep', label: 'Deep voice', pitch: -8, robot: 0, echo: 8, grit: 10, filter: 'lowpass' },
+    { id: 'demon', label: 'Demon', pitch: -11, robot: 35, echo: 45, grit: 70, filter: 'lowpass' },
+    { id: 'alien', label: 'Alien', pitch: 5, robot: 65, echo: 35, grit: 15, filter: 'none' },
+    { id: 'radio', label: 'Old radio', pitch: 0, robot: 0, echo: 5, grit: 55, filter: 'bandpass' },
+    { id: 'cave', label: 'Cave echo', pitch: -3, robot: 0, echo: 90, grit: 0, filter: 'none' },
+    { id: 'telephone', label: 'Telephone', pitch: 2, robot: 0, echo: 0, grit: 35, filter: 'bandpass' }
+  ];
+  function clamp(v, lo, hi) { v = Number(v); if (!isFinite(v)) return lo; return Math.min(hi, Math.max(lo, v)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function cleanText(s, max) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, max || 60); }
+  function safeFilePart(s) {
+    var out = cleanText(s, 60).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return out || 'voice';
+  }
+  function dateStamp(d) {
+    d = d instanceof Date && !isNaN(d) ? d : new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Number(sec) || 0);
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtBytes(n) {
+    n = Math.max(0, Number(n) || 0);
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+  function presetById(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return PRESETS[0];
+  }
+  function sanitizeSettings(raw) {
+    raw = raw && typeof raw === 'object' ? raw : {};
+    var preset = presetById(raw.preset);
+    function num(v, fallback, lo, hi) { return Math.round(clamp(isFinite(Number(v)) && v != null && v !== '' ? v : fallback, lo, hi)); }
+    return {
+      preset: preset.id,
+      pitch: num(raw.pitch, preset.pitch, -12, 12),
+      robot: num(raw.robot, preset.robot, 0, 100),
+      echo: num(raw.echo, preset.echo, 0, 100),
+      grit: num(raw.grit, preset.grit, 0, 100),
+      filter: ['none', 'lowpass', 'bandpass'].indexOf(raw.filter) >= 0 ? raw.filter : preset.filter
+    };
+  }
+  function semitoneRate(pitch) { return Math.pow(2, clamp(pitch, -12, 12) / 12); }
+  function outputSeconds(duration, settings) {
+    var s = sanitizeSettings(settings);
+    var base = Math.max(0, Number(duration) || 0) / semitoneRate(s.pitch);
+    return base + (s.echo > 0 ? 1.6 * (s.echo / 100) + 0.2 : 0);
+  }
+  function distortionCurve(amount, length) {
+    var k = clamp(amount, 0, 100) * 1.2;
+    var n = Math.max(16, Math.floor(length) || 1024);
+    var curve = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var x = (i / (n - 1)) * 2 - 1;
+      curve[i] = k === 0 ? x : ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+  function waveformPeaks(samples, buckets) {
+    var count = Math.max(1, Math.floor(buckets) || 120);
+    var peaks = [];
+    var len = samples && samples.length ? samples.length : 0;
+    for (var b = 0; b < count; b++) {
+      if (!len) { peaks.push(0); continue; }
+      var start = Math.floor((b / count) * len);
+      var end = Math.max(start + 1, Math.floor(((b + 1) / count) * len));
+      var peak = 0;
+      for (var i = start; i < end && i < len; i++) {
+        var v = Math.abs(Number(samples[i]) || 0);
+        if (v > peak) peak = v;
+      }
+      peaks.push(Math.min(1, peak));
+    }
+    return peaks;
+  }
+  function validateAudioFile(file) {
+    if (!file) return 'Choose an audio file first.';
+    var type = String(file.type || '');
+    var name = String(file.name || '').toLowerCase();
+    var okType = type.indexOf('audio/') === 0;
+    var okExt = /\.(mp3|wav|m4a|aac|ogg|opus|webm|flac)$/.test(name);
+    if (!okType && !okExt) return 'That file does not look like audio. Use MP3, WAV, M4A, OGG or WebM.';
+    if (Number(file.size) > 50 * 1024 * 1024) return 'Audio is too large. Keep it under 50 MB.';
+    if (Number(file.size) === 0) return 'That audio file is empty.';
+    return '';
+  }
+  function encodeWav(channels, sampleRate) {
+    var chans = (channels || []).filter(function (c) { return c && c.length; });
+    if (!chans.length) chans = [new Float32Array(1)];
+    var numCh = Math.min(2, chans.length);
+    var frames = chans[0].length;
+    var rate = Math.max(8000, Math.floor(sampleRate) || 44100);
+    var bytesPerSample = 2;
+    var blockAlign = numCh * bytesPerSample;
+    var dataSize = frames * blockAlign;
+    var buffer = new ArrayBuffer(44 + dataSize);
+    var view = new DataView(buffer);
+    function writeStr(off, str) { for (var i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); }
+    writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); writeStr(8, 'WAVE');
+    writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+    view.setUint16(22, numCh, true); view.setUint32(24, rate, true);
+    view.setUint32(28, rate * blockAlign, true); view.setUint16(32, blockAlign, true);
+    view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, dataSize, true);
+    var off = 44;
+    for (var f = 0; f < frames; f++) {
+      for (var c = 0; c < numCh; c++) {
+        var sample = clamp(chans[c][f], -1, 1);
+        view.setInt16(off, sample < 0 ? sample * 32768 : sample * 32767, true);
+        off += 2;
+      }
+    }
+    return buffer;
+  }
+  function wavName(name, presetId, date) {
+    return 'dtz-' + safeFilePart(name) + '-' + presetById(presetId).id + '-' + dateStamp(date) + '.wav';
+  }
+  function reportName(name, date) { return 'dtz-voice-changer-' + safeFilePart(name) + '-' + dateStamp(date) + '.txt'; }
+  function summaryText(info) {
+    info = info || {};
+    var s = sanitizeSettings(info.settings);
+    return 'DTZ Voice Changer Studio: ' + cleanText(info.name || 'voice', 60) +
+      ' with the ' + presetById(s.preset).label + ' effect (pitch ' + s.pitch +
+      ', robot ' + s.robot + '%, echo ' + s.echo + '%, grit ' + s.grit + '%), ' +
+      fmtTime(info.duration) + ' long. Made free at https://darktechzon.site/voice-changer-studio/';
+  }
+  function reportText(info) {
+    info = info || {};
+    var s = sanitizeSettings(info.settings);
+    return [
+      'DTZ Voice Changer Studio report',
+      'Name: ' + cleanText(info.name || 'voice', 60),
+      'Source: ' + cleanText(info.source || 'browser audio', 80),
+      'Effect: ' + presetById(s.preset).label,
+      'Pitch: ' + s.pitch + ' semitones',
+      'Robot ring: ' + s.robot + '%',
+      'Echo: ' + s.echo + '%',
+      'Grit: ' + s.grit + '%',
+      'Filter: ' + s.filter,
+      'Original length: ' + fmtTime(info.duration),
+      'Changed length: ' + fmtTime(outputSeconds(info.duration, s)),
+      '',
+      'Made free with Dark Tech Zone: https://darktechzon.site/voice-changer-studio/',
+      'Audio was processed in the browser and never uploaded.'
+    ].join('\n');
+  }
+  function sanitizeRecent(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (r) { return r && typeof r === 'object'; }).slice(0, 10).map(function (r) {
+      return {
+        name: cleanText(r.name || 'voice', 60),
+        preset: presetById(r.preset).id,
+        duration: Math.max(0, Number(r.duration) || 0),
+        at: cleanText(r.at || '', 30)
+      };
+    });
+  }
+  return {
+    PRESETS: PRESETS, clamp: clamp, esc: esc, cleanText: cleanText, safeFilePart: safeFilePart,
+    dateStamp: dateStamp, fmtTime: fmtTime, fmtBytes: fmtBytes, presetById: presetById,
+    sanitizeSettings: sanitizeSettings, semitoneRate: semitoneRate, outputSeconds: outputSeconds,
+    distortionCurve: distortionCurve, waveformPeaks: waveformPeaks, validateAudioFile: validateAudioFile,
+    encodeWav: encodeWav, wavName: wavName, reportName: reportName, summaryText: summaryText,
+    reportText: reportText, sanitizeRecent: sanitizeRecent
+  };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var H = DTZ_VC;
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    record: $('btnRecord'), upload: $('btnUpload'), input: $('audioInput'), sample: $('btnSample'),
+    sourcePill: $('sourcePill'), wave: $('wave'), playOriginal: $('btnPlayOriginal'), stop: $('btnStop'),
+    status: $('status'), presets: $('presetRow'), pitch: $('pitchRange'), robot: $('robotRange'),
+    echo: $('echoRange'), grit: $('gritRange'), pitchOut: $('pitchOut'), robotOut: $('robotOut'),
+    echoOut: $('echoOut'), gritOut: $('gritOut'), name: $('voiceName'), preview: $('btnPreview'),
+    download: $('btnDownload'), copy: $('btnCopySummary'), report: $('btnReport'),
+    recent: $('recentList'), clearRecent: $('btnClearRecent'), toast: $('toast')
+  };
+  var audioCtx = null, sourceBuffer = null, sourceLabel = '', settings = H.sanitizeSettings({ preset: 'robot' });
+  var playing = null, recorder = null, recordChunks = [], recordStream = null, clearArmed = false, toastTimer = null;
+
+  function toast(msg) {
+    els.toast.textContent = msg; els.toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2600);
+  }
+  function setStatus(msg, kind) {
+    els.status.textContent = msg;
+    els.status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function ctx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function readSettings() {
+    settings = H.sanitizeSettings({
+      preset: settings.preset, pitch: els.pitch.value, robot: els.robot.value,
+      echo: els.echo.value, grit: els.grit.value, filter: settings.filter
+    });
+    els.pitchOut.textContent = (settings.pitch > 0 ? '+' : '') + settings.pitch;
+    els.robotOut.textContent = settings.robot + '%';
+    els.echoOut.textContent = settings.echo + '%';
+    els.gritOut.textContent = settings.grit + '%';
+    return settings;
+  }
+  function applyPreset(id) {
+    var p = H.presetById(id);
+    settings = H.sanitizeSettings({ preset: p.id, pitch: p.pitch, robot: p.robot, echo: p.echo, grit: p.grit, filter: p.filter });
+    els.pitch.value = settings.pitch; els.robot.value = settings.robot;
+    els.echo.value = settings.echo; els.grit.value = settings.grit;
+    Array.prototype.forEach.call(els.presets.children, function (b) {
+      b.classList.toggle('on', b.getAttribute('data-preset') === p.id);
+    });
+    readSettings();
+    try { localStorage.setItem('dtz-vc-settings', JSON.stringify(settings)); } catch (e) {}
+  }
+  H.PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = p.label; b.setAttribute('data-preset', p.id);
+    b.addEventListener('click', function () { applyPreset(p.id); setStatus(p.label + ' effect ready. Play the changed voice to hear it.'); });
+    els.presets.appendChild(b);
+  });
+  [els.pitch, els.robot, els.echo, els.grit].forEach(function (el) {
+    el.addEventListener('input', function () {
+      readSettings();
+      try { localStorage.setItem('dtz-vc-settings', JSON.stringify(settings)); } catch (e) {}
+    });
+  });
+  try {
+    var saved = JSON.parse(localStorage.getItem('dtz-vc-settings') || 'null');
+    if (saved) {
+      settings = H.sanitizeSettings(saved);
+      els.pitch.value = settings.pitch; els.robot.value = settings.robot;
+      els.echo.value = settings.echo; els.grit.value = settings.grit;
+      Array.prototype.forEach.call(els.presets.children, function (b) {
+        b.classList.toggle('on', b.getAttribute('data-preset') === settings.preset);
+      });
+      readSettings();
+    } else applyPreset('robot');
+  } catch (e) { applyPreset('robot'); }
+
+  function drawWave(buffer) {
+    var c = els.wave, g = c.getContext('2d');
+    var styles = getComputedStyle(document.documentElement);
+    g.clearRect(0, 0, c.width, c.height);
+    g.strokeStyle = styles.getPropertyValue('--border'); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2); g.stroke();
+    if (!buffer) return;
+    var peaks = H.waveformPeaks(buffer.getChannelData(0), 160);
+    var barW = c.width / peaks.length;
+    g.fillStyle = styles.getPropertyValue('--wave');
+    peaks.forEach(function (peak, i) {
+      var h = Math.max(2, peak * (c.height - 16));
+      g.fillRect(i * barW + 1, (c.height - h) / 2, Math.max(1, barW - 2), h);
+    });
+  }
+  function setBuffer(buffer, label) {
+    sourceBuffer = buffer; sourceLabel = label;
+    els.sourcePill.innerHTML = '<b>' + H.esc(label) + '</b> ' + H.fmtTime(buffer.duration);
+    els.playOriginal.disabled = false; els.preview.disabled = false; els.download.disabled = false;
+    drawWave(buffer);
+    setStatus('Audio ready: ' + label + ', ' + H.fmtTime(buffer.duration) + ' long. Pick an effect and play the changed voice.', 'ok');
+  }
+  function decode(arrayBuffer, label) {
+    return ctx().decodeAudioData(arrayBuffer).then(function (buffer) { setBuffer(buffer, label); });
+  }
+
+  els.upload.addEventListener('click', function () { els.input.click(); });
+  els.input.addEventListener('change', function () {
+    var file = els.input.files && els.input.files[0];
+    els.input.value = '';
+    if (!file) return;
+    var err = H.validateAudioFile(file);
+    if (err) { setStatus(err, 'err'); return; }
+    setStatus('Reading ' + file.name + ' (' + H.fmtBytes(file.size) + ')...');
+    file.arrayBuffer().then(function (ab) { return decode(ab, file.name); }).catch(function () {
+      setStatus('This browser could not decode that audio. Try MP3, WAV or M4A.', 'err');
+    });
+  });
+
+  els.record.addEventListener('click', function () {
+    if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setStatus('Microphone recording is not supported in this browser. Upload audio or use the sample voice.', 'err');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      recordStream = stream; recordChunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.addEventListener('dataavailable', function (e) { if (e.data && e.data.size) recordChunks.push(e.data); });
+      recorder.addEventListener('stop', function () {
+        els.record.textContent = 'Record with microphone';
+        els.record.classList.remove('recording');
+        if (recordStream) recordStream.getTracks().forEach(function (t) { t.stop(); });
+        var blob = new Blob(recordChunks, { type: recorder.mimeType || 'audio/webm' });
+        if (!blob.size) { setStatus('Recording was empty. Try again and speak close to the microphone.', 'err'); return; }
+        blob.arrayBuffer().then(function (ab) { return decode(ab, 'My recording'); }).catch(function () {
+          setStatus('Recording could not be decoded in this browser. Try uploading an audio file.', 'err');
+        });
+      });
+      recorder.start();
+      els.record.textContent = 'Stop recording';
+      els.record.classList.add('recording');
+      setStatus('Recording... speak now, then tap Stop recording.');
+    }).catch(function () {
+      setStatus('Microphone permission was not given. Upload audio or use the sample voice instead.', 'err');
+    });
+  });
+
+  els.sample.addEventListener('click', function () {
+    var ac = ctx();
+    var seconds = 2.8, rate = ac.sampleRate;
+    var buffer = ac.createBuffer(1, Math.floor(seconds * rate), rate);
+    var data = buffer.getChannelData(0);
+    var notes = [196, 220, 247, 220, 196, 165, 196, 262];
+    for (var i = 0; i < data.length; i++) {
+      var t = i / rate;
+      var idx = Math.min(notes.length - 1, Math.floor(t / 0.35));
+      var local = (t % 0.35) / 0.35;
+      var env = Math.sin(Math.PI * Math.min(1, local)) * 0.55;
+      var f = notes[idx] * (1 + 0.01 * Math.sin(2 * Math.PI * 5 * t));
+      var phase = 2 * Math.PI * f * t;
+      data[i] = env * (0.65 * Math.sin(phase) + 0.25 * Math.sin(2 * phase) + 0.12 * Math.sin(3 * phase + 0.4));
+    }
+    if (!els.name.value) els.name.value = 'sample-voice';
+    setBuffer(buffer, 'Sample voice');
+  });
+
+  function stopPlaying() {
+    if (playing) { try { playing.stop(); } catch (e) {} playing = null; }
+    els.stop.disabled = true;
+  }
+  els.stop.addEventListener('click', function () { stopPlaying(); setStatus('Playback stopped.'); });
+  function playBuffer(buffer, label) {
+    stopPlaying();
+    var ac = ctx();
+    var src = ac.createBufferSource(); src.buffer = buffer; src.connect(ac.destination);
+    playing = src; els.stop.disabled = false;
+    src.addEventListener('ended', function () { if (playing === src) { playing = null; els.stop.disabled = true; } });
+    src.start();
+    setStatus('Playing ' + label + ' (' + H.fmtTime(buffer.duration) + ')...');
+  }
+  els.playOriginal.addEventListener('click', function () {
+    if (sourceBuffer) playBuffer(sourceBuffer, 'original voice');
+  });
+
+  function renderChanged() {
+    if (!sourceBuffer) return Promise.reject(new Error('no audio'));
+    var s = readSettings();
+    var rate = sourceBuffer.sampleRate;
+    var outSeconds = Math.max(0.1, H.outputSeconds(sourceBuffer.duration, s));
+    var offline = new OfflineAudioContext(1, Math.ceil(outSeconds * rate), rate);
+    var src = offline.createBufferSource();
+    src.buffer = sourceBuffer;
+    src.playbackRate.value = H.semitoneRate(s.pitch);
+    var node = src;
+    if (s.grit > 0) {
+      var shaper = offline.createWaveShaper();
+      shaper.curve = H.distortionCurve(s.grit, 1024);
+      node.connect(shaper); node = shaper;
+    }
+    if (s.filter !== 'none') {
+      var filter = offline.createBiquadFilter();
+      filter.type = s.filter;
+      filter.frequency.value = s.filter === 'bandpass' ? 1200 : 900;
+      if (s.filter === 'bandpass') filter.Q.value = 0.8;
+      node.connect(filter); node = filter;
+    }
+    if (s.robot > 0) {
+      var ringGain = offline.createGain();
+      ringGain.gain.value = 0;
+      var osc = offline.createOscillator();
+      osc.type = 'sine'; osc.frequency.value = 55;
+      var oscGain = offline.createGain();
+      oscGain.gain.value = s.robot / 100;
+      osc.connect(oscGain); oscGain.connect(ringGain.gain);
+      var dry = offline.createGain(); dry.gain.value = 1 - (s.robot / 100) * 0.75;
+      node.connect(ringGain); node.connect(dry);
+      var mix = offline.createGain(); mix.gain.value = 0.95;
+      ringGain.connect(mix); dry.connect(mix);
+      osc.start(0); osc.stop(outSeconds);
+      node = mix;
+    }
+    var master = offline.createGain(); master.gain.value = 0.92;
+    node.connect(master); master.connect(offline.destination);
+    if (s.echo > 0) {
+      var delay = offline.createDelay(1);
+      delay.delayTime.value = 0.28;
+      var feedback = offline.createGain(); feedback.gain.value = 0.25 + (s.echo / 100) * 0.45;
+      var wet = offline.createGain(); wet.gain.value = (s.echo / 100) * 0.55;
+      node.connect(delay); delay.connect(feedback); feedback.connect(delay);
+      delay.connect(wet); wet.connect(master);
+    }
+    src.start(0);
+    return offline.startRendering();
+  }
+
+  function info() {
+    return {
+      name: els.name.value || 'voice', source: sourceLabel || 'browser audio',
+      settings: readSettings(), duration: sourceBuffer ? sourceBuffer.duration : 0
+    };
+  }
+  function loadRecent() {
+    try { return H.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-vc-recent') || '[]')); }
+    catch (e) { return []; }
+  }
+  function renderRecent() {
+    var list = loadRecent();
+    els.recent.innerHTML = list.length ? list.map(function (r) {
+      return '<li><b>' + H.esc(r.name) + '</b> - ' + H.esc(H.presetById(r.preset).label) +
+        ' - ' + H.fmtTime(r.duration) + (r.at ? ' - ' + H.esc(r.at) : '') + '</li>';
+    }).join('') : '<li>No voice changes yet. Download one and it will appear here.</li>';
+  }
+  function addRecent() {
+    var inf = info();
+    var list = loadRecent();
+    list.unshift({ name: inf.name, preset: inf.settings.preset, duration: inf.duration, at: H.dateStamp(new Date()) });
+    try { localStorage.setItem('dtz-vc-recent', JSON.stringify(H.sanitizeRecent(list))); } catch (e) {}
+    renderRecent();
+  }
+  renderRecent();
+  els.clearRecent.addEventListener('click', function () {
+    if (!clearArmed) {
+      clearArmed = true; els.clearRecent.textContent = 'Tap again to clear recent';
+      setTimeout(function () { clearArmed = false; els.clearRecent.textContent = 'Clear recent'; }, 3500);
+      return;
+    }
+    clearArmed = false; els.clearRecent.textContent = 'Clear recent';
+    try { localStorage.removeItem('dtz-vc-recent'); } catch (e) {}
+    renderRecent(); toast('Recent voice changes cleared.');
+  });
+
+  els.preview.addEventListener('click', function () {
+    if (!sourceBuffer) return;
+    setStatus('Applying ' + H.presetById(settings.preset).label + ' effect...');
+    renderChanged().then(function (buffer) {
+      drawWave(buffer);
+      playBuffer(buffer, 'changed voice');
+    }).catch(function () { setStatus('Effect rendering failed in this browser. Try a shorter recording.', 'err'); });
+  });
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  els.download.addEventListener('click', function () {
+    if (!sourceBuffer) return;
+    setStatus('Rendering your changed voice...');
+    renderChanged().then(function (buffer) {
+      var wav = H.encodeWav([buffer.getChannelData(0)], buffer.sampleRate);
+      var filename = H.wavName(els.name.value || 'voice', settings.preset, new Date());
+      downloadBlob(new Blob([wav], { type: 'audio/wav' }), filename);
+      addRecent();
+      setStatus('Downloaded ' + filename + ' (' + H.fmtBytes(wav.byteLength) + ', ' + H.fmtTime(buffer.duration) + ').', 'ok');
+      toast('Changed voice downloaded.');
+    }).catch(function () { setStatus('Download rendering failed. Try a shorter recording.', 'err'); });
+  });
+  els.copy.addEventListener('click', function () {
+    var text = H.summaryText(info());
+    function done() { toast('Summary copied.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { setStatus(text); });
+    } else setStatus(text);
+  });
+  els.report.addEventListener('click', function () {
+    var text = H.reportText(info());
+    downloadBlob(new Blob([text], { type: 'text/plain' }), H.reportName(els.name.value || 'voice', new Date()));
+    toast('Report downloaded.');
+  });
+  drawWave(null);
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
