@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Flashcard Maker - Study Cards and Quiz Online | Dark Tech Zone</title>
+<meta name="description" content="Make free flashcards in your browser: add cards, flip and study, take an auto quiz, print cards or export to Anki. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Flashcard Maker - Study Cards and Quiz Online | Dark Tech Zone">
+<meta property="og:description" content="Add cards, flip and study, take an auto quiz, print or export to Anki. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/flashcard-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/flashcard-maker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + uppercase tracked + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--warn:#ffc24d;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-danger:#2b0410;--on-ok:#04231a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text],textarea,select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem;width:100%}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.good{background:var(--ok);color:var(--on-ok);border-color:var(--ok);font-weight:700}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger);font-weight:700}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.flash{perspective:1200px;max-width:620px;margin:6px auto 0}
+.flashInner{position:relative;min-height:230px;transition:transform .45s ease;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flashInner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;overflow-wrap:break-word}
+.face .side{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.face .big{font-size:1.45rem;font-weight:700;line-height:1.35}
+.face.back{transform:rotateY(180deg);border-color:var(--accent)}
+.progress{height:10px;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface2);margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.center{text-align:center}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{justify-content:flex-start;text-align:left;min-height:52px;overflow-wrap:break-word}
+.opts button.right{border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{border-color:var(--danger);color:var(--danger)}
+.cardRow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.cardRow .txt{min-width:0;overflow-wrap:break-word}
+.cardRow .acts{display:flex;gap:6px;flex-shrink:0}
+.cardRow .acts button{padding:6px 10px;font-size:.85rem}
+.printGrid{display:none}
+@media print{
+body{background:var(--text)}
+.wrap>*{display:none}
+.wrap>.printGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.printGrid .pc{border:1px dashed var(--muted);border-radius:10px;padding:16px;color:var(--bg);min-height:120px;page-break-inside:avoid}
+.printGrid .pc b{display:block;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){#toast,.flashInner,.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Flashcard Maker Studio</h1>
+<p class="sub">Make study cards, flip through them, then test yourself with a quiz.</p>
+<div style="margin-top:10px"><span class="pill"><b>Free</b> no signup</span><span class="pill"><b>Private</b> nothing uploaded</span><span class="pill"><b>Export</b> print and Anki</span></div>
+</header>
+
+<div class="grid">
+<section class="card">
+<h2>1. Your deck</h2>
+<label for="deckTitle">Deck title</label>
+<input type="text" id="deckTitle" maxlength="80" placeholder="For example: Computer Basics">
+<div class="row" style="margin-top:12px">
+<button id="btnSample" type="button">Use sample deck</button>
+<button id="btnShuffleDeck" type="button">Shuffle cards</button>
+<button id="btnClearDeck" type="button">Clear deck</button>
+</div>
+<p class="status" id="deckStatus"></p>
+<h2 style="margin-top:18px">Add one card</h2>
+<label for="frontInput">Front (question or word)</label>
+<textarea id="frontInput" maxlength="500" placeholder="What does CPU stand for?"></textarea>
+<label for="backInput" style="display:block;margin-top:10px">Back (answer or meaning)</label>
+<textarea id="backInput" maxlength="1000" placeholder="Central Processing Unit"></textarea>
+<div class="row" style="margin-top:10px">
+<button id="btnAddCard" class="primary" type="button">Add card</button>
+<button id="btnCancelEdit" type="button" style="display:none">Cancel edit</button>
+</div>
+<h2 style="margin-top:18px">Add many cards at once</h2>
+<label for="bulkInput">One card per line, front and back separated by | </label>
+<textarea id="bulkInput" placeholder="RAM | Random Access Memory&#10;SSD | Solid State Drive"></textarea>
+<div class="row" style="margin-top:10px">
+<button id="btnBulk" type="button">Add all lines</button>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Study</h2>
+<div class="flash" id="flashBox">
+<div class="flashInner" id="flashInner" role="button" tabindex="0" aria-label="Flashcard, activate to flip">
+<div class="face front"><div class="side">Front - tap card to flip</div><div class="big" id="frontText">Add cards or use the sample deck to start.</div></div>
+<div class="face back"><div class="side">Back - tap card to flip</div><div class="big" id="backText"></div></div>
+</div>
+</div>
+<div class="progress" aria-hidden="true"><i id="studyBar"></i></div>
+<p class="status center" id="studyStatus"></p>
+<div class="row" style="justify-content:center">
+<button id="btnPrev" type="button">Previous</button>
+<button id="btnFlip" type="button">Flip card</button>
+<button id="btnNext" type="button">Next</button>
+</div>
+<div class="row" style="justify-content:center;margin-top:10px">
+<button id="btnKnow" class="good" type="button">I know this</button>
+<button id="btnLearning" type="button">Still learning</button>
+<button id="btnRestartStudy" type="button">Restart study</button>
+</div>
+</section>
+</div>
+
+<section class="card">
+<h2>3. Quiz yourself</h2>
+<p class="note">The quiz is built from your own deck: each question shows a front, and the four options are backs from your cards. You need at least 4 cards.</p>
+<div class="row">
+<button id="btnStartQuiz" class="primary" type="button">Start quiz</button>
+<span class="status" id="quizStatus" style="margin-top:0"></span>
+</div>
+<div id="quizBox" style="display:none">
+<p class="status" id="quizQuestion" style="font-size:1.15rem;font-weight:700"></p>
+<div class="opts" id="quizOptions"></div>
+<p class="status" id="quizFeedback"></p>
+<div class="row"><button id="btnQuizNext" type="button" style="display:none">Next question</button></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Cards in this deck</h2>
+<ul class="plain" id="cardList"></ul>
+</section>
+
+<section class="card">
+<h2>Save, share and print</h2>
+<div class="row">
+<button id="btnExportJson" type="button">Download deck (JSON)</button>
+<button id="btnImportJson" type="button">Import deck (JSON)</button>
+<input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+<button id="btnExportAnki" type="button">Download for Anki</button>
+<button id="btnPrint" type="button">Print cards</button>
+<button id="btnCopySummary" type="button">Copy summary</button>
+<button id="btnReport" type="button">Download report</button>
+</div>
+<p class="status" id="saveStatus"></p>
+<h2 style="margin-top:16px">Recent study sessions</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button id="btnClearRecent" type="button">Clear history</button></div>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Your deck is saved in this browser on this device only. Download the JSON file to keep a backup or move it to another phone.</li>
+<li>The Anki file is a tab-separated text file. In Anki, choose File, then Import, and pick it.</li>
+<li>Print opens your browser print screen with a clean card grid. Choose Save as PDF there if you want a PDF.</li>
+<li>Short fronts and short backs work best. One idea per card is easier to remember than a full paragraph.</li>
+</ul>
+</section>
+
+<footer>Made with Dark Tech Zone. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+<div class="printGrid" id="printGrid"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var MAX_CARDS=300, MAX_FRONT=500, MAX_BACK=1000;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function cleanText(s,max){s=String(s==null?"":s).replace(/\s+/g," ").trim();if(max&&s.length>max)s=s.slice(0,max).trim();return s;}
+function validateCard(front,back){
+  front=cleanText(front,MAX_FRONT); back=cleanText(back,MAX_BACK);
+  if(!front)return{ok:false,error:"Write the front of the card first."};
+  if(!back)return{ok:false,error:"Write the back of the card first."};
+  return{ok:true,card:{front:front,back:back}};
+}
+function parseBulk(text){
+  var cards=[],skipped=0;
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    if(!line.trim())return;
+    var parts=line.indexOf("|")>=0?line.split("|"):line.split("\t");
+    if(parts.length<2){skipped++;return;}
+    var v=validateCard(parts[0],parts.slice(1).join(" | "));
+    if(v.ok)cards.push(v.card);else skipped++;
+  });
+  return{cards:cards.slice(0,MAX_CARDS),skipped:skipped};
+}
+function dedupeCards(cards){
+  var seen={},out=[];
+  (cards||[]).forEach(function(c){
+    var k=c.front.toLowerCase()+"\n"+c.back.toLowerCase();
+    if(!seen[k]){seen[k]=1;out.push(c);}
+  });
+  return out;
+}
+function sanitizeDeck(raw){
+  if(!raw||typeof raw!=="object")return{title:"",cards:[]};
+  var cards=[];
+  if(Array.isArray(raw.cards))raw.cards.forEach(function(c){
+    if(c&&typeof c==="object"){var v=validateCard(c.front,c.back);if(v.ok)cards.push(v.card);}
+  });
+  return{title:cleanText(raw.title,80),cards:dedupeCards(cards).slice(0,MAX_CARDS)};
+}
+function shuffle(arr,rng){
+  var a=(arr||[]).slice(); rng=rng||Math.random;
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function buildQuiz(cards,rng){
+  cards=dedupeCards(cards||[]);
+  if(cards.length<4)return[];
+  rng=rng||Math.random;
+  return shuffle(cards,rng).map(function(card){
+    var others=shuffle(cards.filter(function(c){return c!==card&&c.back!==card.back;}),rng).slice(0,3);
+    var options=shuffle([card.back].concat(others.map(function(c){return c.back;})),rng);
+    return{question:card.front,answer:card.back,options:options,answerIndex:options.indexOf(card.back)};
+  }).filter(function(q){return q.options.length===4;});
+}
+function ankiText(cards){
+  return (cards||[]).map(function(c){
+    return c.front.replace(/\t/g," ")+"\t"+c.back.replace(/\t/g," ");
+  }).join("\n")+"\n";
+}
+function deckJson(title,cards){
+  return JSON.stringify({app:"DTZ Flashcard Maker Studio",title:cleanText(title,80),cards:cards||[]},null,2);
+}
+function safeFilePart(s){
+  s=cleanText(s,60).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s||"flashcards";
+}
+function dateStamp(d){
+  d=d||new Date();
+  function p(n){return(n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function studyScore(marks){
+  var known=0,learning=0;
+  Object.keys(marks||{}).forEach(function(k){if(marks[k]==="known")known++;else if(marks[k]==="learning")learning++;});
+  var done=known+learning;
+  return{known:known,learning:learning,done:done,percent:done?Math.round(known/done*100):0};
+}
+function sanitizeRecent(raw){
+  if(!Array.isArray(raw))return[];
+  return raw.filter(function(r){return r&&typeof r==="object"&&cleanText(r.title,80);}).slice(0,10).map(function(r){
+    return{title:cleanText(r.title,80),cards:Math.max(0,parseInt(r.cards,10)||0),known:Math.max(0,parseInt(r.known,10)||0),date:cleanText(r.date,20)};
+  });
+}
+function summaryText(title,cards,marks){
+  var s=studyScore(marks);
+  var lines=["DTZ Flashcard Maker Studio","Deck: "+(cleanText(title,80)||"Untitled deck"),"Cards: "+(cards||[]).length];
+  if(s.done)lines.push("Study: "+s.known+" known, "+s.learning+" still learning ("+s.percent+"% known)");
+  lines.push("Make your own free flashcards: https://darktechzon.site/flashcard-maker-studio/");
+  return lines.join("\n");
+}
+function reportText(title,cards,marks,date){
+  var lines=[summaryText(title,cards,marks),"Date: "+(date||dateStamp()),"","Cards:"];
+  (cards||[]).forEach(function(c,i){lines.push((i+1)+". "+c.front+" -> "+c.back);});
+  lines.push("","Your cards were made in your browser and never uploaded.");
+  return lines.join("\n");
+}
+var SAMPLE={title:"Computer Basics",cards:[
+{front:"What does CPU stand for?",back:"Central Processing Unit"},
+{front:"What does RAM stand for?",back:"Random Access Memory"},
+{front:"What does SSD stand for?",back:"Solid State Drive"},
+{front:"What does URL stand for?",back:"Uniform Resource Locator"},
+{front:"What does HTML stand for?",back:"HyperText Markup Language"},
+{front:"What does Wi-Fi connect devices to?",back:"A wireless local network and the internet"},
+{front:"Which key copies selected text on Windows?",back:"Ctrl + C"},
+{front:"Which key pastes on Windows?",back:"Ctrl + V"},
+{front:"What is 1 byte made of?",back:"8 bits"},
+{front:"What does PDF stand for?",back:"Portable Document Format"},
+{front:"What is a browser cache?",back:"Saved copies of page files so pages load faster next time"},
+{front:"What does USB stand for?",back:"Universal Serial Bus"}
+]};
+window.DTZ_FLASH={esc:esc,cleanText:cleanText,validateCard:validateCard,parseBulk:parseBulk,dedupeCards:dedupeCards,sanitizeDeck:sanitizeDeck,shuffle:shuffle,buildQuiz:buildQuiz,ankiText:ankiText,deckJson:deckJson,safeFilePart:safeFilePart,dateStamp:dateStamp,studyScore:studyScore,sanitizeRecent:sanitizeRecent,summaryText:summaryText,reportText:reportText,SAMPLE:SAMPLE,MAX_CARDS:MAX_CARDS};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var H=window.DTZ_FLASH;
+function $(id){return document.getElementById(id);}
+var deck={title:"",cards:[]},idx=0,flipped=false,marks={},editIndex=-1,clearArmed=false,recentClearArmed=false;
+var quiz=[],quizIdx=0,quizScore=0,quizAnswered=false;
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(id,msg,kind){var el=$(id);el.textContent=msg||"";el.className="status"+(kind?" "+kind:"")+(id==="studyStatus"?" center":"");}
+function save(){
+  try{localStorage.setItem("dtz-flash-deck",JSON.stringify(deck));}catch(e){}
+}
+function load(){
+  try{var raw=JSON.parse(localStorage.getItem("dtz-flash-deck")||"null");if(raw)deck=H.sanitizeDeck(raw);}catch(e){}
+  $("deckTitle").value=deck.title;
+}
+function recent(){try{return H.sanitizeRecent(JSON.parse(localStorage.getItem("dtz-flash-recent")||"[]"));}catch(e){return[];}}
+function pushRecent(){
+  var s=H.studyScore(marks);if(!deck.cards.length||!s.done)return;
+  var list=recent();
+  list.unshift({title:deck.title||"Untitled deck",cards:deck.cards.length,known:s.known,date:H.dateStamp()});
+  try{localStorage.setItem("dtz-flash-recent",JSON.stringify(list.slice(0,10)));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=recent(),ul=$("recentList");
+  ul.innerHTML=list.length?list.map(function(r){
+    return "<li><b>"+H.esc(r.title)+"</b> - "+r.cards+" cards, "+r.known+" known, "+H.esc(r.date)+"</li>";
+  }).join(""):"<li>No study sessions yet. Mark cards as known or still learning and your session will appear here.</li>";
+}
+function renderList(){
+  var ul=$("cardList");
+  if(!deck.cards.length){ul.innerHTML="<li>No cards yet. Add one above, paste many lines, or use the sample deck.</li>";return;}
+  ul.innerHTML=deck.cards.map(function(c,i){
+    var mark=marks[i]==="known"?" - known":marks[i]==="learning"?" - still learning":"";
+    return "<li><div class=\"cardRow\"><div class=\"txt\"><b>"+(i+1)+". "+H.esc(c.front)+"</b><br>"+H.esc(c.back)+H.esc(mark)+"</div>"+
+    "<div class=\"acts\"><button type=\"button\" data-edit=\""+i+"\">Edit</button><button type=\"button\" data-del=\""+i+"\">Delete</button></div></div></li>";
+  }).join("");
+}
+function renderStudy(){
+  var n=deck.cards.length;
+  if(idx>=n)idx=Math.max(0,n-1);
+  $("flashBox").classList.toggle("flipped",flipped);
+  if(!n){
+    $("frontText").textContent="Add cards or use the sample deck to start.";
+    $("backText").textContent="";
+    setStatus("studyStatus","No cards yet.");
+    $("studyBar").style.width="0%";
+  }else{
+    $("frontText").textContent=deck.cards[idx].front;
+    $("backText").textContent=deck.cards[idx].back;
+    var s=H.studyScore(marks);
+    setStatus("studyStatus","Card "+(idx+1)+" of "+n+" - "+s.known+" known, "+s.learning+" still learning");
+    $("studyBar").style.width=Math.round(s.done/n*100)+"%";
+  }
+  ["btnPrev","btnNext","btnFlip","btnKnow","btnLearning"].forEach(function(id){$(id).disabled=!n;});
+  setStatus("deckStatus",n?n+" card"+(n===1?"":"s")+" in this deck. Saved in this browser.":"No cards yet.",n?"ok":"");
+}
+function renderAll(){renderList();renderStudy();}
+function afterDeckChange(msg){
+  deck.cards=H.dedupeCards(deck.cards).slice(0,H.MAX_CARDS);
+  deck.title=H.cleanText($("deckTitle").value,80);
+  save();renderAll();
+  if(msg)toast(msg);
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("Copy failed. Select the text manually.");}
+    ta.remove();
+  }
+}
+$("deckTitle").addEventListener("input",function(){deck.title=H.cleanText(this.value,80);save();});
+$("btnSample").addEventListener("click",function(){
+  deck=H.sanitizeDeck(JSON.parse(JSON.stringify(H.SAMPLE)));
+  $("deckTitle").value=deck.title;idx=0;flipped=false;marks={};editIndex=-1;
+  afterDeckChange("Sample deck loaded: "+deck.cards.length+" cards.");
+});
+$("btnShuffleDeck").addEventListener("click",function(){
+  if(deck.cards.length<2){toast("Add at least 2 cards first.");return;}
+  deck.cards=H.shuffle(deck.cards);idx=0;flipped=false;marks={};
+  afterDeckChange("Cards shuffled.");
+});
+$("btnClearDeck").addEventListener("click",function(){
+  if(!deck.cards.length){toast("The deck is already empty.");return;}
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear all cards";setTimeout(function(){clearArmed=false;$("btnClearDeck").textContent="Clear deck";},3500);return;}
+  clearArmed=false;this.textContent="Clear deck";
+  deck.cards=[];idx=0;flipped=false;marks={};editIndex=-1;
+  afterDeckChange("Deck cleared.");
+});
+$("btnAddCard").addEventListener("click",function(){
+  var v=H.validateCard($("frontInput").value,$("backInput").value);
+  if(!v.ok){toast(v.error);return;}
+  if(editIndex>=0&&editIndex<deck.cards.length){deck.cards[editIndex]=v.card;editIndex=-1;$("btnAddCard").textContent="Add card";$("btnCancelEdit").style.display="none";afterDeckChange("Card updated.");}
+  else{
+    if(deck.cards.length>=H.MAX_CARDS){toast("This deck is full at "+H.MAX_CARDS+" cards.");return;}
+    deck.cards.push(v.card);afterDeckChange("Card added. "+deck.cards.length+" in the deck.");
+  }
+  $("frontInput").value="";$("backInput").value="";$("frontInput").focus();
+});
+$("btnCancelEdit").addEventListener("click",function(){
+  editIndex=-1;$("frontInput").value="";$("backInput").value="";
+  $("btnAddCard").textContent="Add card";this.style.display="none";
+});
+$("btnBulk").addEventListener("click",function(){
+  var r=H.parseBulk($("bulkInput").value);
+  if(!r.cards.length){toast("No valid lines found. Use: front | back");return;}
+  var before=deck.cards.length;
+  deck.cards=deck.cards.concat(r.cards);
+  afterDeckChange("Added "+(deck.cards.length-before)+" cards"+(r.skipped?", skipped "+r.skipped+" lines":"")+".");
+  $("bulkInput").value="";
+});
+$("cardList").addEventListener("click",function(e){
+  var edit=e.target.getAttribute&&e.target.getAttribute("data-edit");
+  var del=e.target.getAttribute&&e.target.getAttribute("data-del");
+  if(edit!==null&&edit!==undefined&&edit!==""){
+    editIndex=parseInt(edit,10);
+    $("frontInput").value=deck.cards[editIndex].front;
+    $("backInput").value=deck.cards[editIndex].back;
+    $("btnAddCard").textContent="Save card";$("btnCancelEdit").style.display="";
+    $("frontInput").focus();window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(del!==null&&del!==undefined&&del!==""){
+    deck.cards.splice(parseInt(del,10),1);marks={};afterDeckChange("Card deleted.");
+  }
+});
+function flip(){if(deck.cards.length){flipped=!flipped;renderStudy();}}
+$("flashInner").addEventListener("click",flip);
+$("flashInner").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("btnFlip").addEventListener("click",flip);
+$("btnPrev").addEventListener("click",function(){if(deck.cards.length){idx=(idx-1+deck.cards.length)%deck.cards.length;flipped=false;renderStudy();}});
+$("btnNext").addEventListener("click",function(){if(deck.cards.length){idx=(idx+1)%deck.cards.length;flipped=false;renderStudy();}});
+function mark(kind){
+  if(!deck.cards.length)return;
+  marks[idx]=kind;
+  var s=H.studyScore(marks);
+  if(s.done>=deck.cards.length){pushRecent();toast("Study round complete: "+s.known+" of "+deck.cards.length+" known ("+s.percent+"%).");}
+  if(idx<deck.cards.length-1)idx++;
+  flipped=false;renderAll();
+}
+$("btnKnow").addEventListener("click",function(){mark("known");});
+$("btnLearning").addEventListener("click",function(){mark("learning");});
+$("btnRestartStudy").addEventListener("click",function(){idx=0;flipped=false;marks={};renderAll();toast("Study restarted.");});
+function renderQuiz(){
+  var q=quiz[quizIdx];
+  $("quizBox").style.display="";
+  $("quizQuestion").textContent="Question "+(quizIdx+1)+" of "+quiz.length+": "+q.question;
+  setStatus("quizStatus","Score: "+quizScore+" of "+quizIdx);
+  $("quizFeedback").textContent="";$("quizFeedback").className="status";
+  $("btnQuizNext").style.display="none";quizAnswered=false;
+  $("quizOptions").innerHTML=q.options.map(function(o,i){
+    return "<button type=\"button\" data-opt=\""+i+"\">"+H.esc(o)+"</button>";
+  }).join("");
+}
+$("btnStartQuiz").addEventListener("click",function(){
+  quiz=H.buildQuiz(deck.cards);
+  if(!quiz.length){setStatus("quizStatus","Add at least 4 cards with different backs to start a quiz.","err");return;}
+  quizIdx=0;quizScore=0;renderQuiz();toast("Quiz started: "+quiz.length+" questions.");
+});
+$("quizOptions").addEventListener("click",function(e){
+  var opt=e.target.getAttribute&&e.target.getAttribute("data-opt");
+  if(opt===null||opt===undefined||opt===""||quizAnswered)return;
+  quizAnswered=true;
+  var q=quiz[quizIdx],picked=parseInt(opt,10),right=picked===q.answerIndex;
+  if(right)quizScore++;
+  Array.prototype.forEach.call($("quizOptions").children,function(btn,i){
+    btn.disabled=true;
+    if(i===q.answerIndex)btn.classList.add("right");
+    else if(i===picked)btn.classList.add("wrong");
+  });
+  setStatus("quizStatus","Score: "+quizScore+" of "+(quizIdx+1));
+  var fb=$("quizFeedback");
+  fb.textContent=right?"Correct.":"Not quite. The right answer is: "+q.answer;
+  fb.className="status "+(right?"ok":"err");
+  $("btnQuizNext").textContent=quizIdx>=quiz.length-1?"See final score":"Next question";
+  $("btnQuizNext").style.display="";
+});
+$("btnQuizNext").addEventListener("click",function(){
+  if(quizIdx>=quiz.length-1){
+    $("quizBox").style.display="none";
+    setStatus("quizStatus","Quiz finished: "+quizScore+" of "+quiz.length+" correct ("+Math.round(quizScore/quiz.length*100)+"%).","ok");
+    toast("Quiz finished: "+quizScore+" of "+quiz.length+" correct.");
+    return;
+  }
+  quizIdx++;renderQuiz();
+});
+$("btnExportJson").addEventListener("click",function(){
+  if(!deck.cards.length){toast("Add cards first.");return;}
+  download("dtz-flashcards-"+H.safeFilePart(deck.title)+"-"+H.dateStamp()+".json",H.deckJson(deck.title,deck.cards),"application/json");
+  setStatus("saveStatus","Deck downloaded as JSON. Keep it as your backup.","ok");
+});
+$("btnImportJson").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var imported=H.sanitizeDeck(JSON.parse(String(reader.result||"")));
+      if(!imported.cards.length){toast("That file has no valid cards.");return;}
+      deck=imported;$("deckTitle").value=deck.title;idx=0;flipped=false;marks={};
+      afterDeckChange("Imported "+deck.cards.length+" cards.");
+    }catch(e){toast("That file is not a valid DTZ deck JSON.");}
+  };
+  reader.readAsText(f);
+});
+$("btnExportAnki").addEventListener("click",function(){
+  if(!deck.cards.length){toast("Add cards first.");return;}
+  download("dtz-flashcards-"+H.safeFilePart(deck.title)+"-anki.txt",H.ankiText(deck.cards));
+  setStatus("saveStatus","Anki file downloaded. In Anki: File, then Import.","ok");
+});
+$("btnPrint").addEventListener("click",function(){
+  if(!deck.cards.length){toast("Add cards first.");return;}
+  $("printGrid").innerHTML=deck.cards.map(function(c){
+    return "<div class=\"pc\"><b>"+H.esc(c.front)+"</b>"+H.esc(c.back)+"</div>";
+  }).join("");
+  window.print();
+});
+$("btnCopySummary").addEventListener("click",function(){copyText(H.summaryText(deck.title,deck.cards,marks),"Summary copied.");});
+$("btnReport").addEventListener("click",function(){
+  if(!deck.cards.length){toast("Add cards first.");return;}
+  download("dtz-flashcards-"+H.safeFilePart(deck.title)+"-report-"+H.dateStamp()+".txt",H.reportText(deck.title,deck.cards,marks));
+  toast("Report downloaded.");
+});
+$("btnClearRecent").addEventListener("click",function(){
+  if(!recentClearArmed){recentClearArmed=true;this.textContent="Tap again to clear history";setTimeout(function(){recentClearArmed=false;$("btnClearRecent").textContent="Clear history";},3500);return;}
+  recentClearArmed=false;this.textContent="Clear history";
+  try{localStorage.removeItem("dtz-flash-recent");}catch(e){}
+  renderRecent();toast("History cleared.");
+});
+load();renderAll();renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

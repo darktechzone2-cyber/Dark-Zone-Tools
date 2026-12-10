@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Pixel Art Maker - Draw Sprites and Animation Online | Dark Tech Zone</title>
+<meta name="description" content="Draw pixel art and sprite animation free in your browser: pencil, fill, mirror mode, frames with onion skin, photo to pixel art, PNG and spritesheet export. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Pixel Art Maker - Draw Sprites and Animation Online | Dark Tech Zone">
+<meta property="og:description" content="Draw pixel art, animate frames, turn a photo into pixels and export PNG or a spritesheet. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/pixel-art-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/pixel-art-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre playful, theme custom DTZ dark, waive splash-snippet literals + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools, waive palette swatch colours (user art material, set inline from palette data) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-ok:#04231a;--checker-a:#1a2440;--checker-b:#111a30;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text],select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+input[type=color]{width:52px;height:40px;padding:2px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+input[type=range]{accent-color:var(--accent)}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.good{background:var(--ok);color:var(--on-ok);border-color:var(--ok);font-weight:700}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+#board{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto;border:1px solid var(--border);border-radius:12px;touch-action:none;cursor:crosshair;background:var(--checker-b)}
+#preview{width:160px;height:160px;display:block;border:1px solid var(--border);border-radius:12px;background:var(--checker-b)}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.swatch{width:34px;height:34px;padding:0;border-radius:8px;border:2px solid var(--border)}
+.swatch.on{border-color:var(--text);transform:scale(1.12)}
+.frames{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.frameBtn{padding:4px;border-radius:10px}
+.frameBtn canvas{width:56px;height:56px;display:block;border-radius:6px;background:var(--checker-b)}
+.frameBtn.on{border-color:var(--accent)}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){#toast,button,.swatch{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Pixel Art Studio</h1>
+<p class="sub">Draw pixel art, animate it frame by frame, and export a PNG or spritesheet.</p>
+<div style="margin-top:10px"><span class="pill"><b>Free</b> no signup</span><span class="pill"><b>Private</b> nothing uploaded</span><span class="pill"><b>Export</b> PNG and spritesheet</span></div>
+</header>
+
+<section class="card">
+<h2>1. Draw your art</h2>
+<div class="row">
+<label for="artName">Art name</label>
+<input type="text" id="artName" maxlength="60" placeholder="For example: my-rocket" style="flex:1;min-width:160px">
+<label for="gridSize">Grid</label>
+<select id="gridSize">
+<option value="8">8 x 8</option>
+<option value="16" selected>16 x 16</option>
+<option value="24">24 x 24</option>
+<option value="32">32 x 32</option>
+</select>
+<button id="btnSample" type="button">Use sample art</button>
+<button id="btnPhoto" type="button">Photo to pixels</button>
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+</div>
+<div class="row" style="margin-top:12px" role="group" aria-label="Drawing tools">
+<button id="toolPencil" class="on" type="button">Pencil</button>
+<button id="toolEraser" type="button">Eraser</button>
+<button id="toolFill" type="button">Fill bucket</button>
+<button id="toolPicker" type="button">Colour picker</button>
+<label class="check"><input type="checkbox" id="mirrorToggle"> Mirror left-right</label>
+<label class="check"><input type="checkbox" id="onionToggle" checked> Onion skin</label>
+</div>
+<div class="palette" id="palette" aria-label="Colour palette"></div>
+<div class="row" style="margin-top:10px">
+<label for="customColor">Custom colour</label>
+<input type="color" id="customColor" value="#00e5ff">
+<span class="pill">Current <b id="currentColor">#00e5ff</b></span>
+<span class="pill" id="statsPill">0 pixels painted</span>
+</div>
+<div class="stage" style="margin-top:14px">
+<div>
+<canvas id="board" width="512" height="512" tabindex="0" aria-label="Pixel art drawing board. Tap or drag to paint pixels."></canvas>
+<div class="row" style="margin-top:12px;justify-content:center">
+<button id="btnUndo" type="button">Undo</button>
+<button id="btnRedo" type="button">Redo</button>
+<button id="btnClear" type="button">Clear frame</button>
+</div>
+</div>
+<div>
+<label>Animation preview</label>
+<canvas id="preview" width="160" height="160" aria-label="Animation preview"></canvas>
+<div class="row" style="margin-top:10px">
+<button id="btnPlay" class="primary" type="button">Play</button>
+<label for="fpsRange">Speed <b id="fpsLabel">6 fps</b></label>
+<input type="range" id="fpsRange" min="1" max="24" value="6" style="flex:1;min-width:90px">
+</div>
+<p class="note">Tip: mirror mode is perfect for faces, rockets and logos. Draw one side and the other side copies itself.</p>
+</div>
+</div>
+<p class="status" id="drawStatus"></p>
+</section>
+
+<section class="card">
+<h2>2. Animation frames</h2>
+<p class="note">Add frames to animate. Duplicate a frame, move a few pixels, then press Play above. Onion skin shows the previous frame faintly while you draw.</p>
+<div class="frames" id="frameList"></div>
+<div class="row" style="margin-top:12px">
+<button id="btnAddFrame" type="button">Add blank frame</button>
+<button id="btnDupFrame" type="button">Duplicate frame</button>
+<button id="btnDelFrame" type="button">Delete frame</button>
+<span class="pill" id="framePill">Frame 1 of 1</span>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Export and share</h2>
+<div class="row">
+<label for="exportScale">PNG size</label>
+<select id="exportScale">
+<option value="1">Original pixels</option>
+<option value="8">8x bigger</option>
+<option value="16" selected>16x bigger</option>
+<option value="32">32x bigger</option>
+</select>
+<button id="btnPng" class="good" type="button">Download PNG</button>
+<button id="btnSheet" type="button">Download spritesheet</button>
+<button id="btnCopyImg" type="button">Copy image</button>
+</div>
+<div class="row" style="margin-top:12px">
+<button id="btnJson" type="button">Export project JSON</button>
+<button id="btnImport" type="button">Import project JSON</button>
+<input type="file" id="jsonInput" accept="application/json,.json" style="display:none">
+<button id="btnSummary" type="button">Copy summary</button>
+<button id="btnReport" type="button">Download report</button>
+</div>
+<p class="status" id="exportStatus"></p>
+<h2 style="margin-top:18px">Recent exports</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button id="btnClearRecent" type="button">Clear recent</button></div>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Everything runs in your browser. Your art is autosaved on this device only and never uploaded.</li>
+<li>Transparent pixels stay transparent in the PNG, so your art works as a sticker, avatar or game sprite.</li>
+<li>The spritesheet puts every frame in one row, left to right, ready for game tools.</li>
+<li>Photo to pixels shrinks a photo onto the grid. Simple, bold photos work best; faces need a bigger grid.</li>
+<li>Changing the grid size keeps the top-left part of your art and crops or pads the rest.</li>
+</ul>
+</section>
+
+<footer>
+<p>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a> - Learn. Build. Secure.</p>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* DTZ Pixel Art Studio helpers (pure, tested) */
+var DTZ_PA = (function(){
+  var SIZES = [8,16,24,32];
+  var PALETTE = ['#000000','#ffffff','#ff2e88','#ff5c5c','#ff8a3d','#ffc24d','#f7e733','#2ee6a8','#1faa59','#00e5ff','#2e7bff','#5b3df0','#9d4dff','#ff7ad9','#8a5a33','#c98d5e','#f2c9a4','#5b6b82','#223357','#0d1424','#7df9ff','#b6ff5c','#ff3d00','#4d2c14'];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+  function isHex(c){return typeof c==='string'&&/^#[0-9a-fA-F]{6}$/.test(c);}
+  function normHex(c){return isHex(c)?c.toLowerCase():null;}
+  function createGrid(size){var g=[];for(var i=0;i<size*size;i++)g.push(null);return g;}
+  function idx(size,x,y){return y*size+x;}
+  function inBounds(size,x,y){return x>=0&&y>=0&&x<size&&y<size;}
+  function paint(grid,size,x,y,color,mirror){
+    if(!inBounds(size,x,y))return 0;
+    var changed=0;var c=color===null?null:normHex(color);
+    if(color!==null&&c===null)return 0;
+    if(grid[idx(size,x,y)]!==c){grid[idx(size,x,y)]=c;changed++;}
+    if(mirror){var mx=size-1-x;if(mx!==x&&grid[idx(size,mx,y)]!==c){grid[idx(size,mx,y)]=c;changed++;}}
+    return changed;
+  }
+  function floodFill(grid,size,x,y,color){
+    if(!inBounds(size,x,y))return 0;
+    var c=color===null?null:normHex(color);
+    if(color!==null&&c===null)return 0;
+    var target=grid[idx(size,x,y)];
+    if(target===c)return 0;
+    var stack=[[x,y]],seen={},changed=0;
+    while(stack.length){
+      var p=stack.pop(),px=p[0],py=p[1],k=px+','+py;
+      if(seen[k]||!inBounds(size,px,py))continue;
+      seen[k]=1;
+      if(grid[idx(size,px,py)]!==target)continue;
+      grid[idx(size,px,py)]=c;changed++;
+      stack.push([px+1,py],[px-1,py],[px,py+1],[px,py-1]);
+    }
+    return changed;
+  }
+  function resizeGrid(grid,oldSize,newSize){
+    var out=createGrid(newSize),n=Math.min(oldSize,newSize);
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)out[idx(newSize,x,y)]=grid[idx(oldSize,x,y)]||null;
+    return out;
+  }
+  function countPainted(grid){var n=0;for(var i=0;i<grid.length;i++)if(grid[i])n++;return n;}
+  function countColors(frames){
+    var seen={};
+    frames.forEach(function(g){g.forEach(function(c){if(c)seen[c]=1;});});
+    return Object.keys(seen).length;
+  }
+  function sampleArt(size){
+    /* a simple rocket drawn on a 16 grid, scaled by nearest cell mapping */
+    var rows=[
+      '.......rr.......',
+      '......rrrr......',
+      '......rwwr......',
+      '.....rwwwwr.....',
+      '.....rwccwr.....',
+      '.....rwccwr.....',
+      '....rrwwwwrr....',
+      '....rwwwwwwr....',
+      '...rrwwwwwwrr...',
+      '..rrrwwwwwwrrr..',
+      '..rr.wwwwww.rr..',
+      '.....wwwwww.....',
+      '.....w.ww.w.....',
+      '......o..o......',
+      '.....oo..oo.....',
+      '......oooo......'
+    ];
+    var map={r:'#ff2e88',w:'#eef3fb',c:'#00e5ff',o:'#ff8a3d'};
+    var g=createGrid(size);
+    for(var y=0;y<size;y++)for(var x=0;x<size;x++){
+      var sx=Math.floor(x*16/size),sy=Math.floor(y*16/size);
+      var ch=rows[sy].charAt(sx);
+      if(map[ch])g[idx(size,x,y)]=map[ch];
+    }
+    return g;
+  }
+  function sanitizeProject(obj){
+    if(!obj||typeof obj!=='object')return null;
+    var size=SIZES.indexOf(obj.size)>=0?obj.size:16;
+    var name=String(obj.name||'').slice(0,60);
+    var framesIn=Array.isArray(obj.frames)?obj.frames:[];
+    var frames=[];
+    for(var f=0;f<Math.min(framesIn.length,60);f++){
+      var src=Array.isArray(framesIn[f])?framesIn[f]:[];
+      var g=createGrid(size);
+      for(var i=0;i<size*size;i++)g[i]=normHex(src[i]);
+      frames.push(g);
+    }
+    if(!frames.length)frames=[createGrid(size)];
+    return {name:name,size:size,frames:frames};
+  }
+  function serializeProject(name,size,frames){
+    return JSON.stringify({app:'dtz-pixel-art-studio',version:1,name:String(name||'').slice(0,60),size:size,frames:frames},null,2);
+  }
+  function sheetDims(size,frameCount,scale){
+    return {width:size*frameCount*scale,height:size*scale};
+  }
+  function safeFilePart(s){
+    var out=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48);
+    return out||'pixel-art';
+  }
+  function dateStamp(d){
+    d=d||new Date();
+    function p(n){return (n<10?'0':'')+n;}
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+  function pngName(name,size,scale,d){return 'dtz-'+safeFilePart(name)+'-'+size+'x'+size+'-'+scale+'x-'+dateStamp(d)+'.png';}
+  function sheetName(name,size,frames,scale,d){return 'dtz-'+safeFilePart(name)+'-spritesheet-'+frames+'frames-'+dateStamp(d)+'.png';}
+  function summaryText(name,size,frames){
+    var painted=frames.reduce(function(a,g){return a+countPainted(g);},0);
+    return 'DTZ Pixel Art Studio: "'+(name||'Untitled')+'" - '+size+' x '+size+' grid, '+frames.length+' frame'+(frames.length===1?'':'s')+', '+painted+' painted pixels, '+countColors(frames)+' colours. Made free at https://darktechzon.site/pixel-art-studio/';
+  }
+  function reportText(name,size,frames,d){
+    var lines=['DTZ Pixel Art Studio report','Date: '+dateStamp(d),'Name: '+(name||'Untitled'),'Grid: '+size+' x '+size,'Frames: '+frames.length,'Colours used: '+countColors(frames)];
+    frames.forEach(function(g,i){lines.push('Frame '+(i+1)+': '+countPainted(g)+' painted pixels');});
+    lines.push('','Made free with Dark Tech Zone: https://darktechzon.site/pixel-art-studio/');
+    return lines.join('\n');
+  }
+  function sanitizeRecent(list){
+    if(!Array.isArray(list))return [];
+    var out=[];
+    for(var i=0;i<list.length&&out.length<10;i++){
+      var r=list[i];
+      if(!r||typeof r!=='object')continue;
+      out.push({name:String(r.name||'Untitled').slice(0,60),kind:String(r.kind||'PNG').slice(0,24),detail:String(r.detail||'').slice(0,80),when:String(r.when||'').slice(0,32)});
+    }
+    return out;
+  }
+  function rgbToHex(r,g,b){
+    function p(n){var s=clamp(Math.round(n),0,255).toString(16);return s.length<2?'0'+s:s;}
+    return '#'+p(r)+p(g)+p(b);
+  }
+  return {SIZES:SIZES,PALETTE:PALETTE,esc:esc,clamp:clamp,isHex:isHex,normHex:normHex,createGrid:createGrid,idx:idx,inBounds:inBounds,paint:paint,floodFill:floodFill,resizeGrid:resizeGrid,countPainted:countPainted,countColors:countColors,sampleArt:sampleArt,sanitizeProject:sanitizeProject,serializeProject:serializeProject,sheetDims:sheetDims,safeFilePart:safeFilePart,dateStamp:dateStamp,pngName:pngName,sheetName:sheetName,summaryText:summaryText,reportText:reportText,sanitizeRecent:sanitizeRecent,rgbToHex:rgbToHex};
+})();
+if(typeof module!=='undefined'&&module.exports){module.exports=DTZ_PA;}
+</script>
+<script>
+(function(){
+'use strict';
+var H=DTZ_PA;
+function $(id){return document.getElementById(id);}
+var board=$('board'),preview=$('preview');
+var state={name:'',size:16,frames:[H.createGrid(16)],frame:0,tool:'pencil',color:'#00e5ff',playing:false,playFrame:0,timer:null};
+var undoStack=[],redoStack=[];
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='';},2600);}
+function setStatus(id,msg,kind){var el=$(id);el.textContent=msg;el.className='status'+(kind?' '+kind:'');}
+function grid(){return state.frames[state.frame];}
+function snapshot(){return JSON.stringify({size:state.size,frames:state.frames,frame:state.frame});}
+function pushUndo(){undoStack.push(snapshot());if(undoStack.length>60)undoStack.shift();redoStack=[];syncUndo();}
+function restore(s){var o=JSON.parse(s);state.size=o.size;state.frames=o.frames;state.frame=Math.min(o.frame,o.frames.length-1);$('gridSize').value=String(state.size);renderAll();}
+function syncUndo(){$('btnUndo').disabled=!undoStack.length;$('btnRedo').disabled=!redoStack.length;}
+function save(){
+  try{localStorage.setItem('dtz-pixel-art',H.serializeProject(state.name,state.size,state.frames));}catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem('dtz-pixel-art');
+    if(!raw)return;
+    var p=H.sanitizeProject(JSON.parse(raw));
+    if(p){state.name=p.name;state.size=p.size;state.frames=p.frames;state.frame=0;$('artName').value=p.name;$('gridSize').value=String(p.size);}
+  }catch(e){}
+}
+function drawGrid(ctx,g,size,px,onion){
+  ctx.clearRect(0,0,px,px);
+  var cell=px/size;
+  for(var y=0;y<size;y++)for(var x=0;x<size;x++){
+    ctx.fillStyle=((x+y)%2===0)?'#1a2440':'#111a30';
+    ctx.fillRect(x*cell,y*cell,cell,cell);
+  }
+  if(onion){
+    ctx.globalAlpha=0.35;
+    for(var i=0;i<g.length;i++){if(onion[i]){ctx.fillStyle=onion[i];ctx.fillRect((i%size)*cell,Math.floor(i/size)*cell,cell,cell);}}
+    ctx.globalAlpha=1;
+  }
+  for(var j=0;j<g.length;j++){if(g[j]){ctx.fillStyle=g[j];ctx.fillRect((j%size)*cell,Math.floor(j/size)*cell,cell,cell);}}
+  ctx.strokeStyle='rgba(159,176,201,0.18)';ctx.lineWidth=1;ctx.beginPath();
+  for(var k=1;k<size;k++){ctx.moveTo(k*cell,0);ctx.lineTo(k*cell,px);ctx.moveTo(0,k*cell);ctx.lineTo(px,k*cell);}
+  ctx.stroke();
+}
+function renderBoard(){
+  var onion=null;
+  if($('onionToggle').checked&&state.frames.length>1){
+    onion=state.frames[(state.frame-1+state.frames.length)%state.frames.length];
+  }
+  drawGrid(board.getContext('2d'),grid(),state.size,512,onion);
+  var painted=H.countPainted(grid());
+  $('statsPill').textContent=painted+' pixels painted, '+H.countColors(state.frames)+' colours';
+  $('framePill').textContent='Frame '+(state.frame+1)+' of '+state.frames.length;
+}
+function renderPreview(){
+  var g=state.playing?state.frames[state.playFrame%state.frames.length]:grid();
+  drawGrid(preview.getContext('2d'),g,state.size,160,null);
+}
+function renderFrames(){
+  var list=$('frameList');list.innerHTML='';
+  state.frames.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';
+    b.className='frameBtn'+(i===state.frame?' on':'');
+    b.setAttribute('aria-label','Frame '+(i+1));
+    var c=document.createElement('canvas');c.width=112;c.height=112;
+    drawGrid(c.getContext('2d'),g,state.size,112,null);
+    b.appendChild(c);
+    b.addEventListener('click',function(){state.frame=i;renderAll();});
+    list.appendChild(b);
+  });
+  $('btnDelFrame').disabled=state.frames.length<=1;
+}
+function renderAll(){renderBoard();renderPreview();renderFrames();syncUndo();save();}
+function setTool(t){
+  state.tool=t;
+  [['toolPencil','pencil'],['toolEraser','eraser'],['toolFill','fill'],['toolPicker','picker']].forEach(function(pair){
+    $(pair[0]).className=pair[1]===t?'on':'';
+  });
+}
+function setColor(c){
+  var n=H.normHex(c);if(!n)return;
+  state.color=n;$('currentColor').textContent=n;$('customColor').value=n;
+  var sw=document.querySelectorAll('.swatch');
+  sw.forEach(function(el){el.className='swatch'+(el.getAttribute('data-color')===n?' on':'');});
+}
+function buildPalette(){
+  var pal=$('palette');
+  H.PALETTE.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='swatch';
+    b.style.background=c;b.setAttribute('data-color',c);
+    b.setAttribute('aria-label','Colour '+c);b.title=c;
+    b.addEventListener('click',function(){setColor(c);if(state.tool==='eraser'||state.tool==='picker')setTool('pencil');});
+    pal.appendChild(b);
+  });
+}
+function cellFromEvent(e){
+  var r=board.getBoundingClientRect();
+  var x=Math.floor((e.clientX-r.left)/r.width*state.size);
+  var y=Math.floor((e.clientY-r.top)/r.height*state.size);
+  return {x:x,y:y};
+}
+var drawing=false,strokeChanged=false;
+function applyAt(e){
+  var p=cellFromEvent(e);
+  if(!H.inBounds(state.size,p.x,p.y))return;
+  if(state.tool==='picker'){
+    var c=grid()[H.idx(state.size,p.x,p.y)];
+    if(c){setColor(c);setTool('pencil');toast('Picked '+c);}
+    else toast('That pixel is transparent.');
+    return;
+  }
+  var changed=0;
+  if(state.tool==='fill')changed=H.floodFill(grid(),state.size,p.x,p.y,state.color);
+  else changed=H.paint(grid(),state.size,p.x,p.y,state.tool==='eraser'?null:state.color,$('mirrorToggle').checked);
+  if(changed){strokeChanged=true;renderBoard();renderPreview();renderFrames();}
+}
+board.addEventListener('pointerdown',function(e){
+  e.preventDefault();board.setPointerCapture(e.pointerId);
+  pushUndo();drawing=true;strokeChanged=false;applyAt(e);
+});
+board.addEventListener('pointermove',function(e){if(drawing&&state.tool!=='fill'&&state.tool!=='picker')applyAt(e);});
+function endStroke(){
+  if(!drawing)return;drawing=false;
+  if(!strokeChanged){undoStack.pop();syncUndo();}
+  else save();
+}
+board.addEventListener('pointerup',endStroke);
+board.addEventListener('pointercancel',endStroke);
+$('toolPencil').addEventListener('click',function(){setTool('pencil');});
+$('toolEraser').addEventListener('click',function(){setTool('eraser');});
+$('toolFill').addEventListener('click',function(){setTool('fill');});
+$('toolPicker').addEventListener('click',function(){setTool('picker');});
+$('customColor').addEventListener('input',function(){setColor(this.value);});
+$('onionToggle').addEventListener('change',renderBoard);
+$('artName').addEventListener('input',function(){state.name=this.value;save();});
+$('gridSize').addEventListener('change',function(){
+  var ns=parseInt(this.value,10);
+  if(H.SIZES.indexOf(ns)<0||ns===state.size)return;
+  pushUndo();
+  state.frames=state.frames.map(function(g){return H.resizeGrid(g,state.size,ns);});
+  state.size=ns;renderAll();
+  setStatus('drawStatus','Grid is now '+ns+' x '+ns+'. Art kept from the top-left.','ok');
+});
+$('btnSample').addEventListener('click',function(){
+  pushUndo();
+  state.frames[state.frame]=H.sampleArt(state.size);
+  if(!state.name){state.name='dtz-rocket';$('artName').value=state.name;}
+  renderAll();setStatus('drawStatus','Sample rocket loaded. Duplicate the frame and move the flame to animate it.','ok');
+});
+$('btnUndo').addEventListener('click',function(){
+  if(!undoStack.length)return;
+  redoStack.push(snapshot());restore(undoStack.pop());syncUndo();
+});
+$('btnRedo').addEventListener('click',function(){
+  if(!redoStack.length)return;
+  undoStack.push(snapshot());restore(redoStack.pop());syncUndo();
+});
+var clearArmed=false,clearTimer=null;
+$('btnClear').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear';clearTimer=setTimeout(function(){clearArmed=false;$('btnClear').textContent='Clear frame';},4000);return;}
+  clearTimeout(clearTimer);clearArmed=false;this.textContent='Clear frame';
+  pushUndo();state.frames[state.frame]=H.createGrid(state.size);renderAll();
+  setStatus('drawStatus','Frame cleared. Undo brings it back.','ok');
+});
+$('btnAddFrame').addEventListener('click',function(){
+  if(state.frames.length>=60){toast('Maximum 60 frames.');return;}
+  pushUndo();state.frames.splice(state.frame+1,0,H.createGrid(state.size));state.frame++;renderAll();
+});
+$('btnDupFrame').addEventListener('click',function(){
+  if(state.frames.length>=60){toast('Maximum 60 frames.');return;}
+  pushUndo();state.frames.splice(state.frame+1,0,grid().slice());state.frame++;renderAll();
+  toast('Frame duplicated. Change a few pixels for motion.');
+});
+$('btnDelFrame').addEventListener('click',function(){
+  if(state.frames.length<=1)return;
+  pushUndo();state.frames.splice(state.frame,1);
+  state.frame=Math.min(state.frame,state.frames.length-1);renderAll();
+});
+function stopPlay(){
+  state.playing=false;clearInterval(state.timer);state.timer=null;
+  $('btnPlay').textContent='Play';renderPreview();
+}
+$('btnPlay').addEventListener('click',function(){
+  if(state.playing){stopPlay();return;}
+  if(state.frames.length<2){toast('Add a second frame first, then press Play.');return;}
+  state.playing=true;state.playFrame=0;this.textContent='Stop';
+  var tick=function(){state.playFrame=(state.playFrame+1)%state.frames.length;renderPreview();};
+  state.timer=setInterval(tick,1000/parseInt($('fpsRange').value,10));
+  renderPreview();
+});
+$('fpsRange').addEventListener('input',function(){
+  $('fpsLabel').textContent=this.value+' fps';
+  if(state.playing){clearInterval(state.timer);state.timer=setInterval(function(){state.playFrame=(state.playFrame+1)%state.frames.length;renderPreview();},1000/parseInt(this.value,10));}
+});
+$('btnPhoto').addEventListener('click',function(){$('photoInput').click();});
+$('photoInput').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+    URL.revokeObjectURL(url);
+    var c=document.createElement('canvas');c.width=state.size;c.height=state.size;
+    var ctx=c.getContext('2d');
+    var side=Math.min(img.naturalWidth,img.naturalHeight);
+    ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,state.size,state.size);
+    var data=ctx.getImageData(0,0,state.size,state.size).data;
+    pushUndo();
+    var g=H.createGrid(state.size);
+    for(var i=0;i<state.size*state.size;i++){
+      if(data[i*4+3]<128)g[i]=null;
+      else g[i]=H.rgbToHex(data[i*4],data[i*4+1],data[i*4+2]);
+    }
+    state.frames[state.frame]=g;renderAll();
+    setStatus('drawStatus','Photo turned into '+state.size+' x '+state.size+' pixels. Clean up stray colours with the pencil.','ok');
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);setStatus('drawStatus','That photo could not be read. Try a JPG or PNG.','err');};
+  img.src=url;
+});
+function frameCanvas(g,scale){
+  var c=document.createElement('canvas');
+  c.width=state.size*scale;c.height=state.size*scale;
+  var ctx=c.getContext('2d');
+  for(var i=0;i<g.length;i++){
+    if(!g[i])continue;
+    ctx.fillStyle=g[i];
+    ctx.fillRect((i%state.size)*scale,Math.floor(i/state.size)*scale,scale,scale);
+  }
+  return c;
+}
+function download(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function recent(){
+  try{return H.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-pixel-art-recent')||'[]'));}catch(e){return [];}
+}
+function addRecent(kind,detail){
+  var list=recent();
+  list.unshift({name:state.name||'Untitled',kind:kind,detail:detail,when:H.dateStamp()});
+  list=H.sanitizeRecent(list);
+  try{localStorage.setItem('dtz-pixel-art-recent',JSON.stringify(list));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=recent(),ul=$('recentList');ul.innerHTML='';
+  if(!list.length){ul.innerHTML='<li>No exports yet. Your downloads will be listed here.</li>';return;}
+  list.forEach(function(r){
+    var li=document.createElement('li');
+    li.innerHTML='<b>'+H.esc(r.name)+'</b> - '+H.esc(r.kind)+' - '+H.esc(r.detail)+' - '+H.esc(r.when);
+    ul.appendChild(li);
+  });
+}
+var recentArmed=false,recentTimer=null;
+$('btnClearRecent').addEventListener('click',function(){
+  if(!recentArmed){recentArmed=true;this.textContent='Tap again to clear';recentTimer=setTimeout(function(){recentArmed=false;$('btnClearRecent').textContent='Clear recent';},4000);return;}
+  clearTimeout(recentTimer);recentArmed=false;this.textContent='Clear recent';
+  try{localStorage.removeItem('dtz-pixel-art-recent');}catch(e){}
+  renderRecent();
+});
+function paintedTotal(){return state.frames.reduce(function(a,g){return a+H.countPainted(g);},0);}
+$('btnPng').addEventListener('click',function(){
+  if(!H.countPainted(grid())){setStatus('exportStatus','This frame is empty. Draw something first, or use the sample art.','err');return;}
+  var scale=parseInt($('exportScale').value,10);
+  var name=H.pngName(state.name,state.size,scale);
+  frameCanvas(grid(),scale).toBlob(function(blob){
+    if(!blob){setStatus('exportStatus','PNG export failed in this browser.','err');return;}
+    download(blob,name);addRecent('PNG',state.size+'x'+state.size+' at '+scale+'x');
+    setStatus('exportStatus','Downloaded '+name,'ok');toast('PNG downloaded.');
+  },'image/png');
+});
+$('btnSheet').addEventListener('click',function(){
+  if(!paintedTotal()){setStatus('exportStatus','All frames are empty. Draw something first.','err');return;}
+  var scale=parseInt($('exportScale').value,10);
+  var dims=H.sheetDims(state.size,state.frames.length,scale);
+  var c=document.createElement('canvas');c.width=dims.width;c.height=dims.height;
+  var ctx=c.getContext('2d');
+  state.frames.forEach(function(g,f){ctx.drawImage(frameCanvas(g,scale),f*state.size*scale,0);});
+  var name=H.sheetName(state.name,state.size,state.frames.length,scale);
+  c.toBlob(function(blob){
+    if(!blob){setStatus('exportStatus','Spritesheet export failed in this browser.','err');return;}
+    download(blob,name);addRecent('Spritesheet',state.frames.length+' frames');
+    setStatus('exportStatus','Downloaded '+name,'ok');toast('Spritesheet downloaded.');
+  },'image/png');
+});
+$('btnCopyImg').addEventListener('click',function(){
+  if(!H.countPainted(grid())){setStatus('exportStatus','This frame is empty. Draw something first.','err');return;}
+  var scale=parseInt($('exportScale').value,10);
+  if(!navigator.clipboard||typeof ClipboardItem==='undefined'){setStatus('exportStatus','Copy image is not supported in this browser. Download the PNG instead.','err');return;}
+  frameCanvas(grid(),scale).toBlob(function(blob){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+      addRecent('Copy image',state.size+'x'+state.size+' at '+scale+'x');
+      setStatus('exportStatus','Image copied. Paste it in a chat or document.','ok');toast('Image copied.');
+    }).catch(function(){setStatus('exportStatus','Copy was blocked by the browser. Download the PNG instead.','err');});
+  },'image/png');
+});
+$('btnJson').addEventListener('click',function(){
+  var name='dtz-'+H.safeFilePart(state.name)+'-project-'+H.dateStamp()+'.json';
+  download(new Blob([H.serializeProject(state.name,state.size,state.frames)],{type:'application/json'}),name);
+  addRecent('Project JSON',state.frames.length+' frames');
+  setStatus('exportStatus','Downloaded '+name+'. Import it later to keep editing.','ok');
+});
+$('btnImport').addEventListener('click',function(){$('jsonInput').click();});
+$('jsonInput').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var p=H.sanitizeProject(JSON.parse(String(reader.result)));
+      if(!p)throw new Error('bad');
+      pushUndo();
+      state.name=p.name;state.size=p.size;state.frames=p.frames;state.frame=0;
+      $('artName').value=p.name;$('gridSize').value=String(p.size);
+      renderAll();setStatus('exportStatus','Project imported: '+p.frames.length+' frame(s), '+p.size+' x '+p.size+'.','ok');
+    }catch(e){setStatus('exportStatus','That file is not a DTZ pixel art project JSON.','err');}
+  };
+  reader.readAsText(f);
+});
+function copyText(text,okMsg){
+  function done(){toast(okMsg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy blocked. Select the text manually.');}
+    ta.remove();
+  }
+}
+$('btnSummary').addEventListener('click',function(){
+  copyText(H.summaryText(state.name,state.size,state.frames),'Summary copied.');
+});
+$('btnReport').addEventListener('click',function(){
+  var name='dtz-'+H.safeFilePart(state.name)+'-report-'+H.dateStamp()+'.txt';
+  download(new Blob([H.reportText(state.name,state.size,state.frames)],{type:'text/plain'}),name);
+  addRecent('Report',state.frames.length+' frames');
+  setStatus('exportStatus','Downloaded '+name,'ok');
+});
+buildPalette();
+load();
+setColor(state.color);
+setTool('pencil');
+renderAll();
+renderRecent();
+if(!paintedTotal())setStatus('drawStatus','Tap Use sample art for a rocket, or start painting pixels.');
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

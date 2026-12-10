@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Secret Message in Image - Hide Text in a Photo | Dark Tech Zone</title>
+<meta name="description" content="Hide a secret message inside a photo and reveal it later, free in your browser. No signup, nothing uploaded. Works with PNG images.">
+<meta property="og:title" content="Free Secret Message in Image - Hide Text in a Photo | Dark Tech Zone">
+<meta property="og:description" content="Hide text inside a photo so it looks normal, then reveal the message from the same image. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/secret-message-image-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/secret-message-image-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals (shared snippet, same as shipped DTZ tools), waive stamp-line check (stamp is first line of the style block), waive canvas sample-scene palette literals (drawn artwork, not UI), waive spacing REFLEX (DTZ shipped-tool scale) */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--warn:#ffd166;--danger:#ff5c7a;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--radius:14px;--on-accent:#03222b}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text],input[type=password],textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem;width:100%}
+textarea{min-height:96px;resize:vertical}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.preview{max-width:100%;border:1px solid var(--border);border-radius:12px;margin-top:12px;display:none}
+.field{margin-top:12px}
+.field label{display:block;margin-bottom:6px}
+#revealed{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--ok);border-radius:10px;padding:12px;margin-top:12px;display:none}
+.meter{height:10px;background:var(--bg);border:1px solid var(--border);border-radius:999px;margin-top:8px;overflow:hidden}
+.meter div{height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Secret Message in Image Studio</h1>
+<p class="sub">Hide a message inside a photo. It still looks normal.</p>
+<div style="margin-top:10px">
+<span class="pill"><b>Free</b> no signup</span>
+<span class="pill"><b>Private</b> nothing uploaded</span>
+<span class="pill"><b>PNG</b> keeps the secret safe</span>
+</div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Mode">
+<button id="tabHide" type="button" role="tab" aria-selected="true">Hide a message</button>
+<button id="tabReveal" type="button" role="tab" aria-selected="false">Reveal a message</button>
+</div>
+
+<section class="card" id="hidePanel">
+<h2>1. Choose a photo</h2>
+<div class="drop" id="dropHide" tabindex="0" role="button" aria-label="Choose a photo to hide a message in">
+<strong>Tap to choose a photo</strong><br>
+<span>or drag and drop it here, or paste an image with Ctrl+V</span>
+</div>
+<input type="file" id="fileHide" accept="image/*" hidden>
+<div class="row" style="margin-top:12px">
+<button id="sampleBtn" type="button">Use sample photo</button>
+<span id="hideInfo" class="note">No photo yet. The sample works instantly.</span>
+</div>
+<img class="preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" id="hidePreview" alt="Photo you chose">
+<h2 style="margin-top:18px">2. Write your secret message</h2>
+<div class="field">
+<label for="msgInput">Message</label>
+<textarea id="msgInput" placeholder="Type the message only the receiver should read"></textarea>
+</div>
+<div class="meter" aria-hidden="true"><div id="capBar"></div></div>
+<p class="note" id="capInfo">Choose a photo to see how much text it can hold.</p>
+<div class="field">
+<label for="passHide">Password (optional, receiver needs the same one)</label>
+<input type="password" id="passHide" autocomplete="off" placeholder="Leave empty for no password">
+</div>
+<div class="row" style="margin-top:14px">
+<button id="hideBtn" class="primary" type="button">Hide message in photo</button>
+<button id="downloadBtn" type="button" disabled>Download secret photo (PNG)</button>
+</div>
+<img class="preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" id="resultPreview" alt="Photo with your hidden message">
+<p class="status" id="hideStatus" role="status"></p>
+</section>
+
+<section class="card" id="revealPanel" hidden>
+<h2>1. Choose the secret photo</h2>
+<div class="drop" id="dropReveal" tabindex="0" role="button" aria-label="Choose a photo with a hidden message">
+<strong>Tap to choose the secret photo</strong><br>
+<span>or drag and drop it here, or paste an image with Ctrl+V</span>
+</div>
+<input type="file" id="fileReveal" accept="image/*" hidden>
+<p class="note" id="revealInfo">Use the exact PNG file that was downloaded. A screenshot or a compressed copy will not work.</p>
+<img class="preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" id="revealPreview" alt="Secret photo you chose">
+<div class="field">
+<label for="passReveal">Password (only if one was set)</label>
+<input type="password" id="passReveal" autocomplete="off" placeholder="Leave empty if no password was set">
+</div>
+<div class="row" style="margin-top:14px">
+<button id="revealBtn" class="primary" type="button">Reveal message</button>
+<button id="copyMsgBtn" type="button" disabled>Copy message</button>
+</div>
+<div id="revealed"></div>
+<p class="status" id="revealStatus" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Share it the right way</h2>
+<ul class="note">
+<li>Send the downloaded PNG as a <b>document or file</b>, not as a photo. WhatsApp, Facebook and most apps compress photos, and compression destroys the hidden message.</li>
+<li>Telegram: attach it as a file. Email attachment also works.</li>
+<li>Do not crop, resize, screenshot or convert the secret photo to JPG. Any change erases the message.</li>
+<li>The password is light protection for casual eyes, not strong encryption. Do not hide bank passwords or other critical secrets this way.</li>
+<li>Everything runs in your browser. Your photo and message are never uploaded.</li>
+</ul>
+<div class="row" style="margin-top:12px">
+<button id="copySummaryBtn" type="button">Copy summary</button>
+<button id="reportBtn" type="button">Download report</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Recent activity</h2>
+<p class="note">Only the action and size are remembered on this device. Messages and photos are never stored.</p>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:12px">
+<button id="clearRecentBtn" type="button">Clear recent activity</button>
+</div>
+</section>
+
+<footer>
+<p>Dark Tech Zone - Learn. Build. Secure.</p>
+<p><a href="https://darktechzon.site/">More free tools at darktechzon.site</a></p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* DTZ-CORE-START */
+var MAGIC = [68, 84, 90, 49]; /* DTZ1 */
+var HEADER_BYTES = 9; /* magic 4 + flags 1 + length 4 */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))return lo;return Math.min(hi,Math.max(lo,n));}
+function fmtBytes(n){n=Number(n)||0;if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/(1024*1024)).toFixed(2)+" MB";}
+function dateStamp(d){d=d||new Date();var p=function(x){return String(x).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function capacityBytes(width,height){var bits=Math.floor(width)*Math.floor(height)*3;return Math.max(0,Math.floor(bits/8)-HEADER_BYTES);}
+function utf8Encode(str){return new TextEncoder().encode(String(str));}
+function utf8Decode(bytes){return new TextDecoder("utf-8",{fatal:true}).decode(bytes);}
+function keystream(pass,len){
+  var out=new Uint8Array(len);
+  var seed=2166136261;
+  var p=utf8Encode(pass);
+  for(var i=0;i<p.length;i++){seed^=p[i];seed=Math.imul(seed,16777619)>>>0;}
+  var state=seed||2654435769;
+  for(var j=0;j<len;j++){
+    state^=state<<13;state>>>=0;state^=state>>17;state^=state<<5;state>>>=0;
+    out[j]=(state>>>24)&255;
+  }
+  return out;
+}
+function buildPayload(message,pass){
+  var body=utf8Encode(message);
+  var flags=pass?1:0;
+  if(pass){var ks=keystream(pass,body.length);for(var i=0;i<body.length;i++)body[i]^=ks[i];}
+  var out=new Uint8Array(HEADER_BYTES+body.length);
+  out.set(MAGIC,0);out[4]=flags;
+  out[5]=(body.length>>>24)&255;out[6]=(body.length>>>16)&255;out[7]=(body.length>>>8)&255;out[8]=body.length&255;
+  out.set(body,HEADER_BYTES);
+  return out;
+}
+function embedBytes(rgba,width,height,payload){
+  var totalBits=payload.length*8;
+  var channels=width*height*3;
+  if(totalBits>channels)throw new Error("Message is too long for this photo.");
+  var bit=0;
+  for(var px=0;px<width*height&&bit<totalBits;px++){
+    for(var c=0;c<3&&bit<totalBits;c++){
+      var idx=px*4+c;
+      var b=(payload[bit>>3]>>(7-(bit&7)))&1;
+      rgba[idx]=(rgba[idx]&254)|b;
+      bit++;
+    }
+  }
+  return bit;
+}
+function extractBytes(rgba,width,height,count){
+  var out=new Uint8Array(count);
+  var bit=0,totalBits=count*8;
+  for(var px=0;px<width*height&&bit<totalBits;px++){
+    for(var c=0;c<3&&bit<totalBits;c++){
+      var b=rgba[px*4+c]&1;
+      out[bit>>3]|=(b<<(7-(bit&7)));
+      bit++;
+    }
+  }
+  if(bit<totalBits)throw new Error("Photo is too small to hold a message.");
+  return out;
+}
+function parseHeader(rgba,width,height){
+  if(capacityBytes(width,height)<0||width*height*3<HEADER_BYTES*8)throw new Error("Photo is too small to hold a message.");
+  var head=extractBytes(rgba,width,height,HEADER_BYTES);
+  for(var i=0;i<4;i++){if(head[i]!==MAGIC[i])throw new Error("No hidden DTZ message found in this photo. Use the exact PNG file that was downloaded, sent as a document, not compressed.");}
+  var len=((head[5]<<24)|(head[6]<<16)|(head[7]<<8)|head[8])>>>0;
+  if(len>capacityBytes(width,height))throw new Error("Hidden data looks damaged. The photo may have been compressed or resized.");
+  return {flags:head[4],length:len,needsPass:(head[4]&1)===1};
+}
+function revealMessage(rgba,width,height,pass){
+  var info=parseHeader(rgba,width,height);
+  if(info.needsPass&&!pass)throw new Error("This message has a password. Enter it and try again.");
+  var all=extractBytes(rgba,width,height,HEADER_BYTES+info.length);
+  var body=all.slice(HEADER_BYTES);
+  if(info.needsPass){var ks=keystream(pass,body.length);for(var i=0;i<body.length;i++)body[i]^=ks[i];}
+  try{return utf8Decode(body);}
+  catch(e){throw new Error(info.needsPass?"Wrong password, or the photo was changed after hiding.":"Hidden data is damaged. The photo may have been compressed or resized.");}
+}
+function validateHide(hasImage,message,cap){
+  if(!hasImage)return "Choose a photo first, or use the sample photo.";
+  if(!String(message||"").trim())return "Write a message first.";
+  if(utf8Encode(message).length>cap)return "Message is too long for this photo. Use a bigger photo or a shorter message.";
+  return "";
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  for(var i=0;i<list.length&&out.length<10;i++){
+    var r=list[i];
+    if(!r||typeof r!=="object")continue;
+    var action=r.action==="revealed"?"revealed":"hidden";
+    out.push({action:action,chars:clamp(Math.floor(Number(r.chars)||0),0,10000000),width:clamp(Math.floor(Number(r.width)||0),0,20000),height:clamp(Math.floor(Number(r.height)||0),0,20000),when:String(r.when||"").slice(0,40)});
+  }
+  return out;
+}
+function summaryText(last){
+  if(!last)return "DTZ Secret Message in Image Studio - hide a message inside a photo, free at https://darktechzon.site/secret-message-image-studio/";
+  return "DTZ Secret Message in Image Studio: "+last.action+" a "+last.chars+"-character message in a "+last.width+"x"+last.height+" photo. Free tool: https://darktechzon.site/secret-message-image-studio/";
+}
+function reportText(last,stamp){
+  return ["DTZ Secret Message in Image Studio - report","Date: "+(stamp||dateStamp()),"",
+  last?("Last action: "+last.action+" a "+last.chars+"-character message in a "+last.width+"x"+last.height+" photo."):"No message hidden or revealed yet.",
+  "","How to share: send the PNG as a document or file. Photo compression, cropping, resizing or JPG conversion destroys the hidden message.",
+  "Password note: light protection only, not strong encryption.",
+  "","Made with Dark Tech Zone - https://darktechzon.site/secret-message-image-studio/"].join("\n");
+}
+/* DTZ-CORE-END */
+
+var $=function(id){return document.getElementById(id);};
+var hideImg=null, revealImg=null, resultBlob=null, lastAction=null, mode="hide";
+var RECENT_KEY="dtz-secret-image-recent";
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(id,msg,kind){var el=$(id);el.textContent=msg||"";el.className="status"+(kind?" "+kind:"");}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY)||"[]"));}catch(e){return [];}}
+function saveRecent(list){try{localStorage.setItem(RECENT_KEY,JSON.stringify(sanitizeRecent(list)));}catch(e){}}
+function renderRecent(){
+  var list=loadRecent(),ul=$("recentList");
+  if(!list.length){ul.innerHTML="<li>No activity yet on this device.</li>";return;}
+  ul.innerHTML=list.map(function(r){return "<li><span><b>"+esc(r.action==="revealed"?"Revealed":"Hidden")+"</b> "+r.chars+" characters, "+r.width+"x"+r.height+"</span><span>"+esc(r.when)+"</span></li>";}).join("");
+}
+function addRecent(action,chars,w,h){
+  lastAction={action:action,chars:chars,width:w,height:h,when:dateStamp()};
+  var list=loadRecent();list.unshift(lastAction);saveRecent(list);renderRecent();
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("Copy failed. Select the text manually.");}
+    document.body.removeChild(ta);
+  }
+}
+function downloadBlob(blob,name){
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function imageToCanvas(img){
+  var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
+  c.getContext("2d").drawImage(img,0,0);return c;
+}
+function updateCapacity(){
+  if(!hideImg){$("capInfo").textContent="Choose a photo to see how much text it can hold.";$("capBar").style.transform="scaleX(0)";return;}
+  var cap=capacityBytes(hideImg.naturalWidth,hideImg.naturalHeight);
+  var used=utf8Encode($("msgInput").value).length;
+  $("capInfo").textContent="This photo can hold about "+cap.toLocaleString()+" characters. Your message uses "+used.toLocaleString()+".";
+  $("capBar").style.transform="scaleX("+clamp(cap?used/cap:0,0,1)+")";
+}
+function setHideImage(img,label){
+  hideImg=img;resultBlob=null;$("downloadBtn").disabled=true;
+  var p=$("hidePreview");p.src=img.src;p.style.display="block";
+  $("resultPreview").style.display="none";
+  $("hideInfo").textContent=label+" - "+img.naturalWidth+"x"+img.naturalHeight+", holds about "+capacityBytes(img.naturalWidth,img.naturalHeight).toLocaleString()+" characters.";
+  updateCapacity();setStatus("hideStatus","","");
+}
+function setRevealImage(img,label){
+  revealImg=img;
+  var p=$("revealPreview");p.src=img.src;p.style.display="block";
+  $("revealInfo").textContent=label+" - "+img.naturalWidth+"x"+img.naturalHeight+".";
+  $("revealed").style.display="none";$("copyMsgBtn").disabled=true;
+  setStatus("revealStatus","","");
+}
+function loadFile(file,which){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){setStatus(which==="hide"?"hideStatus":"revealStatus","That file is not an image. Choose a photo.","err");return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){if(which==="hide")setHideImage(img,file.name);else setRevealImage(img,file.name);};
+  img.onerror=function(){setStatus(which==="hide"?"hideStatus":"revealStatus","Could not open that image.","err");};
+  img.src=url;
+}
+function wireDrop(dropId,inputId,which){
+  var drop=$(dropId),input=$(inputId);
+  drop.addEventListener("click",function(){input.click();});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+  input.addEventListener("change",function(){loadFile(input.files[0],which);input.value="";});
+  ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+  drop.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];loadFile(f,which);});
+}
+document.addEventListener("paste",function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile(),mode);toast("Pasted image loaded.");break;}}
+});
+function samplePhoto(){
+  var c=document.createElement("canvas");c.width=800;c.height=600;
+  var x=c.getContext("2d");
+  var sky=x.createLinearGradient(0,0,0,600);
+  sky.addColorStop(0,"#1d4ed8");sky.addColorStop(0.55,"#38bdf8");sky.addColorStop(1,"#fef3c7");
+  x.fillStyle=sky;x.fillRect(0,0,800,600);
+  x.fillStyle="#fde68a";x.beginPath();x.arc(640,120,52,0,Math.PI*2);x.fill();
+  x.fillStyle="#334155";
+  x.beginPath();x.moveTo(0,470);x.lineTo(210,250);x.lineTo(390,470);x.closePath();x.fill();
+  x.fillStyle="#1e293b";
+  x.beginPath();x.moveTo(260,490);x.lineTo(500,210);x.lineTo(760,490);x.closePath();x.fill();
+  x.fillStyle="#f8fafc";
+  x.beginPath();x.moveTo(452,272);x.lineTo(500,210);x.lineTo(548,272);x.lineTo(518,258);x.lineTo(500,282);x.lineTo(480,256);x.closePath();x.fill();
+  x.fillStyle="#166534";x.fillRect(0,470,800,130);
+  x.fillStyle="#14532d";
+  for(var i=0;i<26;i++){var tx=18+i*31,th=44+((i*37)%38);x.beginPath();x.moveTo(tx,560);x.lineTo(tx+13,560-th);x.lineTo(tx+26,560);x.closePath();x.fill();}
+  x.fillStyle="rgba(255,255,255,0.92)";x.font="700 30px Arial";x.fillText("Dark Tech Zone",28,52);
+  x.font="400 18px Arial";x.fillText("Sample photo - hide your message here",28,80);
+  var img=new Image();
+  img.onload=function(){setHideImage(img,"Sample photo");toast("Sample photo loaded. Write your message.");};
+  img.src=c.toDataURL("image/png");
+}
+function switchMode(next){
+  mode=next;
+  $("tabHide").setAttribute("aria-selected",next==="hide"?"true":"false");
+  $("tabReveal").setAttribute("aria-selected",next==="reveal"?"true":"false");
+  $("hidePanel").hidden=next!=="hide";
+  $("revealPanel").hidden=next!=="reveal";
+}
+$("tabHide").addEventListener("click",function(){switchMode("hide");});
+$("tabReveal").addEventListener("click",function(){switchMode("reveal");});
+wireDrop("dropHide","fileHide","hide");
+wireDrop("dropReveal","fileReveal","reveal");
+$("sampleBtn").addEventListener("click",samplePhoto);
+$("msgInput").addEventListener("input",updateCapacity);
+$("hideBtn").addEventListener("click",function(){
+  var cap=hideImg?capacityBytes(hideImg.naturalWidth,hideImg.naturalHeight):0;
+  var err=validateHide(!!hideImg,$("msgInput").value,cap);
+  if(err){setStatus("hideStatus",err,"err");return;}
+  try{
+    var canvas=imageToCanvas(hideImg);
+    var ctx=canvas.getContext("2d");
+    var data=ctx.getImageData(0,0,canvas.width,canvas.height);
+    embedBytes(data.data,canvas.width,canvas.height,buildPayload($("msgInput").value,$("passHide").value));
+    ctx.putImageData(data,0,0);
+    var check=revealMessage(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,$("passHide").value);
+    if(check!==$("msgInput").value)throw new Error("Self-check failed. Try another photo.");
+    canvas.toBlob(function(blob){
+      if(!blob){setStatus("hideStatus","Could not create the PNG. Try a smaller photo.","err");return;}
+      resultBlob=blob;$("downloadBtn").disabled=false;
+      var p=$("resultPreview");p.src=URL.createObjectURL(blob);p.style.display="block";
+      addRecent("hidden",Array.from($("msgInput").value).length,canvas.width,canvas.height);
+      setStatus("hideStatus","Done. Your message is hidden and verified. Download the PNG and send it as a document, not as a photo.","ok");
+      toast("Message hidden. Download the PNG.");
+    },"image/png");
+  }catch(e){setStatus("hideStatus",e.message||"Something went wrong.","err");}
+});
+$("downloadBtn").addEventListener("click",function(){
+  if(!resultBlob)return;
+  downloadBlob(resultBlob,"dtz-secret-photo-"+dateStamp()+".png");
+  toast("Secret photo downloaded ("+fmtBytes(resultBlob.size)+"). Send it as a document.");
+});
+$("revealBtn").addEventListener("click",function(){
+  if(!revealImg){setStatus("revealStatus","Choose the secret photo first.","err");return;}
+  try{
+    var canvas=imageToCanvas(revealImg);
+    var data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height);
+    var msg=revealMessage(data.data,canvas.width,canvas.height,$("passReveal").value);
+    var box=$("revealed");box.textContent=msg;box.style.display="block";
+    $("copyMsgBtn").disabled=false;
+    addRecent("revealed",Array.from(msg).length,canvas.width,canvas.height);
+    setStatus("revealStatus","Message revealed.","ok");
+  }catch(e){
+    $("revealed").style.display="none";$("copyMsgBtn").disabled=true;
+    setStatus("revealStatus",e.message||"Could not reveal a message.","err");
+  }
+});
+$("copyMsgBtn").addEventListener("click",function(){copyText($("revealed").textContent,"Message copied.");});
+$("copySummaryBtn").addEventListener("click",function(){copyText(summaryText(lastAction),"Summary copied.");});
+$("reportBtn").addEventListener("click",function(){
+  downloadBlob(new Blob([reportText(lastAction)],{type:"text/plain"}),"dtz-secret-message-report-"+dateStamp()+".txt");
+  toast("Report downloaded.");
+});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";setTimeout(function(){clearArmed=false;$("clearRecentBtn").textContent="Clear recent activity";},3000);return;}
+  clearArmed=false;this.textContent="Clear recent activity";
+  saveRecent([]);renderRecent();toast("Recent activity cleared.");
+});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
