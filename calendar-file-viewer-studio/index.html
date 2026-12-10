@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free ICS Calendar File Viewer - Open .ics Files Online | Dark Tech Zone</title>
+<meta name="description" content="Open any .ics calendar file free in your browser: see meetings as a clear agenda, search events, expand repeats, export CSV and print. No signup, nothing uploaded.">
+<meta property="og:title" content="Free ICS Calendar File Viewer - Open .ics Files Online | Dark Tech Zone">
+<meta property="og:description" content="Open a .ics meeting or calendar file and read it as a clear agenda. Search, filter, export CSV and print. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/calendar-file-viewer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/calendar-file-viewer-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* hallmark: genre modern-minimal, theme custom DTZ dark, waive splash-snippet literals + glow (shared brand snippet), waive stamp-line check (stamp is first line of the style block, same as shipped DTZ tools), waive REFLEX spacing to match shipped DTZ tools */
+:root{--bg:#070b14;--surface:#0d1424;--surface2:#121c33;--text:#eef3fb;--muted:#9fb0c9;--accent:#00e5ff;--accent2:#ff2e88;--border:#223357;--ok:#2ee6a8;--danger:#ff5c7a;--warn:#ffc857;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--radius:14px;--on-accent:#03222b;--on-ok:#04231a;--shadow:0 10px 30px rgba(0,0,0,.35);--paper:#f7f9fc;--ink:#111827}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{font-size:1.7rem;margin:12px 0 6px;overflow-wrap:break-word;text-wrap:balance;min-width:0}
+.sub{color:var(--muted);margin:0 auto;max-width:640px}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:.92rem;color:var(--muted)}
+input[type=text],input[type=search],select,textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-family:var(--font);font-size:.95rem}
+textarea{width:100%;min-height:110px;resize:vertical}
+input[type=search]{flex:1;min-width:180px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+button.good{background:var(--ok);color:var(--on-ok);border-color:var(--ok);font-weight:700}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.note li{margin:4px 0}
+.status{font-size:.95rem;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.day{margin-top:20px}
+.day h3{font-size:1rem;margin:0 0 8px;color:var(--accent)}
+.event{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:8px;background:var(--surface2)}
+.event .when{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.event .title{font-weight:700;font-size:1.02rem;overflow-wrap:break-word}
+.event .where{color:var(--muted);font-size:.9rem;overflow-wrap:break-word}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted);margin-left:6px}
+.tag.next{border-color:var(--ok);color:var(--ok)}
+.tag.cancel{border-color:var(--danger);color:var(--danger)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+details p{color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:break-word;margin:8px 0 0}
+ul.plain{list-style:none;margin:10px 0 0;padding:0}
+ul.plain li{padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+ul.plain li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+@media(prefers-reduced-motion:reduce){#toast,button{transition:none}}
+@media print{body{background:var(--paper);color:var(--ink)}header,.noprint,footer,#toast{display:none}.card{box-shadow:none;border:none;background:var(--paper);color:var(--ink)}.event{background:var(--paper);border-color:var(--ink)}.event .when,.event .where,.day h3{color:var(--ink)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Calendar File Viewer Studio</h1>
+<p class="sub">Open a meeting file and read it as a clear agenda.</p>
+<div style="margin-top:10px"><span class="pill"><b>Free</b> no signup</span><span class="pill"><b>Private</b> nothing uploaded</span><span class="pill"><b>Export</b> CSV and print</span></div>
+</header>
+
+<section class="card noprint">
+<h2>1. Open your calendar file</h2>
+<div class="row">
+<button id="btnOpen" class="primary" type="button">Open .ics file</button>
+<input type="file" id="fileInput" accept=".ics,.ical,text/calendar" style="display:none">
+<button id="btnSample" type="button">Use sample calendar</button>
+<span class="pill" id="sourcePill">No file yet</span>
+</div>
+<div class="drop" id="dropZone">Drag and drop a .ics file here, or paste its text below.</div>
+<div style="margin-top:12px">
+<label for="pasteBox">Paste calendar text</label>
+<textarea id="pasteBox" placeholder="BEGIN:VCALENDAR&#10;BEGIN:VEVENT&#10;SUMMARY:Team meeting&#10;DTSTART:20261215T100000Z&#10;END:VEVENT&#10;END:VCALENDAR"></textarea>
+</div>
+<div class="row" style="margin-top:10px">
+<button id="btnPaste" type="button">Read pasted text</button>
+<button id="btnClear" type="button">Clear</button>
+</div>
+<p class="status" id="status" role="status"></p>
+</section>
+
+<section class="card" id="resultCard" hidden>
+<h2>2. Your agenda</h2>
+<div class="stats" id="stats"></div>
+<p class="note" id="nextLine"></p>
+<div class="row noprint" style="margin-top:12px">
+<button type="button" class="filterBtn on" data-filter="upcoming">Upcoming</button>
+<button type="button" class="filterBtn" data-filter="today">Today</button>
+<button type="button" class="filterBtn" data-filter="week">Next 7 days</button>
+<button type="button" class="filterBtn" data-filter="past">Past</button>
+<button type="button" class="filterBtn" data-filter="all">All</button>
+<input type="search" id="searchBox" placeholder="Search title, place or person" aria-label="Search events">
+</div>
+<div id="agenda"></div>
+<p class="note" id="emptyNote" hidden>No events match this view. Try All, or clear the search.</p>
+</section>
+
+<section class="card noprint">
+<h2>3. Save or share</h2>
+<div class="row">
+<button id="btnCsv" class="good" type="button" disabled>Download CSV</button>
+<button id="btnPrint" type="button" disabled>Print agenda</button>
+<button id="btnCopy" type="button" disabled>Copy summary</button>
+<button id="btnReport" type="button" disabled>Download report</button>
+</div>
+<p class="note">CSV and print use the events in the current view, so filter first if you only want upcoming meetings.</p>
+<h2 style="margin-top:18px">Recent files</h2>
+<ul class="plain" id="recentList"></ul>
+<div class="row" style="margin-top:10px"><button id="btnClearRecent" type="button">Clear recent</button></div>
+</section>
+
+<section class="card noprint">
+<h2>Good to know</h2>
+<ul class="note">
+<li>Your file is read on this device only. Nothing is uploaded and no account is needed.</li>
+<li>Meeting times are shown in your device time zone. All-day events keep their calendar date.</li>
+<li>Repeating events are expanded for daily, weekly, monthly and yearly repeats, up to a safe limit, so a very long series may show only its first part.</li>
+<li>A calendar file can contain email addresses and meeting links. Share the CSV or report only with people who should see them.</li>
+<li>This viewer reads files. It does not add events to your phone calendar; open the original file in your calendar app for that.</li>
+</ul>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. - <a href="https://darktechzon.site/">More free tools</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* DTZ Calendar File Viewer Studio - pure helpers first (tested in Node) */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cleanText(s,max){s=String(s==null?"":s).replace(/\s+/g," ").trim();max=max||200;return s.length>max?s.slice(0,max):s;}
+function safeFilePart(s){s=String(s||"calendar").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return (s||"calendar").slice(0,48);}
+function dateStamp(d){d=d||new Date();function p(n){return String(n).padStart(2,"0");}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function unfoldLines(text){return String(text||"").replace(/\r\n[ \t]/g,"").replace(/\n[ \t]/g,"").split(/\r\n|\r|\n/);}
+function unescapeICS(s){return String(s||"").replace(/\\n/gi,"\n").replace(/\\,/g,",").replace(/\\;/g,";").replace(/\\\\/g,"\\");}
+function splitProp(line){var i=line.indexOf(":");if(i<0)return null;var left=line.slice(0,i),value=line.slice(i+1);var parts=left.split(";");var params={};for(var k=1;k<parts.length;k++){var eq=parts[k].indexOf("=");if(eq>0)params[parts[k].slice(0,eq).toUpperCase()]=parts[k].slice(eq+1).replace(/^"|"$/g,"");}return{name:parts[0].toUpperCase(),params:params,value:value};}
+function zonedToUtc(y,mo,d,h,mi,se,tz){try{var guess=Date.UTC(y,mo-1,d,h,mi,se);var fmt=new Intl.DateTimeFormat("en-US",{timeZone:tz,hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});for(var i=0;i<2;i++){var parts={};fmt.formatToParts(new Date(guess)).forEach(function(p){parts[p.type]=p.value;});var seen=Date.UTC(+parts.year,+parts.month-1,+parts.day,(+parts.hour)%24,+parts.minute,+parts.second);var want=Date.UTC(y,mo-1,d,h,mi,se);guess=guess+(want-seen);}return new Date(guess);}catch(e){return new Date(y,mo-1,d,h,mi,se);}}
+function parseDateValue(value,params){value=String(value||"").trim();params=params||{};var m=value.match(/^(\d{4})(\d{2})(\d{2})$/);if(m)return{date:new Date(+m[1],+m[2]-1,+m[3]),allDay:true};m=value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);if(!m)return null;var y=+m[1],mo=+m[2],d=+m[3],h=+m[4],mi=+m[5],se=+m[6];if(m[7])return{date:new Date(Date.UTC(y,mo-1,d,h,mi,se)),allDay:false};if(params.TZID)return{date:zonedToUtc(y,mo,d,h,mi,se,params.TZID),allDay:false,tz:params.TZID};return{date:new Date(y,mo-1,d,h,mi,se),allDay:false};}
+function parsePerson(value){var v=String(value||"").trim();var mail=v.match(/mailto:([^>\s]+)/i);var name=v.replace(/mailto:[^>\s]+/i,"").replace(/[<>"]/g,"").trim();return cleanText(name||(mail?mail[1]:""),120);}
+function parseRRule(value){var out={};String(value||"").split(";").forEach(function(part){var eq=part.indexOf("=");if(eq>0)out[part.slice(0,eq).toUpperCase()]=part.slice(eq+1).toUpperCase();});return out;}
+function parseICS(text){var lines=unfoldLines(text);var events=[];var cur=null;var calName="";lines.forEach(function(line){if(!line.trim())return;var p=splitProp(line);if(!p)return;if(p.name==="BEGIN"&&p.value.toUpperCase()==="VEVENT"){cur={title:"",start:null,end:null,allDay:false,location:"",description:"",organizer:"",attendees:[],uid:"",status:"",url:"",rrule:null,exdates:[]};return;}if(p.name==="END"&&p.value.toUpperCase()==="VEVENT"){if(cur&&cur.start){if(!cur.title)cur.title="(No title)";if(!cur.end)cur.end=new Date(cur.start.getTime()+(cur.allDay?86400000:3600000));events.push(cur);}cur=null;return;}if(!cur){if(p.name==="X-WR-CALNAME")calName=cleanText(unescapeICS(p.value),120);return;}switch(p.name){case"SUMMARY":cur.title=cleanText(unescapeICS(p.value),200);break;case"DTSTART":{var s=parseDateValue(p.value,p.params);if(s){cur.start=s.date;cur.allDay=!!s.allDay;if(s.tz)cur.tz=s.tz;}break;}case"DTEND":{var e=parseDateValue(p.value,p.params);if(e)cur.end=e.date;break;}case"DURATION":break;case"LOCATION":cur.location=cleanText(unescapeICS(p.value),200);break;case"DESCRIPTION":cur.description=String(unescapeICS(p.value)).slice(0,2000);break;case"ORGANIZER":cur.organizer=parsePerson(p.params.CN?p.params.CN+" <"+p.value+">":p.value);break;case"ATTENDEE":{var a=parsePerson(p.params.CN?p.params.CN+" <"+p.value+">":p.value);if(a&&cur.attendees.length<50)cur.attendees.push(a);break;}case"UID":cur.uid=cleanText(p.value,200);break;case"STATUS":cur.status=cleanText(p.value,40).toUpperCase();break;case"URL":cur.url=cleanText(p.value,300);break;case"RRULE":cur.rrule=parseRRule(p.value);break;case"EXDATE":p.value.split(",").forEach(function(v){var x=parseDateValue(v,p.params);if(x)cur.exdates.push(x.date.getTime());});break;}});events.sort(function(a,b){return a.start-b.start;});return{calName:calName,events:events};}
+var DAY_MS=86400000;
+function addMonths(date,n){var d=new Date(date.getTime());var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d;}
+function expandEvent(ev,cap){cap=cap||366;var dur=ev.end-ev.start;function occ(start){return{title:ev.title,start:new Date(start.getTime()),end:new Date(start.getTime()+dur),allDay:ev.allDay,location:ev.location,description:ev.description,organizer:ev.organizer,attendees:ev.attendees.slice(),status:ev.status,url:ev.url,recurring:!!ev.rrule,tz:ev.tz||""};}if(!ev.rrule||!ev.rrule.FREQ)return[occ(ev.start)];var freq=ev.rrule.FREQ;var interval=Math.max(1,parseInt(ev.rrule.INTERVAL||"1",10)||1);var count=ev.rrule.COUNT?Math.max(1,parseInt(ev.rrule.COUNT,10)||1):Infinity;var until=null;if(ev.rrule.UNTIL){var u=parseDateValue(ev.rrule.UNTIL,{});if(u)until=u.date.getTime()+(u.allDay?DAY_MS-1:0);}var horizon=ev.start.getTime()+3*365*DAY_MS;var ex={};(ev.exdates||[]).forEach(function(t){ex[t]=1;});var out=[];var guard=0;function push(start){if(out.length>=cap)return false;if(until!==null&&start.getTime()>until)return false;if(start.getTime()>horizon&&count===Infinity)return false;if(!ex[start.getTime()])out.push(occ(start));return true;}
+if(freq==="WEEKLY"&&ev.rrule.BYDAY){var codes={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};var days=ev.rrule.BYDAY.split(",").map(function(c){return codes[c.trim()];}).filter(function(v){return v!==undefined;});if(days.length){var weekStart=new Date(ev.start.getTime());weekStart.setDate(weekStart.getDate()-weekStart.getDay());var made=0;while(out.length<cap&&made<count&&guard++<600){for(var di=0;di<days.length;di++){var cand=new Date(weekStart.getTime());cand.setDate(cand.getDate()+days[di]);cand.setHours(ev.start.getHours(),ev.start.getMinutes(),ev.start.getSeconds(),0);if(cand<ev.start)continue;if(made>=count)break;made++;if(!push(cand))return out;}weekStart.setDate(weekStart.getDate()+7*interval);if(until!==null&&weekStart.getTime()>until+7*DAY_MS)break;if(count===Infinity&&weekStart.getTime()>horizon)break;}return out;}}
+var cur=new Date(ev.start.getTime());var made2=0;while(out.length<cap&&made2<count&&guard++<5000){made2++;if(!push(cur))break;if(freq==="DAILY")cur=new Date(cur.getTime()+interval*DAY_MS);else if(freq==="WEEKLY")cur=new Date(cur.getTime()+7*interval*DAY_MS);else if(freq==="MONTHLY")cur=addMonths(cur,interval);else if(freq==="YEARLY")cur=addMonths(cur,12*interval);else break;if(count===Infinity&&cur.getTime()>horizon)break;}return out;}
+function expandAll(events){var out=[];events.forEach(function(ev){expandEvent(ev).forEach(function(o){out.push(o);});});out.sort(function(a,b){return a.start-b.start;});return out.slice(0,5000);}
+function filterOccurrences(list,filter,query,now){now=now||new Date();var q=String(query||"").trim().toLowerCase();var startToday=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();return list.filter(function(o){var t=o.start.getTime(),end=o.end.getTime();if(filter==="upcoming"&&end<now.getTime())return false;if(filter==="past"&&end>=now.getTime())return false;if(filter==="today"&&!(t<startToday+DAY_MS&&end>startToday))return false;if(filter==="week"&&!(end>=now.getTime()&&t<startToday+7*DAY_MS))return false;if(q){var hay=(o.title+" "+o.location+" "+o.organizer+" "+o.attendees.join(" ")).toLowerCase();if(hay.indexOf(q)<0)return false;}return true;});}
+function fmtDay(d){return d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function fmtTime(d){return d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});}
+function fmtWhen(o){if(o.allDay){var endDay=new Date(o.end.getTime()-DAY_MS);if(endDay>o.start)return fmtDay(o.start)+" to "+fmtDay(endDay)+" (all day)";return fmtDay(o.start)+" (all day)";}var sameDay=o.start.toDateString()===o.end.toDateString();return fmtDay(o.start)+", "+fmtTime(o.start)+" to "+(sameDay?fmtTime(o.end):fmtDay(o.end)+", "+fmtTime(o.end));}
+function csvEscape(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toCSV(list){var rows=[["Title","Start","End","All day","Location","Organizer","Attendees","Status","Repeating"]];list.forEach(function(o){rows.push([o.title,o.start.toISOString(),o.end.toISOString(),o.allDay?"Yes":"No",o.location,o.organizer,o.attendees.join("; "),o.status,o.recurring?"Yes":"No"]);});return rows.map(function(r){return r.map(csvEscape).join(",");}).join("\r\n");}
+function buildSummary(name,events,occ,shown){var lines=["DTZ Calendar File Viewer Studio","File: "+name,"Events in file: "+events.length,"Occurrences shown: "+shown.length+" of "+occ.length];shown.slice(0,20).forEach(function(o){lines.push("- "+o.title+" | "+fmtWhen(o)+(o.location?" | "+o.location:""));});if(shown.length>20)lines.push("... and "+(shown.length-20)+" more");lines.push("Made free with Dark Tech Zone: https://darktechzon.site/calendar-file-viewer-studio/");return lines.join("\n");}
+function validateFile(name,size){if(size>10*1024*1024)return"That file is over 10 MB. Calendar files are normally much smaller.";if(!/\.(ics|ical)$/i.test(name||""))return"Please choose a .ics calendar file.";return"";}
+function sanitizeRecent(list){if(!Array.isArray(list))return[];return list.filter(function(r){return r&&typeof r.name==="string"&&typeof r.events==="number";}).slice(0,10).map(function(r){return{name:cleanText(r.name,120),events:r.events,at:cleanText(r.at||"",40)};});}
+function sampleICS(now){now=now||new Date();function f(d){function p(n){return String(n).padStart(2,"0");}return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(d.getUTCHours())+p(d.getUTCMinutes())+"00Z";}function fd(d){function p(n){return String(n).padStart(2,"0");}return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());}var t=new Date(now.getTime()+DAY_MS);t.setHours(10,0,0,0);var t2=new Date(t.getTime()+3600000);var w=new Date(now.getTime()+2*DAY_MS);w.setHours(18,30,0,0);var ad=new Date(now.getTime()+5*DAY_MS);var adEnd=new Date(ad.getTime()+DAY_MS);return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DTZ Sample//EN","X-WR-CALNAME:DTZ Sample Calendar","BEGIN:VEVENT","UID:sample-1@darktechzon.site","SUMMARY:Client meeting - website demo","DTSTART:"+f(t),"DTEND:"+f(t2),"LOCATION:Online meeting","DESCRIPTION:Show the new website home page and agree the next steps.","ORGANIZER;CN=Hassnain Ali:mailto:darktechzone2@gmail.com","ATTENDEE;CN=Client:mailto:client@example.com","END:VEVENT","BEGIN:VEVENT","UID:sample-2@darktechzon.site","SUMMARY:Weekly team check-in","DTSTART:"+f(w),"DTEND:"+f(new Date(w.getTime()+1800000)),"RRULE:FREQ=WEEKLY;COUNT=4","LOCATION:Dark Tech Zone group call","END:VEVENT","BEGIN:VEVENT","UID:sample-3@darktechzon.site","SUMMARY:School visit","DTSTART;VALUE=DATE:"+fd(ad),"DTEND;VALUE=DATE:"+fd(adEnd),"LOCATION:TKS - The Knowledge School","END:VEVENT","END:VCALENDAR"].join("\r\n");}
+</script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state={name:"",events:[],occ:[],shown:[],filter:"upcoming"};
+try{var saved=JSON.parse(localStorage.getItem("dtz-cal-settings")||"{}");if(["upcoming","today","week","past","all"].indexOf(saved.filter)>=0)state.filter=saved.filter;}catch(e){}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(msg,kind){var s=$("status");s.textContent=msg||"";s.className="status"+(kind?" "+kind:"");}
+function saveSettings(){try{localStorage.setItem("dtz-cal-settings",JSON.stringify({filter:state.filter}));}catch(e){}}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-cal-recent")||"[]"));}catch(e){return[];}}
+function renderRecent(){var list=loadRecent();var ul=$("recentList");ul.innerHTML=list.length?list.map(function(r){return"<li><b>"+esc(r.name)+"</b> - "+r.events+" events - "+esc(r.at)+"</li>";}).join(""):"<li>No files opened yet on this device.</li>";}
+function addRecent(name,count){var list=loadRecent().filter(function(r){return r.name!==name;});list.unshift({name:name,events:count,at:dateStamp()});try{localStorage.setItem("dtz-cal-recent",JSON.stringify(sanitizeRecent(list)));}catch(e){}renderRecent();}
+function download(name,content,type){var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function render(){
+ document.querySelectorAll(".filterBtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-filter")===state.filter);});
+ if(!state.events.length){$("resultCard").hidden=true;return;}
+ $("resultCard").hidden=false;
+ var now=new Date();
+ var upcoming=state.occ.filter(function(o){return o.end>=now;});
+ var recurring=state.events.filter(function(e){return e.rrule;}).length;
+ var allDay=state.events.filter(function(e){return e.allDay;}).length;
+ $("stats").innerHTML=[["Events in file",state.events.length],["Occurrences",state.occ.length],["Upcoming",upcoming.length],["Repeating",recurring],["All-day",allDay]].map(function(s){return'<div class="stat"><b>'+s[1]+"</b><span>"+s[0]+"</span></div>";}).join("");
+ $("nextLine").textContent=upcoming.length?("Next: "+upcoming[0].title+" - "+fmtWhen(upcoming[0])):"No upcoming events in this file.";
+ state.shown=filterOccurrences(state.occ,state.filter,$("searchBox").value,now);
+ var nextKey=upcoming.length?upcoming[0].title+"|"+upcoming[0].start.getTime():"";
+ var html="",lastDay="";
+ state.shown.slice(0,300).forEach(function(o){
+  var day=fmtDay(o.start);
+  if(day!==lastDay){if(lastDay)html+="</div>";html+='<div class="day"><h3>'+esc(day)+"</h3>";lastDay=day;}
+  var isNext=(o.title+"|"+o.start.getTime())===nextKey;
+  html+='<div class="event"><div class="title">'+esc(o.title)+(isNext?'<span class="tag next">Next</span>':"")+(o.recurring?'<span class="tag">Repeats</span>':"")+(o.status==="CANCELLED"?'<span class="tag cancel">Cancelled</span>':"")+'</div><div class="when">'+esc(fmtWhen(o))+"</div>";
+  if(o.location)html+='<div class="where">'+esc(o.location)+"</div>";
+  var detail=[];
+  if(o.organizer)detail.push("Organizer: "+o.organizer);
+  if(o.attendees.length)detail.push("Attendees: "+o.attendees.join(", "));
+  if(o.description)detail.push(o.description);
+  if(o.url)detail.push(o.url);
+  if(detail.length)html+="<details><summary>Details</summary><p>"+esc(detail.join("\n"))+"</p></details>";
+  html+="</div>";
+ });
+ if(lastDay)html+="</div>";
+ if(state.shown.length>300)html+='<p class="note">Showing the first 300 matches. Search or filter to narrow the list. CSV still exports every match.</p>';
+ $("agenda").innerHTML=html;
+ $("emptyNote").hidden=state.shown.length>0;
+ ["btnCsv","btnPrint","btnCopy","btnReport"].forEach(function(id){$(id).disabled=false;});
+}
+function loadText(text,name){
+ var parsed=parseICS(text);
+ if(!parsed.events.length){setStatus("No events found. Check that this is a calendar file with BEGIN:VEVENT sections.","err");return;}
+ state.name=parsed.calName||name||"calendar.ics";
+ state.events=parsed.events;
+ state.occ=expandAll(parsed.events);
+ $("sourcePill").textContent=state.name+" - "+parsed.events.length+" events";
+ setStatus("Opened "+state.name+": "+parsed.events.length+" events, "+state.occ.length+" occurrences with repeats expanded.","ok");
+ addRecent(state.name,parsed.events.length);
+ render();
+}
+function openFile(file){
+ if(!file)return;
+ var err=validateFile(file.name,file.size);
+ if(err){setStatus(err,"err");return;}
+ file.text().then(function(text){loadText(text,file.name);}).catch(function(){setStatus("That file could not be read on this device.","err");});
+}
+$("btnOpen").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(){openFile(this.files[0]);this.value="";});
+$("btnSample").addEventListener("click",function(){loadText(sampleICS(),"sample-calendar.ics");});
+$("btnPaste").addEventListener("click",function(){var v=$("pasteBox").value.trim();if(!v){setStatus("Paste calendar text first, or use the sample.","err");return;}loadText(v,"pasted-calendar.ics");});
+$("btnClear").addEventListener("click",function(){state.name="";state.events=[];state.occ=[];state.shown=[];$("pasteBox").value="";$("searchBox").value="";$("sourcePill").textContent="No file yet";setStatus("");["btnCsv","btnPrint","btnCopy","btnReport"].forEach(function(id){$(id).disabled=true;});render();});
+var dz=$("dropZone");
+["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over");});});
+dz.addEventListener("drop",function(e){if(e.dataTransfer.files.length)openFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){if(document.activeElement===$("pasteBox")||document.activeElement===$("searchBox"))return;var text=(e.clipboardData||window.clipboardData).getData("text");if(text&&text.indexOf("BEGIN:VEVENT")>=0)loadText(text,"pasted-calendar.ics");});
+document.querySelectorAll(".filterBtn").forEach(function(b){b.addEventListener("click",function(){state.filter=b.getAttribute("data-filter");saveSettings();render();});});
+$("searchBox").addEventListener("input",render);
+$("btnCsv").addEventListener("click",function(){download("dtz-calendar-"+safeFilePart(state.name)+"-"+dateStamp()+".csv",toCSV(state.shown),"text/csv;charset=utf-8");toast("CSV downloaded: "+state.shown.length+" rows.");});
+$("btnPrint").addEventListener("click",function(){window.print();});
+$("btnCopy").addEventListener("click",function(){var text=buildSummary(state.name,state.events,state.occ,state.shown);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied.");},function(){toast("Copy was blocked by the browser.");});}else toast("Copy is not available in this browser.");});
+$("btnReport").addEventListener("click",function(){download("dtz-calendar-"+safeFilePart(state.name)+"-"+dateStamp()+".txt",buildSummary(state.name,state.events,state.occ,state.shown));toast("Report downloaded.");});
+var clearArm=false;
+$("btnClearRecent").addEventListener("click",function(){if(!clearArm){clearArm=true;this.textContent="Tap again to clear";setTimeout(function(){clearArm=false;$("btnClearRecent").textContent="Clear recent";},3000);return;}try{localStorage.removeItem("dtz-cal-recent");}catch(e){}clearArm=false;this.textContent="Clear recent";renderRecent();toast("Recent files cleared.");});
+renderRecent();render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
