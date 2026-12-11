@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Video Frame Grabber Online - Extract Stills from Video | Dark Tech Zone</title>
+<meta name="description" content="Grab any frame from a video and save it as a full-resolution PNG or JPG. Step frame by frame, capture a burst, or build a contact sheet. Free, no signup.">
+<meta property="og:title" content="Free Video Frame Grabber - Extract Stills from Video">
+<meta property="og:description" content="Open a video, step to the exact frame, and save it as a full-resolution photo. Burst capture and contact sheets included. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/video-frame-grabber-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/video-frame-grabber-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: custom slate paper · stamp: DTZ Tool #135 */
+/* critique: player-first workbench, one primary action per screen, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; spacing REFLEX 24b waived, frame buttons sized for one-thumb use; canvas fillStyle literals in sample-video drawing and contact sheet, outside tool UI CSS; video poster waived, player below the fold and blank until a video loads; on-accent white kept for contrast on accent buttons */
+:root{
+--paper:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--ink:#1b1e24;--muted:#5d6068;
+--line:#ddd8c8;--accent:#b3541e;--accent-dark:#8a3f14;--accent-soft:#f6e6d8;--slate:#23272f;
+--slate-btn:#2e333d;--slate-line:#4a4f58;--ink-black:#14161c;--on-slate:#f5f3ec;
+--slate-soft:#e8e6de;--green:#0b6b3a;--red:#b3261e;--red-soft:#f9e3e1;--on-accent:#ffffff;--focus:#b3541e;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--space:18px;--max:1060px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent-dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.topbar nav a{margin-left:16px;font-weight:600;text-decoration:none}
+.hero{padding:22px 0 8px;max-width:760px}
+.hero h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;overflow-wrap:break-word;min-width:0}
+.hero p{font-size:1.08rem;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-s);padding:11px 18px;font-weight:700;transition:background-color .15s ease,border-color .15s ease}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-link{border:0;background:transparent;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;border-radius:var(--radius-s);padding:11px 6px;font-weight:700}
+.btn-danger{color:var(--red);border-color:var(--red)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:20px}
+.card h2{margin:0 0 6px;font-size:1.3rem}
+.card h3{margin:18px 0 8px;font-size:1.05rem}
+.hint{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+label.field{display:block;font-weight:700;font-size:.92rem}
+label.field span{display:block;margin-bottom:6px}
+input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink)}
+input[type=range]{width:100%}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;background:var(--surface-2)}
+.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop p{margin:0 0 12px;color:var(--muted)}
+.fileinfo{margin-top:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.player{background:var(--slate);border-radius:var(--radius);padding:14px;margin-top:4px}
+.player video{width:100%;display:block;background:var(--ink-black);border-radius:var(--radius-s);max-height:56vh}
+.transport{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.transport button{border:1px solid var(--slate-line);background:var(--slate-btn);color:var(--on-slate);border-radius:var(--radius-s);padding:10px 16px;font-weight:700}
+.transport button:hover{border-color:var(--accent)}
+.transport button.primary{background:var(--accent);border-color:var(--accent)}
+.transport .time{color:var(--on-slate);font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+.seekrow{display:flex;gap:12px;align-items:center;margin-top:12px;color:var(--on-slate);font-variant-numeric:tabular-nums}
+.seekrow input{flex:1}
+.jump{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
+.jump label{font-weight:700;font-size:.92rem;color:var(--ink)}
+.jump label span{display:block;margin-bottom:6px}
+.jump input{max-width:150px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.status{min-height:1.5em;font-weight:700;color:var(--green);margin-top:12px}
+.status.error{color:var(--red)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.frame{border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;background:var(--surface-2);text-align:left;padding:0}
+.frame img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.frame.selected{outline:3px solid var(--accent);outline-offset:1px}
+.frame figcaption{padding:8px 10px;font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums}
+.frame .fbtns{display:flex;gap:6px;padding:0 10px 10px}
+.frame .fbtns button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 4px;font-size:.82rem;font-weight:700}
+.empty{color:var(--muted);margin:12px 0 0}
+.preview{background:var(--slate);border-radius:var(--radius);padding:14px;margin-top:4px}
+.preview img{width:100%;display:block;background:var(--ink-black);border-radius:var(--radius-s);max-height:56vh;object-fit:contain}
+.preview-meta{color:var(--on-slate);font-weight:700;margin-top:12px;font-variant-numeric:tabular-nums}
+.recent-item{border-top:1px solid var(--line);padding:12px 0}
+.recent-item:first-of-type{border-top:0}
+.small{color:var(--muted);font-size:.92rem}
+.notes li{margin-bottom:8px}
+footer{margin-top:36px;color:var(--muted);font-size:.94rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+.topbar,.hero .actions,.no-print{display:none!important}
+body{background:var(--surface)}
+.card,.player,.preview{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="https://darktechzon.site/"><img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">Dark Tech Zone</a>
+<nav><a href="https://darktechzon.site/">All free tools</a></nav>
+</header>
+
+<section class="hero">
+<h1>Pull a still from any video.</h1>
+<p>Open a video, step to a frame, save it as a photo.</p>
+<div class="actions">
+<button class="btn btn-primary" id="btnSample" type="button">Make a sample video</button>
+<button class="btn-link" id="btnOpen" type="button">Open a video</button>
+</div>
+</section>
+
+<section class="card no-print" aria-labelledby="loadH">
+<h2 id="loadH">Open a video</h2>
+<p class="hint">MP4, WebM, MOV and other formats your browser can play. The video never leaves your device.</p>
+<div class="drop" id="dropZone">
+<p>Drop a video here, paste one from your clipboard, or choose a file.</p>
+<input type="file" id="fileInput" accept="video/*" hidden>
+<button class="btn" id="btnChoose" type="button">Choose a video file</button>
+</div>
+<p class="fileinfo" id="fileInfo">No video loaded yet.</p>
+</section>
+
+<section class="card" aria-labelledby="playerH">
+<h2 id="playerH">Player</h2>
+<p class="hint">Play, scrub, or step one frame at a time. The frame you see is the frame you save.</p>
+<div class="player">
+<video id="video" playsinline preload="metadata"></video>
+<div class="seekrow">
+<span id="timeNow">0:00.000</span>
+<input type="range" id="seekRange" min="0" max="0" step="0.033" value="0" aria-label="Seek through the video">
+<span id="timeDur">0:00.000</span>
+</div>
+<div class="transport">
+<button type="button" id="btnPrevFrame">Previous frame</button>
+<button type="button" id="btnPlayPause">Play</button>
+<button type="button" id="btnNextFrame">Next frame</button>
+<button type="button" class="primary" id="btnCapture">Capture this frame</button>
+<span class="time" id="frameLabel">Frame 0</span>
+</div>
+</div>
+<div class="jump">
+<label><span>Jump to time (seconds)</span><input type="number" id="jumpInput" min="0" step="0.1" value="1" inputmode="decimal"></label>
+<button class="btn" id="btnJump" type="button">Jump</button>
+</div>
+<p class="status" id="status" role="status"></p>
+</section>
+
+<section class="card no-print" aria-labelledby="burstH">
+<h2 id="burstH">Capture a burst</h2>
+<p class="hint">Grab several frames spread across a stretch of video, then keep the best one.</p>
+<div class="grid">
+<label class="field"><span>From (seconds)</span><input type="number" id="burstStart" min="0" step="0.1" value="0" inputmode="decimal"></label>
+<label class="field"><span>To (seconds)</span><input type="number" id="burstEnd" min="0" step="0.1" value="2" inputmode="decimal"></label>
+<label class="field"><span>Frames (2 to 12)</span><input type="number" id="burstCount" min="2" max="12" step="1" value="6" inputmode="numeric"></label>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="btnBurst" type="button">Capture burst</button>
+</div>
+<p class="status" id="burstStatus" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="framesH">
+<h2 id="framesH">Captured frames</h2>
+<p class="hint">Tap a frame to preview it large. Download one frame, all of them, or a contact sheet.</p>
+<div class="frames" id="framesGrid"></div>
+<p class="empty" id="framesEmpty">No frames captured yet. Load a video and press Capture this frame.</p>
+<div class="row no-print">
+<button class="btn" id="btnDownloadAll" type="button">Download all as PNG</button>
+<label class="field" style="max-width:170px"><span>Sheet columns</span>
+<select id="sheetCols"><option value="2">2 columns</option><option value="3" selected>3 columns</option><option value="4">4 columns</option></select></label>
+<button class="btn" id="btnSheet" type="button">Download contact sheet</button>
+<button class="btn btn-danger" id="btnClearFrames" type="button">Clear frames</button>
+</div>
+</section>
+
+<section class="card" aria-labelledby="previewH">
+<h2 id="previewH">Preview</h2>
+<p class="hint">The selected frame at full size. Download it or copy it straight into a chat.</p>
+<div class="preview">
+<img id="previewImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Selected frame preview">
+<p class="preview-meta" id="previewMeta">No frame selected yet.</p>
+</div>
+<div class="row no-print">
+<button class="btn btn-primary" id="btnDownloadPng" type="button">Download PNG</button>
+<button class="btn" id="btnDownloadJpg" type="button">Download JPG</button>
+<button class="btn" id="btnCopyImage" type="button">Copy image</button>
+</div>
+</section>
+
+<section class="card no-print" aria-labelledby="shareH">
+<h2 id="shareH">Share</h2>
+<p class="hint">A short summary of this video and the frames you grabbed.</p>
+<div class="row">
+<button class="btn" id="btnCopySummary" type="button">Copy summary</button>
+<button class="btn" id="btnDownloadReport" type="button">Download report</button>
+</div>
+<p class="status" id="shareStatus" role="status"></p>
+</section>
+
+<section class="card no-print" aria-labelledby="recentH">
+<h2 id="recentH">Recent captures</h2>
+<p class="hint">Your last 10 sessions on this device. Only titles and counts are kept, never the images.</p>
+<div id="recentList"></div>
+<div class="row">
+<button class="btn btn-danger" id="btnClearRecent" type="button">Clear recent</button>
+</div>
+</section>
+
+<section class="card" aria-labelledby="notesH">
+<h2 id="notesH">Good to know</h2>
+<ul class="notes">
+<li>Only grab frames from videos you own or are allowed to use. A still from a film or a song video is still someone else’s work.</li>
+<li>Protected or DRM-locked videos will not load in a browser player. That is the file, not this tool.</li>
+<li>Frame stepping moves about one thirtieth of a second. Some browsers land on the nearest keyframe, so the exact frame can differ slightly between browsers.</li>
+<li>JPG files are smaller but lose a little detail. PNG keeps every pixel. The contact sheet is always PNG.</li>
+<li>Everything runs on your device. No video, frame, or file is uploaded anywhere.</li>
+</ul>
+</section>
+
+<footer>
+<p>Dark Tech Zone. Free tools, no signup. <a href="https://darktechzon.site/video-frame-grabber-studio/">darktechzon.site/video-frame-grabber-studio/</a></p>
+</footer>
+</div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clamp(n,min,max){n=Number(n);if(!isFinite(n))return min;return Math.min(max,Math.max(min,n));}
+function cleanText(s){return String(s==null?"":s).replace(/\s+/g," ").trim();}
+function safeFilePart(s){return cleanText(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"frame";}
+function dateStamp(d){d=d||new Date();var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function fmtTime(sec){sec=Math.max(0,Number(sec)||0);var m=Math.floor(sec/60);var s=sec-m*60;var whole=Math.floor(s);var ms=Math.round((s-whole)*1000);if(ms===1000){ms=0;return fmtTime(sec+1);}return m+":"+String(whole).padStart(2,"0")+"."+String(ms).padStart(3,"0");}
+function fmtDuration(sec){sec=Math.max(0,Number(sec)||0);var m=Math.floor(sec/60);var s=Math.floor(sec-m*60);return m+":"+String(s).padStart(2,"0");}
+function fmtBytes(n){n=Math.max(0,Math.round(Number(n)||0));if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(1)+" MB";}
+function stepTime(t,dur,dir,fps){fps=fps||30;var step=1/fps;return clamp((Number(t)||0)+dir*step,0,Math.max(0,Number(dur)||0));}
+function burstTimes(start,end,count){start=Math.max(0,Number(start)||0);end=Math.max(start,Number(end)||start);count=clamp(Math.round(Number(count)||2),2,12);if(count===1)return [start];var out=[];for(var i=0;i<count;i++){out.push(start+(end-start)*i/(count-1));}return out;}
+function sheetLayout(count,cols){count=Math.max(0,Math.round(Number(count)||0));cols=clamp(Math.round(Number(cols)||3),1,6);var rows=count===0?0:Math.ceil(count/cols);return {cols:cols,rows:rows,cells:rows*cols};}
+function sheetDims(frameW,frameH,cols,count,cellW){cellW=cellW||320;var l=sheetLayout(count,cols);if(!l.rows||!frameW||!frameH)return {w:0,h:0};var cellH=Math.max(1,Math.round(cellW*frameH/frameW));var labelH=28;return {w:l.cols*cellW,h:l.rows*(cellH+labelH),cellW:cellW,cellH:cellH,labelH:labelH};}
+function validateVideoFile(f){if(!f||typeof f.name!=="string")return {ok:false,reason:"No file was given."};var type=String(f.type||"").toLowerCase();var name=f.name.toLowerCase();var extOk=/\.(mp4|webm|mov|m4v|ogv|avi|mkv)$/.test(name);var typeOk=type.indexOf("video/")===0;if(!typeOk&&!extOk)return {ok:false,reason:"That does not look like a video file."};if(!isFinite(f.size)||f.size<=0)return {ok:false,reason:"That file looks empty."};if(f.size>500*1048576)return {ok:false,reason:"That video is over 500 MB. Pick a smaller file."};return {ok:true,reason:""};}
+function frameLabel(index,time){return "Frame "+index+" at "+fmtTime(time);}
+function fileLabel(name,dur,w,h,size){var parts=[cleanText(name)];if(dur>0)parts.push(fmtDuration(dur));if(w>0&&h>0)parts.push(w+"x"+h);if(size>0)parts.push(fmtBytes(size));return parts.join(" · ");}
+var DEFAULT_SETTINGS={format:"png",jpgQuality:0.92,sheetCols:3,burstCount:6,burstStart:0,burstEnd:2};
+function sanitizeSettings(j){var s=Object.assign({},DEFAULT_SETTINGS);if(!j||typeof j!=="object")return s;if(j.format==="jpg")s.format="jpg";s.jpgQuality=clamp(Number(j.jpgQuality),0.5,1);if(!isFinite(s.jpgQuality))s.jpgQuality=0.92;s.sheetCols=clamp(Math.round(Number(j.sheetCols)||3),2,4);s.burstCount=clamp(Math.round(Number(j.burstCount)||6),2,12);s.burstStart=Math.max(0,Number(j.burstStart)||0);s.burstEnd=Math.max(s.burstStart,Number(j.burstEnd)||2);return s;}
+function sanitizeRecent(j){if(!Array.isArray(j))return [];var out=[];for(var i=0;i<j.length&&out.length<10;i++){var r=j[i];if(!r||typeof r!=="object")continue;var title=cleanText(r.title);var summary=cleanText(r.summary);if(!title)continue;out.push({title:title.slice(0,120),summary:summary.slice(0,200),date:cleanText(r.date).slice(0,10)});}return out;}
+function sampleSpec(){return {width:640,height:360,duration:3,fps:30,name:"dtz-sample-video"};}
+function buildSummary(o){var lines=[];lines.push("Video Frame Grabber — Dark Tech Zone");lines.push("Video: "+(o.fileName||"sample video"));if(o.duration>0)lines.push("Duration: "+fmtDuration(o.duration));if(o.width>0&&o.height>0)lines.push("Size: "+o.width+"x"+o.height);lines.push("Frames captured: "+(o.frames||[]).length);(o.frames||[]).forEach(function(f,i){lines.push((i+1)+". "+fmtTime(f.time)+(f.note?" ("+f.note+")":""));});lines.push("Made free at https://darktechzon.site/video-frame-grabber-studio/");return lines.join("\n");}
+function buildReport(o){var lines=[];lines.push("DTZ Video Frame Grabber report");lines.push("Date: "+dateStamp());lines.push("Video: "+(o.fileName||"sample video"));if(o.duration>0)lines.push("Duration: "+fmtDuration(o.duration)+" ("+o.duration.toFixed(2)+" s)");if(o.width>0&&o.height>0)lines.push("Resolution: "+o.width+"x"+o.height);lines.push("Frames captured: "+(o.frames||[]).length);lines.push("");(o.frames||[]).forEach(function(f,i){lines.push((i+1)+". "+frameLabel(i+1,f.time)+(f.bytes?" — about "+fmtBytes(f.bytes):""));});lines.push("");lines.push("Only grab frames from videos you own or are allowed to use.");lines.push("https://darktechzon.site/video-frame-grabber-studio/");return lines.join("\n");}
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var video=$("video"),fileInput=$("fileInput"),dropZone=$("dropZone"),fileInfo=$("fileInfo");
+var seekRange=$("seekRange"),timeNow=$("timeNow"),timeDur=$("timeDur"),frameLabelEl=$("frameLabel");
+var statusEl=$("status"),burstStatus=$("burstStatus"),shareStatus=$("shareStatus");
+var framesGrid=$("framesGrid"),framesEmpty=$("framesEmpty"),previewImg=$("previewImg"),previewMeta=$("previewMeta");
+var recentList=$("recentList");
+var frames=[],selectedId=null,videoMeta={name:"",size:0,duration:0,width:0,height:0},frameSeq=0,clearArmed=false,recentClearArmed=false;
+var settings=loadSettings();
+var recent=loadRecent();
+function loadSettings(){try{var j=JSON.parse(localStorage.getItem("dtz-frame-grabber-settings")||"null");return sanitizeSettings(j);}catch(e){return sanitizeSettings(null);}}
+function saveSettings(){try{localStorage.setItem("dtz-frame-grabber-settings",JSON.stringify(settings));}catch(e){}}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-frame-grabber-recent")||"[]"));}catch(e){return [];}}
+function saveRecent(){try{localStorage.setItem("dtz-frame-grabber-recent",JSON.stringify(recent));}catch(e){}}
+function setStatus(msg,isErr){statusEl.textContent=msg||"";statusEl.classList.toggle("error",!!isErr);}
+function setBurst(msg,isErr){burstStatus.textContent=msg||"";burstStatus.classList.toggle("error",!!isErr);}
+function setShare(msg,isErr){shareStatus.textContent=msg||"";shareStatus.classList.toggle("error",!!isErr);}
+function applySettingsToForm(){var sc=$("sheetCols");if(sc)sc.value=String(settings.sheetCols);var bc=$("burstCount");if(bc)bc.value=String(settings.burstCount);var bs=$("burstStart");if(bs)bs.value=String(settings.burstStart);var be=$("burstEnd");if(be)be.value=String(settings.burstEnd);}
+function hasVideo(){return videoMeta.duration>0&&video.videoWidth>0;}
+function updateFileInfo(){fileInfo.textContent=hasVideo()?fileLabel(videoMeta.name,videoMeta.duration,videoMeta.width,videoMeta.height,videoMeta.size):(videoMeta.name?videoMeta.name+" — waiting for details.":"No video loaded yet.");}
+function loadBlob(blob,name,size){var url=URL.createObjectURL(blob);videoMeta={name:name,size:size||blob.size,duration:0,width:0,height:0};frames=[];selectedId=null;renderFrames();updatePreview();video.src=url;video.load();setStatus("Loading video. Give it a moment.");}
+function loadVideoFile(f){var v=validateVideoFile(f);if(!v.ok){setStatus(v.reason,true);return;}loadBlob(f,f.name,f.size);}
+video.addEventListener("loadedmetadata",function(){videoMeta.duration=video.duration||0;videoMeta.width=video.videoWidth||0;videoMeta.height=video.videoHeight||0;seekRange.max=String(videoMeta.duration);timeDur.textContent=fmtTime(videoMeta.duration);var be=$("burstEnd");if(be){be.value=String(Math.min(2,Math.floor(videoMeta.duration*10)/10));settings.burstEnd=Math.min(2,videoMeta.duration);saveSettings();}updateFileInfo();setStatus("Video ready. Scrub or step to a frame, then capture it.");});
+video.addEventListener("timeupdate",function(){timeNow.textContent=fmtTime(video.currentTime);if(document.activeElement!==seekRange)seekRange.value=String(video.currentTime);frameLabelEl.textContent="Frame "+Math.round(video.currentTime*30);});
+video.addEventListener("play",function(){$("btnPlayPause").textContent="Pause";});
+video.addEventListener("pause",function(){$("btnPlayPause").textContent="Play";});
+seekRange.addEventListener("input",function(){if(hasVideo()){video.pause();video.currentTime=Number(seekRange.value)||0;}});
+function seekTo(t){return new Promise(function(res){if(!hasVideo()){res(false);return;}var done=false;var to=setTimeout(function(){cleanup();res(false);},3000);function on(){cleanup();res(true);}function cleanup(){if(done)return;done=true;clearTimeout(to);video.removeEventListener("seeked",on);}video.addEventListener("seeked",on);video.currentTime=clamp(t,0,videoMeta.duration);});}
+function thumbOf(canvas){var tw=320;var th=Math.max(1,Math.round(tw*canvas.height/canvas.width));var c=document.createElement("canvas");c.width=tw;c.height=th;c.getContext("2d").drawImage(canvas,0,0,tw,th);return c.toDataURL("image/jpeg",0.72);}
+function captureFrame(note){if(!hasVideo()){setStatus("Load a video first.",true);return null;}if(video.readyState<2){setStatus("Video is still loading. Wait a second and try again.",true);return null;}var c=document.createElement("canvas");c.width=video.videoWidth;c.height=video.videoHeight;try{c.getContext("2d").drawImage(video,0,0);}catch(e){setStatus("This video cannot be drawn to a canvas. Try another file.",true);return null;}var f={id:++frameSeq,time:video.currentTime,canvas:c,thumb:thumbOf(c),w:c.width,h:c.height,bytes:0,note:note||""};c.toBlob(function(b){if(b)f.bytes=b.size;renderFrames();updatePreview();},settings.format==="jpg"?"image/jpeg":"image/png",settings.jpgQuality);frames.push(f);selectedId=f.id;renderFrames();updatePreview();setStatus("Captured "+frameLabel(frames.length,f.time)+".");return f;}
+function renderFrames(){framesGrid.innerHTML="";framesEmpty.style.display=frames.length?"none":"";frames.forEach(function(f,i){var fig=document.createElement("figure");fig.className="frame"+(f.id===selectedId?" selected":"");var img=document.createElement("img");img.src=f.thumb;img.alt=frameLabel(i+1,f.time);var cap=document.createElement("figcaption");cap.textContent=frameLabel(i+1,f.time)+" · "+f.w+"x"+f.h;var btns=document.createElement("div");btns.className="fbtns";var dl=document.createElement("button");dl.type="button";dl.textContent="Download";dl.addEventListener("click",function(ev){ev.stopPropagation();downloadFrame(f);});var del=document.createElement("button");del.type="button";del.textContent="Delete";del.addEventListener("click",function(ev){ev.stopPropagation();frames=frames.filter(function(x){return x.id!==f.id;});if(selectedId===f.id)selectedId=frames.length?frames[frames.length-1].id:null;renderFrames();updatePreview();});btns.appendChild(dl);btns.appendChild(del);fig.appendChild(img);fig.appendChild(cap);fig.appendChild(btns);fig.addEventListener("click",function(){selectedId=f.id;renderFrames();updatePreview();});framesGrid.appendChild(fig);});}
+function selectedFrame(){for(var i=0;i<frames.length;i++){if(frames[i].id===selectedId)return frames[i];}return null;}
+function updatePreview(){var f=selectedFrame();if(!f){previewImg.src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";previewMeta.textContent="No frame selected yet.";return;}previewImg.src=f.canvas.toDataURL("image/jpeg",0.9);previewMeta.textContent=frameLabel(frames.indexOf(f)+1,f.time)+" · "+f.w+"x"+f.h+(f.bytes?" · about "+fmtBytes(f.bytes):"");}
+function downloadCanvas(canvas,name,format,quality){return new Promise(function(res){canvas.toBlob(function(b){if(!b){res(false);return;}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);res(true);},format==="jpg"?"image/jpeg":"image/png",quality);});}
+function frameFileName(f,format){return "dtz-"+safeFilePart(videoMeta.name||"video")+"-frame-"+fmtTime(f.time).replace(/[:.]/g,"-")+"-"+dateStamp()+"."+format;}
+function downloadFrame(f){var format=settings.format;downloadCanvas(f.canvas,frameFileName(f,format),format,settings.jpgQuality).then(function(ok){setStatus(ok?"Downloaded "+frameLabel(frames.indexOf(f)+1,f.time)+".":"Download failed in this browser.",!ok);});}
+function addRecent(){var title=(videoMeta.name||"Sample video")+" — "+frames.length+" frame"+(frames.length===1?"":"s");recent.unshift({title:title,summary:"Captured "+frames.length+" frame"+(frames.length===1?"":"s")+" from a "+fmtDuration(videoMeta.duration)+" video.",date:dateStamp()});recent=sanitizeRecent(recent);saveRecent();renderRecent();}
+function renderRecent(){recentList.innerHTML="";if(!recent.length){recentList.innerHTML="<p class=\"small\">Nothing yet. Capture and download some frames first.</p>";return;}recent.forEach(function(r){var d=document.createElement("div");d.className="recent-item";var b=document.createElement("b");b.textContent=r.title;var p=document.createElement("p");p.className="small";p.textContent=r.summary+" — "+r.date;d.appendChild(b);d.appendChild(p);recentList.appendChild(d);});}
+$("btnOpen").addEventListener("click",function(){fileInput.click();});
+$("btnChoose").addEventListener("click",function(){fileInput.click();});
+fileInput.addEventListener("change",function(){if(fileInput.files&&fileInput.files[0])loadVideoFile(fileInput.files[0]);fileInput.value="";});
+dropZone.addEventListener("dragover",function(e){e.preventDefault();dropZone.classList.add("drag");});
+dropZone.addEventListener("dragleave",function(){dropZone.classList.remove("drag");});
+dropZone.addEventListener("drop",function(e){e.preventDefault();dropZone.classList.remove("drag");var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadVideoFile(f);});
+document.addEventListener("paste",function(e){var items=(e.clipboardData||{}).items||[];for(var i=0;i<items.length;i++){var it=items[i];if(it.kind==="file"&&it.type.indexOf("video/")===0){var f=it.getAsFile();if(f)loadVideoFile(f);return;}}});
+$("btnPlayPause").addEventListener("click",function(){if(!hasVideo()){setStatus("Load a video first.",true);return;}if(video.paused)video.play();else video.pause();});
+$("btnPrevFrame").addEventListener("click",function(){if(!hasVideo()){setStatus("Load a video first.",true);return;}video.pause();seekTo(stepTime(video.currentTime,videoMeta.duration,-1,30));});
+$("btnNextFrame").addEventListener("click",function(){if(!hasVideo()){setStatus("Load a video first.",true);return;}video.pause();seekTo(stepTime(video.currentTime,videoMeta.duration,1,30));});
+$("btnJump").addEventListener("click",function(){if(!hasVideo()){setStatus("Load a video first.",true);return;}var t=clamp(Number($("jumpInput").value)||0,0,videoMeta.duration);video.pause();seekTo(t);});
+$("btnCapture").addEventListener("click",function(){captureFrame("");});
+document.addEventListener("keydown",function(e){if(!hasVideo())return;var tag=(document.activeElement&&document.activeElement.tagName)||"";if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return;if(e.key==="ArrowLeft"){e.preventDefault();video.pause();seekTo(stepTime(video.currentTime,videoMeta.duration,-1,30));}if(e.key==="ArrowRight"){e.preventDefault();video.pause();seekTo(stepTime(video.currentTime,videoMeta.duration,1,30));}});
+$("btnBurst").addEventListener("click",async function(){if(!hasVideo()){setBurst("Load a video first.",true);return;}var start=clamp(Number($("burstStart").value)||0,0,videoMeta.duration);var end=clamp(Number($("burstEnd").value)||0,start,videoMeta.duration);var count=clamp(Math.round(Number($("burstCount").value)||6),2,12);settings.burstStart=start;settings.burstEnd=end;settings.burstCount=count;saveSettings();var times=burstTimes(start,end,count);video.pause();var btn=$("btnBurst");btn.disabled=true;var got=0;for(var i=0;i<times.length;i++){setBurst("Capturing frame "+(i+1)+" of "+times.length+" ("+fmtTime(times[i])+").");var ok=await seekTo(times[i]);if(ok){var f=captureFrame("burst");if(f)got++;}}btn.disabled=false;setBurst(got===times.length?("Burst done. "+got+" frames captured."):(got+" of "+times.length+" frames captured. Some seeks timed out — try a shorter range."),got!==times.length);});
+$("btnDownloadAll").addEventListener("click",async function(){if(!frames.length){setStatus("No frames to download yet.",true);return;}var btn=$("btnDownloadAll");btn.disabled=true;for(var i=0;i<frames.length;i++){await downloadCanvas(frames[i].canvas,frameFileName(frames[i],settings.format),settings.format,settings.jpgQuality);await new Promise(function(r){setTimeout(r,250);});}btn.disabled=false;setStatus("Downloaded "+frames.length+" frame"+(frames.length===1?"":"s")+".");addRecent();});
+$("btnSheet").addEventListener("click",async function(){if(!frames.length){setStatus("No frames to put in a sheet yet.",true);return;}var cols=clamp(Math.round(Number($("sheetCols").value)||3),2,4);settings.sheetCols=cols;saveSettings();var f0=frames[0];var dims=sheetDims(f0.w,f0.h,cols,frames.length,320);var sheet=document.createElement("canvas");sheet.width=dims.w;sheet.height=dims.h;var x=sheet.getContext("2d");x.fillStyle="#23272f";x.fillRect(0,0,sheet.width,sheet.height);x.fillStyle="#ffffff";x.font="bold 15px Segoe UI, Arial, sans-serif";for(var i=0;i<frames.length;i++){var col=i%cols;var row=Math.floor(i/cols);var px=col*dims.cellW;var py=row*(dims.cellH+dims.labelH);x.drawImage(frames[i].canvas,px,py,dims.cellW,dims.cellH);x.fillText(fmtTime(frames[i].time),px+8,py+dims.cellH+19);}var name="dtz-"+safeFilePart(videoMeta.name||"video")+"-contact-sheet-"+dateStamp()+".png";var ok=await downloadCanvas(sheet,name,"png",1);setStatus(ok?"Contact sheet downloaded.":"Contact sheet download failed in this browser.",!ok);if(ok)addRecent();});
+$("btnClearFrames").addEventListener("click",function(){if(!frames.length)return;if(!clearArmed){clearArmed=true;$("btnClearFrames").textContent="Tap again to clear";setTimeout(function(){clearArmed=false;$("btnClearFrames").textContent="Clear frames";},4000);return;}frames=[];selectedId=null;clearArmed=false;$("btnClearFrames").textContent="Clear frames";renderFrames();updatePreview();setStatus("Frames cleared.");});
+$("btnDownloadPng").addEventListener("click",function(){var f=selectedFrame();if(!f){setStatus("Select a frame first.",true);return;}downloadCanvas(f.canvas,frameFileName(f,"png"),"png",1).then(function(ok){setStatus(ok?"PNG downloaded.":"Download failed in this browser.",!ok);});});
+$("btnDownloadJpg").addEventListener("click",function(){var f=selectedFrame();if(!f){setStatus("Select a frame first.",true);return;}downloadCanvas(f.canvas,frameFileName(f,"jpg"),"jpg",settings.jpgQuality).then(function(ok){setStatus(ok?"JPG downloaded.":"Download failed in this browser.",!ok);});});
+$("btnCopyImage").addEventListener("click",function(){var f=selectedFrame();if(!f){setStatus("Select a frame first.",true);return;}if(!navigator.clipboard||!window.ClipboardItem){setStatus("Copying images is not supported in this browser. Use Download instead.",true);return;}f.canvas.toBlob(function(b){if(!b){setStatus("Copy failed.",true);return;}navigator.clipboard.write([new ClipboardItem({"image/png":b})]).then(function(){setStatus("Frame copied. Paste it in any chat.");},function(){setStatus("Copy was blocked. Use Download instead.",true);});},"image/png");});
+$("btnCopySummary").addEventListener("click",function(){var text=buildSummary({fileName:videoMeta.name||"Sample video",duration:videoMeta.duration,width:videoMeta.width,height:videoMeta.height,frames:frames});copyText(text,"Summary copied.");});
+$("btnDownloadReport").addEventListener("click",function(){var text=buildReport({fileName:videoMeta.name||"Sample video",duration:videoMeta.duration,width:videoMeta.width,height:videoMeta.height,frames:frames});var blob=new Blob([text],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dtz-"+safeFilePart(videoMeta.name||"video")+"-frames-report-"+dateStamp()+".txt";document.body.appendChild(a);a.click();a.remove();setShare("Report downloaded.");if(frames.length)addRecent();});
+function copyText(text,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){setShare(msg);},function(){fallbackCopy(text,msg);});}else fallbackCopy(text,msg);}
+function fallbackCopy(text,msg){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");setShare(msg);}catch(e){setShare("Copy failed in this browser.",true);}ta.remove();}
+$("btnClearRecent").addEventListener("click",function(){if(!recent.length)return;if(!recentClearArmed){recentClearArmed=true;$("btnClearRecent").textContent="Tap again to clear";setTimeout(function(){recentClearArmed=false;$("btnClearRecent").textContent="Clear recent";},4000);return;}recent=[];recentClearArmed=false;$("btnClearRecent").textContent="Clear recent";saveRecent();renderRecent();});
+$("sheetCols").addEventListener("change",function(){settings.sheetCols=clamp(Math.round(Number($("sheetCols").value)||3),2,4);saveSettings();});
+$("burstCount").addEventListener("change",function(){settings.burstCount=clamp(Math.round(Number($("burstCount").value)||6),2,12);saveSettings();});
+$("btnSample").addEventListener("click",function(){makeSampleVideo();});
+function makeSampleVideo(){var btn=$("btnSample");if(!window.MediaRecorder){setStatus("This browser cannot record a sample video. Open a video file instead.",true);return;}btn.disabled=true;setStatus("Making a sample video on your device. This takes about 3 seconds.");var spec=sampleSpec();var cv=document.createElement("canvas");cv.width=spec.width;cv.height=spec.height;var ctx=cv.getContext("2d");var stream=cv.captureStream(spec.fps);var rec;try{rec=new MediaRecorder(stream,{mimeType:"video/webm"});}catch(e){rec=new MediaRecorder(stream);}var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};rec.onstop=function(){btn.disabled=false;var blob=new Blob(chunks,{type:"video/webm"});if(!blob.size){setStatus("The sample video came out empty. Open a video file instead.",true);return;}loadBlob(blob,"dtz-sample-video.webm",blob.size);setStatus("Sample video ready. Play it, step to a frame, and capture it.");};rec.start();var start=performance.now();function draw(){var t=(performance.now()-start)/1000;ctx.fillStyle="#101623";ctx.fillRect(0,0,spec.width,spec.height);var bx=80+((t*140)%(spec.width-160));var by=110+Math.sin(t*2.4)*55;ctx.fillStyle="#b3541e";ctx.beginPath();ctx.arc(bx,by,42,0,Math.PI*2);ctx.fill();ctx.fillStyle="#00e5ff";ctx.fillRect(60,250,((t/3)*520),14);ctx.fillStyle="#ffffff";ctx.font="bold 44px Georgia, serif";ctx.fillText("DTZ "+fmtTime(t),60,90);ctx.font="16px Segoe UI, Arial, sans-serif";ctx.fillStyle="#8be9ff";ctx.fillText("Sample video: every frame is different",60,300);if(t<spec.duration){requestAnimationFrame(draw);}else{rec.stop();}}requestAnimationFrame(draw);}
+applySettingsToForm();renderRecent();updateFileInfo();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
