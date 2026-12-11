@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TOTP Authenticator Online - 2FA Codes in Your Browser | Dark Tech Zone</title>
+<meta name="description" content="Generate your two-factor codes in the browser. Real TOTP (RFC 6238) with SHA1 and SHA256, countdown ring, copy on tap. Free, no signup, nothing uploaded.">
+<meta property="og:title" content="Free TOTP Authenticator - 2FA Codes in Your Browser">
+<meta property="og:description" content="Add your 2FA secret and get live 6 or 8 digit codes with a countdown ring. Real TOTP crypto, done on your device. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/totp-authenticator-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/totp-authenticator-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: custom paper vault · stamp: DTZ Tool #137 */
+/* critique: code-first workbench, one primary action per screen, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI (17 FAIL + 1 WARN inside it); countdown-ring SVG uses its own stroke colours, outside tool UI CSS; spacing REFLEX 24b waived, account rows sized for one-thumb use; on-accent white kept for contrast on accent buttons; F7 container recipe shared with all shipped tool forms */
+:root{
+--paper:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--ink:#1b1e24;--muted:#5d6068;
+--line:#ddd8c8;--accent:#0e7490;--accent-dark:#0a5a70;--accent-soft:#dceef3;--slate:#23272f;
+--slate-btn:#2e333d;--slate-line:#4a4f58;--ink-black:#14161c;--on-slate:#f5f3ec;
+--slate-soft:#e8e6de;--green:#0b6b3a;--green-soft:#e2f2e8;--red:#b3261e;--red-soft:#f9e3e1;--on-accent:#ffffff;--focus:#0e7490;
+--code-bg:#eef4f6;--ring-track:#e3ddd0;--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;--font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--radius:14px;--radius-s:9px;--space:18px;--max:1060px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent-dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.topbar nav a{margin-left:16px;font-weight:600;text-decoration:none}
+.hero{padding:22px 0 8px;max-width:760px}
+.hero h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;overflow-wrap:break-word;min-width:0}
+.hero p{font-size:1.08rem;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-s);padding:10px 16px;font-weight:700;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-danger{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.btn-link{background:transparent;border-color:transparent;color:var(--accent-dark);text-decoration:underline}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space);margin-top:var(--space)}
+.card h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px}
+.card h3{font-size:1rem;margin:18px 0 8px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.field{margin-top:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type="text"],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--surface);color:var(--ink)}
+.field textarea{resize:vertical;min-height:64px;font-family:var(--font-mono);font-size:.92rem}
+.field input[type="search"]{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--surface);color:var(--ink)}
+.field .hint{font-size:.88rem;color:var(--muted);margin-top:4px}
+.field .mono{font-family:var(--font-mono);font-size:.92rem;letter-spacing:.04em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row .field{flex:1 1 160px;margin-top:0}
+.status{margin-top:12px;font-weight:700}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--slate);color:var(--on-slate);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.clock{font-size:.92rem;color:var(--muted);margin-top:10px}
+.clock strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.acct{border:1px solid var(--line);border-radius:var(--radius-s);padding:14px;margin-top:12px;background:var(--surface)}
+.acct-top{display:flex;gap:12px;align-items:center}
+.acct-info{flex:1;min-width:0}
+.acct-name{font-weight:800;overflow-wrap:break-word}
+.acct-issuer{font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+.acct-code{font-family:var(--font-mono);font-size:1.9rem;font-weight:700;letter-spacing:.14em;background:var(--code-bg);border-radius:var(--radius-s);padding:6px 14px;cursor:pointer;border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acct-code:hover{border-color:var(--accent)}
+.ring{flex:none;width:52px;height:52px}
+.ring circle{fill:none;stroke-width:5}
+.ring .track{stroke:var(--ring-track)}
+.ring .left{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.ring text{font-size:15px;font-weight:800;fill:var(--ink);font-family:var(--font-body)}
+.ring.low .left{stroke:var(--red)}
+.acct-meta{font-size:.88rem;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+.acct-meta .secret{font-family:var(--font-mono);overflow-wrap:break-word}
+.acct-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-s);padding:6px 12px;font-weight:700;font-size:.9rem}
+.mini.danger{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.mini.armed{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:24px 16px;text-align:center;color:var(--muted);margin-top:12px}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 2px;font-size:.95rem}
+.list li:first-child{border-top:0}
+.list .small{color:var(--muted);font-size:.88rem}
+.notes{font-size:.92rem;color:var(--muted)}
+.notes li{margin-bottom:6px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.acct-top{flex-wrap:wrap}.acct-code{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="https://darktechzon.site/"><img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">Dark Tech Zone</a>
+<nav><a href="https://darktechzon.site/">All tools</a></nav>
+</header>
+<main>
+<section class="hero">
+<h1>TOTP Authenticator</h1>
+<p>Your two-factor codes, generated in this browser. Nothing uploaded, no account.</p>
+<div class="actions">
+<button class="btn btn-primary" id="demoBtn" type="button">Use demo account</button>
+<a class="btn btn-link" href="#addCard">Add an account</a>
+</div>
+</section>
+
+<section class="card" id="addCard">
+<h2>Add an account</h2>
+<p>Paste the secret your app or website shows when you turn on two-factor authentication, or paste its otpauth link. The secret never leaves this browser.</p>
+<div class="field">
+<label for="addName">Account name</label>
+<input type="text" id="addName" autocomplete="off" placeholder="e.g. you@example.com or GitHub" maxlength="64">
+</div>
+<div class="field">
+<label for="addIssuer">Service name (optional)</label>
+<input type="text" id="addIssuer" autocomplete="off" placeholder="e.g. Google, GitHub, Binance" maxlength="64">
+</div>
+<div class="field">
+<label for="addSecret">Secret key (Base32)</label>
+<input type="text" id="addSecret" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. JBSWY3DPEHPK3PXP">
+<div class="hint">Letters A to Z and digits 2 to 7. Spaces and dashes are ignored. Keep this secret private, like a password.</div>
+</div>
+<div class="row">
+<div class="field">
+<label for="addAlgorithm">Algorithm</label>
+<select id="addAlgorithm"><option value="SHA1">SHA1 (most services)</option><option value="SHA256">SHA256</option></select>
+</div>
+<div class="field">
+<label for="addDigits">Digits</label>
+<select id="addDigits"><option value="6">6 digits</option><option value="8">8 digits</option></select>
+</div>
+<div class="field">
+<label for="addPeriod">Code changes every</label>
+<select id="addPeriod"><option value="30">30 seconds</option><option value="60">60 seconds</option></select>
+</div>
+</div>
+<div class="row" style="margin-top:14px">
+<button class="btn btn-primary" id="addAccountBtn" type="button">Add account</button>
+<button class="btn" id="cancelEditBtn" type="button" hidden>Cancel edit</button>
+</div>
+<div class="status" id="formStatus" role="status"></div>
+<h3>Or paste an otpauth link</h3>
+<p>Some apps give you a link that starts with otpauth:// instead of a plain secret. Paste it here and the form fills itself.</p>
+<div class="field">
+<label for="otpauthInput">otpauth link</label>
+<textarea id="otpauthInput" spellcheck="false" placeholder="otpauth://totp/Service:name?secret=XXXX&amp;issuer=Service"></textarea>
+</div>
+<button class="btn" id="parseOtpauthBtn" type="button">Fill the form</button>
+</section>
+
+<section class="card">
+<h2>Your codes</h2>
+<p>Tap a code to copy it. Codes change when the ring runs out.</p>
+<div class="field">
+<label for="searchInput">Search accounts</label>
+<input type="search" id="searchInput" autocomplete="off" placeholder="Type a name or service">
+</div>
+<div class="clock" id="deviceClock">Device clock: checking&hellip;</div>
+<div id="accountsList"></div>
+<div class="empty" id="emptyState">No accounts yet. Add one above, or try the demo account to see a live code.</div>
+<div class="status" id="listStatus" role="status"></div>
+</section>
+
+<section class="card">
+<h2>Your data</h2>
+<p>Accounts live only in this browser. Export a backup, or move your accounts to another device with the file.</p>
+<div class="actions">
+<button class="btn" id="exportBtn" type="button">Export accounts (JSON)</button>
+<button class="btn" id="importBtn" type="button">Import accounts (JSON)</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<button class="btn" id="copySummaryBtn" type="button">Copy summary</button>
+<button class="btn" id="reportBtn" type="button">Download report</button>
+<button class="btn btn-danger" id="clearAllBtn" type="button">Clear all accounts</button>
+</div>
+<div class="status" id="dataStatus" role="status"></div>
+</section>
+
+<section class="card">
+<h2>Recent activity</h2>
+<p>Only what you did here, names only. Secrets and codes are never stored in this list.</p>
+<ul class="list" id="recentList"><li class="small">Nothing yet.</li></ul>
+</section>
+
+<section class="card">
+<h2>Good to know</h2>
+<ul class="notes">
+<li>Codes come from your device clock. If a code is rejected, check that your phone or computer clock and time zone are set to automatic.</li>
+<li>Your secrets are stored only in this browser (local storage). They are never sent to Dark Tech Zone or anyone else. Clearing browser data removes them, so keep an export backup.</li>
+<li>The export file holds your secrets in plain text. Treat it like a password file and never share it.</li>
+<li>The demo account uses the public test secret from RFC 6238. It is only for trying the tool. Never use it for a real account.</li>
+<li>This version supports SHA1 and SHA256 with 6 or 8 digits and a 30 or 60 second period. Counter-based (HOTP) codes and SHA512 are not supported yet.</li>
+<li>Only add secrets for accounts you own. Never paste a secret someone else sent you.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a>. Codes are generated on your device with standard TOTP (RFC 6238). No account, no signup, nothing uploaded.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function clamp(v,min,max){v=Number(v);if(!isFinite(v))return min;return v<min?min:v>max?max:v;}
+function cleanText(s){return String(s==null?"":s).replace(/\s+/g," ").trim();}
+function safeFilePart(s){var t=String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t||"account";}
+function dateStamp(d){d=d||new Date();var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function fmtClock(d){var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());}
+function uid(){return "a"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36)+Math.floor(Math.random()*1296).toString(36);}
+
+var B32_ALPHABET="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+function base32Decode(text){
+  var clean=String(text==null?"":text).toUpperCase().replace(/[\s\-]/g,"").replace(/=+$/,"");
+  if(!clean)return null;
+  if(/[^A-Z2-7]/.test(clean))return null;
+  var bits=0,value=0,out=[];
+  for(var i=0;i<clean.length;i++){
+    value=(value<<5)|B32_ALPHABET.indexOf(clean.charAt(i));
+    bits+=5;
+    if(bits>=8){out.push((value>>>(bits-8))&255);bits-=8;value&=(1<<bits)-1;}
+  }
+  if(bits>=5||value!==0)return null;
+  return new Uint8Array(out);
+}
+function base32Encode(bytes){
+  var bits=0,value=0,out="";
+  for(var i=0;i<bytes.length;i++){value=(value<<8)|bytes[i];bits+=8;while(bits>=5){out+=B32_ALPHABET.charAt((value>>>(bits-5))&31);bits-=5;value&=(1<<bits)-1;}}
+  if(bits>0)out+=B32_ALPHABET.charAt((value<<(5-bits))&31);
+  return out;
+}
+
+function rotr32(x,n){return ((x>>>n)|(x<<(32-n)))>>>0;}
+function sha1Bytes(input){
+  var ml=input.length;
+  var bitHi=Math.floor(ml/0x20000000),bitLo=(ml<<3)>>>0;
+  var total=(((ml+9+63)>>6)<<6);
+  var m=new Uint8Array(total);m.set(input);m[ml]=0x80;
+  m[total-8]=(bitHi>>>24)&255;m[total-7]=(bitHi>>>16)&255;m[total-6]=(bitHi>>>8)&255;m[total-5]=bitHi&255;
+  m[total-4]=(bitLo>>>24)&255;m[total-3]=(bitLo>>>16)&255;m[total-2]=(bitLo>>>8)&255;m[total-1]=bitLo&255;
+  var h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0;
+  var w=new Uint32Array(80);
+  for(var blk=0;blk<total;blk+=64){
+    for(var i=0;i<16;i++)w[i]=((m[blk+i*4]<<24)|(m[blk+i*4+1]<<16)|(m[blk+i*4+2]<<8)|m[blk+i*4+3])>>>0;
+    for(i=16;i<80;i++){var t=w[i-3]^w[i-8]^w[i-14]^w[i-16];w[i]=((t<<1)|(t>>>31))>>>0;}
+    var a=h0,b=h1,c=h2,d=h3,e=h4,fn,k;
+    for(i=0;i<80;i++){
+      if(i<20){fn=(d^(b&(c^d)))>>>0;k=0x5A827999;}
+      else if(i<40){fn=(b^c^d)>>>0;k=0x6ED9EBA1;}
+      else if(i<60){fn=((b&c)|(d&(b|c)))>>>0;k=0x8F1BBCDC;}
+      else{fn=(b^c^d)>>>0;k=0xCA62C1D6;}
+      var temp=((((((a<<5)|(a>>>27))>>>0)+fn)>>>0)+e+k+w[i])>>>0;
+      e=d;d=c;c=rotr32(b,2);b=a;a=temp;
+    }
+    h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;
+  }
+  var out=new Uint8Array(20);var hs=[h0,h1,h2,h3,h4];
+  for(var j=0;j<5;j++){out[j*4]=(hs[j]>>>24)&255;out[j*4+1]=(hs[j]>>>16)&255;out[j*4+2]=(hs[j]>>>8)&255;out[j*4+3]=hs[j]&255;}
+  return out;
+}
+</script>
+<script>
+var SHA256_K=[
+0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256Bytes(input){
+  var ml=input.length;
+  var bitHi=Math.floor(ml/0x20000000),bitLo=(ml<<3)>>>0;
+  var total=(((ml+9+63)>>6)<<6);
+  var m=new Uint8Array(total);m.set(input);m[ml]=0x80;
+  m[total-8]=(bitHi>>>24)&255;m[total-7]=(bitHi>>>16)&255;m[total-6]=(bitHi>>>8)&255;m[total-5]=bitHi&255;
+  m[total-4]=(bitLo>>>24)&255;m[total-3]=(bitLo>>>16)&255;m[total-2]=(bitLo>>>8)&255;m[total-1]=bitLo&255;
+  var h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w=new Uint32Array(64);
+  for(var b=0;b<total;b+=64){
+    for(var i=0;i<16;i++)w[i]=((m[b+i*4]<<24)|(m[b+i*4+1]<<16)|(m[b+i*4+2]<<8)|m[b+i*4+3])>>>0;
+    for(i=16;i<64;i++){
+      var s0=(rotr32(w[i-15],7)^rotr32(w[i-15],18)^(w[i-15]>>>3))>>>0;
+      var s1=(rotr32(w[i-2],17)^rotr32(w[i-2],19)^(w[i-2]>>>10))>>>0;
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+    }
+    var a=h[0],bb=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7];
+    for(i=0;i<64;i++){
+      var S1=(rotr32(e,6)^rotr32(e,11)^rotr32(e,25))>>>0;
+      var ch=((e&f)^((~e)&g))>>>0;
+      var t1=(hh+S1+ch+SHA256_K[i]+w[i])>>>0;
+      var S0=(rotr32(a,2)^rotr32(a,13)^rotr32(a,22))>>>0;
+      var maj=((a&bb)^(a&c)^(bb&c))>>>0;
+      var t2=(S0+maj)>>>0;
+      hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;
+    }
+    h[0]=(h[0]+a)>>>0;h[1]=(h[1]+bb)>>>0;h[2]=(h[2]+c)>>>0;h[3]=(h[3]+d)>>>0;
+    h[4]=(h[4]+e)>>>0;h[5]=(h[5]+f)>>>0;h[6]=(h[6]+g)>>>0;h[7]=(h[7]+hh)>>>0;
+  }
+  var out=new Uint8Array(32);
+  for(var j=0;j<8;j++){out[j*4]=(h[j]>>>24)&255;out[j*4+1]=(h[j]>>>16)&255;out[j*4+2]=(h[j]>>>8)&255;out[j*4+3]=h[j]&255;}
+  return out;
+}
+function hmac(hashFn,blockSize,key,msg){
+  var k=key;
+  if(k.length>blockSize)k=hashFn(k);
+  var kp=new Uint8Array(blockSize);kp.set(k);
+  var oPad=new Uint8Array(blockSize),iPad=new Uint8Array(blockSize);
+  for(var i=0;i<blockSize;i++){oPad[i]=kp[i]^0x5c;iPad[i]=kp[i]^0x36;}
+  var inner=new Uint8Array(blockSize+msg.length);inner.set(iPad);inner.set(msg,blockSize);
+  var innerHash=hashFn(inner);
+  var outer=new Uint8Array(blockSize+innerHash.length);outer.set(oPad);outer.set(innerHash,blockSize);
+  return hashFn(outer);
+}
+function totpCode(secretB32,opts,timeMs){
+  var key=base32Decode(secretB32);
+  if(!key)return null;
+  var period=(opts&&opts.period)||30;
+  var digits=(opts&&opts.digits)||6;
+  var counter=Math.floor(Math.floor(timeMs/1000)/period);
+  var msg=new Uint8Array(8);
+  var c=counter;
+  for(var i=7;i>=0;i--){msg[i]=c&255;c=Math.floor(c/256);}
+  var hashFn=(opts&&opts.algorithm==="SHA256")?sha256Bytes:sha1Bytes;
+  var h=hmac(hashFn,64,key,msg);
+  var offset=h[h.length-1]&0x0f;
+  var code=(((h[offset]&0x7f)<<24)|((h[offset+1]&255)<<16)|((h[offset+2]&255)<<8)|(h[offset+3]&255))>>>0;
+  return String(code%Math.pow(10,digits)).padStart(digits,"0");
+}
+function secondsLeft(period,timeMs){
+  var p=period||30;
+  var s=Math.floor(timeMs/1000)%p;
+  return p-s;
+}
+function parseOtpauth(text){
+  var t=String(text==null?"":text).trim();
+  if(!/^otpauth:\/\//i.test(t))return{ok:false,error:"Paste a link that starts with otpauth://"};
+  var u;try{u=new URL(t);}catch(e){return{ok:false,error:"That link could not be read"};}
+  if(u.hostname.toLowerCase()!=="totp")return{ok:false,error:"Only time-based (TOTP) links work here. Counter-based (HOTP) links are not supported"};
+  var rawLabel="";
+  try{rawLabel=decodeURIComponent(u.pathname.replace(/^\//,""));}catch(e){return{ok:false,error:"The account name in the link could not be read"};}
+  var labelIssuer="",labelName=rawLabel;
+  var ci=rawLabel.indexOf(":");
+  if(ci>=0){labelIssuer=rawLabel.slice(0,ci).trim();labelName=rawLabel.slice(ci+1).trim();}
+  var q=u.searchParams;
+  var secret=(q.get("secret")||"").trim();
+  if(!secret)return{ok:false,error:"The link has no secret. Add the secret by hand"};
+  var algorithm=(q.get("algorithm")||"SHA1").toUpperCase();
+  if(algorithm!=="SHA1"&&algorithm!=="SHA256")return{ok:false,error:"This version supports SHA1 and SHA256 only"};
+  var digits=parseInt(q.get("digits")||"6",10);
+  if(digits!==6&&digits!==8)return{ok:false,error:"Digits must be 6 or 8"};
+  var period=parseInt(q.get("period")||"30",10);
+  if(period!==30&&period!==60)return{ok:false,error:"Period must be 30 or 60 seconds"};
+  var issuer=cleanText(q.get("issuer")||"")||labelIssuer;
+  var name=cleanText(labelName);
+  if(!name)return{ok:false,error:"The link has no account name"};
+  if(!base32Decode(secret))return{ok:false,error:"The secret in the link is not valid Base32"};
+  return{ok:true,account:{name:name,issuer:issuer,secret:secret.toUpperCase().replace(/[\s\-]/g,""),algorithm:algorithm,digits:digits,period:period}};
+}
+function validateAccount(a){
+  var errs=[];
+  if(!a)return["Nothing to save"];
+  if(!cleanText(a.name))errs.push("Add an account name");
+  else if(cleanText(a.name).length>64)errs.push("Account name is too long (64 characters max)");
+  var key=a.secret?base32Decode(a.secret):null;
+  if(!a.secret||!cleanText(a.secret))errs.push("Add the secret key");
+  else if(!key)errs.push("The secret is not valid Base32 (letters A to Z, digits 2 to 7)");
+  else if(key.length<10||key.length>64)errs.push("The secret decodes to "+key.length+" bytes. Use a secret between 10 and 64 bytes");
+  if(a.algorithm!=="SHA1"&&a.algorithm!=="SHA256")errs.push("Algorithm must be SHA1 or SHA256");
+  if(a.digits!==6&&a.digits!==8)errs.push("Digits must be 6 or 8");
+  if(a.period!==30&&a.period!==60)errs.push("Period must be 30 or 60 seconds");
+  return errs;
+}
+var DEFAULT_SETTINGS={algorithm:"SHA1",digits:6,period:30};
+var DEMO_ACCOUNT={name:"demo@darktechzon.site",issuer:"DTZ Demo",secret:"GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",algorithm:"SHA1",digits:6,period:30};
+function sanitizeSettings(raw){
+  var s=(raw&&typeof raw==="object")?raw:{};
+  return{
+    algorithm:s.algorithm==="SHA256"?"SHA256":"SHA1",
+    digits:s.digits===8?8:6,
+    period:s.period===60?60:30
+  };
+}
+function sanitizeAccounts(raw){
+  if(!Array.isArray(raw))return[];
+  var out=[],seen={};
+  for(var i=0;i<raw.length&&out.length<50;i++){
+    var r=raw[i];if(!r||typeof r!=="object")continue;
+    var a={
+      id:typeof r.id==="string"&&r.id?r.id:uid(),
+      name:cleanText(r.name||"").slice(0,64),
+      issuer:cleanText(r.issuer||"").slice(0,64),
+      secret:String(r.secret||"").toUpperCase().replace(/[\s\-]/g,""),
+      algorithm:r.algorithm==="SHA256"?"SHA256":"SHA1",
+      digits:r.digits===8?8:6,
+      period:r.period===60?60:30,
+      createdAt:typeof r.createdAt==="number"?r.createdAt:Date.now()
+    };
+    if(validateAccount(a).length)continue;
+    var dup=a.name.toLowerCase()+"|"+a.secret;
+    if(seen[dup])continue;
+    seen[dup]=true;
+    out.push(a);
+  }
+  return out;
+}
+function sanitizeRecent(raw){
+  if(!Array.isArray(raw))return[];
+  var out=[];
+  for(var i=0;i<raw.length&&out.length<10;i++){
+    var r=raw[i];if(!r||typeof r!=="object")continue;
+    var t=cleanText(r.text||"");
+    if(!t)continue;
+    out.push({t:typeof r.t==="number"?r.t:Date.now(),text:t.slice(0,120)});
+  }
+  return out;
+}
+function buildOtpauthUrl(a){
+  var label=(a.issuer?encodeURIComponent(a.issuer)+":":"")+encodeURIComponent(a.name);
+  return "otpauth://totp/"+label+"?secret="+a.secret+"&issuer="+encodeURIComponent(a.issuer||"")+"&algorithm="+a.algorithm+"&digits="+a.digits+"&period="+a.period;
+}
+function accountsFileName(d){return "dtz-totp-accounts-"+dateStamp(d)+".json";}
+function reportFileName(d){return "dtz-totp-report-"+dateStamp(d)+".txt";}
+function buildSummary(accounts,left){
+  var names=accounts.map(function(a){return a.issuer?a.issuer+" ("+a.name+")":a.name;});
+  var s="TOTP Authenticator: "+accounts.length+" account"+(accounts.length===1?"":"s");
+  if(names.length)s+=" - "+names.join(", ");
+  if(typeof left==="number")s+=" - next code in "+left+"s";
+  return s+" - Free tool by Dark Tech Zone: https://darktechzon.site/totp-authenticator-studio/";
+}
+function buildReport(accounts,recent,now){
+  var lines=[];
+  lines.push("DTZ TOTP Authenticator - Report");
+  lines.push("Date: "+fmtClock(now||new Date()));
+  lines.push("Accounts: "+accounts.length);
+  lines.push("");
+  accounts.forEach(function(a,i){
+    lines.push((i+1)+". "+(a.issuer?a.issuer+" - ":"")+a.name);
+    lines.push("   Algorithm: "+a.algorithm+" - Digits: "+a.digits+" - Period: "+a.period+"s");
+  });
+  if(!accounts.length)lines.push("(no accounts)");
+  lines.push("");
+  lines.push("Recent activity:");
+  if(recent.length)recent.forEach(function(r){lines.push("- "+fmtClock(new Date(r.t))+" - "+r.text);});
+  else lines.push("(none)");
+  lines.push("");
+  lines.push("Notes: secrets and codes are never written in this report. Codes depend on your device clock.");
+  lines.push("Free tool by Dark Tech Zone: https://darktechzon.site/totp-authenticator-studio/");
+  return lines.join("\n");
+}
+</script>
+<script>
+(function(){
+"use strict";
+var LS_ACCOUNTS="dtz-totp-accounts-v1",LS_SETTINGS="dtz-totp-settings-v1",LS_RECENT="dtz-totp-recent-v1";
+function $(id){return document.getElementById(id);}
+var els={
+  addName:$("addName"),addIssuer:$("addIssuer"),addSecret:$("addSecret"),
+  addAlgorithm:$("addAlgorithm"),addDigits:$("addDigits"),addPeriod:$("addPeriod"),
+  addAccountBtn:$("addAccountBtn"),cancelEditBtn:$("cancelEditBtn"),demoBtn:$("demoBtn"),
+  otpauthInput:$("otpauthInput"),parseOtpauthBtn:$("parseOtpauthBtn"),
+  searchInput:$("searchInput"),accountsList:$("accountsList"),emptyState:$("emptyState"),
+  deviceClock:$("deviceClock"),exportBtn:$("exportBtn"),importBtn:$("importBtn"),
+  importFile:$("importFile"),copySummaryBtn:$("copySummaryBtn"),reportBtn:$("reportBtn"),
+  clearAllBtn:$("clearAllBtn"),recentList:$("recentList"),
+  formStatus:$("formStatus"),listStatus:$("listStatus"),dataStatus:$("dataStatus"),toast:$("toast")
+};
+var accounts=[],settings=sanitizeSettings(null),recent=[];
+var editingId=null,shownSecrets={},armedDelete={},clearArmed=false,lastCounter={};
+var toastTimer=null;
+function loadStore(){
+  try{accounts=sanitizeAccounts(JSON.parse(localStorage.getItem(LS_ACCOUNTS)||"[]"));}catch(e){accounts=[];}
+  try{settings=sanitizeSettings(JSON.parse(localStorage.getItem(LS_SETTINGS)||"null"));}catch(e){settings=sanitizeSettings(null);}
+  try{recent=sanitizeRecent(JSON.parse(localStorage.getItem(LS_RECENT)||"[]"));}catch(e){recent=[];}
+}
+function saveAccounts(){try{localStorage.setItem(LS_ACCOUNTS,JSON.stringify(accounts));}catch(e){}}
+function saveSettings(){try{localStorage.setItem(LS_SETTINGS,JSON.stringify(settings));}catch(e){}}
+function saveRecent(){try{localStorage.setItem(LS_RECENT,JSON.stringify(recent));}catch(e){}}
+function showToast(msg){els.toast.textContent=msg;els.toast.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){els.toast.classList.remove("show");},2200);}
+function setStatus(el,msg,ok){el.textContent=msg||"";el.className="status"+(msg?(ok?" ok":" err"):"");}
+function copyText(text,okMsg){
+  function done(){showToast(okMsg||"Copied");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});}
+  else{fallbackCopy(text);done();}
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+}
+function downloadBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},400);
+}
+function addRecent(text){recent.unshift({t:Date.now(),text:text});recent=recent.slice(0,10);saveRecent();renderRecent();}
+function renderRecent(){
+  if(!recent.length){els.recentList.innerHTML='<li class="small">Nothing yet.</li>';return;}
+  els.recentList.innerHTML=recent.map(function(r){
+    return "<li>"+esc(r.text)+' <span class="small">'+esc(fmtClock(new Date(r.t)))+"</span></li>";
+  }).join("");
+}
+function groupCode(code){return code.length===8?code.slice(0,4)+" "+code.slice(4):code.slice(0,3)+" "+code.slice(3);}
+function renderAccounts(){
+  var q=cleanText(els.searchInput.value).toLowerCase();
+  var list=accounts.filter(function(a){
+    if(!q)return true;
+    return (a.name+" "+a.issuer).toLowerCase().indexOf(q)>=0;
+  });
+  els.emptyState.style.display=accounts.length?"none":"block";
+  if(!list.length&&accounts.length){els.accountsList.innerHTML="";setStatus(els.listStatus,"No account matches that search.",false);return;}
+  setStatus(els.listStatus,"",true);
+  els.accountsList.innerHTML=list.map(function(a){
+    var now=Date.now();
+    var code=totpCode(a.secret,a,now)||"------";
+    var left=secondsLeft(a.period,now);
+    var frac=left/a.period;
+    var off=(100*(1-frac)).toFixed(1);
+    var shown=!!shownSecrets[a.id];
+    var secretText=shown?a.secret:(a.secret.slice(0,4)+"..."+a.secret.slice(-4));
+    var armed=!!armedDelete[a.id];
+    return '<div class="acct" data-id="'+esc(a.id)+'">'
+      +'<div class="acct-top">'
+      +'<svg class="ring'+(left<=5?" low":"")+'" viewBox="0 0 40 40" aria-hidden="true"><circle class="track" cx="20" cy="20" r="15.9155"></circle><circle class="left" id="ring-'+esc(a.id)+'" cx="20" cy="20" r="15.9155" stroke-dasharray="100" stroke-dashoffset="'+off+'"></circle><text x="20" y="25" text-anchor="middle" id="sec-'+esc(a.id)+'">'+left+'</text></svg>'
+      +'<div class="acct-info"><div class="acct-name">'+esc(a.name)+'</div><div class="acct-issuer">'+esc(a.issuer||"No service name")+'</div></div>'
+      +'<button class="acct-code" type="button" data-code="'+esc(code.replace(/ /g,""))+'" data-copy="'+esc(a.id)+'" title="Tap to copy">'+esc(groupCode(code))+'</button>'
+      +'</div>'
+      +'<div class="acct-meta">'+esc(a.algorithm)+' - '+a.digits+' digits - new code every '+a.period+'s<br>Secret: <span class="secret" id="secret-'+esc(a.id)+'">'+esc(secretText)+'</span></div>'
+      +'<div class="acct-actions">'
+      +'<button class="mini" type="button" data-copy="'+esc(a.id)+'">Copy code</button>'
+      +'<button class="mini" type="button" data-show="'+esc(a.id)+'">'+(shown?"Hide secret":"Show secret")+'</button>'
+      +'<button class="mini" type="button" data-edit="'+esc(a.id)+'">Edit</button>'
+      +'<button class="mini'+(armed?" armed danger":" danger")+'" type="button" data-del="'+esc(a.id)+'">'+(armed?"Tap again to delete":"Delete")+'</button>'
+      +'</div></div>';
+  }).join("");
+}
+function tick(){
+  var now=Date.now();
+  els.deviceClock.innerHTML="Device clock: <strong>"+esc(fmtClock(new Date(now)))+"</strong> (local time) - codes use this clock.";
+  accounts.forEach(function(a){
+    var left=secondsLeft(a.period,now);
+    var counter=Math.floor(Math.floor(now/1000)/a.period);
+    var ring=document.getElementById("ring-"+a.id);
+    var sec=document.getElementById("sec-"+a.id);
+    if(ring)ring.setAttribute("stroke-dashoffset",(100*(1-left/a.period)).toFixed(1));
+    if(sec)sec.textContent=String(left);
+    var wrap=ring?ring.closest(".ring"):null;
+    if(wrap)wrap.classList.toggle("low",left<=5);
+    if(lastCounter[a.id]!==counter){
+      lastCounter[a.id]=counter;
+      var code=totpCode(a.secret,a,now);
+      if(code){
+        var btns=document.querySelectorAll('[data-copy="'+a.id+'"].acct-code');
+        btns.forEach(function(b){b.textContent=groupCode(code);b.setAttribute("data-code",code);});
+      }
+    }
+  });
+}
+function readForm(){
+  return{
+    name:cleanText(els.addName.value),
+    issuer:cleanText(els.addIssuer.value),
+    secret:String(els.addSecret.value||"").toUpperCase().replace(/[\s\-]/g,""),
+    algorithm:els.addAlgorithm.value,
+    digits:parseInt(els.addDigits.value,10),
+    period:parseInt(els.addPeriod.value,10)
+  };
+}
+function resetForm(){
+  els.addName.value="";els.addIssuer.value="";els.addSecret.value="";
+  els.addAlgorithm.value=settings.algorithm;els.addDigits.value=String(settings.digits);els.addPeriod.value=String(settings.period);
+  editingId=null;els.addAccountBtn.textContent="Add account";els.cancelEditBtn.hidden=true;
+}
+els.addAccountBtn.addEventListener("click",function(){
+  var a=readForm();
+  var errs=validateAccount(a);
+  if(errs.length){setStatus(els.formStatus,errs[0],false);return;}
+  settings={algorithm:a.algorithm,digits:a.digits,period:a.period};saveSettings();
+  if(editingId){
+    var idx=accounts.findIndex(function(x){return x.id===editingId;});
+    if(idx>=0){a.id=editingId;a.createdAt=accounts[idx].createdAt;accounts[idx]=a;addRecent("Edited "+a.name);}
+    else{accounts.push(Object.assign({id:uid(),createdAt:Date.now()},a));addRecent("Added "+a.name);}
+    showToast("Account saved");
+  }else{
+    var dup=accounts.some(function(x){return x.secret===a.secret&&x.name.toLowerCase()===a.name.toLowerCase();});
+    if(dup){setStatus(els.formStatus,"This account is already added.",false);return;}
+    accounts.push(Object.assign({id:uid(),createdAt:Date.now()},a));
+    addRecent("Added "+a.name);
+    showToast("Account added");
+  }
+  saveAccounts();resetForm();renderAccounts();setStatus(els.formStatus,"",true);
+});
+els.cancelEditBtn.addEventListener("click",function(){resetForm();setStatus(els.formStatus,"",true);});
+els.demoBtn.addEventListener("click",function(){
+  if(accounts.some(function(x){return x.secret===DEMO_ACCOUNT.secret;})){showToast("Demo account is already added");return;}
+  accounts.push(Object.assign({id:uid(),createdAt:Date.now()},DEMO_ACCOUNT));
+  saveAccounts();addRecent("Added demo account");renderAccounts();
+  showToast("Demo account added. Tap its code to copy");
+});
+els.parseOtpauthBtn.addEventListener("click",function(){
+  var r=parseOtpauth(els.otpauthInput.value);
+  if(!r.ok){setStatus(els.formStatus,r.error,false);return;}
+  els.addName.value=r.account.name;els.addIssuer.value=r.account.issuer;els.addSecret.value=r.account.secret;
+  els.addAlgorithm.value=r.account.algorithm;els.addDigits.value=String(r.account.digits);els.addPeriod.value=String(r.account.period);
+  setStatus(els.formStatus,"Form filled from the link. Check it, then tap Add account.",true);
+});
+els.searchInput.addEventListener("input",renderAccounts);
+els.accountsList.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-copy],[data-show],[data-edit],[data-del]");
+  if(!t)return;
+  var id=t.getAttribute("data-copy")||t.getAttribute("data-show")||t.getAttribute("data-edit")||t.getAttribute("data-del");
+  var a=accounts.find(function(x){return x.id===id;});
+  if(!a)return;
+  if(t.hasAttribute("data-copy")){
+    var code=t.classList.contains("acct-code")?t.getAttribute("data-code"):totpCode(a.secret,a,Date.now());
+    if(code)copyText(code,"Code copied");
+    return;
+  }
+  if(t.hasAttribute("data-show")){shownSecrets[id]=!shownSecrets[id];renderAccounts();return;}
+  if(t.hasAttribute("data-edit")){
+    els.addName.value=a.name;els.addIssuer.value=a.issuer;els.addSecret.value=a.secret;
+    els.addAlgorithm.value=a.algorithm;els.addDigits.value=String(a.digits);els.addPeriod.value=String(a.period);
+    editingId=a.id;els.addAccountBtn.textContent="Save changes";els.cancelEditBtn.hidden=false;
+    setStatus(els.formStatus,"Editing "+a.name+". Change what you need, then tap Save changes.",true);
+    document.getElementById("addCard").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  if(t.hasAttribute("data-del")){
+    if(!armedDelete[id]){
+      armedDelete[id]=true;renderAccounts();
+      setTimeout(function(){if(armedDelete[id]){delete armedDelete[id];renderAccounts();}},4000);
+      return;
+    }
+    delete armedDelete[id];
+    accounts=accounts.filter(function(x){return x.id!==id;});
+    saveAccounts();addRecent("Removed "+a.name);renderAccounts();showToast("Account removed");
+  }
+});
+els.exportBtn.addEventListener("click",function(){
+  if(!accounts.length){setStatus(els.dataStatus,"Nothing to export yet. Add an account first.",false);return;}
+  var payload={app:"DTZ TOTP Authenticator",version:1,exported:new Date().toISOString(),accounts:accounts};
+  downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),accountsFileName());
+  addRecent("Exported "+accounts.length+" account"+(accounts.length===1?"":"s"));
+  setStatus(els.dataStatus,"Exported "+accounts.length+" account"+(accounts.length===1?"":"s")+". Keep the file safe, it holds your secrets.",true);
+});
+els.importBtn.addEventListener("click",function(){els.importFile.click();});
+els.importFile.addEventListener("change",function(){
+  var f=els.importFile.files&&els.importFile.files[0];
+  if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var data=JSON.parse(String(rd.result||""));
+      var incoming=sanitizeAccounts(Array.isArray(data)?data:data.accounts);
+      if(!incoming.length){setStatus(els.dataStatus,"No valid accounts found in that file.",false);return;}
+      var added=0;
+      incoming.forEach(function(a){
+        if(!accounts.some(function(x){return x.secret===a.secret&&x.name.toLowerCase()===a.name.toLowerCase();})){accounts.push(a);added++;}
+      });
+      saveAccounts();addRecent("Imported "+added+" account"+(added===1?"":"s"));renderAccounts();
+      setStatus(els.dataStatus,"Imported "+added+" account"+(added===1?"":"s")+".",true);
+    }catch(e){setStatus(els.dataStatus,"That file could not be read as JSON.",false);}
+    els.importFile.value="";
+  };
+  rd.readAsText(f);
+});
+els.copySummaryBtn.addEventListener("click",function(){
+  var left=accounts.length?secondsLeft(accounts[0].period,Date.now()):0;
+  copyText(buildSummary(accounts,accounts.length?left:undefined),"Summary copied");
+});
+els.reportBtn.addEventListener("click",function(){
+  downloadBlob(new Blob([buildReport(accounts,recent,new Date())],{type:"text/plain"}),reportFileName());
+  setStatus(els.dataStatus,"Report downloaded. It never contains secrets or codes.",true);
+});
+els.clearAllBtn.addEventListener("click",function(){
+  if(!accounts.length){setStatus(els.dataStatus,"There are no accounts to clear.",false);return;}
+  if(!clearArmed){
+    clearArmed=true;els.clearAllBtn.textContent="Tap again to clear all";
+    setTimeout(function(){if(clearArmed){clearArmed=false;els.clearAllBtn.textContent="Clear all accounts";}},4000);
+    return;
+  }
+  clearArmed=false;els.clearAllBtn.textContent="Clear all accounts";
+  var n=accounts.length;accounts=[];shownSecrets={};armedDelete={};lastCounter={};
+  saveAccounts();addRecent("Cleared "+n+" account"+(n===1?"":"s"));renderAccounts();
+  setStatus(els.dataStatus,"Cleared "+n+" account"+(n===1?"":"s")+".",true);
+});
+loadStore();
+els.addAlgorithm.value=settings.algorithm;els.addDigits.value=String(settings.digits);els.addPeriod.value=String(settings.period);
+renderAccounts();renderRecent();tick();
+setInterval(tick,250);
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
