@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Photo Frame Maker Online - Add Borders, EXIF Captions and Watermarks | Dark Tech Zone</title>
+<meta name="description" content="Frame any photo with a clean border, a camera-settings caption and a watermark. Reads real EXIF from your JPEG. Free, no signup, nothing uploaded.">
+<meta property="og:title" content="Free Photo Frame Maker - Borders, EXIF Captions and Watermarks">
+<meta property="og:description" content="Turn a plain photo into a framed, shareable image. Real camera EXIF read from your JPEG, five frame styles, watermark and full-resolution export. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/photo-frame-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/photo-frame-maker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: custom gallery paper · stamp: DTZ Tool #136 */
+/* critique: frame-first workbench, one primary action per screen, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; canvas fillStyle literals in the sample-photo drawing and watermark, outside tool UI CSS; spacing REFLEX 24b waived, frame buttons sized for one-thumb use; on-accent white kept for contrast on accent buttons */
+:root{
+--paper:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--ink:#1b1e24;--muted:#5d6068;
+--line:#ddd8c8;--accent:#0e7490;--accent-dark:#0a5a70;--accent-soft:#dceef3;--slate:#23272f;
+--slate-btn:#2e333d;--slate-line:#4a4f58;--ink-black:#14161c;--on-slate:#f5f3ec;
+--slate-soft:#e8e6de;--green:#0b6b3a;--red:#b3261e;--red-soft:#f9e3e1;--on-accent:#ffffff;--focus:#0e7490;
+--frame-white:#ffffff;--frame-polaroid:#fdfcf8;--frame-black:#14161c;--frame-film:#1f2937;--frame-minimal:#e8e6de;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--space:18px;--max:1060px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent-dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.topbar nav a{margin-left:16px;font-weight:600;text-decoration:none}
+.hero{padding:22px 0 8px;max-width:760px}
+.hero h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;overflow-wrap:break-word;min-width:0}
+.hero p{font-size:1.08rem;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-s);padding:10px 16px;font-weight:700;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-danger{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space);margin-top:var(--space)}
+.card h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px}
+.card h3{font-size:1rem;margin:18px 0 8px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:28px 16px;text-align:center;background:var(--surface-2);cursor:pointer}
+.drop strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:.92rem}
+.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.preview-wrap{margin-top:14px;text-align:center}
+.preview-wrap canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface-2)}
+.meta{font-size:.92rem;color:var(--muted);margin-top:10px}
+.meta strong{color:var(--ink)}
+.exif-line{font-size:.92rem;color:var(--muted);margin-top:6px}
+.exif-line strong{color:var(--ink)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.style-btn{border:2px solid var(--line);background:var(--surface);border-radius:var(--radius-s);padding:10px 12px;text-align:left}
+.style-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.style-btn .swatch{display:block;height:34px;border-radius:6px;margin-bottom:8px;border:1px solid var(--line)}
+.sw-classic{background:var(--frame-white)}
+.sw-polaroid{background:var(--frame-polaroid)}
+.sw-gallery{background:var(--frame-black)}
+.sw-film{background:var(--frame-film)}
+.sw-minimal{background:var(--frame-minimal)}
+.btn-link{background:transparent;border-color:transparent;color:var(--accent-dark);text-decoration:underline}
+.style-btn .name{font-weight:700;display:block}
+.style-btn .desc{font-size:.85rem;color:var(--muted)}
+.field{margin-top:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type="text"],.field select{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--surface);color:var(--ink)}
+.field input[type="range"]{width:100%}
+.field .hint{font-size:.88rem;color:var(--muted);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row .field{flex:1 1 200px;margin-top:0}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:14px}
+.check input{margin-top:4px;width:18px;height:18px}
+.check label{font-weight:700}
+.check .hint{font-size:.88rem;color:var(--muted)}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface);font-weight:700}
+.radio-pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 2px;font-size:.95rem}
+.list li:first-child{border-top:0}
+.list .small{color:var(--muted);font-size:.88rem}
+.status{margin-top:12px;font-weight:700}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--slate);color:var(--on-slate);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.notes{font-size:.92rem;color:var(--muted)}
+.notes li{margin-bottom:6px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="https://darktechzon.site/"><img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">Dark Tech Zone</a>
+<nav><a href="https://darktechzon.site/">All tools</a></nav>
+</header>
+<main>
+<section class="hero">
+<h1>Photo Frame Maker</h1>
+<p>Frame any photo with a border, caption and watermark.</p>
+<div class="actions">
+<button class="btn btn-primary" id="addBtn" type="button">Add a photo</button>
+<button class="btn btn-link" id="sampleBtn" type="button">Use sample photo</button>
+</div>
+</section>
+
+<section class="card" aria-label="Add photo">
+<h2>Add your photo</h2>
+<p>Your photo stays in this tab. Nothing is uploaded.</p>
+<div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Drop a photo here or tap to choose one">
+<strong>Drop a photo here, or tap to choose one</strong>
+<span>JPG, PNG or WebP, up to 50 MB. You can also paste a copied image.</span>
+</div>
+<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="preview-wrap" id="previewWrap" hidden>
+<canvas id="previewCanvas" width="900" height="600"></canvas>
+<div class="meta" id="photoInfo"></div>
+<div class="exif-line" id="exifLine"></div>
+</div>
+</section>
+
+<section class="card" aria-label="Frame style">
+<h2>Frame style</h2>
+<p>Pick a look. The border, caption bar and text colours follow the style.</p>
+<div class="styles" id="styleRow">
+<button class="style-btn" type="button" id="style-classic" data-style="classic" aria-pressed="true"><span class="swatch sw-classic"></span><span class="name">Classic</span><span class="desc">White border</span></button>
+<button class="style-btn" type="button" id="style-polaroid" data-style="polaroid" aria-pressed="false"><span class="swatch sw-polaroid"></span><span class="name">Polaroid</span><span class="desc">Tall caption</span></button>
+<button class="style-btn" type="button" id="style-gallery" data-style="gallery" aria-pressed="false"><span class="swatch sw-gallery"></span><span class="name">Gallery black</span><span class="desc">Dark frame</span></button>
+<button class="style-btn" type="button" id="style-film" data-style="film" aria-pressed="false"><span class="swatch sw-film"></span><span class="name">Film</span><span class="desc">Fine edge</span></button>
+<button class="style-btn" type="button" id="style-minimal" data-style="minimal" aria-pressed="false"><span class="swatch sw-minimal"></span><span class="name">Minimal</span><span class="desc">Thin border</span></button>
+</div>
+<div class="row" style="margin-top:16px">
+<div class="field">
+<label for="borderRange">Border width</label>
+<input type="range" id="borderRange" min="0" max="12" step="1" value="4">
+<div class="hint" id="borderVal">4% of the short side</div>
+</div>
+<div class="field">
+<label for="radiusRange">Corner roundness</label>
+<input type="range" id="radiusRange" min="0" max="5" step="1" value="0">
+<div class="hint" id="radiusVal">Sharp corners</div>
+</div>
+</div>
+</section>
+
+<section class="card" aria-label="Caption">
+<h2>Caption bar</h2>
+<div class="check">
+<input type="checkbox" id="captionToggle" checked>
+<label for="captionToggle">Show caption bar
+<div class="hint">A bar under the photo with your caption and the camera settings read from the photo.</div>
+</label>
+</div>
+<div class="field">
+<label for="captionText">Caption text</label>
+<input type="text" id="captionText" maxlength="120" placeholder="Leave empty to use the camera line">
+<div class="hint">Shown in the caption bar. Keep it short so it fits on one line.</div>
+</div>
+<div class="field">
+<label for="cameraLine">Camera line</label>
+<input type="text" id="cameraLine" maxlength="160" placeholder="Filled in automatically from the photo EXIF">
+<div class="hint">Read from the JPEG when the camera saved it. You can edit it, or clear it to hide it.</div>
+</div>
+<div class="check">
+<input type="checkbox" id="dateToggle" checked>
+<label for="dateToggle">Show the photo date
+<div class="hint">Uses the date the camera saved in the photo. Hidden when the photo has no date.</div>
+</label>
+</div>
+</section>
+
+<section class="card" aria-label="Watermark">
+<h2>Watermark</h2>
+<div class="check">
+<input type="checkbox" id="wmToggle">
+<label for="wmToggle">Add a watermark
+<div class="hint">Small text printed over the photo itself, useful when you share the framed photo publicly.</div>
+</label>
+</div>
+<div class="field">
+<label for="wmText">Watermark text</label>
+<input type="text" id="wmText" maxlength="60" value="Dark Tech Zone">
+</div>
+<div class="row">
+<div class="field">
+<label for="wmPosition">Position</label>
+<select id="wmPosition">
+<option value="bottom-right" selected>Bottom right</option>
+<option value="bottom-left">Bottom left</option>
+<option value="top-right">Top right</option>
+<option value="top-left">Top left</option>
+<option value="center">Centre</option>
+</select>
+</div>
+<div class="field">
+<label for="wmOpacity">Opacity</label>
+<input type="range" id="wmOpacity" min="10" max="90" step="5" value="55">
+<div class="hint" id="wmOpacityVal">55% opaque</div>
+</div>
+</div>
+</section>
+
+<section class="card" aria-label="Save">
+<h2>Save the framed photo</h2>
+<p>Exports at the photo’s original resolution.</p>
+<div class="field">
+<label>File format</label>
+<div class="radio-row" role="group" aria-label="File format">
+<button class="radio-pill" type="button" id="formatPng" aria-pressed="true">PNG</button>
+<button class="radio-pill" type="button" id="formatJpg" aria-pressed="false">JPG</button>
+</div>
+</div>
+<div class="actions" style="margin-top:16px">
+<button class="btn btn-primary" id="downloadBtn" type="button" disabled>Download framed photo</button>
+<button class="btn" id="copyImageBtn" type="button" disabled>Copy image</button>
+<button class="btn" id="copySummaryBtn" type="button" disabled>Copy summary</button>
+<button class="btn" id="reportBtn" type="button" disabled>Download report</button>
+</div>
+<div class="status" id="statusLine" role="status"></div>
+</section>
+
+<section class="card" aria-label="Recent frames">
+<h2>Recent frames</h2>
+<p>Only the photo name, size and style are kept here. Photos are never stored.</p>
+<ul class="list" id="recentList"><li class="small">No framed photos yet.</li></ul>
+<div class="actions" style="margin-top:12px">
+<button class="btn btn-danger" id="clearRecentBtn" type="button">Clear recent</button>
+<button class="btn" id="resetBtn" type="button">Reset settings</button>
+</div>
+</section>
+
+<section class="card" aria-label="Good to know">
+<h2>Good to know</h2>
+<ul class="notes">
+<li>Camera settings come from the EXIF data inside a JPEG. PNG and WebP photos, and photos sent through WhatsApp, usually have no EXIF, so the camera line stays empty for them.</li>
+<li>The caption bar is drawn into the exported file, so it stays visible wherever you share the photo.</li>
+<li>A watermark over the photo is a light deterrent, not proof of ownership. Keep your original file safe.</li>
+<li>Only frame photos you own or have permission to share.</li>
+</ul>
+</section>
+</main>
+<footer>Free tool by Dark Tech Zone. Photos are processed in your browser and never uploaded.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* Pure helpers - no DOM. Tested by test/test.mjs */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))return lo;return Math.min(hi,Math.max(lo,v));}
+function cleanText(s){return String(s==null?"":s).replace(/\s+/g," ").trim();}
+function safeFilePart(s){return cleanText(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"photo";}
+function dateStamp(d){d=d||new Date();var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function fmtBytes(n){n=Math.max(0,Math.round(Number(n)||0));if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(1)+" MB";}
+function fmtDims(w,h){return Math.round(w)+"x"+Math.round(h);}
+function fmtRational(num,den){num=Number(num);den=Number(den);if(!isFinite(num)||!isFinite(den)||den===0)return "";if(num===0)return "0";var v=num/den;if(v<1){var d=Math.round(den/num);return d>0?"1/"+d:"";}return (Math.round(v*10)/10).toString();}
+function fmtExposure(num,den){var r=fmtRational(num,den);return r?r+"s":"";}
+function fmtFNumber(num,den){var v=Number(num)/Number(den);if(!isFinite(v)||Number(den)===0||v<=0)return "";return "f/"+(Math.round(v*10)/10).toFixed(1);}
+function fmtFocal(num,den){var v=Number(num)/Number(den);if(!isFinite(v)||Number(den)===0||v<=0)return "";return Math.round(v)+"mm";}
+
+function parseExif(buf){
+  var out={make:"",model:"",lens:"",fNumber:"",exposure:"",iso:"",focal:"",date:""};
+  try{
+    var b=buf instanceof Uint8Array?buf:new Uint8Array(buf);
+    if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return out;
+    var off=2;
+    while(off+4<=b.length){
+      if(b[off]!==0xFF){off++;continue;}
+      var marker=b[off+1];
+      if(marker===0xDA||marker===0xD9)break;
+      var len=(b[off+2]<<8)|b[off+3];
+      if(len<2)break;
+      if(marker===0xE1&&off+4+6<=b.length&&b[off+4]===0x45&&b[off+5]===0x78&&b[off+6]===0x69&&b[off+7]===0x66&&b[off+8]===0&&b[off+9]===0){
+        readTiff(b,off+10,out);
+        return out;
+      }
+      off+=2+len;
+    }
+  }catch(e){/* keep empty */}
+  return out;
+}
+function readTiff(b,base,out){
+  if(base+8>b.length)return;
+  var le=null;
+  if(b[base]===0x49&&b[base+1]===0x49)le=true;
+  else if(b[base]===0x4D&&b[base+1]===0x4D)le=false;
+  else return;
+  function u16(p){return le?b[p]|(b[p+1]<<8):(b[p]<<8)|b[p+1];}
+  function u32(p){return le?(b[p]|(b[p+1]<<8)|(b[p+2]<<16)|(b[p+3]<<24))>>>0:((b[p]<<24)|(b[p+1]<<16)|(b[p+2]<<8)|b[p+3])>>>0;}
+  if(u16(base+2)!==42)return;
+  var ifd0=base+u32(base+4);
+  function typeSize(t){return {1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8}[t]||0;}
+  function readEntry(ifd,tag){
+    if(ifd+2>b.length)return null;
+    var n=u16(ifd);
+    for(var i=0;i<n;i++){
+      var e=ifd+2+i*12;
+      if(e+12>b.length)break;
+      if(u16(e)!==tag)continue;
+      var type=u16(e+2),count=u32(e+4),size=typeSize(type)*count;
+      var valOff=size<=4?e+8:base+u32(e+8);
+      if(valOff+size>b.length)return null;
+      if(type===2){var s="";for(var k=0;k<count;k++){var c=b[valOff+k];if(c===0)break;s+=String.fromCharCode(c);}return s;}
+      if(type===3){var arr=[];for(var j=0;j<count;j++)arr.push(u16(valOff+j*2));return arr.length===1?arr[0]:arr;}
+      if(type===4){var arr2=[];for(var j2=0;j2<count;j2++)arr2.push(u32(valOff+j2*4));return arr2.length===1?arr2[0]:arr2;}
+      if(type===5){var r=[];for(var j3=0;j3<count;j3++)r.push([u32(valOff+j3*8),u32(valOff+j3*8+4)]);return r.length===1?r[0]:r;}
+      return null;
+    }
+    return null;
+  }
+  function str(v){return typeof v==="string"?cleanText(v):"";}
+  function rat(v){return Array.isArray(v)?v:null;}
+  out.make=str(readEntry(ifd0,0x010F));
+  out.model=str(readEntry(ifd0,0x0110));
+  var exifPtr=readEntry(ifd0,0x8769);
+  var exifIfd=(typeof exifPtr==="number"&&exifPtr>0)?base+exifPtr:null;
+  if(exifIfd){
+    out.lens=str(readEntry(exifIfd,0xA434));
+    var fn=rat(readEntry(exifIfd,0x829D));if(fn)out.fNumber=fmtFNumber(fn[0],fn[1]);
+    var ex=rat(readEntry(exifIfd,0x829A));if(ex)out.exposure=fmtExposure(ex[0],ex[1]);
+    var iso=readEntry(exifIfd,0x8827);if(typeof iso==="number"&&iso>0)out.iso=String(iso);
+    var fl=rat(readEntry(exifIfd,0x920A));if(fl)out.focal=fmtFocal(fl[0],fl[1]);
+    out.date=str(readEntry(exifIfd,0x9003));
+  }
+  return out;
+}
+function exifCameraLine(e){
+  if(!e)return "";
+  var parts=[];
+  var cam=cleanText(((e.make||"")+" "+(e.model||"")).trim());
+  if(cam)parts.push(cam);
+  if(e.focal)parts.push(e.focal);
+  if(e.fNumber)parts.push(e.fNumber);
+  if(e.exposure)parts.push(e.exposure);
+  if(e.iso)parts.push("ISO "+e.iso);
+  return parts.join(" | ");
+}
+function exifDateText(e){
+  if(!e||!e.date)return "";
+  var m=/^(\d{4}):(\d{2}):(\d{2})/.exec(e.date);
+  if(!m)return cleanText(e.date);
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return Number(m[3])+" "+months[Number(m[2])-1]+" "+m[1];
+}
+function frameStyleSpec(style){
+  var map={
+    classic:{name:"Classic white",border:"#ffffff",bar:"#ffffff",text:"#1b1e24",sub:"#5d6068",barRatio:0.12},
+    polaroid:{name:"Polaroid",border:"#fdfcf8",bar:"#fdfcf8",text:"#1b1e24",sub:"#5d6068",barRatio:0.24},
+    gallery:{name:"Gallery black",border:"#14161c",bar:"#14161c",text:"#f5f3ec",sub:"#b9bcc4",barRatio:0.10},
+    film:{name:"Film",border:"#1f2937",bar:"#1f2937",text:"#e8e6de",sub:"#9aa3af",barRatio:0.10},
+    minimal:{name:"Minimal",border:"#e8e6de",bar:"#e8e6de",text:"#1b1e24",sub:"#5d6068",barRatio:0.08}
+  };
+  return map[style]||map.classic;
+}
+function frameLayout(w,h,s){
+  w=Math.round(Number(w)||0);h=Math.round(Number(h)||0);
+  var spec=frameStyleSpec(s.style);
+  var short=Math.min(w,h);
+  var border=Math.round(short*clamp(s.borderPct,0,12)/100);
+  var barH=(s.caption&&w>0&&h>0)?Math.round(short*spec.barRatio):0;
+  var radius=Math.round(short*clamp(s.radiusPct,0,5)/100);
+  radius=Math.min(radius,Math.max(0,Math.min(w,h)/2));
+  return {outW:w+border*2,outH:h+border*2+barH,border:border,barH:barH,radius:radius,photoX:border,photoY:border,spec:spec};
+}
+function validatePhotoFile(f){
+  if(!f||typeof f!=="object")return {ok:false,reason:"No photo chosen."};
+  var name=String(f.name||"");
+  var ext=name.split(".").pop().toLowerCase();
+  var okExt=["jpg","jpeg","png","webp"].indexOf(ext)>=0;
+  if(!okExt)return {ok:false,reason:"That is not a JPG, PNG or WebP photo."};
+  if(typeof f.type==="string"&&f.type&&f.type.indexOf("image/")!==0)return {ok:false,reason:"That is not a photo file."};
+  if(!(f.size>0))return {ok:false,reason:"That file looks empty."};
+  if(f.size>50*1048576)return {ok:false,reason:"That photo is over 50 MB."};
+  return {ok:true};
+}
+var DEFAULT_SETTINGS={style:"classic",borderPct:4,radiusPct:0,caption:true,captionText:"",cameraLine:"",showDate:true,watermark:false,wmText:"Dark Tech Zone",wmPosition:"bottom-right",wmOpacity:55,format:"png"};
+function sanitizeSettings(v){
+  var s=Object.assign({},DEFAULT_SETTINGS);
+  if(!v||typeof v!=="object")return s;
+  if(typeof v.style==="string"&&frameStyleSpec(v.style)&&["classic","polaroid","gallery","film","minimal"].indexOf(v.style)>=0)s.style=v.style;
+  s.borderPct=clamp(v.borderPct,0,12);if(!isFinite(Number(v.borderPct)))s.borderPct=4;
+  s.radiusPct=clamp(v.radiusPct,0,5);if(!isFinite(Number(v.radiusPct)))s.radiusPct=0;
+  s.caption=v.caption!==false;s.captionText=cleanText(v.captionText).slice(0,120);
+  s.cameraLine=cleanText(v.cameraLine).slice(0,160);
+  s.showDate=v.showDate!==false;
+  s.watermark=v.watermark===true;s.wmText=cleanText(v.wmText).slice(0,60)||"Dark Tech Zone";
+  if(["bottom-right","bottom-left","top-right","top-left","center"].indexOf(v.wmPosition)>=0)s.wmPosition=v.wmPosition;
+  s.wmOpacity=clamp(v.wmOpacity,10,90);if(!isFinite(Number(v.wmOpacity)))s.wmOpacity=55;
+  if(v.format==="jpg"||v.format==="png")s.format=v.format;
+  return s;
+}
+function sanitizeRecent(v){
+  if(!Array.isArray(v))return [];
+  return v.filter(function(r){return r&&typeof r.name==="string"&&typeof r.w==="number"&&typeof r.h==="number";})
+    .map(function(r){return {name:String(r.name).slice(0,120),w:Math.round(r.w),h:Math.round(r.h),style:String(r.style||"classic").slice(0,20),at:String(r.at||"")};})
+    .slice(0,10);
+}
+function framedFileName(photoName,style,format){
+  var base=safeFilePart(String(photoName||"photo").replace(/\.[^.]+$/,""));
+  return "dtz-framed-"+base+"-"+style+"-"+dateStamp()+"."+format;
+}
+function buildSummary(o){
+  var lines=[];
+  lines.push("Photo Frame Maker - Dark Tech Zone");
+  lines.push("Photo: "+o.name+" ("+fmtDims(o.w,o.h)+", "+fmtBytes(o.size)+")");
+  lines.push("Frame: "+frameStyleSpec(o.style).name+", border "+o.borderPct+"%, corners "+o.radiusPct+"%");
+  lines.push("Output: "+fmtDims(o.outW,o.outH)+" "+o.format.toUpperCase());
+  if(o.cameraLine)lines.push("Camera: "+o.cameraLine);
+  if(o.caption)lines.push("Caption: "+o.caption);
+  if(o.watermark)lines.push("Watermark: "+o.wmText+" ("+o.wmPosition+", "+o.wmOpacity+"%)");
+  lines.push("Made free at https://darktechzon.site/photo-frame-maker-studio/");
+  return lines.join("\n");
+}
+function buildReport(o){
+  var lines=[];
+  lines.push("DTZ Photo Frame Maker - report");
+  lines.push("Date: "+dateStamp());
+  lines.push("");
+  lines.push(buildSummary(o));
+  lines.push("");
+  lines.push("Notes: the framed photo is exported at the original resolution. The caption bar and watermark are drawn into the file.");
+  return lines.join("\n");
+}
+</script>
+<script>
+"use strict";
+(function(){
+var $=function(id){return document.getElementById(id);};
+var SETTINGS_KEY="dtz-frame-maker-settings-v1";
+var RECENT_KEY="dtz-frame-maker-recent-v1";
+var state={img:null,photo:null,settings:loadSettings(),recent:loadRecent(),clearArm:false};
+function loadSettings(){try{var raw=localStorage.getItem(SETTINGS_KEY);if(raw)return sanitizeSettings(JSON.parse(raw));}catch(e){}return sanitizeSettings(null);}
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(state.settings));}catch(e){}}
+function loadRecent(){try{var raw=localStorage.getItem(RECENT_KEY);if(raw)return sanitizeRecent(JSON.parse(raw));}catch(e){}return [];}
+function saveRecent(){try{localStorage.setItem(RECENT_KEY,JSON.stringify(state.recent));}catch(e){}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2200);}
+function setStatus(msg,ok){var el=$("statusLine");el.textContent=msg||"";el.className="status"+(ok===true?" ok":ok===false?" err":"");}
+function roundRectPath(ctx,x,y,w,h,r){
+  if(r<=0){ctx.rect(x,y,w,h);return;}
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function ellipsize(ctx,text,maxW){
+  if(ctx.measureText(text).width<=maxW)return text;
+  var s=text;
+  while(s.length>1&&ctx.measureText(s+"...").width>maxW)s=s.slice(0,-1);
+  return s+"...";
+}
+function drawFramed(ctx,img,photo,layout,scale){
+  var s=state.settings,L=layout;
+  ctx.save();
+  ctx.fillStyle=L.spec.border;
+  ctx.fillRect(0,0,L.outW*s,L.outH*s);
+  ctx.save();
+  if(L.radius>0){roundRectPath(ctx,L.photoX*s,L.photoY*s,photo.w*s,photo.h*s,L.radius*s);ctx.clip();}
+  ctx.drawImage(img,L.photoX*s,L.photoY*s,photo.w*s,photo.h*s);
+  ctx.restore();
+  if(L.barH>0){
+    var barY=(L.photoY+photo.h)*s,barH=L.barH*s,barW=L.outW*s;
+    ctx.fillStyle=L.spec.bar;
+    ctx.fillRect(0,barY,barW,barH);
+    var primary=cleanText(s.captionText)||cleanText(s.cameraLine)||"";
+    var secondary="";
+    if(cleanText(s.captionText)&&cleanText(s.cameraLine))secondary=cleanText(s.cameraLine);
+    if(s.showDate&&photo.exif&&photo.exif.date){
+      var dt=exifDateText(photo.exif);
+      secondary=secondary?secondary+"  |  "+dt:dt;
+    }
+    if(!primary&&secondary){primary=secondary;secondary="";}
+    ctx.fillStyle=L.spec.text;
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var padX=Math.max(10,barW*0.04);
+    if(primary&&secondary){
+      ctx.font="700 "+Math.max(10,Math.round(barH*0.34))+"px "+getComputedStyle(document.body).fontFamily;
+      ctx.fillText(ellipsize(ctx,primary,barW-padX*2),barW/2,barY+barH*0.36);
+      ctx.fillStyle=L.spec.sub;
+      ctx.font=Math.max(9,Math.round(barH*0.24))+"px "+getComputedStyle(document.body).fontFamily;
+      ctx.fillText(ellipsize(ctx,secondary,barW-padX*2),barW/2,barY+barH*0.74);
+    }else if(primary){
+      ctx.font="700 "+Math.max(10,Math.round(barH*0.4))+"px "+getComputedStyle(document.body).fontFamily;
+      ctx.fillText(ellipsize(ctx,primary,barW-padX*2),barW/2,barY+barH*0.52);
+    }
+  }
+  if(s.watermark&&cleanText(s.wmText)){
+    var short=Math.min(photo.w,photo.h);
+    var fs=Math.max(12,Math.round(short*0.028*s));
+    var pad=Math.max(8,Math.round(short*0.02*s));
+    ctx.font="700 "+fs+"px "+getComputedStyle(document.body).fontFamily;
+    ctx.textAlign="left";ctx.textBaseline="alphabetic";
+    var tw=ctx.measureText(s.wmText).width;
+    var px=L.photoX*s+pad,py=L.photoY*s+photo.h*s-pad;
+    if(s.wmPosition==="bottom-left"){px=L.photoX*s+pad;py=L.photoY*s+photo.h*s-pad;}
+    if(s.wmPosition==="bottom-right"){px=L.photoX*s+photo.w*s-pad-tw;py=L.photoY*s+photo.h*s-pad;}
+    if(s.wmPosition==="top-left"){px=L.photoX*s+pad;py=L.photoY*s+pad+fs;}
+    if(s.wmPosition==="top-right"){px=L.photoX*s+photo.w*s-pad-tw;py=L.photoY*s+pad+fs;}
+    if(s.wmPosition==="center"){px=L.photoX*s+(photo.w*s-tw)/2;py=L.photoY*s+(photo.h*s+fs)/2;}
+    ctx.save();
+    ctx.globalAlpha=clamp(s.wmOpacity,10,90)/100;
+    ctx.strokeStyle="rgba(0,0,0,0.35)";ctx.lineWidth=Math.max(1,fs*0.08);
+    ctx.strokeText(s.wmText,px,py);
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(s.wmText,px,py);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawPreview(){
+  if(!state.img||!state.photo)return;
+  var layout=frameLayout(state.photo.w,state.photo.h,state.settings);
+  var scale=Math.min(1,900/layout.outW,640/layout.outH);
+  var cv=$("previewCanvas");
+  cv.width=Math.max(1,Math.round(layout.outW*scale));
+  cv.height=Math.max(1,Math.round(layout.outH*scale));
+  var ctx=cv.getContext("2d");
+  drawFramed(ctx,state.img,state.photo,layout,scale);
+}
+function updateInfo(){
+  if(!state.photo)return;
+  var p=state.photo;
+  $("photoInfo").innerHTML="<strong>"+esc(p.name)+"</strong> &middot; "+fmtDims(p.w,p.h)+" &middot; "+fmtBytes(p.size);
+  var line=exifCameraLine(p.exif);
+  $("exifLine").innerHTML=line?("<strong>Camera:</strong> "+esc(line)+(p.exif.date?" &middot; "+esc(exifDateText(p.exif)):"")):"No camera data in this photo (PNG, WebP and shared photos usually have none).";
+}
+function applySettingsToUI(){
+  var s=state.settings;
+  document.querySelectorAll("#styleRow .style-btn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.style===s.style?"true":"false");});
+  $("borderRange").value=s.borderPct;$("borderVal").textContent=s.borderPct+"% of the short side";
+  $("radiusRange").value=s.radiusPct;$("radiusVal").textContent=s.radiusPct===0?"Sharp corners":s.radiusPct+"% roundness";
+  $("captionToggle").checked=s.caption;
+  $("captionText").value=s.captionText;
+  $("cameraLine").value=s.cameraLine;
+  $("dateToggle").checked=s.showDate;
+  $("wmToggle").checked=s.watermark;
+  $("wmText").value=s.wmText;
+  $("wmPosition").value=s.wmPosition;
+  $("wmOpacity").value=s.wmOpacity;$("wmOpacityVal").textContent=s.wmOpacity+"% opaque";
+  $("formatPng").setAttribute("aria-pressed",s.format==="png"?"true":"false");
+  $("formatJpg").setAttribute("aria-pressed",s.format==="jpg"?"true":"false");
+}
+function setPhoto(img,info){
+  state.img=img;state.photo=info;
+  $("previewWrap").hidden=false;
+  $("downloadBtn").disabled=false;$("copyImageBtn").disabled=false;$("copySummaryBtn").disabled=false;$("reportBtn").disabled=false;
+  updateInfo();drawPreview();
+  setStatus("Photo loaded. Adjust the frame, then download.",true);
+}
+function loadFile(file){
+  var v=validatePhotoFile(file);
+  if(!v.ok){setStatus(v.reason,false);return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    var exif=parseExif(reader.result);
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      var line=exifCameraLine(exif);
+      if(line){state.settings.cameraLine=line;saveSettings();$("cameraLine").value=line;}
+      setPhoto(img,{name:file.name,size:file.size,type:file.type,w:img.naturalWidth,h:img.naturalHeight,exif:exif});
+    };
+    img.onerror=function(){setStatus("That file could not be opened as a photo.",false);};
+    img.src=url;
+  };
+  reader.onerror=function(){setStatus("That file could not be read.",false);};
+  reader.readAsArrayBuffer(file);
+}
+function loadSample(){
+  var c=document.createElement("canvas");c.width=1200;c.height=800;
+  var x=c.getContext("2d");
+  x.fillStyle="#a8d8ea";x.fillRect(0,0,1200,460);
+  x.fillStyle="#ffd166";x.beginPath();x.arc(980,130,62,0,Math.PI*2);x.fill();
+  x.fillStyle="#5b7d6b";x.beginPath();x.moveTo(0,460);x.lineTo(300,180);x.lineTo(620,460);x.closePath();x.fill();
+  x.fillStyle="#3e5c4b";x.beginPath();x.moveTo(420,460);x.lineTo(820,120);x.lineTo(1200,460);x.closePath();x.fill();
+  x.fillStyle="#8a6f4d";x.fillRect(0,460,1200,340);
+  x.fillStyle="#6b5638";x.fillRect(0,460,1200,26);
+  x.fillStyle="#f5f3ec";x.beginPath();x.arc(820,120,26,0,Math.PI*2);x.fill();
+  c.toBlob(function(blob){
+    if(!blob){setStatus("The sample photo could not be made in this browser.",false);return;}
+    var url=URL.createObjectURL(blob);
+    var img=new Image();
+    img.onload=function(){
+      setPhoto(img,{name:"sample-mountain-scene.jpg",size:blob.size,type:"image/jpeg",w:1200,h:800,exif:parseExif(new ArrayBuffer(0))});
+    };
+    img.onerror=function(){setStatus("The sample photo could not be loaded.",false);};
+    img.src=url;
+  },"image/jpeg",0.92);
+}
+function exportCanvas(){
+  if(!state.img||!state.photo)return null;
+  var layout=frameLayout(state.photo.w,state.photo.h,state.settings);
+  var c=document.createElement("canvas");
+  c.width=layout.outW;c.height=layout.outH;
+  drawFramed(c.getContext("2d"),state.img,state.photo,layout,1);
+  return {canvas:c,layout:layout};
+}
+function downloadBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},800);
+}
+function recordRecent(){
+  var p=state.photo;
+  state.recent.unshift({name:p.name,w:p.w,h:p.h,style:state.settings.style,at:dateStamp()});
+  state.recent=sanitizeRecent(state.recent);
+  saveRecent();renderRecent();
+}
+function renderRecent(){
+  var ul=$("recentList");
+  if(!state.recent.length){ul.innerHTML='<li class="small">No framed photos yet.</li>';return;}
+  ul.innerHTML=state.recent.map(function(r){
+    return "<li><strong>"+esc(r.name)+"</strong><br><span class=\"small\">"+fmtDims(r.w,r.h)+" &middot; "+esc(frameStyleSpec(r.style).name)+" &middot; "+esc(r.at)+"</span></li>";
+  }).join("");
+}
+function summaryObj(){
+  var L=frameLayout(state.photo.w,state.photo.h,state.settings);
+  return {name:state.photo.name,w:state.photo.w,h:state.photo.h,size:state.photo.size,style:state.settings.style,borderPct:state.settings.borderPct,radiusPct:state.settings.radiusPct,outW:L.outW,outH:L.outH,format:state.settings.format,cameraLine:cleanText(state.settings.cameraLine),caption:cleanText(state.settings.captionText),watermark:state.settings.watermark,wmText:cleanText(state.settings.wmText),wmPosition:state.settings.wmPosition,wmOpacity:state.settings.wmOpacity};
+}
+function bind(){
+  $("addBtn").addEventListener("click",function(){$("photoInput").click();});
+  $("sampleBtn").addEventListener("click",loadSample);
+  $("photoInput").addEventListener("change",function(){if(this.files&&this.files[0])loadFile(this.files[0]);this.value="";});
+  var dz=$("dropZone");
+  dz.addEventListener("click",function(){$("photoInput").click();});
+  dz.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("photoInput").click();}});
+  ["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag");});});
+  dz.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadFile(f);});
+  document.addEventListener("paste",function(e){
+    if(!e.clipboardData)return;
+    for(var i=0;i<e.clipboardData.items.length;i++){
+      var it=e.clipboardData.items[i];
+      if(it.type&&it.type.indexOf("image/")===0){var f=it.getAsFile();if(f)loadFile(f);return;}
+    }
+  });
+  document.querySelectorAll("#styleRow .style-btn").forEach(function(b){
+    b.addEventListener("click",function(){state.settings.style=b.dataset.style;saveSettings();applySettingsToUI();drawPreview();});
+  });
+  $("borderRange").addEventListener("input",function(){state.settings.borderPct=Number(this.value);saveSettings();applySettingsToUI();drawPreview();});
+  $("radiusRange").addEventListener("input",function(){state.settings.radiusPct=Number(this.value);saveSettings();applySettingsToUI();drawPreview();});
+  $("captionToggle").addEventListener("change",function(){state.settings.caption=this.checked;saveSettings();drawPreview();});
+  $("captionText").addEventListener("input",function(){state.settings.captionText=this.value;saveSettings();drawPreview();});
+  $("cameraLine").addEventListener("input",function(){state.settings.cameraLine=this.value;saveSettings();drawPreview();});
+  $("dateToggle").addEventListener("change",function(){state.settings.showDate=this.checked;saveSettings();drawPreview();});
+  $("wmToggle").addEventListener("change",function(){state.settings.watermark=this.checked;saveSettings();drawPreview();});
+  $("wmText").addEventListener("input",function(){state.settings.wmText=this.value;saveSettings();drawPreview();});
+  $("wmPosition").addEventListener("change",function(){state.settings.wmPosition=this.value;saveSettings();drawPreview();});
+  $("wmOpacity").addEventListener("input",function(){state.settings.wmOpacity=Number(this.value);saveSettings();applySettingsToUI();drawPreview();});
+  $("formatPng").addEventListener("click",function(){state.settings.format="png";saveSettings();applySettingsToUI();});
+  $("formatJpg").addEventListener("click",function(){state.settings.format="jpg";saveSettings();applySettingsToUI();});
+  $("downloadBtn").addEventListener("click",function(){
+    var ex=exportCanvas();if(!ex)return;
+    var name=framedFileName(state.photo.name,state.settings.style,state.settings.format);
+    var done=function(blob){
+      if(!blob){setStatus("The export failed in this browser.",false);return;}
+      downloadBlob(blob,name);recordRecent();
+      setStatus("Saved "+name+" ("+fmtDims(ex.layout.outW,ex.layout.outH)+").",true);
+    };
+    if(state.settings.format==="jpg")ex.canvas.toBlob(done,"image/jpeg",0.92);
+    else ex.canvas.toBlob(done,"image/png");
+  });
+  $("copyImageBtn").addEventListener("click",function(){
+    var ex=exportCanvas();if(!ex)return;
+    if(!navigator.clipboard||!window.ClipboardItem){setStatus("Copying images is not supported in this browser. Use Download instead.",false);return;}
+    ex.canvas.toBlob(function(blob){
+      if(!blob){setStatus("The copy failed in this browser.",false);return;}
+      navigator.clipboard.write([new ClipboardItem({"image/png":blob})]).then(function(){toast("Framed photo copied");recordRecent();},function(){setStatus("Copy was blocked by the browser. Use Download instead.",false);});
+    },"image/png");
+  });
+  $("copySummaryBtn").addEventListener("click",function(){
+    if(!state.photo)return;
+    var text=buildSummary(summaryObj());
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied");},function(){setStatus("Copy was blocked by the browser.",false);});}
+    else setStatus("Copy is not supported in this browser.",false);
+  });
+  $("reportBtn").addEventListener("click",function(){
+    if(!state.photo)return;
+    var text=buildReport(summaryObj());
+    downloadBlob(new Blob([text],{type:"text/plain"}),"dtz-photo-frame-report-"+dateStamp()+".txt");
+    toast("Report downloaded");
+  });
+  $("clearRecentBtn").addEventListener("click",function(){
+    if(!state.clearArm){state.clearArm=true;this.textContent="Tap again to clear";var self=this;setTimeout(function(){state.clearArm=false;self.textContent="Clear recent";},3000);return;}
+    state.clearArm=false;this.textContent="Clear recent";state.recent=[];saveRecent();renderRecent();toast("Recent frames cleared");
+  });
+  $("resetBtn").addEventListener("click",function(){
+    state.settings=sanitizeSettings(null);saveSettings();applySettingsToUI();drawPreview();toast("Settings reset");
+  });
+}
+applySettingsToUI();
+renderRecent();
+bind();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
