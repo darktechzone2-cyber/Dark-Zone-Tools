@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Moon Phase Checker - Tonight's Moon, Full Moon Dates | Dark Tech Zone</title>
+<meta name="description" content="Check tonight's moon phase free: illumination, moon age, next full moon and new moon dates, and a full month moon calendar. No signup, works on phone.">
+<meta property="og:title" content="Free Moon Phase Checker - Tonight's Moon and Full Moon Dates">
+<meta property="og:description" content="See tonight's moon exactly as it looks, with illumination, moon age, next full and new moon dates and a month calendar. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/moon-phase-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/moon-phase-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark - genre: atmospheric - macrostructure: Workbench - theme: custom night paper - stamp: DTZ Tool #140 */
+/* critique: the rendered moon is the signature, calendar second, one primary action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; moon colours are semantic tokens */
+:root{
+--paper:#eef0f6;--surface:#ffffff;--surface-2:#e3e7f2;--ink:#1a2033;--muted:#565f7a;
+--line:#c9cfe2;--accent:#3730a3;--accent-dark:#312e81;--accent-soft:#e0e7ff;
+--slate:#141a33;--on-slate:#eef0fb;--on-accent:#ffffff;--focus:#3730a3;
+--moon-lit:#f5edd2;--moon-dark:#2b3350;--moon-edge:#8a90ad;--star:#c7cdf0;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--slate);color:var(--on-slate)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700;letter-spacing:.02em}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-slate);text-decoration:none;font-size:15px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.trust span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
+button{font-family:var(--font-body);font-size:15px;font-weight:600;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-dark)}
+input[type="date"]{font-family:var(--font-body);font-size:15px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);padding:10px 12px;min-height:44px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+#status{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.moon-wrap{text-align:center;background:var(--slate);border-radius:var(--radius);padding:20px 12px;color:var(--on-slate)}
+canvas#moon{max-width:100%;height:auto}
+.phase-name{font-family:var(--font-display);font-size:30px;font-weight:600;margin-top:8px}
+.phase-sub{color:var(--star);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface-2);border-radius:var(--radius-s);padding:12px}
+.stat .name{font-size:13px;color:var(--muted);font-weight:700}
+.stat .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .note{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.cal .dow{font-size:12.5px;color:var(--muted);font-weight:700;text-align:center;padding:4px 0}
+.cal button.day{padding:6px 2px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;border-radius:var(--radius-s)}
+.cal button.day.today{border-color:var(--accent);background:var(--accent-soft)}
+.cal button.day.selected{border-color:var(--accent-dark);box-shadow:inset 0 0 0 2px var(--accent)}
+.cal .empty{min-height:64px}
+ul.guide{margin:8px 0 0;padding-left:20px}
+ul.guide li{margin:5px 0}
+.recent-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+footer{color:var(--muted);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--slate);color:var(--on-slate);padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Moon Phase Studio","url":"https://darktechzon.site/moon-phase-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free moon phase checker with tonight's moon, illumination, moon age, next full moon and new moon dates and a month calendar."}
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <span class="brand">Dark Tech Zone</span>
+    <nav><a href="https://darktechzon.site/">All tools</a><a href="https://darktechzon.site/guides/">Guides</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <h1>Moon Phase Checker</h1>
+  <p class="lede">See tonight's moon exactly as it looks, and find the next full moon.</p>
+  <div class="trust"><span>100% free</span><span>No signup</span><span>Any date</span><span>Works on phone</span></div>
+
+  <div class="panel">
+    <h2>Pick a date</h2>
+    <p class="hint">Tonight is loaded first. Jump to any date, past or future, or step one day at a time.</p>
+    <div class="row">
+      <button id="todayBtn" class="primary" type="button">Tonight</button>
+      <button id="prevBtn" type="button">Previous day</button>
+      <button id="nextBtn" type="button">Next day</button>
+      <label class="field">Date <input type="date" id="dateInput"></label>
+      <button id="goBtn" type="button">Show this date</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="moon-wrap">
+        <canvas id="moon" width="320" height="320" aria-label="Moon as it appears on the selected date"></canvas>
+        <div class="phase-name" id="phaseName">Moon</div>
+        <div class="phase-sub" id="phaseSub"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel">
+      <h2>Coming up</h2>
+      <p class="hint">The next four quarter points of the moon, from the selected date.</p>
+      <table aria-label="Upcoming moon phases">
+        <thead><tr><th>Phase</th><th>Date</th><th>In</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+      <ul class="guide" id="guideList"></ul>
+      <div class="row">
+        <button id="copyBtn" type="button">Copy summary</button>
+        <button id="reportBtn" type="button">Download report</button>
+        <button id="shareBtn" type="button">Share on WhatsApp</button>
+        <button id="pngBtn" type="button">Download moon PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Moon calendar</h2>
+    <p class="hint" id="calHint">Every night of the month at a glance. Tap a day to load it above.</p>
+    <div class="row">
+      <button id="calPrevBtn" type="button">Previous month</button>
+      <strong id="calTitle"></strong>
+      <button id="calNextBtn" type="button">Next month</button>
+    </div>
+    <div class="cal" id="calGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent checks</h2>
+    <p class="hint">Saved on this device only. Date and phase name, nothing else.</p>
+    <div id="recentList"></div>
+    <div class="row"><button id="clearRecentBtn" type="button">Clear recent checks</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>Honest notes</h2>
+    <ul class="guide">
+      <li>Phases are calculated on your device from the 29.53-day lunar cycle. Times are accurate to a few hours, which is plenty for planning a night out.</li>
+      <li>Moon age counts days since the last new moon. A young crescent of about 1 to 2 days is the first usually visible after sunset.</li>
+      <li>For Ramadan, Eid and other religious dates, always follow the official moon sighting announcement in your country. This tool is a guide, not an announcement.</li>
+      <li>Distance is an approximation. The moon looks biggest near perigee, its closest point to Earth.</li>
+    </ul>
+  </div>
+
+  <footer>Dark Tech Zone - Learn. Build. Secure. Free tools for everyone, no signup and no watermark.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var SYNODIC=29.530588853;
+var REF_NEW=Date.UTC(2000,0,6,18,14);
+var ANOMALISTIC=27.55455;
+var REF_PERIGEE=Date.UTC(2024,0,13,10,0);
+var PHASES=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
+var QUARTERS=[
+ {name:"New Moon",age:0},
+ {name:"First Quarter",age:SYNODIC/4},
+ {name:"Full Moon",age:SYNODIC/2},
+ {name:"Last Quarter",age:SYNODIC*3/4}
+];
+function moonAge(date){
+ var days=(date.getTime()-REF_NEW)/86400000;
+ var age=days%SYNODIC;
+ if(age<0)age+=SYNODIC;
+ return age;
+}
+function phaseFraction(date){return moonAge(date)/SYNODIC;}
+function illumination(date){
+ var p=phaseFraction(date);
+ return (1-Math.cos(2*Math.PI*p))/2;
+}
+function phaseName(date){
+ var p=phaseFraction(date);
+ var idx=Math.floor(((p+1/16)%1)*8);
+ return PHASES[idx];
+}
+function isWaxing(date){return phaseFraction(date)<0.5;}
+function moonDistanceKm(date){
+ var days=(date.getTime()-REF_PERIGEE)/86400000;
+ var m=2*Math.PI*((days%ANOMALISTIC)/ANOMALISTIC);
+ return Math.round(385001-20905*Math.cos(m)-3699*Math.cos(2*m));
+}
+function angularSizeArcmin(date){
+ return Math.round(31.1*385001/moonDistanceKm(date)*10)/10;
+}
+function nextEvents(date,count){
+ var age=moonAge(date),out=[];
+ for(var cycle=0;cycle<3&&out.length<(count||4);cycle++){
+  for(var i=0;i<QUARTERS.length;i++){
+   var delta=QUARTERS[i].age-age+cycle*SYNODIC;
+   if(delta>0.01){
+    out.push({name:QUARTERS[i].name,date:new Date(date.getTime()+delta*86400000),inDays:delta});
+   }
+  }
+ }
+ out.sort(function(a,b){return a.inDays-b.inDays;});
+ return out.slice(0,count||4);
+}
+function daysUntilFull(date){
+ var ev=nextEvents(date,6).filter(function(e){return e.name==="Full Moon";});
+ return ev.length?ev[0].inDays:null;
+}
+function daysUntilNew(date){
+ var ev=nextEvents(date,6).filter(function(e){return e.name==="New Moon";});
+ return ev.length?ev[0].inDays:null;
+}
+function fmtDate(d){
+ var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+ return days[d.getDay()]+", "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+function fmtIn(days){
+ if(days<1)return Math.max(1,Math.round(days*24))+" hours";
+ var whole=Math.floor(days),hours=Math.round((days-whole)*24);
+ if(hours===24){whole++;hours=0;}
+ return whole+(whole===1?" day":" days")+(hours?" "+hours+"h":"");
+}
+function moonInfo(date){
+ return {date:date,age:moonAge(date),fraction:phaseFraction(date),illumination:illumination(date),
+  name:phaseName(date),waxing:isWaxing(date),distanceKm:moonDistanceKm(date),
+  angularArcmin:angularSizeArcmin(date),events:nextEvents(date,4)};
+}
+function guideFor(info){
+ var lines=[];
+ if(info.illumination<0.03)lines.push("Darkest skies of the month. The best nights for stars, the Milky Way and meteor watching.");
+ else if(info.illumination<0.4&&info.waxing)lines.push("A young crescent in the evening sky, setting soon after sunset. Look west after Maghrib.");
+ else if(info.illumination>0.97)lines.push("Full moon. Bright all night, rising around sunset. Great for a night walk or moon photos.");
+ else if(info.illumination>0.6)lines.push("A bright gibbous moon dominates the night sky and washes out faint stars.");
+ else if(!info.waxing)lines.push("The moon rises later each night now and is best seen after midnight and before dawn.");
+ else lines.push("The moon is growing each evening and stays up later every night.");
+ lines.push("Moon age is "+info.age.toFixed(1)+" days since the last new moon.");
+ if(info.age<2.5)lines.push("This is a young crescent. First sighting usually needs a clear western horizon just after sunset.");
+ return lines;
+}
+function summaryText(info){
+ return "Moon on "+fmtDate(info.date)+": "+info.name+", "+Math.round(info.illumination*100)+
+  "% lit, moon age "+info.age.toFixed(1)+" days. Next full moon in "+fmtIn(daysUntilFull(info.date))+
+  ". Checked with DTZ Moon Phase Studio: https://darktechzon.site/moon-phase-studio/";
+}
+function reportText(info){
+ var lines=["DTZ Moon Phase Studio report","Date: "+fmtDate(info.date),"Phase: "+info.name,
+  "Illumination: "+Math.round(info.illumination*100)+"%","Moon age: "+info.age.toFixed(2)+" days",
+  "Direction: "+(info.waxing?"Waxing (growing)":"Waning (shrinking)"),
+  "Distance from Earth: about "+info.distanceKm.toLocaleString("en-US")+" km",
+  "Apparent size: about "+info.angularArcmin+" arcminutes","","Coming up:"];
+ info.events.forEach(function(e){lines.push("- "+e.name+": "+fmtDate(e.date)+" (in "+fmtIn(e.inDays)+")");});
+ lines.push("","Calculated on device from the 29.53-day lunar cycle. For religious dates follow the official moon sighting announcement.");
+ lines.push("Free tool: https://darktechzon.site/moon-phase-studio/");
+ return lines.join("\n");
+}
+function calendarDays(year,month){
+ var first=new Date(year,month,1);
+ var startDow=first.getDay();
+ var daysInMonth=new Date(year,month+1,0).getDate();
+ var cells=[];
+ for(var i=0;i<startDow;i++)cells.push(null);
+ for(var d=1;d<=daysInMonth;d++){
+  var date=new Date(year,month,d,21,0,0);
+  cells.push({day:d,date:date,fraction:phaseFraction(date),illumination:illumination(date),name:phaseName(date)});
+ }
+ return cells;
+}
+function sanitizeRecent(list){
+ if(!Array.isArray(list))return [];
+ return list.filter(function(r){return r&&typeof r.label==="string"&&typeof r.phase==="string";})
+  .slice(0,10).map(function(r){return {label:r.label.slice(0,60),phase:r.phase.slice(0,40)};});
+}
+function terminatorRx(r,fraction){
+ return Math.abs(Math.cos(2*Math.PI*fraction))*r;
+}
+
+if(typeof module!=="undefined"&&module.exports){
+ module.exports={SYNODIC:SYNODIC,PHASES:PHASES,moonAge:moonAge,phaseFraction:phaseFraction,
+  illumination:illumination,phaseName:phaseName,isWaxing:isWaxing,moonDistanceKm:moonDistanceKm,
+  angularSizeArcmin:angularSizeArcmin,nextEvents:nextEvents,daysUntilFull:daysUntilFull,
+  daysUntilNew:daysUntilNew,fmtDate:fmtDate,fmtIn:fmtIn,moonInfo:moonInfo,guideFor:guideFor,
+  summaryText:summaryText,reportText:reportText,calendarDays:calendarDays,
+  sanitizeRecent:sanitizeRecent,terminatorRx:terminatorRx};
+}
+
+if(typeof document!=="undefined"){
+var state={date:new Date(),calYear:0,calMonth:0,info:null,recent:[],clearArmed:false};
+state.date.setHours(21,0,0,0);
+state.calYear=state.date.getFullYear();state.calMonth=state.date.getMonth();
+try{state.recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-moon-recent")||"[]"));}catch(e){state.recent=[];}
+
+function $(id){return document.getElementById(id);}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function toast(msg){var t=$("toast");t.textContent=msg;t.className="toast show";setTimeout(function(){t.className="toast";},2400);}
+
+function drawMoon(ctx,cx,cy,r,fraction){
+ var lit=cssVar("--moon-lit"),dark=cssVar("--moon-dark"),edge=cssVar("--moon-edge");
+ ctx.clearRect(cx-r-4,cy-r-4,(r+4)*2,(r+4)*2);
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=dark;ctx.fill();
+ var waxing=fraction<0.5;
+ var rx=terminatorRx(r,fraction);
+ var gibbous=(fraction>0.25&&fraction<0.75);
+ ctx.beginPath();
+ if(waxing){
+  ctx.arc(cx,cy,r,-Math.PI/2,Math.PI/2,false);
+  ctx.ellipse(cx,cy,Math.max(rx,0.01),r,0,Math.PI/2,-Math.PI/2,gibbous);
+ }else{
+  ctx.arc(cx,cy,r,Math.PI/2,Math.PI*1.5,false);
+  ctx.ellipse(cx,cy,Math.max(rx,0.01),r,0,-Math.PI/2,Math.PI/2,gibbous);
+ }
+ ctx.closePath();ctx.fillStyle=lit;ctx.fill();
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle=edge;ctx.lineWidth=1.5;ctx.stroke();
+}
+function render(){
+ var info=moonInfo(state.date);state.info=info;
+ var cv=$("moon"),ctx=cv.getContext("2d");
+ ctx.clearRect(0,0,cv.width,cv.height);
+ var star=cssVar("--star");
+ ctx.fillStyle=star;
+ var seed=42;
+ for(var i=0;i<70;i++){seed=(seed*1103515245+12345)%2147483648;
+  var x=seed%cv.width;seed=(seed*1103515245+12345)%2147483648;var y=seed%cv.height;
+  ctx.globalAlpha=0.35+(seed%60)/100;ctx.fillRect(x,y,2,2);}
+ ctx.globalAlpha=1;
+ drawMoon(ctx,160,160,120,info.fraction);
+ $("phaseName").textContent=info.name;
+ $("phaseSub").textContent=fmtDate(info.date)+" - "+Math.round(info.illumination*100)+"% lit";
+ $("status").textContent=info.name+" on "+fmtDate(info.date)+". Next full moon in "+fmtIn(daysUntilFull(info.date))+
+  ", next new moon in "+fmtIn(daysUntilNew(info.date))+".";
+ var stats=[
+  ["Illumination",Math.round(info.illumination*100)+"%","of the face lit"],
+  ["Moon age",info.age.toFixed(1)+" days","since new moon"],
+  ["Direction",info.waxing?"Waxing":"Waning",info.waxing?"growing each night":"shrinking each night"],
+  ["Distance","about "+info.distanceKm.toLocaleString("en-US")+" km","from Earth"],
+  ["Apparent size",info.angularArcmin+" arcmin","width in the sky"],
+  ["Cycle day","Day "+(Math.floor(info.age)+1)+" of 30","of the lunar month"]
+ ];
+ $("stats").innerHTML=stats.map(function(s){
+  return '<div class="stat"><div class="name">'+s[0]+'</div><div class="val">'+s[1]+'</div><div class="note">'+s[2]+"</div></div>";
+ }).join("");
+ $("eventsBody").innerHTML=info.events.map(function(e){
+  return "<tr><td><strong>"+e.name+"</strong></td><td>"+fmtDate(e.date)+"</td><td>"+fmtIn(e.inDays)+"</td></tr>";
+ }).join("");
+ $("guideList").innerHTML=guideFor(info).map(function(g){return "<li>"+g+"</li>";}).join("");
+ var iso=state.date.getFullYear()+"-"+String(state.date.getMonth()+1).padStart(2,"0")+"-"+String(state.date.getDate()).padStart(2,"0");
+ $("dateInput").value=iso;
+ renderCalendar();
+}
+function renderCalendar(){
+ var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ $("calTitle").textContent=months[state.calMonth]+" "+state.calYear;
+ var cells=calendarDays(state.calYear,state.calMonth);
+ var today=new Date();
+ var html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(d){return '<div class="dow">'+d+"</div>";}).join("");
+ cells.forEach(function(c){
+  if(!c){html+='<div class="empty"></div>';return;}
+  var isToday=c.date.getFullYear()===today.getFullYear()&&c.date.getMonth()===today.getMonth()&&c.day===today.getDate();
+  var isSel=c.date.getFullYear()===state.date.getFullYear()&&c.date.getMonth()===state.date.getMonth()&&c.day===state.date.getDate();
+  html+='<button type="button" class="day'+(isToday?" today":"")+(isSel?" selected":"")+'" data-day="'+c.day+
+   '" aria-label="'+c.day+" "+months[state.calMonth]+", "+c.name+'"><canvas width="36" height="36"></canvas><span>'+c.day+"</span></button>";
+ });
+ $("calGrid").innerHTML=html;
+ var buttons=$("calGrid").querySelectorAll("button.day");
+ Array.prototype.forEach.call(buttons,function(btn,idx){
+  var day=parseInt(btn.getAttribute("data-day"),10);
+  var cell=cells.filter(function(c){return c&&c.day===day;})[0];
+  var ctx=btn.querySelector("canvas").getContext("2d");
+  drawMoon(ctx,18,18,15,cell.fraction);
+  btn.addEventListener("click",function(){
+   setDate(new Date(state.calYear,state.calMonth,day,21,0,0),true);
+   window.scrollTo({top:0,behavior:"smooth"});
+  });
+ });
+}
+function renderRecent(){
+ var box=$("recentList");
+ if(!state.recent.length){box.innerHTML='<p class="hint">No checks saved yet.</p>';return;}
+ box.innerHTML=state.recent.map(function(r){
+  return '<div class="recent-item"><span>'+r.label+'</span><span>'+r.phase+"</span></div>";
+ }).join("");
+}
+function saveRecent(info){
+ state.recent=sanitizeRecent([{label:fmtDate(info.date),phase:info.name}].concat(
+  state.recent.filter(function(r){return r.label!==fmtDate(info.date);})));
+ try{localStorage.setItem("dtz-moon-recent",JSON.stringify(state.recent));}catch(e){}
+ renderRecent();
+}
+function setDate(d,save){
+ state.date=d;state.calYear=d.getFullYear();state.calMonth=d.getMonth();
+ render();
+ if(save)saveRecent(state.info);
+}
+$("todayBtn").addEventListener("click",function(){var d=new Date();d.setHours(21,0,0,0);setDate(d,true);});
+$("prevBtn").addEventListener("click",function(){setDate(new Date(state.date.getTime()-86400000),false);});
+$("nextBtn").addEventListener("click",function(){setDate(new Date(state.date.getTime()+86400000),false);});
+$("goBtn").addEventListener("click",function(){
+ var v=$("dateInput").value;
+ if(!v){toast("Pick a date first");return;}
+ var parts=v.split("-").map(Number);
+ setDate(new Date(parts[0],parts[1]-1,parts[2],21,0,0),true);
+});
+$("calPrevBtn").addEventListener("click",function(){
+ state.calMonth--;if(state.calMonth<0){state.calMonth=11;state.calYear--;}renderCalendar();
+});
+$("calNextBtn").addEventListener("click",function(){
+ state.calMonth++;if(state.calMonth>11){state.calMonth=0;state.calYear++;}renderCalendar();
+});
+$("copyBtn").addEventListener("click",function(){
+ var text=summaryText(state.info);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){toast("Summary copied");},function(){toast(text);});
+ }else{toast(text);}
+});
+$("reportBtn").addEventListener("click",function(){
+ var blob=new Blob([reportText(state.info)],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="dtz-moon-phase-report.txt";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast("Report downloaded");
+});
+$("shareBtn").addEventListener("click",function(){
+ window.open("https://wa.me/?text="+encodeURIComponent(summaryText(state.info)),"_blank","noopener");
+});
+$("pngBtn").addEventListener("click",function(){
+ var cv=document.createElement("canvas");cv.width=800;cv.height=800;
+ var ctx=cv.getContext("2d");
+ ctx.fillStyle=cssVar("--slate");ctx.fillRect(0,0,800,800);
+ drawMoon(ctx,400,360,280,state.info.fraction);
+ ctx.fillStyle=cssVar("--on-slate");ctx.font="600 44px Georgia, serif";ctx.textAlign="center";
+ ctx.fillText(state.info.name,400,720);
+ ctx.font="28px sans-serif";ctx.fillStyle=cssVar("--star");
+ ctx.fillText(fmtDate(state.info.date)+" - "+Math.round(state.info.illumination*100)+"% lit - Dark Tech Zone",400,762);
+ var a=document.createElement("a");a.href=cv.toDataURL("image/png");
+ a.download="dtz-moon-"+state.info.name.toLowerCase().replace(/[^a-z]+/g,"-")+".png";
+ document.body.appendChild(a);a.click();a.remove();toast("Moon PNG downloaded");
+});
+$("clearRecentBtn").addEventListener("click",function(){
+ if(!state.clearArmed){state.clearArmed=true;$("clearRecentBtn").textContent="Tap again to clear";return;}
+ state.clearArmed=false;$("clearRecentBtn").textContent="Clear recent checks";
+ state.recent=[];try{localStorage.removeItem("dtz-moon-recent");}catch(e){}
+ renderRecent();toast("Recent checks cleared");
+});
+renderRecent();
+render();
+saveRecent(state.info);
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
