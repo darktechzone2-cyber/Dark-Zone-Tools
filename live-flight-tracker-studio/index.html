@@ -157,7 +157,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:v
 </div>
 <div class="status live" id="statusLine" role="status">Loading live flights over Pakistan…</div>
 <div class="clock" id="updatedLine">Last update: <strong>not yet</strong></div>
-<div class="clock" id="reqLine">Requests this session: <strong>0</strong> <span id="countdownLine"></span></div>
+<div class="clock" id="reqLine">Live requests this session: <strong>0</strong> <span id="countdownLine"></span></div>
 <div class="stats" id="statsRow">
 <div class="stat"><b id="statCount">…</b><span>Flights in view</span></div>
 <div class="stat"><b id="statHighest">…</b><span>Highest</span></div>
@@ -211,7 +211,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h2>Honest notes</h2>
 <ul class="notes">
 <li>Live data comes from the OpenSky Network, which is built from volunteer receivers. Coverage over Pakistan is thinner than over Europe, so some planes will not appear.</li>
-<li>The free OpenSky tier without an account has a daily request limit, so this page refreshes at most once every 30 seconds. If the limit is reached, use the sample snapshot or come back later.</li>
+<li>The free OpenSky tier without an account has a daily request limit and sometimes answers slowly or not at all, so this page refreshes at most once every 30 seconds and retries once. If live data does not load, you will see a clearly labelled sample snapshot; wait a minute and tap Refresh now.</li>
 <li>Positions update every few seconds on the OpenSky side. A plane shown here is where it was a few seconds ago, not exactly where it is now.</li>
 <li>Callsigns are the flight numbers pilots file. A blank callsign means the plane did not file one.</li>
 <li>This is a spotting and learning tool. Never use it for navigation or for any safety decision.</li>
@@ -493,7 +493,7 @@ function renderTable(){
       "<td class='num'>"+fmtAlt(f.altM)+"</td><td class='num'>"+fmtSpeedKmh(f.speedMs)+"</td>"+
       "<td class='num'>"+fmtHeading(f.heading)+"</td><td class='num'>"+esc(fmtVert(f.vertMs).text)+"</td>"+
       "<td class='mono'>"+esc(f.squawk||"—")+"</td>";
-    tr.addEventListener("click",function(){selectFlight(f.icao24);});
+    tr.addEventListener("click",function(){selectFlight(f.icao24,true);});
     tb.appendChild(tr);
   });
 }
@@ -504,7 +504,7 @@ function renderSelected(){
   if(!f){panel.hidden=true;return;}
   panel.hidden=false;
   $("selTitle").textContent=(f.callsign||f.icao24)+" — "+f.country;
-  var age=f.lastContact!=null?Math.max(0,Math.round(Date.now()/1000-f.lastContact))+"s ago":"—";
+  var age=source==="sample"?"Sample snapshot":(f.lastContact!=null?Math.max(0,Math.round(Date.now()/1000-f.lastContact))+"s ago":"—");
   var rows=[
     ["Callsign",f.callsign||"—"],["ICAO24",f.icao24],["Country",f.country],
     ["Position",f.lat.toFixed(4)+", "+f.lon.toFixed(4)],
@@ -524,26 +524,27 @@ function drawRadarNow(){
 function render(){
   renderStats();renderTable();renderSelected();drawRadarNow();
   $("updatedLine").innerHTML="Last update: <strong>"+(lastTime?fmtClock(lastTime):"not yet")+"</strong>"+(source==="sample"?" (sample snapshot)":"");
-  $("reqLine").innerHTML="Requests this session: <strong>"+requests+"</strong> <span id='countdownLine'></span>";
+  $("reqLine").innerHTML="Live requests this session: <strong>"+requests+"</strong> <span id='countdownLine'></span>";
 }
-function selectFlight(icao){
+function selectFlight(icao,scroll){
   selectedIcao=icao;renderTable();renderSelected();drawRadarNow();
+  if(scroll){var p=$("selPanel");if(p&&!p.hidden&&p.scrollIntoView)p.scrollIntoView({block:"nearest",behavior:"smooth"});}
 }
-function fetchLive(){
+function fetchLive(retry){
   var bbox=currentBbox();
   var url=OPENSKY_URL;
   if(settings.region!=="worldwide"){
     url+="?lamin="+bbox.minLat+"&lomin="+bbox.minLon+"&lamax="+bbox.maxLat+"&lomax="+bbox.maxLon;
   }
-  setStatus("Loading live flights over "+regionLabel(settings)+ "…","live");
+  requests++;
+  setStatus("Loading live flights over "+regionLabel(settings)+"…","live");
   var ctrl=new AbortController();
-  var to=setTimeout(function(){ctrl.abort();},15000);
+  var to=setTimeout(function(){ctrl.abort();},30000);
   fetch(url,{signal:ctrl.signal}).then(function(res){
     clearTimeout(to);
     if(!res.ok)throw new Error("HTTP "+res.status);
     return res.json();
   }).then(function(data){
-    requests++;
     var parsed=parseStates(data);
     flights=parsed;source="live";lastTime=new Date();selectedIcao=null;
     setStatus("Live: "+parsed.length+" flights over "+regionLabel(settings)+".","ok");
@@ -551,8 +552,15 @@ function fetchLive(){
     pushRecent();render();
   }).catch(function(err){
     clearTimeout(to);
-    setStatus("Live data unreachable ("+cleanText(err&&err.message?err.message:"network error")+"). Showing a sample snapshot instead — tap Refresh now to retry.","err");
-    if(!flights.length)loadSample(true);
+    if(!retry){
+      setStatus("Live data is slow to answer. Retrying once…","live");
+      setTimeout(function(){fetchLive(true);},2000);
+      return;
+    }
+    nextRefreshAt=Date.now()+REFRESH_MS;
+    setStatus("Live data did not answer ("+cleanText(err&&err.message?err.message:"network error")+"). Showing a sample snapshot instead — wait a minute, then tap Refresh now to retry.","err");
+    if(!flights.length||source==="sample")loadSample(true);
+    else render();
   });
 }
 function loadSample(auto){
