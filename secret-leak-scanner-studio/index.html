@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Secret Leak Scanner Online - Find API Keys in Code | Dark Tech Zone</title>
+<meta name="description" content="Scan code, config or chat text for leaked API keys, tokens, passwords and private keys before you share it. Redact findings in one click. Free, no signup, nothing uploaded.">
+<meta property="og:title" content="Free Secret Leak Scanner - Check Before You Share">
+<meta property="og:description" content="Find leaked API keys, bot tokens, passwords and private keys in any text or file, then download a redacted copy. 100% in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/secret-leak-scanner-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/secret-leak-scanner-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark - genre: modern-minimal - macrostructure: Workbench - theme: custom paper security - stamp: DTZ Tool #139 */
+/* critique: scanner workbench, findings list is the signature, one primary action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; severity colours are semantic tokens */
+:root{
+--paper:#f6f4ee;--surface:#fffdf7;--surface-2:#efeadd;--ink:#1c1f26;--muted:#5c6069;
+--line:#ddd5c2;--accent:#0f766e;--accent-dark:#0b5a54;--accent-soft:#dcf0ec;
+--slate:#23272f;--on-slate:#f5f3ec;--on-accent:#ffffff;--focus:#0f766e;
+--crit:#b3261e;--crit-soft:#f9e3e1;--high:#b45309;--high-soft:#fbeed3;
+--med:#8a6d00;--med-soft:#f6efc8;--low:#475569;--low-soft:#e6ebf0;
+--green:#0b6b3a;--green-soft:#e2f2e8;--code-bg:#f1eee2;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--slate);color:var(--on-slate)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700;letter-spacing:.02em}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-slate);text-decoration:none;font-size:15px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.trust span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+textarea{width:100%;min-height:300px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--code-bg);color:var(--ink);font-family:var(--font-mono);font-size:13.5px;line-height:1.5;padding:12px}
+textarea.drag{border-color:var(--accent);background:var(--accent-soft)}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
+button{font-family:var(--font-body);font-size:15px;font-weight:600;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+label.check{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer;padding:6px 0}
+label.check input{width:19px;height:19px;accent-color:var(--accent)}
+.verdict{border-radius:var(--radius-s);padding:14px 16px;font-weight:700;font-size:17px;margin-bottom:12px;background:var(--surface-2)}
+.verdict.bad{background:var(--crit-soft);color:var(--crit)}
+.verdict.warn{background:var(--high-soft);color:var(--high)}
+.verdict.good{background:var(--green-soft);color:var(--green)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stats span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13.5px;background:var(--surface)}
+.findings{list-style:none;margin:0;padding:0;display:grid;gap:9px;max-height:460px;overflow:auto}
+.findings li{border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;background:var(--surface)}
+.findings .top{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sev{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;text-transform:uppercase;letter-spacing:.04em}
+.sev.critical{background:var(--crit-soft);color:var(--crit)}
+.sev.high{background:var(--high-soft);color:var(--high)}
+.sev.medium{background:var(--med-soft);color:var(--med)}
+.sev.low{background:var(--low-soft);color:var(--low)}
+.findings .kind{font-weight:700}
+.findings .where{color:var(--muted);font-size:13.5px;margin-left:auto}
+.findings code{display:block;margin-top:6px;font-family:var(--font-mono);font-size:13px;background:var(--code-bg);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
+.findings .fix{font-size:13.5px;color:var(--muted);margin-top:6px}
+.empty{color:var(--muted);font-size:15px;padding:8px 0}
+select{font-family:var(--font-body);font-size:15px;padding:9px;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+section.info{margin-top:34px;max-width:72ch}
+section.info h2{font-family:var(--font-display);font-size:26px;margin:26px 0 8px}
+section.info p,section.info li{color:var(--ink)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14.5px}
+.status{font-size:14px;color:var(--muted);min-height:21px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span class="brand">Dark Tech Zone</span>
+<nav><a href="https://darktechzon.site/">All free tools</a><a href="#how">How it works</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Secret Leak Scanner</h1>
+<p class="lede">Check code, config, logs or a chat message for leaked keys and passwords before you share it, then download a cleaned copy.</p>
+<div class="trust"><span>100% free</span><span>No signup</span><span>Nothing is uploaded</span><span>Works on phone</span></div>
+
+<div class="grid">
+<section class="panel" aria-labelledby="in-h">
+<h2 id="in-h">1. Paste or drop your text</h2>
+<p class="hint">Code, a .env file, bot script, log or message. You can also drop a text file onto the box (up to 2 MB). Scanning runs only in this browser tab.</p>
+<textarea id="input" spellcheck="false" placeholder="Paste the text you are about to share here..."></textarea>
+<div class="row">
+<button class="primary" id="scanBtn" type="button">Scan now</button>
+<button id="fileBtn" type="button">Open a file</button>
+<input type="file" id="filePick" hidden accept=".txt,.js,.py,.json,.env,.log,.md,.csv,.yml,.yaml,.ini,.cfg,.php,.html,.xml,text/plain">
+<button id="sampleBtn" type="button">Try a sample</button>
+<button id="clearBtn" type="button">Clear</button>
+</div>
+<label class="check"><input type="checkbox" id="optPersonal" checked> Also flag emails and phone numbers</label>
+<label class="check"><input type="checkbox" id="optCards" checked> Also flag card numbers and ID numbers</label>
+<p class="status" id="inStatus" role="status"></p>
+</section>
+
+<section class="panel" aria-labelledby="out-h">
+<h2 id="out-h">2. What was found</h2>
+<p class="hint">Findings show a masked preview only. The full secret is never displayed, saved or sent anywhere.</p>
+<div class="verdict" id="verdict">Paste something and press Scan now.</div>
+<div class="stats" id="stats"></div>
+<div class="row" style="margin:0 0 12px">
+<label for="filterSel" style="font-size:14.5px;font-weight:600">Show</label>
+<select id="filterSel">
+<option value="all">All findings</option>
+<option value="critical">Critical only</option>
+<option value="high">High and above</option>
+<option value="medium">Medium and above</option>
+</select>
+</div>
+<ul class="findings" id="findings"></ul>
+<p class="empty" id="emptyMsg">No scan yet.</p>
+<div class="row">
+<button class="primary" id="copyRedacted" type="button" disabled>Copy cleaned text</button>
+<button id="dlRedacted" type="button" disabled>Download cleaned file</button>
+<button id="dlReport" type="button" disabled>Download report</button>
+</div>
+<p class="status" id="outStatus" role="status"></p>
+</section>
+</div>
+
+<section class="info" id="how">
+<h2>How the Secret Leak Scanner works</h2>
+<p>One leaked bot token or API key is enough for a stranger to take over your bot, drain your balance or read your data. This free scanner checks your text against known secret patterns directly in your browser: cloud access keys, GitHub and AI provider keys, Telegram bot tokens, Slack tokens, Google API keys, JSON Web Tokens, private key blocks, passwords and tokens written in code or .env files, login details inside URLs, and optionally card numbers, national ID numbers, emails and phone numbers.</p>
+<p>Every finding shows its severity, line and column, and a masked preview, so you can find and remove it. The cleaned copy replaces each secret with a labelled placeholder, ready to share safely. If a real secret was already shared anywhere, deleting it is not enough: revoke or rotate it in the provider dashboard, because copies may already exist.</p>
+<h2>Common questions</h2>
+<p><strong>Is my text uploaded?</strong> No. The scan runs entirely on your device. Nothing is sent to a server, and recent scan history stores only counts, never your text.</p>
+<p><strong>Does a clean result guarantee safety?</strong> No scanner catches everything. Treat this as a strong first check, and still read through anything sensitive before sharing it publicly.</p>
+<p><strong>What should I do if a real key is found?</strong> Rotate or revoke that key first, then remove it from the file and use environment variables instead of writing secrets in code.</p>
+</section>
+<footer>Dark Tech Zone - Learn. Build. Secure. More free tools at <a href="https://darktechzon.site/">darktechzon.site</a>.</footer>
+</main>
+<script>
+"use strict";
+/*CORE_START*/
+var PLACEHOLDER_RE = /^(your|xxx+|example|changeme|change-me|placeholder|test|demo|sample|none|null|undefined|redacted|\$\{|<|\*{3,})/i;
+function luhnOk(digits){
+  var sum=0,alt=false;
+  for(var i=digits.length-1;i>=0;i--){
+    var d=digits.charCodeAt(i)-48;
+    if(alt){d=d*2;if(d>9)d=d-9;}
+    sum+=d;alt=!alt;
+  }
+  return digits.length>=13 && sum%10===0;
+}
+function maskValue(v){
+  if(v.length<=6)return "******";
+  return v.slice(0,3)+"******"+v.slice(-2);
+}
+var RULES=[
+ {type:"private-key",label:"Private key block",sev:"critical",fix:"Remove it and generate a new key pair. Never share private keys.",re:/-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/gd},
+ {type:"private-key-header",label:"Private key header",sev:"critical",fix:"A private key starts here. Remove the whole block and rotate the key.",re:/-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/gd},
+ {type:"aws-key",label:"AWS access key ID",sev:"critical",fix:"Deactivate this key in AWS IAM and create a new one.",re:/\bAKIA[0-9A-Z]{16}\b/gd},
+ {type:"github-token",label:"GitHub token",sev:"critical",fix:"Revoke it in GitHub settings and issue a new token.",re:/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b/gd},
+ {type:"ai-key",label:"AI provider API key",sev:"critical",fix:"Revoke this key in the provider dashboard and create a new one.",re:/\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}\b/gd},
+ {type:"telegram-token",label:"Telegram bot token",sev:"critical",fix:"Revoke it with BotFather (/revoke) - anyone with this token controls your bot.",re:/\b\d{8,10}:[A-Za-z0-9_-]{35}\b/gd},
+ {type:"slack-token",label:"Slack token",sev:"critical",fix:"Revoke this token in your Slack app settings.",re:/\bxox[baprs]-[A-Za-z0-9-]{10,}\b/gd},
+ {type:"google-key",label:"Google API key",sev:"high",fix:"Restrict or regenerate this key in Google Cloud Console.",re:/\bAIza[0-9A-Za-z_-]{35}\b/gd},
+ {type:"jwt",label:"JSON Web Token (JWT)",sev:"high",fix:"Tokens can grant account access. Log out sessions and issue fresh tokens.",re:/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/gd},
+ {type:"bearer",label:"Bearer authorization token",sev:"high",group:1,fix:"Treat this like a password. Revoke the session or token.",re:/Authorization\s*:\s*Bearer\s+([A-Za-z0-9._-]{16,})/gid},
+ {type:"url-credentials",label:"Password inside a URL",sev:"high",group:1,fix:"Change this password and keep logins out of URLs.",re:/https?:\/\/[^\s\/:@]+:([^\s\/@]{3,})@/gd},
+ {type:"assigned-secret",label:"Secret written in code or config",sev:"high",group:2,fix:"Move it to an environment variable and rotate the value.",re:/\b(api[_-]?key|apikey|secret|password|passwd|pwd|token|auth[_-]?token|access[_-]?key|private[_-]?key|client[_-]?secret)\b\s*[:=]\s*["']([^"'\s]{6,})["']/gid},
+ {type:"env-secret",label:"Secret in environment-style line",sev:"high",group:2,fix:"Keep .env files private and rotate this value.",re:/\b([A-Z0-9_]*(?:API_KEY|SECRET|PASSWORD|PASSWD|TOKEN)[A-Z0-9_]*)\s*=\s*([^\s"']{8,})/gd}
+];
+var CARD_RULE={type:"card-number",label:"Payment card number",sev:"medium",fix:"Never share card numbers in text or screenshots.",re:/\b(?:\d[ -]?){12,18}\d\b/gd};
+var CNIC_RULE={type:"id-number",label:"National ID number pattern",sev:"medium",fix:"ID numbers enable identity misuse. Remove before sharing.",re:/\b\d{5}-\d{7}-\d\b/gd};
+var EMAIL_RULE={type:"email",label:"Email address",sev:"low",fix:"Fine to share if intended; remove for privacy.",re:/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gd};
+var PHONE_RULE={type:"phone",label:"Phone number",sev:"low",fix:"Fine to share if intended; remove for privacy.",re:/(?:\+92|0)3\d{2}[- ]?\d{7}\b/gd};
+function lineCol(text,index){
+  var line=1,last=-1;
+  for(var i=0;i<index;i++){if(text.charCodeAt(i)===10){line++;last=i;}}
+  return {line:line,col:index-last};
+}
+function scanText(text,opts){
+  opts=opts||{};
+  var rules=RULES.slice();
+  if(opts.cards!==false){rules.push(CARD_RULE);rules.push(CNIC_RULE);}
+  if(opts.personal!==false){rules.push(EMAIL_RULE);rules.push(PHONE_RULE);}
+  var found=[];
+  rules.forEach(function(rule){
+    rule.re.lastIndex=0;
+    var m;
+    while((m=rule.re.exec(text))!==null){
+      var g=rule.group||0;
+      var value=m[g];
+      if(!value){continue;}
+      if(PLACEHOLDER_RE.test(value)){continue;}
+      if(rule.type==="card-number"){
+        var digits=value.replace(/\D/g,"");
+        if(!luhnOk(digits)){continue;}
+      }
+      if(rule.type==="env-secret" && /^(process\.env|os\.environ|\$\{)/.test(value)){continue;}
+      var span=(m.indices&&m.indices[g])?m.indices[g]:[m.index,m.index+value.length];
+      var lc=lineCol(text,span[0]);
+      found.push({type:rule.type,label:rule.label,sev:rule.sev,fix:rule.fix,
+        start:span[0],end:span[1],value:value,masked:maskValue(value),
+        line:lc.line,col:lc.col});
+      if(m.index===rule.re.lastIndex){rule.re.lastIndex++;}
+    }
+  });
+  var sevRank={critical:0,high:1,medium:2,low:3};
+  found.sort(function(a,b){
+    if(a.start!==b.start)return a.start-b.start;
+    if(sevRank[a.sev]!==sevRank[b.sev])return sevRank[a.sev]-sevRank[b.sev];
+    return (b.end-b.start)-(a.end-a.start);
+  });
+  var kept=[],coveredUntil=-1;
+  found.forEach(function(f){
+    if(f.start<coveredUntil){return;}
+    kept.push(f);coveredUntil=f.end;
+  });
+  kept.sort(function(a,b){
+    if(sevRank[a.sev]!==sevRank[b.sev])return sevRank[a.sev]-sevRank[b.sev];
+    return a.line-b.line||a.col-b.col;
+  });
+  return kept;
+}
+function redactText(text,findings){
+  var sorted=findings.slice().sort(function(a,b){return b.start-a.start;});
+  var out=text;
+  sorted.forEach(function(f){
+    out=out.slice(0,f.start)+"[REDACTED:"+f.type+"]"+out.slice(f.end);
+  });
+  return out;
+}
+function verdictFor(findings){
+  var counts={critical:0,high:0,medium:0,low:0};
+  findings.forEach(function(f){counts[f.sev]++;});
+  if(counts.critical>0)return {level:"bad",counts:counts,text:"Do not share this. "+counts.critical+" critical secret(s) found - rotate them first."};
+  if(counts.high>0)return {level:"warn",counts:counts,text:"Risky to share. "+counts.high+" high-risk secret(s) found."};
+  if(counts.medium>0)return {level:"warn",counts:counts,text:"Check before sharing. Personal or financial data found."};
+  if(counts.low>0)return {level:"good",counts:counts,text:"No secrets found. Only contact details were flagged."};
+  return {level:"good",counts:counts,text:"No secrets found in this text."};
+}
+/*CORE_END*/
+
+var $=function(id){return document.getElementById(id);};
+var input=$("input"),findingsEl=$("findings"),verdictEl=$("verdict"),statsEl=$("stats");
+var lastFindings=[],lastName="cleaned.txt",scanned=false;
+var SAMPLE=[
+ "# Sample only - every value below is fake",
+ "BOT_TOKEN=123456789:AAFakeSampleTokenValueForDemoOnly12",
+ "aws_key = \"AKIAIOSFODNN7EXAMPLE\"",
+ "password = \"hunter2-not-real\"",
+ "Contact: demo.user@example.com or 0300-1234567",
+ "note: api_key = \"your_api_key_here\" should be ignored"
+].join("\n");
+function setStatus(id,msg){$(id).textContent=msg;}
+function render(){
+  var v=verdictFor(lastFindings);
+  verdictEl.className="verdict "+(scanned?v.level:"");
+  verdictEl.textContent=scanned?v.text:"Paste something and press Scan now.";
+  var lines=input.value?input.value.split("\n").length:0;
+  statsEl.innerHTML="";
+  [["Lines",lines],["Characters",input.value.length],["Findings",lastFindings.length],
+   ["Critical",v.counts.critical],["High",v.counts.high],["Medium",v.counts.medium],["Low",v.counts.low]
+  ].forEach(function(pair){
+    var s=document.createElement("span");s.textContent=pair[0]+": "+pair[1];statsEl.appendChild(s);
+  });
+  var filter=$("filterSel").value;
+  var rank={critical:0,high:1,medium:2,low:3};
+  var maxRank=filter==="all"?3:rank[filter];
+  var shown=lastFindings.filter(function(f){return rank[f.sev]<=maxRank;});
+  findingsEl.innerHTML="";
+  shown.forEach(function(f){
+    var li=document.createElement("li");
+    var top=document.createElement("div");top.className="top";
+    var sev=document.createElement("span");sev.className="sev "+f.sev;sev.textContent=f.sev;
+    var kind=document.createElement("span");kind.className="kind";kind.textContent=f.label;
+    var where=document.createElement("span");where.className="where";where.textContent="Line "+f.line+", column "+f.col;
+    top.appendChild(sev);top.appendChild(kind);top.appendChild(where);
+    var code=document.createElement("code");code.textContent=f.masked;
+    var fix=document.createElement("div");fix.className="fix";fix.textContent=f.fix;
+    li.appendChild(top);li.appendChild(code);li.appendChild(fix);
+    findingsEl.appendChild(li);
+  });
+  $("emptyMsg").textContent=!scanned?"No scan yet.":
+    (lastFindings.length===0?"Nothing flagged. Still read it once yourself before sharing.":
+     (shown.length===0?"No findings at this filter level.":""));
+  $("emptyMsg").style.display=$("emptyMsg").textContent?"block":"none";
+  var has=scanned&&input.value.length>0;
+  $("copyRedacted").disabled=!has;
+  $("dlRedacted").disabled=!has;
+  $("dlReport").disabled=!scanned;
+}
+function runScan(sourceName){
+  lastFindings=scanText(input.value,{
+    personal:$("optPersonal").checked,
+    cards:$("optCards").checked
+  });
+  scanned=true;render();
+  try{
+    var hist=JSON.parse(localStorage.getItem("dtz-secret-scanner-history")||"[]");
+    hist.unshift({at:new Date().toISOString(),source:sourceName||"pasted text",
+      findings:lastFindings.length});
+    localStorage.setItem("dtz-secret-scanner-history",JSON.stringify(hist.slice(0,10)));
+  }catch(e){}
+}
+$("scanBtn").addEventListener("click",function(){
+  if(!input.value.trim()){setStatus("inStatus","Paste some text first, or try the sample.");return;}
+  runScan("pasted text");
+  setStatus("inStatus","Scan complete. Nothing left this tab.");
+});
+$("sampleBtn").addEventListener("click",function(){
+  input.value=SAMPLE;lastName="sample-cleaned.txt";runScan("sample");
+  setStatus("inStatus","Sample loaded - all values are fake.");
+});
+$("clearBtn").addEventListener("click",function(){
+  input.value="";lastFindings=[];scanned=false;render();
+  setStatus("inStatus","");setStatus("outStatus","");
+});
+$("filterSel").addEventListener("change",render);
+$("optPersonal").addEventListener("change",function(){if(scanned)runScan("pasted text");});
+$("optCards").addEventListener("change",function(){if(scanned)runScan("pasted text");});
+function loadFile(file){
+  if(!file)return;
+  if(file.size>2*1024*1024){setStatus("inStatus","File is larger than 2 MB. Paste the relevant part instead.");return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    input.value=String(reader.result||"");
+    lastName=file.name.replace(/(\.[^.]+)?$/,"-cleaned$1");
+    runScan(file.name);
+    setStatus("inStatus","Loaded "+file.name+" and scanned it locally.");
+  };
+  reader.onerror=function(){setStatus("inStatus","Could not read that file.");};
+  reader.readAsText(file);
+}
+$("fileBtn").addEventListener("click",function(){$("filePick").click();});
+$("filePick").addEventListener("change",function(e){loadFile(e.target.files[0]);e.target.value="";});
+["dragenter","dragover"].forEach(function(ev){
+  input.addEventListener(ev,function(e){e.preventDefault();input.classList.add("drag");});
+});
+["dragleave","drop"].forEach(function(ev){
+  input.addEventListener(ev,function(e){e.preventDefault();input.classList.remove("drag");});
+});
+input.addEventListener("drop",function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)loadFile(f);
+});
+function download(name,text){
+  var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+$("copyRedacted").addEventListener("click",function(){
+  var cleaned=redactText(input.value,lastFindings);
+  function done(){setStatus("outStatus","Cleaned text copied. Secrets replaced with placeholders.");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(cleaned).then(done,function(){
+      setStatus("outStatus","Copy was blocked by the browser. Use Download cleaned file.");
+    });
+  }else{setStatus("outStatus","Copy is not available here. Use Download cleaned file.");}
+});
+$("dlRedacted").addEventListener("click",function(){
+  download(lastName,redactText(input.value,lastFindings));
+  setStatus("outStatus","Cleaned file downloaded.");
+});
+$("dlReport").addEventListener("click",function(){
+  var v=verdictFor(lastFindings);
+  var lines=["Dark Tech Zone - Secret Leak Scanner report",
+    "Date: "+new Date().toISOString(),
+    "Verdict: "+v.text,
+    "Findings: "+lastFindings.length+" (critical "+v.counts.critical+
+      ", high "+v.counts.high+", medium "+v.counts.medium+", low "+v.counts.low+")",
+    "Note: previews are masked. Full secrets are never included.",""];
+  lastFindings.forEach(function(f,i){
+    lines.push((i+1)+". ["+f.sev.toUpperCase()+"] "+f.label+
+      " - line "+f.line+", column "+f.col+" - "+f.masked);
+    lines.push("   Fix: "+f.fix);
+  });
+  download("secret-scan-report.txt",lines.join("\n"));
+  setStatus("outStatus","Report downloaded (masked previews only).");
+});
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
