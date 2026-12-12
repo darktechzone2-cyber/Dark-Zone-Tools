@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Photo Jigsaw Puzzle Maker - Play Your Photo as a Puzzle | Dark Tech Zone</title>
+<meta name="description" content="Turn any photo into a playable jigsaw puzzle free in your browser. 9 to 36 pieces, timer, moves counter and best times. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Photo Jigsaw Puzzle Maker - Play Your Photo as a Puzzle">
+<meta property="og:description" content="Pick a photo, choose 9 to 36 pieces and solve it against the clock. Free, no signup, works on phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/photo-jigsaw-puzzle-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/photo-jigsaw-puzzle-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Photo Jigsaw Puzzle Studio","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://darktechzon.site/photo-jigsaw-puzzle-studio/"}</script>
+<style>
+/* Hallmark - genre: playful - macrostructure: Workbench - theme: custom warm paper - stamp: DTZ Tool #141 */
+/* critique: the puzzle board itself is the signature, controls second, one primary action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; canvas sample-scene and sheet colours are artwork, not UI; spacing REFLEX kept for compact phone board */
+:root{
+--paper:#f6f1e7;--surface:#fffdf8;--surface-2:#efe6d4;--ink:#2a2118;--muted:#6b5d4c;
+--line:#ddd0ba;--accent:#b45309;--accent-dark:#92400e;--accent-soft:#fdeeda;
+--slate:#241a10;--on-slate:#f7ecdc;--on-accent:#ffffff;--focus:#b45309;
+--good:#166534;--good-soft:#dcfce7;--tile-edge:#c9b48f;--selected:#b45309;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--slate);color:var(--on-slate)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-slate);text-decoration:none;font-size:15px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.trust span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
+button{font-family:var(--font-body);font-size:15px;font-weight:600;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-dark)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+select,input[type="text"]{font-family:var(--font-body);font-size:15px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);min-height:44px}
+label{font-size:14px;font-weight:600;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0;font-variant-numeric:tabular-nums}
+.stats b{font-size:20px;display:block}
+.stats span{font-size:13px;color:var(--muted)}
+#board{display:grid;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:6px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:1px solid var(--tile-edge);border-radius:4px;background-repeat:no-repeat;cursor:pointer;padding:0;min-height:0;position:relative}
+.tile:hover{filter:brightness(1.06)}
+.tile.sel{outline:4px solid var(--selected);outline-offset:-4px}
+.tile.right{box-shadow:inset 0 0 0 3px var(--good)}
+.tile .num{position:absolute;left:3px;top:2px;background:var(--slate);color:var(--on-slate);font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;opacity:.85}
+#preview{width:100%;border-radius:var(--radius-s);border:1px solid var(--line);display:block}
+#win{display:none;background:var(--good-soft);color:var(--good);border:1px solid var(--good);border-radius:var(--radius-s);padding:12px 14px;font-weight:700;margin-top:12px}
+#status{color:var(--muted);font-size:14px;min-height:22px;margin-top:10px}
+ul.recent{margin:8px 0;padding-left:18px;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span class="brand">Dark Tech Zone</span>
+<nav><a href="https://darktechzon.site/">All tools</a><a href="https://darktechzon.site/guides/">Guides</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Turn your photo into a jigsaw puzzle</h1>
+<p class="lede">Pick a photo, choose the pieces, and solve it against the clock.</p>
+<div class="trust"><span>100% free</span><span>No signup</span><span>Nothing uploaded</span><span>Works on phone</span></div>
+
+<div class="grid">
+<section class="panel" aria-labelledby="board-h">
+<h2 id="board-h">Puzzle board</h2>
+<p class="hint">Tap one piece, then tap another piece to swap them. Green edges are already in the right place.</p>
+<div class="stats">
+<div><b id="st-time">0:00</b><span>Time</span></div>
+<div><b id="st-moves">0</b><span>Moves</span></div>
+<div><b id="st-right">0 / 16</b><span>Pieces right</span></div>
+<div><b id="st-best">-</b><span>Best time</span></div>
+</div>
+<div id="board" role="group" aria-label="Puzzle pieces"></div>
+<div id="win" role="status"></div>
+<div class="row">
+<button id="btn-shuffle" class="primary" type="button">Shuffle and play</button>
+<button id="btn-peek" type="button">Hold to peek</button>
+<button id="btn-hint" type="button">Hint</button>
+</div>
+<p id="status" role="status"></p>
+</section>
+
+<div>
+<section class="panel" aria-labelledby="photo-h">
+<h2 id="photo-h">Your photo</h2>
+<p class="hint">The photo stays on this device. Square photos work best; others are centre-cropped.</p>
+<img id="preview" alt="Puzzle photo preview" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<div class="row">
+<button id="btn-sample" type="button">Use sample photo</button>
+<label for="file">Choose photo</label>
+<input id="file" type="file" accept="image/*">
+</div>
+<div class="row">
+<label for="grid-size">Pieces</label>
+<select id="grid-size">
+<option value="3">9 pieces (easy)</option>
+<option value="4" selected>16 pieces</option>
+<option value="5">25 pieces</option>
+<option value="6">36 pieces (hard)</option>
+</select>
+<label><input id="show-numbers" type="checkbox"> Show piece numbers</label>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="share-h">
+<h2 id="share-h">Share your result</h2>
+<p class="hint">Challenge a friend with the same photo and piece count.</p>
+<div class="row">
+<button id="btn-copy" type="button">Copy summary</button>
+<button id="btn-wa" type="button">WhatsApp share</button>
+<button id="btn-report" type="button">Download report</button>
+<button id="btn-sheet" type="button">Download puzzle sheet</button>
+</div>
+<h2 style="margin-top:18px">Recent games</h2>
+<ul class="recent" id="recent"></ul>
+<div class="row"><button id="btn-clear" type="button">Clear recent games</button></div>
+</section>
+
+<section class="panel" aria-labelledby="notes-h">
+<h2 id="notes-h">Good to know</h2>
+<p class="hint">This is a swap puzzle: every move swaps two pieces, so it is always solvable. Best times are saved per piece count on this device only. The puzzle sheet download is a printable grid of the shuffled pieces with numbers, so you can also play on paper.</p>
+</section>
+</div>
+</div>
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools, no signup. <a href="https://darktechzon.site/">See all free tools</a></footer>
+</main>
+
+<script>
+"use strict";
+var GRIDS=[3,4,5,6];
+function isGrid(n){return GRIDS.indexOf(n)>=0;}
+function shuffleArray(arr,rng){
+  var a=arr.slice(),r=rng||Math.random,i,j,t;
+  for(i=a.length-1;i>0;i--){j=Math.floor(r()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function correctCount(board){var c=0;for(var i=0;i<board.length;i++)if(board[i]===i)c++;return c;}
+function isSolved(board){return board.length>0&&correctCount(board)===board.length;}
+function makeBoard(n,rng){
+  var total=n*n,solved=[],i;
+  for(i=0;i<total;i++)solved.push(i);
+  var board=shuffleArray(solved,rng),tries=0;
+  while((isSolved(board)||correctCount(board)>total/3)&&tries<60){board=shuffleArray(solved,rng);tries++;}
+  if(isSolved(board)){var t=board[0];board[0]=board[1];board[1]=t;}
+  return board;
+}
+function swapTiles(board,a,b){
+  var out=board.slice();
+  if(a<0||b<0||a>=out.length||b>=out.length||a===b)return out;
+  var t=out[a];out[a]=out[b];out[b]=t;return out;
+}
+function tilePos(piece,n){return{col:piece%n,row:Math.floor(piece/n)};}
+function bgPosition(piece,n){
+  if(n<=1)return"0% 0%";
+  var p=tilePos(piece,n);
+  return (p.col/(n-1)*100)+"% "+(p.row/(n-1)*100)+"%";
+}
+function fmtTime(sec){
+  sec=Math.max(0,Math.floor(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  return m+":"+(s<10?"0":"")+s;
+}
+function validateFile(name,size,type){
+  if(!type||type.indexOf("image/")!==0)return{ok:false,error:"That file is not an image. Choose a JPG or PNG photo."};
+  if(size>25*1024*1024)return{ok:false,error:"Photo is larger than 25 MB. Choose a smaller photo."};
+  if(size<=0)return{ok:false,error:"That file is empty."};
+  return{ok:true};
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  var out=[];
+  for(var i=0;i<list.length&&out.length<10;i++){
+    var r=list[i];
+    if(r&&isGrid(r.grid)&&typeof r.seconds==="number"&&r.seconds>=0&&typeof r.moves==="number"&&r.moves>=0){
+      out.push({grid:r.grid,seconds:Math.floor(r.seconds),moves:Math.floor(r.moves),solved:!!r.solved,when:String(r.when||"").slice(0,24)});
+    }
+  }
+  return out;
+}
+function summaryText(s){
+  var pieces=s.grid*s.grid;
+  if(s.solved)return "I solved a "+pieces+"-piece photo jigsaw puzzle in "+fmtTime(s.seconds)+" with "+s.moves+" moves on Dark Tech Zone. Can you beat it? https://darktechzon.site/photo-jigsaw-puzzle-studio/";
+  return "I am playing a "+pieces+"-piece photo jigsaw puzzle on Dark Tech Zone: "+s.right+" of "+pieces+" pieces right, "+s.moves+" moves, "+fmtTime(s.seconds)+" so far. Try it free: https://darktechzon.site/photo-jigsaw-puzzle-studio/";
+}
+function reportText(s){
+  return ["DTZ Photo Jigsaw Puzzle Studio - game report",
+  "Pieces: "+(s.grid*s.grid)+" ("+s.grid+" x "+s.grid+")",
+  "Photo: "+s.photoName,
+  "Solved: "+(s.solved?"yes":"not yet"),
+  "Time: "+fmtTime(s.seconds),
+  "Moves: "+s.moves,
+  "Pieces right: "+s.right+" / "+(s.grid*s.grid),
+  "Best time for this size: "+(s.best?fmtTime(s.best):"none yet"),
+  "Played free at https://darktechzon.site/photo-jigsaw-puzzle-studio/"].join("\n");
+}
+function sheetName(grid,dateStr){return "dtz-jigsaw-sheet-"+(grid*grid)+"pieces-"+dateStr+".png";}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={GRIDS:GRIDS,isGrid:isGrid,shuffleArray:shuffleArray,correctCount:correctCount,isSolved:isSolved,makeBoard:makeBoard,swapTiles:swapTiles,tilePos:tilePos,bgPosition:bgPosition,fmtTime:fmtTime,validateFile:validateFile,sanitizeRecent:sanitizeRecent,summaryText:summaryText,reportText:reportText,sheetName:sheetName};
+}
+if(typeof document!=="undefined"){
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var state={grid:4,board:[],selected:-1,moves:0,seconds:0,timer:null,playing:false,solved:false,photoName:"Sample mountain scene",imgUrl:"",showNumbers:false};
+  var best={};
+  try{best=JSON.parse(localStorage.getItem("dtz-jigsaw-best")||"{}")||{};}catch(e){best={};}
+  var recent=[];
+  try{recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-jigsaw-recent")||"[]"));}catch(e){recent=[];}
+  try{
+    var saved=JSON.parse(localStorage.getItem("dtz-jigsaw-settings")||"{}");
+    if(isGrid(saved.grid))state.grid=saved.grid;
+    state.showNumbers=!!saved.showNumbers;
+  }catch(e){}
+  $("grid-size").value=String(state.grid);
+  $("show-numbers").checked=state.showNumbers;
+
+  function saveSettings(){try{localStorage.setItem("dtz-jigsaw-settings",JSON.stringify({grid:state.grid,showNumbers:state.showNumbers}));}catch(e){}}
+  function setStatus(msg){$("status").textContent=msg;}
+  function samplePhoto(){
+    var c=document.createElement("canvas");c.width=900;c.height=900;
+    var x=c.getContext("2d");
+    var sky=x.createLinearGradient(0,0,0,900);
+    sky.addColorStop(0,"#7db8e8");sky.addColorStop(.55,"#cfe8f7");sky.addColorStop(1,"#f7e3b0");
+    x.fillStyle=sky;x.fillRect(0,0,900,900);
+    x.fillStyle="#f6c453";x.beginPath();x.arc(690,190,85,0,7);x.fill();
+    x.fillStyle="#ffffff";
+    [[180,150,70],[270,140,55],[520,110,60]].forEach(function(cl){x.beginPath();x.arc(cl[0],cl[1],cl[2],0,7);x.arc(cl[0]+cl[2],cl[1]+12,cl[2]*.7,0,7);x.fill();});
+    x.fillStyle="#4a7c59";x.beginPath();x.moveTo(0,900);x.lineTo(300,380);x.lineTo(560,900);x.fill();
+    x.fillStyle="#35634a";x.beginPath();x.moveTo(330,900);x.lineTo(640,300);x.lineTo(900,900);x.fill();
+    x.fillStyle="#ffffff";x.beginPath();x.moveTo(640,300);x.lineTo(585,395);x.lineTo(640,370);x.lineTo(695,395);x.fill();
+    x.fillStyle="#8a5a33";x.fillRect(120,720,26,110);
+    x.fillStyle="#2e7d4f";x.beginPath();x.arc(133,680,75,0,7);x.fill();
+    x.fillStyle="#d64541";x.fillRect(720,740,110,90);
+    x.fillStyle="#7a3b2e";x.beginPath();x.moveTo(705,740);x.lineTo(775,675);x.lineTo(845,740);x.fill();
+    x.fillStyle="#fff3c4";x.fillRect(755,770,38,60);
+    return c.toDataURL("image/png");
+  }
+  function renderRecent(){
+    var ul=$("recent");ul.innerHTML="";
+    if(!recent.length){var li=document.createElement("li");li.textContent="No games yet. Shuffle and play your first puzzle.";ul.appendChild(li);return;}
+    recent.forEach(function(r){
+      var li=document.createElement("li");
+      li.textContent=(r.grid*r.grid)+" pieces - "+(r.solved?"solved in "+fmtTime(r.seconds):"not finished")+", "+r.moves+" moves"+(r.when?" - "+r.when:"");
+      ul.appendChild(li);
+    });
+  }
+  function renderStats(){
+    $("st-time").textContent=fmtTime(state.seconds);
+    $("st-moves").textContent=String(state.moves);
+    $("st-right").textContent=correctCount(state.board)+" / "+(state.grid*state.grid);
+    $("st-best").textContent=best[state.grid]?fmtTime(best[state.grid]):"-";
+  }
+  function renderBoard(peek){
+    var board=$("board");
+    board.style.gridTemplateColumns="repeat("+state.grid+",minmax(0,1fr))";
+    board.innerHTML="";
+    state.board.forEach(function(piece,idx){
+      var shown=peek?idx:piece;
+      var b=document.createElement("button");
+      b.type="button";b.className="tile"+(idx===state.selected?" sel":"")+(!peek&&piece===idx?" right":"");
+      b.style.backgroundImage="url("+state.imgUrl+")";
+      b.style.backgroundSize=(state.grid*100)+"% "+(state.grid*100)+"%";
+      b.style.backgroundPosition=bgPosition(shown,state.grid);
+      b.setAttribute("aria-label","Piece at row "+(Math.floor(idx/state.grid)+1)+", column "+(idx%state.grid+1)+(piece===idx?", already correct":""));
+      if(state.showNumbers&&!peek){var s=document.createElement("span");s.className="num";s.textContent=String(piece+1);b.appendChild(s);}
+      b.addEventListener("click",function(){tapTile(idx);});
+      board.appendChild(b);
+    });
+    renderStats();
+  }
+  function stopTimer(){if(state.timer){clearInterval(state.timer);state.timer=null;}}
+  function startTimer(){
+    stopTimer();
+    state.timer=setInterval(function(){state.seconds++;renderStats();},1000);
+  }
+  function newGame(){
+    state.board=makeBoard(state.grid);
+    state.selected=-1;state.moves=0;state.seconds=0;state.solved=false;state.playing=true;
+    $("win").style.display="none";
+    renderBoard(false);startTimer();
+    setStatus("New "+(state.grid*state.grid)+"-piece puzzle shuffled. Tap two pieces to swap them.");
+  }
+  function recordGame(solved){
+    recent.unshift({grid:state.grid,seconds:state.seconds,moves:state.moves,solved:solved,when:new Date().toISOString().slice(0,10)});
+    recent=sanitizeRecent(recent);
+    try{localStorage.setItem("dtz-jigsaw-recent",JSON.stringify(recent));}catch(e){}
+    renderRecent();
+  }
+  function tapTile(idx){
+    if(state.solved){setStatus("Puzzle solved. Press Shuffle and play for a new game.");return;}
+    if(state.selected<0){state.selected=idx;renderBoard(false);return;}
+    if(state.selected===idx){state.selected=-1;renderBoard(false);return;}
+    state.board=swapTiles(state.board,state.selected,idx);
+    state.selected=-1;state.moves++;
+    renderBoard(false);
+    if(isSolved(state.board)){
+      state.solved=true;stopTimer();
+      var prev=best[state.grid];
+      if(!prev||state.seconds<prev){best[state.grid]=state.seconds;try{localStorage.setItem("dtz-jigsaw-best",JSON.stringify(best));}catch(e){}}
+      var win=$("win");
+      win.textContent="Solved in "+fmtTime(state.seconds)+" with "+state.moves+" moves. "+((!prev||state.seconds<prev)?"That is your new best time for "+(state.grid*state.grid)+" pieces.":"Best time: "+fmtTime(best[state.grid])+".");
+      win.style.display="block";
+      recordGame(true);renderBoard(false);
+      setStatus("Well done. Copy your summary and challenge a friend.");
+    }
+  }
+  function loadPhoto(url,name){
+    state.imgUrl=url;state.photoName=name;
+    $("preview").src=url;
+    newGame();
+  }
+  function cropToSquare(img){
+    var side=Math.min(img.naturalWidth,img.naturalHeight);
+    var c=document.createElement("canvas");c.width=900;c.height=900;
+    var x=c.getContext("2d");
+    x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,900,900);
+    return c.toDataURL("image/jpeg",.92);
+  }
+  function handleFile(file){
+    if(!file)return;
+    var v=validateFile(file.name,file.size,file.type);
+    if(!v.ok){setStatus(v.error);return;}
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){loadPhoto(cropToSquare(img),file.name);URL.revokeObjectURL(url);setStatus("Photo loaded on this device only. Puzzle shuffled.");};
+    img.onerror=function(){setStatus("That photo could not be opened. Try a JPG or PNG.");URL.revokeObjectURL(url);};
+    img.src=url;
+  }
+  function snapshot(){
+    return{grid:state.grid,seconds:state.seconds,moves:state.moves,right:correctCount(state.board),solved:state.solved,photoName:state.photoName,best:best[state.grid]||0};
+  }
+  function download(name,href){
+    var a=document.createElement("a");a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  }
+  $("btn-shuffle").addEventListener("click",newGame);
+  $("btn-sample").addEventListener("click",function(){loadPhoto(samplePhoto(),"Sample mountain scene");});
+  $("file").addEventListener("change",function(e){handleFile(e.target.files[0]);});
+  document.addEventListener("paste",function(e){
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){if(items[i].type.indexOf("image/")===0){handleFile(items[i].getAsFile());break;}}
+  });
+  ["dragover","drop"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();if(ev==="drop"&&e.dataTransfer.files.length)handleFile(e.dataTransfer.files[0]);});});
+  $("grid-size").addEventListener("change",function(e){state.grid=parseInt(e.target.value,10);saveSettings();newGame();});
+  $("show-numbers").addEventListener("change",function(e){state.showNumbers=e.target.checked;saveSettings();renderBoard(false);});
+  var peekBtn=$("btn-peek");
+  ["pointerdown","touchstart"].forEach(function(ev){peekBtn.addEventListener(ev,function(e){e.preventDefault();renderBoard(true);setStatus("Peeking at the finished photo. Release to keep playing.");});});
+  ["pointerup","pointerleave","touchend"].forEach(function(ev){peekBtn.addEventListener(ev,function(){renderBoard(false);});});
+  $("btn-hint").addEventListener("click",function(){
+    for(var i=0;i<state.board.length;i++){
+      if(state.board[i]!==i){
+        state.selected=i;renderBoard(false);
+        setStatus("Hint: the selected piece belongs at row "+(Math.floor(state.board[i]/state.grid)+1)+", column "+(state.board[i]%state.grid+1)+". Tap that spot to swap.");
+        return;
+      }
+    }
+    setStatus("Every piece is already in the right place.");
+  });
+  $("btn-copy").addEventListener("click",function(){
+    var text=summaryText(snapshot());
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){setStatus("Summary copied. Paste it anywhere to challenge a friend.");},function(){setStatus(text);});
+    }else setStatus(text);
+  });
+  $("btn-wa").addEventListener("click",function(){
+    window.open("https://wa.me/?text="+encodeURIComponent(summaryText(snapshot())),"_blank");
+  });
+  $("btn-report").addEventListener("click",function(){
+    var blob=new Blob([reportText(snapshot())],{type:"text/plain"});
+    download("dtz-jigsaw-report-"+new Date().toISOString().slice(0,10)+".txt",URL.createObjectURL(blob));
+    setStatus("Report downloaded.");
+  });
+  $("btn-sheet").addEventListener("click",function(){
+    var img=new Image();
+    img.onload=function(){
+      var n=state.grid,size=1080,cell=size/n;
+      var c=document.createElement("canvas");c.width=size;c.height=size+70;
+      var x=c.getContext("2d");
+      x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);
+      state.board.forEach(function(piece,idx){
+        var p=tilePos(piece,n);
+        x.drawImage(img,p.col*900/n,p.row*900/n,900/n,900/n,(idx%n)*cell,Math.floor(idx/n)*cell,cell,cell);
+        x.strokeStyle="#999999";x.strokeRect((idx%n)*cell,Math.floor(idx/n)*cell,cell,cell);
+        x.fillStyle="#241a10";x.font="bold 28px Arial";x.fillText(String(piece+1),(idx%n)*cell+10,Math.floor(idx/n)*cell+36);
+      });
+      x.fillStyle="#241a10";x.font="24px Arial";
+      x.fillText("DTZ Photo Jigsaw - cut the pieces, match the numbers to solve. darktechzon.site",24,size+44);
+      download(sheetName(n,new Date().toISOString().slice(0,10)),c.toDataURL("image/png"));
+      setStatus("Puzzle sheet downloaded. Print it or send it to a friend.");
+    };
+    img.src=state.imgUrl;
+  });
+  var clearArmed=false;
+  $("btn-clear").addEventListener("click",function(){
+    if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";return;}
+    clearArmed=false;this.textContent="Clear recent games";
+    recent=[];try{localStorage.removeItem("dtz-jigsaw-recent");}catch(e){}
+    renderRecent();setStatus("Recent games cleared.");
+  });
+  renderRecent();
+  loadPhoto(samplePhoto(),"Sample mountain scene");
+})();
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
