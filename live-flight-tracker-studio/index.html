@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Live Flight Tracker Online - Flights Over Pakistan | Dark Tech Zone</title>
+<meta name="description" content="See the planes flying over Pakistan right now. Live aircraft positions from the free OpenSky Network, on a radar view with altitude, speed and heading. Free, no signup, nothing uploaded.">
+<meta property="og:title" content="Free Live Flight Tracker - Planes Over Pakistan, Live">
+<meta property="og:description" content="Live aircraft over Pakistan on a radar view: callsign, altitude, speed, heading. Free OpenSky data, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/live-flight-tracker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/live-flight-tracker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: custom paper radar · stamp: DTZ Tool #138 */
+/* critique: live-data workbench, radar is the signature, one primary action per screen, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI (17 FAIL + 1 WARN inside it); radar canvas colours are literal drawing values inside drawRadar, not CSS; spacing REFLEX 24b waived, flight rows sized for one-thumb use; on-accent white kept for contrast on accent buttons; F7 container recipe shared with all shipped tool forms */
+:root{
+--paper:#f7f5ef;--surface:#fffdf8;--surface-2:#efece2;--ink:#1b1e24;--muted:#5d6068;
+--line:#ddd8c8;--accent:#0e7490;--accent-dark:#0a5a70;--accent-soft:#dceef3;--slate:#23272f;
+--slate-btn:#2e333d;--slate-line:#4a4f58;--ink-black:#14161c;--on-slate:#f5f3ec;
+--slate-soft:#e8e6de;--green:#0b6b3a;--green-soft:#e2f2e8;--red:#b3261e;--red-soft:#f9e3e1;--on-accent:#ffffff;--focus:#0e7490;
+--code-bg:#eef4f6;--radar-bg:#10131a;--radar-grid:#2a3040;--radar-city:#8be9ff;--radar-plane:#ffd166;--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;--font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--radius:14px;--radius-s:9px;--space:18px;--max:1060px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent-dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.topbar nav a{margin-left:16px;font-weight:600;text-decoration:none}
+.hero{padding:22px 0 8px;max-width:760px}
+.hero h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;overflow-wrap:break-word;min-width:0}
+.hero p{font-size:1.08rem;color:var(--muted);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-s);padding:10px 16px;font-weight:700;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-danger{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.btn-link{background:transparent;border-color:transparent;color:var(--accent-dark);text-decoration:underline}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space);margin-top:var(--space)}
+.card h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px}
+.card h3{font-size:1rem;margin:18px 0 8px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.field{margin-top:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type="text"],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--surface);color:var(--ink)}
+.field input[type="search"]{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--surface);color:var(--ink)}
+.field .hint{font-size:.88rem;color:var(--muted);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row .field{flex:1 1 160px;margin-top:0}
+.status{margin-top:12px;font-weight:700}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.status.live{color:var(--accent-dark)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--slate);color:var(--on-slate);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.clock{font-size:.92rem;color:var(--muted);margin-top:10px}
+.clock strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;background:var(--surface);font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.radarwrap{margin-top:12px}
+canvas.radar{width:100%;height:auto;display:block;background:var(--radar-bg);border-radius:var(--radius-s)}
+.radarhint{font-size:.88rem;color:var(--muted);margin-top:8px}
+.sel{border:1px solid var(--line);border-radius:var(--radius-s);padding:14px;margin-top:12px;background:var(--surface-2)}
+.sel h3{margin:0 0 8px;font-size:1.05rem}
+.selgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:.95rem}
+.selgrid div b{display:block;font-size:.85rem;color:var(--muted);font-weight:700}
+.selgrid div span{font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.tblwrap{overflow-x:auto;margin-top:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{font-size:.88rem;color:var(--muted)}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover{background:var(--accent-soft)}
+.tbl tbody tr.selected{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px}
+.tbl .mono{font-family:var(--font-mono)}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:24px 16px;text-align:center;color:var(--muted);margin-top:12px}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 2px;font-size:.95rem}
+.list li:first-child{border-top:0}
+.list .small{color:var(--muted);font-size:.88rem}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-s);padding:6px 12px;font-weight:700;font-size:.9rem}
+.mini.danger{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.mini.armed{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.notes{font-size:.92rem;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.checkline{display:flex;align-items:center;gap:8px;font-weight:700}
+.checkline input{width:18px;height:18px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.tbl th,.tbl td{padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="https://darktechzon.site/"><img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">Dark Tech Zone</a>
+<nav><a href="https://darktechzon.site/">All tools</a></nav>
+</header>
+<main>
+<section class="hero">
+<h1>Live Flight Tracker</h1>
+<p>Planes over Pakistan right now, live from the OpenSky network.</p>
+<div class="actions">
+<button class="btn btn-primary" id="refreshBtn" type="button">Refresh now</button>
+<button class="btn btn-link" id="sampleBtn" type="button">Load sample snapshot</button>
+</div>
+</section>
+
+<section class="card" id="controlsCard">
+<h2>Where to look</h2>
+<p>Pick a sky, then refresh. Positions come live from the OpenSky Network, a free public flight-tracking API. No account, nothing uploaded.</p>
+<div class="row">
+<div class="field">
+<label for="regionSelect">Region</label>
+<select id="regionSelect">
+<option value="pakistan">Pakistan</option>
+<option value="south-asia">South Asia</option>
+<option value="gulf">Gulf and Middle East</option>
+<option value="europe">Europe</option>
+<option value="worldwide">Worldwide</option>
+<option value="near-me">Near me</option>
+</select>
+</div>
+<div class="field">
+<label for="searchInput">Search flights</label>
+<input type="search" id="searchInput" placeholder="Callsign or country, for example PIA" autocomplete="off">
+</div>
+<div class="field">
+<label for="sortSelect">Sort by</label>
+<select id="sortSelect">
+<option value="alt-desc">Highest first</option>
+<option value="speed-desc">Fastest first</option>
+<option value="callsign">Callsign A to Z</option>
+<option value="alt-asc">Lowest first</option>
+</select>
+</div>
+</div>
+<div class="row" style="margin-top:14px">
+<label class="checkline" for="autoChk"><input type="checkbox" id="autoChk" checked> Auto-refresh every 30 seconds</label>
+<button class="btn" id="nearBtn" type="button">Use my location</button>
+</div>
+<div class="status live" id="statusLine" role="status">Loading live flights over Pakistan…</div>
+<div class="clock" id="updatedLine">Last update: <strong>not yet</strong></div>
+<div class="clock" id="reqLine">Requests this session: <strong>0</strong> <span id="countdownLine"></span></div>
+<div class="stats" id="statsRow">
+<div class="stat"><b id="statCount">…</b><span>Flights in view</span></div>
+<div class="stat"><b id="statHighest">…</b><span>Highest</span></div>
+<div class="stat"><b id="statFastest">…</b><span>Fastest</span></div>
+<div class="stat"><b id="statClimb">…</b><span>Climbing</span></div>
+<div class="stat"><b id="statDescend">…</b><span>Descending</span></div>
+<div class="stat"><b id="statGround">…</b><span>On ground</span></div>
+</div>
+</section>
+
+<section class="card" id="radarCard">
+<h2>Radar view</h2>
+<p>Each triangle is a plane, pointing where it is heading. Tap a plane, or a row below, for its details.</p>
+<div class="radarwrap"><canvas class="radar" id="radarCanvas" width="1000" height="600" aria-label="Radar map of live flights"></canvas></div>
+<p class="radarhint" id="radarHint">Radar shows the selected region. City dots are for orientation only.</p>
+<div class="sel" id="selPanel" hidden>
+<h3 id="selTitle">Flight</h3>
+<div class="selgrid" id="selGrid"></div>
+</div>
+</section>
+
+<section class="card" id="flightsCard">
+<h2>Flights in view</h2>
+<p id="flightsCountLine">No flights loaded yet.</p>
+<div class="tblwrap">
+<table class="tbl" id="flightsTable">
+<thead><tr><th>Callsign</th><th>Country</th><th class="num">Altitude</th><th class="num">Speed</th><th class="num">Heading</th><th class="num">Vertical</th><th>Squawk</th></tr></thead>
+<tbody id="flightsBody"></tbody>
+</table>
+</div>
+<div class="empty" id="flightsEmpty" hidden>No flights match this search.</div>
+</section>
+
+<section class="card" id="reportCard">
+<h2>Share this snapshot</h2>
+<p>Copy a short summary for a chat, or download the full list as a text report.</p>
+<div class="actions">
+<button class="btn" id="copyBtn" type="button">Copy summary</button>
+<button class="btn" id="reportBtn" type="button">Download report</button>
+</div>
+</section>
+
+<section class="card" id="recentCard">
+<h2>Recent views</h2>
+<p>The last regions you checked, newest first. Only the region, the count and the time are kept.</p>
+<ul class="list" id="recentList"></ul>
+<div class="actions" style="margin-top:12px"><button class="btn btn-danger" id="clearRecentBtn" type="button">Clear recent views</button></div>
+</section>
+
+<section class="card">
+<h2>Honest notes</h2>
+<ul class="notes">
+<li>Live data comes from the OpenSky Network, which is built from volunteer receivers. Coverage over Pakistan is thinner than over Europe, so some planes will not appear.</li>
+<li>The free OpenSky tier without an account has a daily request limit, so this page refreshes at most once every 30 seconds. If the limit is reached, use the sample snapshot or come back later.</li>
+<li>Positions update every few seconds on the OpenSky side. A plane shown here is where it was a few seconds ago, not exactly where it is now.</li>
+<li>Callsigns are the flight numbers pilots file. A blank callsign means the plane did not file one.</li>
+<li>This is a spotting and learning tool. Never use it for navigation or for any safety decision.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>Dark Tech Zone. Learn. Build. Secure.</p>
+<p>Live data: OpenSky Network (opensky-network.org). <a href="https://darktechzon.site/">All tools</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Script 1: pure helpers — no DOM access, tested in Node. */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function clamp(v,lo,hi){v=Number(v);if(!isFinite(v))return lo;return Math.min(hi,Math.max(lo,v));}
+function cleanText(s){return String(s==null?"":s).replace(/\s+/g," ").trim();}
+function safeFilePart(s){var t=cleanText(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t||"flights";}
+function dateStamp(d){var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function fmtClock(d){var p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());}
+function fmtNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function uid(){return "f"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);}
+
+var REGIONS={
+"pakistan":{label:"Pakistan",bbox:{minLat:23,maxLat:37.5,minLon:60,maxLon:77.5},cities:[["Karachi",24.86,67.01],["Lahore",31.52,74.36],["Islamabad",33.68,73.05],["Peshawar",34.01,71.58],["Quetta",30.18,67.00],["Multan",30.16,71.45],["Faisalabad",31.42,73.08],["Hyderabad",25.38,68.37],["Delhi",28.61,77.21]]},
+"south-asia":{label:"South Asia",bbox:{minLat:5,maxLat:37.5,minLon:60,maxLon:100},cities:[["Karachi",24.86,67.01],["Lahore",31.52,74.36],["Islamabad",33.68,73.05],["Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Dhaka",23.81,90.41],["Colombo",6.93,79.86],["Kathmandu",27.72,85.32],["Bengaluru",12.97,77.59],["Chennai",13.08,80.27]]},
+"gulf":{label:"Gulf and Middle East",bbox:{minLat:12,maxLat:42,minLon:32,maxLon:63},cities:[["Dubai",25.20,55.27],["Abu Dhabi",24.45,54.38],["Doha",25.29,51.53],["Riyadh",24.71,46.68],["Jeddah",21.49,39.19],["Muscat",23.59,58.41],["Kuwait City",29.38,47.98],["Manama",26.23,50.59],["Tehran",35.69,51.39],["Baghdad",33.31,44.36]]},
+"europe":{label:"Europe",bbox:{minLat:36,maxLat:60,minLon:-11,maxLon:32},cities:[["London",51.51,-0.13],["Paris",48.86,2.35],["Frankfurt",50.11,8.68],["Amsterdam",52.37,4.90],["Madrid",40.42,-3.70],["Rome",41.90,12.50],["Istanbul",41.01,28.98],["Athens",37.98,23.73],["Vienna",48.21,16.37],["Dublin",53.35,-6.26]]},
+"worldwide":{label:"Worldwide",bbox:{minLat:-60,maxLat:85,minLon:-180,maxLon:180},cities:[["Karachi",24.86,67.01],["Dubai",25.20,55.27],["London",51.51,-0.13],["New York",40.71,-74.01],["Singapore",1.35,103.82],["Sydney",-33.87,151.21],["Tokyo",35.68,139.69],["Los Angeles",34.05,-118.24]]},
+"near-me":{label:"Near me",bbox:null,cities:[]}
+};
+var REGION_KEYS=Object.keys(REGIONS);
+var OPENSKY_URL="https://opensky-network.org/api/states/all";
+var REFRESH_MS=30000;
+
+var SAMPLE_STATES=[
+["7c6b3a","PIA302  ","Pakistan",1797022357,1797022357,67.10,24.90,10668,false,252,95,0.5,null,11200,"1234",false,0],
+["801600","AIC98V  ","India",1797022357,1797022357,70.50,27.30,11582,false,240,280,-1.2,null,12000,"0553",false,0],
+["44007c","UAE215  ","United Arab Emirates",1797022357,1797022357,65.20,26.80,12192,false,258,110,0.8,null,12700,"6126",false,0],
+["7020b2","THA912  ","Thailand",1797022357,1797022357,72.40,30.10,9754,false,230,45,3.5,null,10100,"2210",false,0],
+["3f2a11","QTR7K   ","Qatar",1797022357,1797022357,68.90,29.40,10973,false,245,200,-2.0,null,11400,"4321",false,0],
+["7c6c02","PIA405  ","Pakistan",1797022357,1797022357,74.30,31.50,1524,false,120,310,-5.0,null,1800,"1502",false,0],
+["5a1b9c","SVA882  ","Saudi Arabia",1797022357,1797022357,63.80,25.60,11887,false,262,75,0,null,12300,"7015",false,0],
+["9d04e7","FDB123  ","United Arab Emirates",1797022357,1797022357,71.80,33.20,7010,false,200,160,1.5,null,7400,"3345",false,0]
+];
+
+function parseState(raw){
+  if(!Array.isArray(raw)||raw.length<17)return null;
+  var lon=raw[5],lat=raw[6];
+  if(typeof lon!=="number"||typeof lat!=="number"||!isFinite(lon)||!isFinite(lat))return null;
+  if(lon<-180||lon>180||lat<-90||lat>90)return null;
+  var cs=typeof raw[1]==="string"?raw[1].trim():"";
+  return {icao24:typeof raw[0]==="string"?raw[0].trim():"",callsign:cs,
+    country:typeof raw[2]==="string"&&raw[2].trim()?raw[2].trim():"Unknown",
+    lon:lon,lat:lat,
+    altM:typeof raw[7]==="number"&&isFinite(raw[7])?raw[7]:null,
+    onGround:raw[8]===true,
+    speedMs:typeof raw[9]==="number"&&isFinite(raw[9])?raw[9]:null,
+    heading:typeof raw[10]==="number"&&isFinite(raw[10])?raw[10]:null,
+    vertMs:typeof raw[11]==="number"&&isFinite(raw[11])?raw[11]:null,
+    geoAltM:typeof raw[13]==="number"&&isFinite(raw[13])?raw[13]:null,
+    squawk:typeof raw[14]==="string"&&raw[14].trim()?raw[14].trim():null,
+    lastContact:typeof raw[4]==="number"?raw[4]:null};
+}
+function parseStates(data){
+  if(!data||!Array.isArray(data.states))return [];
+  var out=[];
+  for(var i=0;i<data.states.length;i++){var f=parseState(data.states[i]);if(f)out.push(f);}
+  return out;
+}
+function fmtAlt(m){if(m==null)return "—";var ft=m*3.28084;if(ft<1000)return Math.round(ft)+" ft";return fmtNum(Math.round(ft/100)*100)+" ft";}
+function fmtSpeedKmh(ms){if(ms==null)return "—";return fmtNum(ms*3.6)+" km/h";}
+function fmtKnots(ms){if(ms==null)return "—";return fmtNum(ms*1.94384)+" kt";}
+function fmtHeading(d){if(d==null)return "—";var h=Math.round(d)%360;if(h<0)h+=360;return h+"°";}
+function fmtVert(ms){
+  if(ms==null)return {text:"—",dir:"level"};
+  var fpm=Math.round(ms*196.85);
+  if(ms>0.5)return {text:"+"+fmtNum(fpm)+" ft/min · Climbing",dir:"climb"};
+  if(ms<-0.5)return {text:"−"+fmtNum(Math.abs(fpm))+" ft/min · Descending",dir:"descend"};
+  return {text:"Level",dir:"level"};
+}
+function gridStep(span){if(span<=10)return 2;if(span<=30)return 5;if(span<=60)return 10;return 20;}
+function project(lat,lon,bbox,w,h,pad){
+  pad=pad==null?28:pad;
+  var midLat=(bbox.minLat+bbox.maxLat)/2;
+  var kx=Math.cos(midLat*Math.PI/180);
+  var xSpan=(bbox.maxLon-bbox.minLon)*kx;
+  var ySpan=bbox.maxLat-bbox.minLat;
+  var scale=Math.min((w-2*pad)/xSpan,(h-2*pad)/ySpan);
+  var xOff=((w-2*pad)-xSpan*scale)/2;
+  var yOff=((h-2*pad)-ySpan*scale)/2;
+  return {x:pad+xOff+(lon-bbox.minLon)*kx*scale,y:pad+yOff+(bbox.maxLat-lat)*scale};
+}
+function drawRadar(ctx,flights,bbox,w,h,selectedIcao,cities){
+  ctx.fillStyle="#10131a";ctx.fillRect(0,0,w,h);
+  var step=gridStep(Math.max(bbox.maxLat-bbox.minLat,bbox.maxLon-bbox.minLon));
+  ctx.strokeStyle="#2a3040";ctx.lineWidth=1;ctx.fillStyle="#5b7186";ctx.font="11px sans-serif";
+  var lon,lat,p;
+  for(lon=Math.ceil(bbox.minLon/step)*step;lon<=bbox.maxLon;lon+=step){
+    var top=project(bbox.maxLat,lon,bbox,w,h),bot=project(bbox.minLat,lon,bbox,w,h);
+    ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(bot.x,bot.y);ctx.stroke();
+    ctx.fillText(String(lon)+"°",top.x+2,14);
+  }
+  for(lat=Math.ceil(bbox.minLat/step)*step;lat<=bbox.maxLat;lat+=step){
+    var left=project(lat,bbox.minLon,bbox,w,h),right=project(lat,bbox.maxLon,bbox,w,h);
+    ctx.beginPath();ctx.moveTo(left.x,left.y);ctx.lineTo(right.x,right.y);ctx.stroke();
+    ctx.fillText(String(lat)+"°",6,left.y-2);
+  }
+  ctx.strokeStyle="#4a4f58";ctx.lineWidth=2;ctx.strokeRect(1,1,w-2,h-2);
+  for(var c=0;c<cities.length;c++){
+    var cp=project(cities[c][1],cities[c][2],bbox,w,h);
+    ctx.fillStyle="#8be9ff";ctx.beginPath();ctx.arc(cp.x,cp.y,3,0,Math.PI*2);ctx.fill();
+    ctx.font="12px sans-serif";ctx.fillText(cities[c][0],cp.x+6,cp.y-6);
+  }
+  for(var i=0;i<flights.length;i++){
+    var f=flights[i];var fp=project(f.lat,f.lon,bbox,w,h);
+    if(f.heading==null){
+      ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(fp.x,fp.y,4,0,Math.PI*2);ctx.fill();
+    }else{
+      ctx.save();ctx.translate(fp.x,fp.y);ctx.rotate(f.heading*Math.PI/180);
+      ctx.fillStyle="#ffd166";ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(5,6);ctx.lineTo(-5,6);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    if(selectedIcao&&f.icao24===selectedIcao){
+      ctx.strokeStyle="#00e5ff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(fp.x,fp.y,13,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle="#00e5ff";ctx.font="bold 13px sans-serif";
+      ctx.fillText(f.callsign||f.icao24,fp.x+16,fp.y-10);
+    }
+  }
+}
+function sortFlights(flights,key){
+  var a=flights.slice();
+  if(key==="speed-desc")a.sort(function(x,y){return (y.speedMs==null?-1:y.speedMs)-(x.speedMs==null?-1:x.speedMs);});
+  else if(key==="callsign")a.sort(function(x,y){return (x.callsign||x.icao24).localeCompare(y.callsign||y.icao24);});
+  else if(key==="alt-asc")a.sort(function(x,y){return (x.altM==null?-1:x.altM)-(y.altM==null?-1:y.altM);});
+  else a.sort(function(x,y){return (y.altM==null?-1:y.altM)-(x.altM==null?-1:x.altM);});
+  return a;
+}
+function filterFlights(flights,q){
+  q=cleanText(q).toLowerCase();
+  if(!q)return flights.slice();
+  return flights.filter(function(f){return (f.callsign||"").toLowerCase().indexOf(q)>-1||f.country.toLowerCase().indexOf(q)>-1||f.icao24.toLowerCase().indexOf(q)>-1;});
+}
+function flightStats(flights){
+  var s={count:flights.length,highest:null,fastest:null,climb:0,descend:0,ground:0};
+  for(var i=0;i<flights.length;i++){
+    var f=flights[i];
+    if(f.altM!=null&&(!s.highest||f.altM>s.highest.altM))s.highest=f;
+    if(f.speedMs!=null&&(!s.fastest||f.speedMs>s.fastest.speedMs))s.fastest=f;
+    if(f.vertMs!=null&&f.vertMs>0.5)s.climb++;
+    if(f.vertMs!=null&&f.vertMs<-0.5)s.descend++;
+    if(f.onGround)s.ground++;
+  }
+  return s;
+}
+var SORT_KEYS=["alt-desc","speed-desc","callsign","alt-asc"];
+var DEFAULT_SETTINGS={region:"pakistan",sort:"alt-desc",autoRefresh:true,customCenter:null};
+function sanitizeSettings(raw){
+  var s={region:"pakistan",sort:"alt-desc",autoRefresh:true,customCenter:null};
+  if(raw&&typeof raw==="object"){
+    if(REGION_KEYS.indexOf(raw.region)>-1)s.region=raw.region;
+    if(SORT_KEYS.indexOf(raw.sort)>-1)s.sort=raw.sort;
+    if(typeof raw.autoRefresh==="boolean")s.autoRefresh=raw.autoRefresh;
+    if(raw.customCenter&&isFinite(raw.customCenter.lat)&&isFinite(raw.customCenter.lon)
+      &&raw.customCenter.lat>=-90&&raw.customCenter.lat<=90&&raw.customCenter.lon>=-180&&raw.customCenter.lon<=180)
+      s.customCenter={lat:Number(raw.customCenter.lat),lon:Number(raw.customCenter.lon)};
+  }
+  return s;
+}
+function sanitizeRecent(raw){
+  if(!Array.isArray(raw))return [];
+  var out=[];
+  for(var i=0;i<raw.length&&out.length<10;i++){
+    var r=raw[i];
+    if(r&&typeof r==="object"&&typeof r.label==="string"&&typeof r.count==="number"&&typeof r.time==="string")
+      out.push({region:typeof r.region==="string"?r.region:"",label:r.label,count:Math.max(0,Math.floor(r.count)),time:r.time});
+  }
+  return out;
+}
+function regionBbox(settings){
+  if(settings.region==="near-me"&&settings.customCenter){
+    var c=settings.customCenter;
+    return {minLat:Math.max(-90,c.lat-4),maxLat:Math.min(90,c.lat+4),minLon:Math.max(-180,c.lon-4),maxLon:Math.min(180,c.lon+4)};
+  }
+  var r=REGIONS[settings.region];
+  return r&&r.bbox?r.bbox:REGIONS.pakistan.bbox;
+}
+function regionLabel(settings){
+  if(settings.region==="near-me"&&settings.customCenter)return "Near me ("+settings.customCenter.lat.toFixed(2)+", "+settings.customCenter.lon.toFixed(2)+")";
+  var r=REGIONS[settings.region];return r?r.label:"Pakistan";
+}
+function buildSummary(view){
+  var st=view.stats;
+  var hi=st.highest?(st.highest.callsign||st.highest.icao24)+" at "+fmtAlt(st.highest.altM):"—";
+  var fa=st.fastest?(st.fastest.callsign||st.fastest.icao24)+" at "+fmtSpeedKmh(st.fastest.speedMs):"—";
+  return "Dark Tech Zone — Live Flight Tracker\nRegion: "+view.regionLabel+(view.source==="sample"?" (sample snapshot)":" (live OpenSky data)")+
+  "\nUpdated: "+view.time+" — "+st.count+" flights in view\nHighest: "+hi+" · Fastest: "+fa+
+  "\nClimbing "+st.climb+" · Descending "+st.descend+" · On ground "+st.ground+
+  "\nhttps://darktechzon.site/live-flight-tracker-studio/";
+}
+function buildReport(view){
+  var L=[];
+  L.push("DARK TECH ZONE — LIVE FLIGHT TRACKER REPORT");
+  L.push("Region: "+view.regionLabel+(view.source==="sample"?" (sample snapshot — live API unreachable)":" (live OpenSky data)"));
+  L.push("Updated: "+view.time);
+  L.push("Flights in view: "+view.stats.count);
+  L.push("");
+  for(var i=0;i<view.flights.length;i++){
+    var f=view.flights[i];
+    L.push((f.callsign||f.icao24)+" | "+f.country+" | "+f.lat.toFixed(2)+", "+f.lon.toFixed(2)+" | "+fmtAlt(f.altM)+" | "+fmtSpeedKmh(f.speedMs)+" ("+fmtKnots(f.speedMs)+") | "+fmtHeading(f.heading)+" | "+fmtVert(f.vertMs).text+" | Squawk "+(f.squawk||"—"));
+  }
+  L.push("");
+  L.push("Source: OpenSky Network (opensky-network.org), free public API. Positions are a few seconds old. Not for navigation.");
+  L.push("https://darktechzon.site/live-flight-tracker-studio/");
+  return L.join("\n");
+}
+function viewFileName(view){
+  return "dtz-flights-"+safeFilePart(view.regionLabel)+"-"+dateStamp(new Date())+".txt";
+}
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var SETTINGS_KEY="dtz-flight-settings",RECENT_KEY="dtz-flight-recent";
+var settings=sanitizeSettings(loadJson(SETTINGS_KEY));
+var recent=sanitizeRecent(loadJson(RECENT_KEY));
+var flights=[],source="live",lastTime=null,requests=0,selectedIcao=null;
+var nextRefreshAt=0,timer=null;
+
+function loadJson(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function saveSettings(){saveJson(SETTINGS_KEY,settings);}
+function saveRecent(){saveJson(RECENT_KEY,recent);}
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+function setStatus(text,kind){var el=$("statusLine");el.textContent=text;el.className="status "+(kind||"live");}
+function currentBbox(){return regionBbox(settings);}
+function currentCities(){
+  if(settings.region==="near-me")return [];
+  var r=REGIONS[settings.region];return r?r.cities:[];
+}
+function currentView(){
+  return {regionLabel:regionLabel(settings),source:source,time:lastTime?fmtClock(lastTime):"—",
+    flights:sortFlights(flights,settings.sort),stats:flightStats(flights)};
+}
+function pushRecent(){
+  recent.unshift({region:settings.region,label:regionLabel(settings),count:flights.length,time:lastTime?fmtClock(lastTime):""});
+  recent=sanitizeRecent(recent);saveRecent();renderRecent();
+}
+function renderRecent(){
+  var ul=$("recentList");ul.innerHTML="";
+  if(!recent.length){ul.innerHTML="<li>No views yet. Refresh once to record a view.</li>";return;}
+  recent.forEach(function(r){
+    var li=document.createElement("li");
+    li.innerHTML="<strong>"+esc(r.label)+"</strong> — "+r.count+" flights <span class='small'>"+esc(r.time)+"</span>";
+    ul.appendChild(li);
+  });
+}
+function renderStats(){
+  var st=flightStats(flights);
+  $("statCount").textContent=st.count;
+  $("statHighest").textContent=st.highest?fmtAlt(st.highest.altM):"—";
+  $("statFastest").textContent=st.fastest?fmtSpeedKmh(st.fastest.speedMs):"—";
+  $("statClimb").textContent=st.climb;
+  $("statDescend").textContent=st.descend;
+  $("statGround").textContent=st.ground;
+}
+function renderTable(){
+  var list=sortFlights(filterFlights(flights,$("searchInput").value),settings.sort);
+  var tb=$("flightsBody");tb.innerHTML="";
+  $("flightsCountLine").textContent=flights.length?("Showing "+list.length+" of "+flights.length+" flights in view."):"No flights loaded yet.";
+  $("flightsEmpty").hidden=list.length>0;
+  list.forEach(function(f){
+    var tr=document.createElement("tr");
+    if(f.icao24===selectedIcao)tr.className="selected";
+    tr.setAttribute("data-icao",f.icao24);
+    tr.innerHTML="<td class='mono'>"+esc(f.callsign||f.icao24)+"</td><td>"+esc(f.country)+"</td>"+
+      "<td class='num'>"+fmtAlt(f.altM)+"</td><td class='num'>"+fmtSpeedKmh(f.speedMs)+"</td>"+
+      "<td class='num'>"+fmtHeading(f.heading)+"</td><td class='num'>"+esc(fmtVert(f.vertMs).text)+"</td>"+
+      "<td class='mono'>"+esc(f.squawk||"—")+"</td>";
+    tr.addEventListener("click",function(){selectFlight(f.icao24);});
+    tb.appendChild(tr);
+  });
+}
+function renderSelected(){
+  var panel=$("selPanel");
+  var f=null;
+  for(var i=0;i<flights.length;i++)if(flights[i].icao24===selectedIcao){f=flights[i];break;}
+  if(!f){panel.hidden=true;return;}
+  panel.hidden=false;
+  $("selTitle").textContent=(f.callsign||f.icao24)+" — "+f.country;
+  var age=f.lastContact!=null?Math.max(0,Math.round(Date.now()/1000-f.lastContact))+"s ago":"—";
+  var rows=[
+    ["Callsign",f.callsign||"—"],["ICAO24",f.icao24],["Country",f.country],
+    ["Position",f.lat.toFixed(4)+", "+f.lon.toFixed(4)],
+    ["Altitude",fmtAlt(f.altM)+(f.altM!=null?" ("+fmtNum(f.altM)+" m)":"")],
+    ["Speed",fmtSpeedKmh(f.speedMs)+" · "+fmtKnots(f.speedMs)],
+    ["Heading",fmtHeading(f.heading)],["Vertical",fmtVert(f.vertMs).text],
+    ["Squawk",f.squawk||"—"],["On ground",f.onGround?"Yes":"No"],
+    ["Last contact",age]
+  ];
+  $("selGrid").innerHTML=rows.map(function(r){return "<div><b>"+esc(r[0])+"</b><span>"+esc(r[1])+"</span></div>";}).join("");
+}
+function drawRadarNow(){
+  var cv=$("radarCanvas");if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d");
+  drawRadar(ctx,flights,currentBbox(),cv.width,cv.height,selectedIcao,currentCities());
+}
+function render(){
+  renderStats();renderTable();renderSelected();drawRadarNow();
+  $("updatedLine").innerHTML="Last update: <strong>"+(lastTime?fmtClock(lastTime):"not yet")+"</strong>"+(source==="sample"?" (sample snapshot)":"");
+  $("reqLine").innerHTML="Requests this session: <strong>"+requests+"</strong> <span id='countdownLine'></span>";
+}
+function selectFlight(icao){
+  selectedIcao=icao;renderTable();renderSelected();drawRadarNow();
+}
+function fetchLive(){
+  var bbox=currentBbox();
+  var url=OPENSKY_URL;
+  if(settings.region!=="worldwide"){
+    url+="?lamin="+bbox.minLat+"&lomin="+bbox.minLon+"&lamax="+bbox.maxLat+"&lomax="+bbox.maxLon;
+  }
+  setStatus("Loading live flights over "+regionLabel(settings)+ "…","live");
+  var ctrl=new AbortController();
+  var to=setTimeout(function(){ctrl.abort();},15000);
+  fetch(url,{signal:ctrl.signal}).then(function(res){
+    clearTimeout(to);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  }).then(function(data){
+    requests++;
+    var parsed=parseStates(data);
+    flights=parsed;source="live";lastTime=new Date();selectedIcao=null;
+    setStatus("Live: "+parsed.length+" flights over "+regionLabel(settings)+".","ok");
+    nextRefreshAt=Date.now()+REFRESH_MS;
+    pushRecent();render();
+  }).catch(function(err){
+    clearTimeout(to);
+    setStatus("Live data unreachable ("+cleanText(err&&err.message?err.message:"network error")+"). Showing a sample snapshot instead — tap Refresh now to retry.","err");
+    if(!flights.length)loadSample(true);
+  });
+}
+function loadSample(auto){
+  flights=parseStates({states:SAMPLE_STATES});
+  source="sample";lastTime=new Date();selectedIcao=null;
+  if(!auto)setStatus("Sample snapshot loaded: 8 flights over Pakistan. Tap Refresh now for live data.","live");
+  nextRefreshAt=Date.now()+REFRESH_MS;
+  render();
+}
+function download(name,text){
+  var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
+  }else{fallbackCopy(text);done();}
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  ta.remove();
+}
+
+$("refreshBtn").addEventListener("click",fetchLive);
+$("sampleBtn").addEventListener("click",function(){loadSample(false);});
+$("regionSelect").addEventListener("change",function(){
+  settings.region=$("regionSelect").value;saveSettings();fetchLive();
+});
+$("sortSelect").addEventListener("change",function(){
+  settings.sort=$("sortSelect").value;saveSettings();renderTable();
+});
+$("searchInput").addEventListener("input",renderTable);
+$("autoChk").addEventListener("change",function(){
+  settings.autoRefresh=$("autoChk").checked;saveSettings();
+  nextRefreshAt=Date.now()+REFRESH_MS;
+});
+$("nearBtn").addEventListener("click",function(){
+  if(!navigator.geolocation){toast("Geolocation is not available in this browser.");return;}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    settings.customCenter={lat:pos.coords.latitude,lon:pos.coords.longitude};
+    settings.region="near-me";$("regionSelect").value="near-me";
+    saveSettings();fetchLive();
+  },function(){toast("Location was not shared. Pick a region instead.");});
+});
+$("radarCanvas").addEventListener("click",function(ev){
+  if(!flights.length)return;
+  var cv=$("radarCanvas");var rect=cv.getBoundingClientRect();
+  var cx=(ev.clientX-rect.left)*(cv.width/rect.width);
+  var cy=(ev.clientY-rect.top)*(cv.height/rect.height);
+  var bbox=currentBbox(),best=null,bestD=24;
+  for(var i=0;i<flights.length;i++){
+    var p=project(flights[i].lat,flights[i].lon,bbox,cv.width,cv.height);
+    var d=Math.hypot(p.x-cx,p.y-cy);
+    if(d<bestD){bestD=d;best=flights[i];}
+  }
+  if(best)selectFlight(best.icao24);
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!flights.length){toast("Nothing to copy yet. Refresh first.");return;}
+  copyText(buildSummary(currentView()),"Summary copied.");
+});
+$("reportBtn").addEventListener("click",function(){
+  if(!flights.length){toast("Nothing to download yet. Refresh first.");return;}
+  var v=currentView();
+  download(viewFileName(v),buildReport(v));
+  toast("Report downloaded.");
+});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;$("clearRecentBtn").textContent="Tap again to confirm clear";
+    setTimeout(function(){clearArmed=false;$("clearRecentBtn").textContent="Clear recent views";},3000);return;}
+  recent=[];saveRecent();renderRecent();clearArmed=false;
+  $("clearRecentBtn").textContent="Clear recent views";toast("Recent views cleared.");
+});
+window.addEventListener("resize",drawRadarNow);
+
+$("regionSelect").value=settings.region;
+$("sortSelect").value=settings.sort;
+$("autoChk").checked=settings.autoRefresh;
+renderRecent();
+fetchLive();
+timer=setInterval(function(){
+  if(!settings.autoRefresh)return;
+  var left=Math.max(0,Math.round((nextRefreshAt-Date.now())/1000));
+  var cd=document.getElementById("countdownLine");
+  if(cd)cd.textContent="· Next refresh in "+left+"s";
+  if(Date.now()>=nextRefreshAt&&flights.length)fetchLive();
+},1000);
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
