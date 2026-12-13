@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free WebSocket Tester Online — Connect, Send and Inspect Live | Dark Tech Zone</title>
+<meta name="description" content="Test any WebSocket server free in your browser. Connect to wss endpoints, send text or JSON messages, watch live replies, measure round-trip time and export the session log. No signup, no install.">
+<meta property="og:title" content="Free WebSocket Tester Online">
+<meta property="og:description" content="Connect to any wss server, send messages, inspect live replies and export the log. Free, no signup, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/websocket-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/websocket-tester-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ WebSocket Tester Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://darktechzon.site/websocket-tester-studio/"}</script>
+<style>
+/* Hallmark - genre: modern-minimal - macrostructure: Workbench - theme: custom dark console - stamp: DTZ Tool #146 */
+/* critique: the live message log is the signature surface, connection bar first, one primary connect action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; spacing REFLEX kept for compact phone controls */
+:root{
+--paper:#0d1117;--surface:#151b23;--surface-2:#1c242f;--ink:#e8edf2;--muted:#9aa7b4;
+--line:#2a3441;--accent:#2fbf71;--accent-dark:#1e8a50;--accent-soft:#123324;
+--sent:#57a8ff;--recv:#2fbf71;--warn:#ffb020;--bad:#ff5c5c;
+--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:10px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.connbar{display:flex;gap:10px;flex-wrap:wrap}
+.connbar input[type=url]{flex:1 1 320px;min-width:0}
+input,textarea,select{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit}
+input[type=url],textarea,.mono{font-family:var(--mono);font-size:.92rem}
+textarea{width:100%;min-height:96px;resize:vertical}
+button{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#06130c}
+button.primary:hover{background:var(--accent-dark);color:#fff}
+button.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:7px 12px;border-radius:999px;font-size:.85rem;font-weight:500}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.92rem}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--muted);flex:none}
+.dot.on{background:var(--recv)}
+.dot.wait{background:var(--warn)}
+.dot.err{background:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:1.15rem;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:.82rem}
+.loghead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.loghead h2{margin:0;font-size:1.05rem}
+.logtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.logtools input{padding:8px 10px}
+.logtools button{padding:8px 12px;font-size:.88rem}
+#log{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;height:380px;overflow-y:auto;font-family:var(--mono);font-size:.86rem}
+.entry{padding:8px 10px;border-radius:8px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.entry .meta{color:var(--muted);font-size:.76rem;display:block;margin-bottom:3px}
+.entry.sent{border-left:3px solid var(--sent)}
+.entry.recv{border-left:3px solid var(--recv)}
+.entry.sys{border-left:3px solid var(--warn);color:var(--muted)}
+.entry.err{border-left:3px solid var(--bad)}
+.empty{color:var(--muted);text-align:center;padding:48px 12px;font-family:var(--font)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row label{color:var(--muted);font-size:.9rem;display:inline-flex;gap:7px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}#log{height:320px}}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--muted)}
+a{color:var(--sent)}
+footer{color:var(--muted);font-size:.88rem;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--surface-2);border:1px solid var(--accent);color:var(--ink);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>WebSocket Tester Studio</h1>
+<p class="lede">Connect to any WebSocket server straight from this page, send text or JSON, watch the live replies, measure round-trip time and export the whole session log. Free, no signup, no install — your messages go directly from your browser to the server you choose.</p>
+
+<section class="panel" aria-label="Connection">
+<div class="connbar">
+<input type="url" id="url" value="wss://ws.postman-echo.com/raw" spellcheck="false" aria-label="WebSocket server URL" placeholder="wss://example.com/socket">
+<button class="primary" id="connectBtn" type="button">Connect</button>
+<button class="danger" id="disconnectBtn" type="button" disabled>Disconnect</button>
+</div>
+<div class="chips" aria-label="Public echo servers">
+<button class="chip" type="button" data-preset="wss://ws.postman-echo.com/raw">Postman Echo</button>
+<button class="chip" type="button" data-preset="wss://echo.websocket.org/">websocket.org Echo</button>
+<button class="chip" type="button" data-preset="wss://echo.websocket.events/.ws">websocket.events Echo</button>
+<button class="chip" type="button" id="testEchoBtn">Connect and test echo</button>
+</div>
+<div class="row">
+<label>Subprotocols <input type="text" id="protocols" placeholder="optional, comma separated" size="24"></label>
+<label><input type="checkbox" id="autoReconnect"> Auto-reconnect</label>
+<label><input type="checkbox" id="heartbeat"> Heartbeat ping every
+<select id="heartbeatSec" aria-label="Heartbeat interval seconds"><option>10</option><option selected>25</option><option>30</option><option>60</option></select> sec</label>
+</div>
+<div class="status"><span class="dot" id="dot"></span><span id="statusText">Not connected. Pick an echo server above or paste your own wss address.</span></div>
+</section>
+
+<section class="panel" aria-label="Session stats">
+<div class="stats">
+<div class="stat"><b id="stSent">0</b><span>messages sent</span></div>
+<div class="stat"><b id="stRecv">0</b><span>messages received</span></div>
+<div class="stat"><b id="stBytes">0 B</b><span>data transferred</span></div>
+<div class="stat"><b id="stRtt">—</b><span>last round trip</span></div>
+<div class="stat"><b id="stUptime">0:00</b><span>connected for</span></div>
+</div>
+</section>
+
+<section class="panel" aria-label="Message composer">
+<label for="message" style="font-weight:600">Message</label>
+<textarea id="message" spellcheck="false" placeholder='Type a message, for example {"type":"hello","from":"Dark Tech Zone"}'>{"type":"hello","from":"Dark Tech Zone"}</textarea>
+<div class="row">
+<button class="primary" id="sendBtn" type="button" disabled>Send message</button>
+<button id="pingBtn" type="button" disabled>Send ping (measure round trip)</button>
+<span class="hint" id="msgSize">0 B</span>
+<span class="hint">Ctrl + Enter sends</span>
+</div>
+<div class="chips" aria-label="Message templates">
+<button class="chip" type="button" data-template="Hello from Dark Tech Zone">Plain hello</button>
+<button class="chip" type="button" data-template='{"action":"subscribe","channel":"updates"}'>Subscribe JSON</button>
+<button class="chip" type="button" data-template='{"jsonrpc":"2.0","id":1,"method":"ping","params":{}}'>JSON-RPC ping</button>
+<button class="chip" type="button" data-template='{"type":"auth","token":"paste-your-token-here"}'>Auth JSON</button>
+</div>
+</section>
+
+<section class="panel" aria-label="Message log">
+<div class="loghead">
+<h2>Live log</h2>
+<div class="logtools">
+<input type="search" id="logSearch" placeholder="Filter log" aria-label="Filter log">
+<label class="hint"><input type="checkbox" id="prettyJson" checked> Pretty JSON</label>
+<button id="copyLogBtn" type="button">Copy log</button>
+<button id="downloadLogBtn" type="button">Download log</button>
+<button id="clearLogBtn" type="button">Clear</button>
+</div>
+</div>
+<div id="log" aria-live="polite"><div class="empty" id="logEmpty">Nothing yet. Connect to a server and your sent and received messages will appear here with timestamps and sizes.</div></div>
+</section>
+
+<div class="grid2">
+<section class="panel">
+<h2 style="margin-top:0;font-size:1.05rem">Recent servers</h2>
+<div id="recent" class="hint">Servers you connect to will be remembered on this device only.</div>
+<div class="row"><button id="clearRecentBtn" type="button">Forget recent servers</button></div>
+</section>
+<section class="panel">
+<h2 style="margin-top:0;font-size:1.05rem">Good to know</h2>
+<details open>
+<summary>What this tool can and cannot do</summary>
+<ul>
+<li>This page is served over HTTPS, so browsers only allow secure <span class="mono">wss://</span> connections from it. Plain <span class="mono">ws://</span> addresses will be blocked by the browser as mixed content.</li>
+<li>Browsers cannot set custom headers (like Authorization) on a WebSocket handshake. If your server needs auth, most APIs accept a token in the URL query or in a first auth message — the Auth JSON template above helps with the second.</li>
+<li>Tokens in the URL are masked in the log, in recent servers and in downloaded logs. Still, treat a token-bearing URL like a password.</li>
+<li>Everything runs in your browser. Dark Tech Zone never sees your server address or messages.</li>
+</ul>
+</details>
+</section>
+</div>
+
+<footer>DTZ WebSocket Tester Studio — a free Dark Tech Zone tool. <a href="https://www.darktechzon.site/">More free tools</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/*PURE-START*/
+function validateWsUrl(raw){
+  var s=String(raw||"").trim();
+  if(!s)return{ok:false,error:"Enter a WebSocket address first, for example wss://echo.websocket.org/"};
+  var u;
+  try{u=new URL(s);}catch(e){return{ok:false,error:"That does not look like a valid URL."};}
+  if(u.protocol==="ws:")return{ok:false,error:"This page is HTTPS, so the browser blocks plain ws:// (mixed content). Use the wss:// version of your server."};
+  if(u.protocol!=="wss:")return{ok:false,error:"The address must start with wss://"};
+  if(!u.hostname)return{ok:false,error:"The address is missing a host name."};
+  return{ok:true,url:u.toString(),host:u.hostname};
+}
+function maskUrl(raw){
+  var s=String(raw||"");
+  try{
+    var u=new URL(s);
+    var sensitive=/token|key|secret|auth|password|passwd|signature|sig/i;
+    u.searchParams.forEach(function(v,k){if(sensitive.test(k))u.searchParams.set(k,"***");});
+    if(u.username)u.username="***";
+    if(u.password)u.password="***";
+    return u.toString();
+  }catch(e){return s;}
+}
+function byteLength(str){
+  return new TextEncoder().encode(String(str)).length;
+}
+function formatBytes(n){
+  n=Number(n)||0;
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1)+" KB";
+  return (n/(1024*1024)).toFixed(2)+" MB";
+}
+function prettyMaybeJson(text){
+  var s=String(text);
+  var t=s.trim();
+  if((t.charAt(0)==="{"&&t.charAt(t.length-1)==="}")||(t.charAt(0)==="["&&t.charAt(t.length-1)==="]")){
+    try{return JSON.stringify(JSON.parse(t),null,2);}catch(e){return s;}
+  }
+  return s;
+}
+function isJson(text){
+  var t=String(text).trim();
+  if(!t)return false;
+  try{JSON.parse(t);return true;}catch(e){return false;}
+}
+function backoffMs(attempt){
+  var base=Math.min(30000,1000*Math.pow(2,Math.max(0,attempt-1)));
+  return base;
+}
+function fmtClock(totalSec){
+  totalSec=Math.max(0,Math.floor(totalSec));
+  var h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
+  var mm=(h>0&&m<10?"0":"")+m,ss=(s<10?"0":"")+s;
+  return h>0?h+":"+mm+":"+ss:mm+":"+ss;
+}
+function parseProtocols(raw){
+  return String(raw||"").split(",").map(function(p){return p.trim();}).filter(Boolean);
+}
+function buildLogText(entries,serverUrl){
+  var lines=["DTZ WebSocket Tester Studio — session log","Server: "+maskUrl(serverUrl),"Exported: "+new Date().toISOString(),""];
+  entries.forEach(function(e){
+    lines.push("["+e.time+"] "+e.dir.toUpperCase()+" ("+formatBytes(e.bytes)+") "+e.text);
+  });
+  return lines.join("\n");
+}
+function closeReason(code){
+  var map={1000:"normal closure",1001:"server going away",1002:"protocol error",1003:"unsupported data",1005:"no status code",1006:"connection closed abnormally (network drop, TLS failure, or server unreachable)",1007:"invalid message data",1008:"policy violation",1009:"message too large",1011:"server error",1012:"server restarting",1013:"try again later",1015:"TLS handshake failure"};
+  return map[code]||"unknown reason";
+}
+/*PURE-END*/
+
+var $=function(id){return document.getElementById(id);};
+var ws=null,entries=[],sentCount=0,recvCount=0,totalBytes=0,connectedAt=null,uptimeTimer=null;
+var reconnectAttempt=0,reconnectTimer=null,heartbeatTimer=null,manualClose=false,pendingPing=null,pendingEchoTest=false;
+var RECENT_KEY="dtz-ws-tester-recent";
+
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2200);
+}
+function setStatus(state,text){
+  $("dot").className="dot"+(state?" "+state:"");
+  $("statusText").textContent=text;
+}
+function updateStats(){
+  $("stSent").textContent=sentCount;
+  $("stRecv").textContent=recvCount;
+  $("stBytes").textContent=formatBytes(totalBytes);
+}
+function addEntry(dir,text){
+  var now=new Date();
+  var entry={dir:dir,text:String(text),bytes:byteLength(text),time:now.toLocaleTimeString()};
+  entries.push(entry);
+  if(entries.length>500)entries.splice(0,entries.length-500);
+  renderEntry(entry);
+  return entry;
+}
+function renderEntry(entry){
+  var empty=$("logEmpty");if(empty)empty.remove();
+  var q=$("logSearch").value.trim().toLowerCase();
+  var div=document.createElement("div");
+  div.className="entry "+entry.dir;
+  div.dataset.search=(entry.dir+" "+entry.text).toLowerCase();
+  if(q&&div.dataset.search.indexOf(q)===-1)div.style.display="none";
+  var meta=document.createElement("span");meta.className="meta";
+  var label={sent:"SENT",recv:"RECEIVED",sys:"SYSTEM",err:"ERROR"}[entry.dir]||entry.dir.toUpperCase();
+  meta.textContent=entry.time+"  "+label+"  "+formatBytes(entry.bytes);
+  var body=document.createElement("span");
+  body.textContent=$("prettyJson").checked?prettyMaybeJson(entry.text):entry.text;
+  body.dataset.raw=entry.text;
+  div.appendChild(meta);div.appendChild(body);
+  var log=$("log");log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+}
+function refreshLog(){
+  var log=$("log");log.innerHTML="";
+  if(!entries.length){log.innerHTML='<div class="empty" id="logEmpty">Nothing yet. Connect to a server and your sent and received messages will appear here with timestamps and sizes.</div>';return;}
+  entries.forEach(renderEntry);
+}
+function saveRecent(url){
+  try{
+    var list=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");
+    list=list.filter(function(u){return u!==url;});
+    list.unshift(url);list=list.slice(0,8);
+    localStorage.setItem(RECENT_KEY,JSON.stringify(list));
+  }catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var box=$("recent"),list=[];
+  try{list=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");}catch(e){}
+  if(!list.length){box.textContent="Servers you connect to will be remembered on this device only.";return;}
+  box.innerHTML="";
+  list.forEach(function(u){
+    var b=document.createElement("button");b.type="button";b.className="chip mono";
+    b.textContent=maskUrl(u);b.title="Use this server";
+    b.addEventListener("click",function(){$("url").value=u;toast("Server address filled in");});
+    box.appendChild(b);box.appendChild(document.createTextNode(" "));
+  });
+}
+function setConnectedUi(on){
+  $("connectBtn").disabled=on;
+  $("disconnectBtn").disabled=!on;
+  $("sendBtn").disabled=!on;
+  $("pingBtn").disabled=!on;
+}
+function startHeartbeat(){
+  stopHeartbeat();
+  if(!$("heartbeat").checked)return;
+  var sec=parseInt($("heartbeatSec").value,10)||25;
+  heartbeatTimer=setInterval(function(){
+    if(ws&&ws.readyState===WebSocket.OPEN)sendRaw("ping",true);
+  },sec*1000);
+}
+function stopHeartbeat(){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}}
+function sendRaw(text,quiet){
+  if(!ws||ws.readyState!==WebSocket.OPEN){toast("Connect first");return false;}
+  ws.send(text);
+  sentCount++;totalBytes+=byteLength(text);updateStats();
+  if(!quiet)addEntry("sent",text);else addEntry("sys","Heartbeat ping sent");
+  return true;
+}
+function connect(){
+  var v=validateWsUrl($("url").value);
+  if(!v.ok){setStatus("err",v.error);addEntry("err",v.error);return;}
+  manualClose=false;
+  clearTimeout(reconnectTimer);
+  setStatus("wait","Connecting to "+maskUrl(v.url)+" ...");
+  var protos=parseProtocols($("protocols").value);
+  try{
+    ws=protos.length?new WebSocket(v.url,protos):new WebSocket(v.url);
+  }catch(e){
+    setStatus("err","Could not start the connection: "+e.message);
+    addEntry("err","Could not start the connection: "+e.message);
+    return;
+  }
+  ws.onopen=function(){
+    reconnectAttempt=0;connectedAt=Date.now();
+    setConnectedUi(true);
+    setStatus("on","Connected to "+maskUrl(v.url)+(ws.protocol?" (subprotocol: "+ws.protocol+")":""));
+    addEntry("sys","Connected to "+maskUrl(v.url));
+    saveRecent(v.url);
+    startHeartbeat();
+    clearInterval(uptimeTimer);
+    uptimeTimer=setInterval(function(){
+      if(connectedAt)$("stUptime").textContent=fmtClock((Date.now()-connectedAt)/1000);
+    },500);
+    if(pendingEchoTest){
+      pendingEchoTest=false;
+      $("message").value="Hello from Dark Tech Zone — echo test "+new Date().toLocaleTimeString();
+      updateMsgSize();
+      sendRaw($("message").value);
+    }
+  };
+  ws.onmessage=function(ev){
+    var data=ev.data;
+    if(typeof data!=="string"){
+      var size=data.size!==undefined?data.size:(data.byteLength||0);
+      recvCount++;totalBytes+=size;updateStats();
+      addEntry("recv","[binary message, "+formatBytes(size)+"]");
+      return;
+    }
+    recvCount++;totalBytes+=byteLength(data);updateStats();
+    if(pendingPing&&data.indexOf(pendingPing.id)!==-1){
+      var rtt=Date.now()-pendingPing.at;
+      $("stRtt").textContent=rtt+" ms";
+      addEntry("recv",data+"  (round trip "+rtt+" ms)");
+      pendingPing=null;
+      return;
+    }
+    addEntry("recv",data);
+  };
+  ws.onerror=function(){
+    setStatus("err","Connection error. Check the address, that the server is up, and that it allows browser connections.");
+    addEntry("err","Connection error (browsers hide the exact cause; common ones: wrong address, server down, TLS problem, or the server rejecting the handshake).");
+  };
+  ws.onclose=function(ev){
+    var wasConnected=!!connectedAt;
+    connectedAt=null;stopHeartbeat();clearInterval(uptimeTimer);
+    $("stUptime").textContent="0:00";
+    setConnectedUi(false);
+    addEntry("sys","Disconnected — code "+ev.code+" ("+closeReason(ev.code)+")"+(ev.reason?": "+ev.reason:""));
+    if(!manualClose&&$("autoReconnect").checked&&wasConnected){
+      reconnectAttempt++;
+      var wait=backoffMs(reconnectAttempt);
+      setStatus("wait","Disconnected (code "+ev.code+"). Reconnecting in "+Math.round(wait/1000)+"s, attempt "+reconnectAttempt+" ...");
+      reconnectTimer=setTimeout(connect,wait);
+    }else{
+      setStatus(ev.code===1000?"":"err","Disconnected — code "+ev.code+" ("+closeReason(ev.code)+").");
+    }
+    ws=null;
+  };
+}
+function disconnect(){
+  manualClose=true;
+  clearTimeout(reconnectTimer);
+  if(ws){try{ws.close(1000,"Closed by user");}catch(e){}}
+}
+function updateMsgSize(){
+  var v=$("message").value;
+  $("msgSize").textContent=formatBytes(byteLength(v))+(v.trim()?(isJson(v)?" — valid JSON":" — plain text"):"");
+}
+
+$("connectBtn").addEventListener("click",connect);
+$("disconnectBtn").addEventListener("click",disconnect);
+$("sendBtn").addEventListener("click",function(){
+  var v=$("message").value;
+  if(!v){toast("Type a message first");return;}
+  sendRaw(v);
+});
+$("pingBtn").addEventListener("click",function(){
+  var id="dtz-ping-"+Date.now();
+  pendingPing={id:id,at:Date.now()};
+  if(!sendRaw(JSON.stringify({type:"ping",id:id}))){pendingPing=null;}
+  else setTimeout(function(){
+    if(pendingPing&&pendingPing.id===id){pendingPing=null;addEntry("sys","No echo of the ping came back within 5 seconds — this server may not echo messages, so round trip could not be measured.");}
+  },5000);
+});
+$("message").addEventListener("input",updateMsgSize);
+$("message").addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){$("sendBtn").click();}
+});
+$("url").addEventListener("keydown",function(e){if(e.key==="Enter")connect();});
+document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){$("url").value=b.dataset.preset;toast("Echo server filled in — press Connect");});
+});
+document.querySelectorAll("[data-template]").forEach(function(b){
+  b.addEventListener("click",function(){$("message").value=b.dataset.template;updateMsgSize();$("message").focus();});
+});
+$("testEchoBtn").addEventListener("click",function(){
+  if(ws&&ws.readyState===WebSocket.OPEN){
+    $("message").value="Hello from Dark Tech Zone — echo test "+new Date().toLocaleTimeString();
+    updateMsgSize();sendRaw($("message").value);return;
+  }
+  pendingEchoTest=true;connect();
+});
+$("heartbeat").addEventListener("change",function(){if(ws&&ws.readyState===WebSocket.OPEN)startHeartbeat();});
+$("heartbeatSec").addEventListener("change",function(){if(ws&&ws.readyState===WebSocket.OPEN)startHeartbeat();});
+$("logSearch").addEventListener("input",function(){
+  var q=this.value.trim().toLowerCase();
+  document.querySelectorAll("#log .entry").forEach(function(el){
+    el.style.display=(!q||el.dataset.search.indexOf(q)!==-1)?"":"none";
+  });
+});
+$("prettyJson").addEventListener("change",refreshLog);
+$("clearLogBtn").addEventListener("click",function(){
+  entries=[];sentCount=0;recvCount=0;totalBytes=0;$("stRtt").textContent="—";
+  updateStats();refreshLog();toast("Log cleared");
+});
+$("copyLogBtn").addEventListener("click",function(){
+  if(!entries.length){toast("Log is empty");return;}
+  var text=buildLogText(entries,$("url").value);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Log copied");},function(){toast("Copy failed — use Download log");});
+  }else toast("Copy not available — use Download log");
+});
+$("downloadLogBtn").addEventListener("click",function(){
+  if(!entries.length){toast("Log is empty");return;}
+  var blob=new Blob([buildLogText(entries,$("url").value)],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="dtz-websocket-log-"+new Date().toISOString().slice(0,10)+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Log downloaded");
+});
+$("clearRecentBtn").addEventListener("click",function(){
+  try{localStorage.removeItem(RECENT_KEY);}catch(e){}
+  renderRecent();toast("Recent servers forgotten");
+});
+updateMsgSize();updateStats();renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
