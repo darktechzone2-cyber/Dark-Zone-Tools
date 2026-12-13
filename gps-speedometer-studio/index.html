@@ -419,6 +419,7 @@ function stopTracking(save){
     toast("Trip saved");
   }else if(save){setStatus("Trip stopped. Not enough GPS points to save yet.");}
   render(trip.points[trip.points.length-1]||null);
+  $("speedNum").textContent="0";$("speedNum").classList.remove("over");
 }
 $("startBtn").addEventListener("click",function(){
   if(!navigator.geolocation){setStatus("This browser has no geolocation. Try the demo trip, or open the page on your phone.","bad");return;}
@@ -434,11 +435,11 @@ $("startBtn").addEventListener("click",function(){
 });
 $("demoBtn").addEventListener("click",function(){
   beginTrip(true);
-  var pts=demoRoute(Date.now()),i=0;
+  var pts=demoRoute(Date.now()-120000),i=0;
   setStatus("Demo trip playing: a simulated Karachi ride. No real location is used.");
   demoTimer=setInterval(function(){
     if(i>=pts.length){stopTracking(true);setStatus("Demo trip finished and saved. Now try Start GPS trip on your phone.","good");return;}
-    var p=pts[i++];p.t=Date.now();feed(p);
+    feed(pts[i++]);
   },450);
 });
 $("pauseBtn").addEventListener("click",function(){
