@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free GPS Speedometer and Trip Logger Online | Dark Tech Zone</title>
+<meta name="description" content="Turn your phone into a free GPS speedometer. Live speed, trip distance, max and average speed, heading, altitude, route map and GPX export. No signup, location never uploaded.">
+<meta property="og:title" content="Free GPS Speedometer and Trip Logger Online">
+<meta property="og:description" content="Live GPS speed, trip distance, route map and GPX export in your browser. Free, no signup, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/gps-speedometer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/gps-speedometer-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ GPS Speedometer Studio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://darktechzon.site/gps-speedometer-studio/"}</script>
+<style>
+/* Hallmark - genre: atmospheric - macrostructure: Workbench - theme: custom asphalt dashboard - stamp: DTZ Tool #145 */
+/* critique: the giant speed readout is the signature, route canvas second, one primary start action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; spacing REFLEX kept for compact phone controls */
+:root{
+--paper:#101114;--surface:#1a1c20;--surface-2:#23262c;--ink:#f2f0e9;--muted:#b8b4a8;
+--line:#34373f;--accent:#ffb020;--accent-dark:#b97a06;--accent-soft:#3a2c08;
+--bar:#0a0b0d;--on-bar:#f2f0e9;--on-accent:#241a02;--focus:#ffd166;
+--shadow:rgba(0,0,0,.45);--good:#4ade80;--warn:#ff5d5d;--route:#ffb020;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--bar);color:var(--on-bar)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-bar);text-decoration:none;font-size:15px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,5vw,44px);line-height:1.12;margin:26px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 28px var(--shadow)}
+.panel h2{font-size:18px;margin:0 0 12px}
+.speed-wrap{text-align:center;padding:6px 0 2px}
+#speedNum{font-size:clamp(84px,20vw,150px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+#speedNum.over{color:var(--warn)}
+.unit-row{display:flex;gap:8px;justify-content:center;margin:8px 0 4px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 16px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+button.small{padding:6px 12px;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1;min-width:130px}
+#status{margin-top:12px;color:var(--muted);min-height:1.5em}
+#status.good{color:var(--good)} #status.bad{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.stat .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+canvas#route{width:100%;height:280px;background:var(--bar);border:1px solid var(--line);border-radius:var(--radius-s);display:block}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select{font:inherit;width:100%;padding:10px;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}
+.check input{width:auto}
+ul.recent{list-style:none;margin:0;padding:0}
+ul.recent li{border-top:1px solid var(--line);padding:9px 0;font-size:14px;color:var(--muted)}
+ul.recent li b{color:var(--ink)}
+.notes{color:var(--muted);font-size:14px}
+.notes li{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--accent);color:var(--on-accent);font-weight:700;padding:11px 18px;border-radius:999px;transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+body.hud .wrap{transform:scaleX(-1)}
+footer{color:var(--muted);font-size:14px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span class="brand">Dark Tech Zone</span>
+<nav><a href="https://darktechzon.site/">All tools</a><a href="https://darktechzon.site/guides/">Guides</a></nav>
+</div></header>
+<div class="wrap">
+<h1>GPS Speedometer and Trip Logger</h1>
+<p class="sub">Your phone becomes a speedometer: live GPS speed, trip distance, route map and GPX export. Free, no signup, and your location never leaves this browser.</p>
+
+<div class="grid">
+<section class="panel" aria-label="Speedometer">
+<div class="speed-wrap">
+<div id="speedNum">0</div>
+<div id="speedUnitLabel">km/h</div>
+<div class="unit-row" role="group" aria-label="Speed unit">
+<button type="button" class="small unit-btn" data-unit="kmh">km/h</button>
+<button type="button" class="small unit-btn" data-unit="mph">mph</button>
+<button type="button" class="small unit-btn" data-unit="kn">knots</button>
+</div>
+</div>
+<div class="actions">
+<button type="button" id="startBtn" class="primary">Start GPS trip</button>
+<button type="button" id="demoBtn">Try demo trip</button>
+<button type="button" id="pauseBtn" disabled>Pause</button>
+<button type="button" id="stopBtn" disabled>Stop and save</button>
+</div>
+<p id="status" role="status">Tap Start GPS trip and allow location, or try the demo trip first. Mount the phone and never use it by hand while driving.</p>
+<div class="stats">
+<div class="stat"><div class="k">Distance</div><div class="v" id="stDistance">0.00 km</div></div>
+<div class="stat"><div class="k">Max speed</div><div class="v" id="stMax">0 km/h</div></div>
+<div class="stat"><div class="k">Average</div><div class="v" id="stAvg">0 km/h</div></div>
+<div class="stat"><div class="k">Moving time</div><div class="v" id="stTime">0:00</div></div>
+<div class="stat"><div class="k">Heading</div><div class="v" id="stHeading">-</div></div>
+<div class="stat"><div class="k">Altitude</div><div class="v" id="stAlt">-</div></div>
+<div class="stat"><div class="k">GPS accuracy</div><div class="v" id="stAcc">-</div></div>
+<div class="stat"><div class="k">Position</div><div class="v" id="stPos" style="font-size:14px">-</div></div>
+<div class="stat"><div class="k">GPS points</div><div class="v" id="stPoints">0</div></div>
+</div>
+</section>
+
+<section class="panel" aria-label="Route and export">
+<h2>Route map</h2>
+<canvas id="route" width="640" height="420" aria-label="Route drawn from your GPS points"></canvas>
+<div class="row2">
+<div><label for="alertSpeed">Over-speed alert (km/h, 0 = off)</label><input id="alertSpeed" type="number" min="0" max="300" step="5" value="80"></div>
+<div><label for="tripName">Trip name</label><input id="tripName" type="text" maxlength="60" placeholder="Morning ride"></div>
+</div>
+<label class="check"><input type="checkbox" id="beepChk"> Beep and vibrate on over-speed</label>
+<label class="check"><input type="checkbox" id="wakeChk" checked> Keep screen on while tracking</label>
+<div class="actions">
+<button type="button" id="hudBtn">HUD mirror mode</button>
+<button type="button" id="gpxBtn" disabled>Download GPX</button>
+<button type="button" id="csvBtn" disabled>Download CSV</button>
+</div>
+<div class="actions">
+<button type="button" id="copyBtn">Copy summary</button>
+<button type="button" id="waBtn">Share on WhatsApp</button>
+<button type="button" id="resetBtn">Reset trip</button>
+</div>
+</section>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<section class="panel" aria-label="Recent trips">
+<h2>Recent trips on this device</h2>
+<ul class="recent" id="recentList"><li>No saved trips yet. Finish a trip and it will appear here.</li></ul>
+<div class="actions"><button type="button" id="clearRecentBtn">Clear recent trips</button></div>
+</section>
+<section class="panel" aria-label="Honest notes">
+<h2>Honest notes</h2>
+<ul class="notes">
+<li>Speed comes from your phone GPS. It lags a second or two and can drift in tunnels, between tall buildings and under trees.</li>
+<li>This is not a certified speedometer. Do not use it to dispute a fine or calibrate a vehicle.</li>
+<li>The page must stay open with the screen on. Browsers pause GPS in background tabs and when the phone locks.</li>
+<li>Parked-phone jitter is filtered out, so distance only grows once you really move.</li>
+<li>Nothing is uploaded. Trips, settings and the route live only in this browser until you download or share them.</li>
+<li>GPX files open in Google Maps, Strava, Garmin and most map apps.</li>
+</ul>
+</section>
+</div>
+<footer>DTZ GPS Speedometer Studio by Dark Tech Zone. Free forever, no account. <a href="https://darktechzon.site/">More free tools</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/*PURE-START*/
+var EARTH_R=6371000;
+function toRad(d){return d*Math.PI/180;}
+function haversineM(a,b){
+  var dLat=toRad(b.lat-a.lat),dLon=toRad(b.lon-a.lon);
+  var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*EARTH_R*Math.asin(Math.min(1,Math.sqrt(s)));
+}
+function bearingDeg(a,b){
+  var y=Math.sin(toRad(b.lon-a.lon))*Math.cos(toRad(b.lat));
+  var x=Math.cos(toRad(a.lat))*Math.sin(toRad(b.lat))-Math.sin(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.cos(toRad(b.lon-a.lon));
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+var CARDINALS=["N","NE","E","SE","S","SW","W","NW"];
+function cardinal(deg){
+  if(deg==null||!isFinite(deg))return "-";
+  return CARDINALS[Math.round(((deg%360)+360)%360/45)%8];
+}
+function convertSpeed(kmh,unit){
+  if(unit==="mph")return kmh*0.621371;
+  if(unit==="kn")return kmh*0.539957;
+  return kmh;
+}
+function unitLabel(unit){return unit==="mph"?"mph":(unit==="kn"?"knots":"km/h");}
+function fmtClock(sec){
+  sec=Math.max(0,Math.round(sec));
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  function p(n){return (n<10?"0":"")+n;}
+  return h>0?h+":"+p(m)+":"+p(s):m+":"+p(s);
+}
+function fmtDist(m,unit){
+  if(unit==="mph")return (m/1609.344).toFixed(2)+" mi";
+  if(unit==="kn")return (m/1852).toFixed(2)+" nmi";
+  return (m/1000).toFixed(2)+" km";
+}
+function newTrip(name,now){
+  return {name:name||"Trip",startedAt:now||Date.now(),points:[],distanceM:0,maxKmh:0,movingSec:0,lastCounted:null};
+}
+function addPoint(trip,pt){
+  if(!pt||!isFinite(pt.lat)||!isFinite(pt.lon)||Math.abs(pt.lat)>90||Math.abs(pt.lon)>180)return {accepted:false,reason:"bad-coords"};
+  if(pt.acc!=null&&isFinite(pt.acc)&&pt.acc>60)return {accepted:false,reason:"poor-accuracy"};
+  var prev=trip.points.length?trip.points[trip.points.length-1]:null;
+  var speedKmh=(pt.speed!=null&&isFinite(pt.speed)&&pt.speed>=0)?pt.speed*3.6:null;
+  if(prev){
+    var dt=(pt.t-prev.t)/1000;
+    if(dt<=0)return {accepted:false,reason:"stale"};
+    var step=haversineM(prev,pt);
+    if(speedKmh==null)speedKmh=dt>0?(step/dt)*3.6:0;
+    if(speedKmh>320)return {accepted:false,reason:"impossible-speed"};
+    var jitterFloor=Math.max(5,1.8*(pt.acc||0));
+    if(dt<=30&&step>=jitterFloor){
+      trip.distanceM+=step;
+      if(speedKmh>1.8)trip.movingSec+=dt;
+      trip.lastCounted=pt;
+    }else if(dt>30){
+      trip.lastCounted=pt;
+    }
+  }else{
+    trip.lastCounted=pt;
+    if(speedKmh==null)speedKmh=0;
+  }
+  pt.speedKmh=Math.round(speedKmh*10)/10;
+  if(pt.heading==null&&prev&&haversineM(prev,pt)>3)pt.heading=Math.round(bearingDeg(prev,pt));
+  trip.points.push(pt);
+  if(pt.speedKmh>trip.maxKmh)trip.maxKmh=pt.speedKmh;
+  return {accepted:true,speedKmh:pt.speedKmh};
+}
+function tripStats(trip,now){
+  var elapsed=trip.points.length>1?(trip.points[trip.points.length-1].t-trip.points[0].t)/1000:0;
+  var avg=trip.movingSec>0?(trip.distanceM/trip.movingSec)*3.6:0;
+  return {distanceM:trip.distanceM,maxKmh:trip.maxKmh,avgKmh:Math.round(avg*10)/10,
+    movingSec:trip.movingSec,elapsedSec:elapsed,points:trip.points.length};
+}
+function escXml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function buildGpx(trip){
+  var out=['<?xml version="1.0" encoding="UTF-8"?>',
+  '<gpx version="1.1" creator="DTZ GPS Speedometer Studio" xmlns="http://www.topografix.com/GPX/1/1">',
+  "<metadata><name>"+escXml(trip.name)+"</name></metadata>",
+  "<trk><name>"+escXml(trip.name)+"</name><trkseg>"];
+  trip.points.forEach(function(p){
+    out.push('<trkpt lat="'+p.lat.toFixed(6)+'" lon="'+p.lon.toFixed(6)+'">'
+      +(p.alt!=null&&isFinite(p.alt)?"<ele>"+p.alt.toFixed(1)+"</ele>":"")
+      +"<time>"+new Date(p.t).toISOString()+"</time></trkpt>");
+  });
+  out.push("</trkseg></trk></gpx>");
+  return out.join("\n");
+}
+function buildCsv(trip){
+  var rows=["time_iso,latitude,longitude,speed_kmh,heading_deg,altitude_m,accuracy_m"];
+  trip.points.forEach(function(p){
+    rows.push([new Date(p.t).toISOString(),p.lat.toFixed(6),p.lon.toFixed(6),
+      p.speedKmh!=null?p.speedKmh:"",p.heading!=null?p.heading:"",
+      p.alt!=null&&isFinite(p.alt)?p.alt.toFixed(1):"",
+      p.acc!=null&&isFinite(p.acc)?Math.round(p.acc):""].join(","));
+  });
+  return rows.join("\n");
+}
+function summaryText(trip,unit){
+  var s=tripStats(trip);
+  return trip.name+" - DTZ GPS Speedometer\nDistance: "+fmtDist(s.distanceM,unit)
+    +"\nMax speed: "+Math.round(convertSpeed(s.maxKmh,unit))+" "+unitLabel(unit)
+    +"\nAverage moving speed: "+Math.round(convertSpeed(s.avgKmh,unit))+" "+unitLabel(unit)
+    +"\nMoving time: "+fmtClock(s.movingSec)+"\nGPS points: "+s.points
+    +"\nFree tool: https://darktechzon.site/gps-speedometer-studio/";
+}
+function sanitizeSettings(raw){
+  raw=raw||{};
+  var unit=["kmh","mph","kn"].indexOf(raw.unit)>=0?raw.unit:"kmh";
+  var alert=Number(raw.alertSpeed);
+  if(!isFinite(alert))alert=80;
+  alert=Math.min(300,Math.max(0,Math.round(alert)));
+  return {unit:unit,alertSpeed:alert,beep:!!raw.beep,wake:raw.wake!==false};
+}
+function sanitizeRecent(raw){
+  if(!Array.isArray(raw))return [];
+  return raw.filter(function(r){return r&&typeof r.name==="string"&&isFinite(r.distanceM);})
+    .slice(0,10).map(function(r){
+      return {name:String(r.name).slice(0,60),date:String(r.date||"").slice(0,30),
+        distanceM:Math.max(0,Number(r.distanceM)||0),maxKmh:Math.max(0,Number(r.maxKmh)||0),
+        avgKmh:Math.max(0,Number(r.avgKmh)||0),movingSec:Math.max(0,Number(r.movingSec)||0),
+        points:Math.max(0,Math.round(Number(r.points)||0))};
+    });
+}
+function demoRoute(startT){
+  var pts=[],lat=24.8608,lon=67.0011,t=startT||Date.now();
+  var legs=[[40,14],[20,22],[70,34],[90,46],[120,58],[160,64],[190,52],[220,40],[260,28],[300,18],[330,10],[350,4]];
+  pts.push({lat:lat,lon:lon,t:t,acc:6,alt:12,speed:0,heading:40});
+  legs.forEach(function(leg,i){
+    var head=toRad(leg[0]),stepM=(leg[1]/3.6)*2;
+    var dLat=(stepM*Math.cos(head))/111320;
+    var dLon=(stepM*Math.sin(head))/(111320*Math.cos(toRad(lat)));
+    for(var k=0;k<5;k++){
+      t+=2000;lat+=dLat;lon+=dLon;
+      pts.push({lat:lat,lon:lon,t:t,acc:5+(i%3),alt:12+i,speed:leg[1]/3.6,heading:leg[0]});
+    }
+  });
+  return pts;
+}
+function projectPoints(points,w,h,pad){
+  if(!points.length)return [];
+  var lats=points.map(function(p){return p.lat;}),lons=points.map(function(p){return p.lon;});
+  var minLat=Math.min.apply(null,lats),maxLat=Math.max.apply(null,lats);
+  var minLon=Math.min.apply(null,lons),maxLon=Math.max.apply(null,lons);
+  var midLat=(minLat+maxLat)/2, kx=Math.cos(toRad(midLat));
+  var spanX=Math.max(1e-9,(maxLon-minLon)*kx),spanY=Math.max(1e-9,maxLat-minLat);
+  var scale=Math.min((w-2*pad)/spanX,(h-2*pad)/spanY);
+  var ox=(w-spanX*scale)/2,oy=(h-spanY*scale)/2;
+  return points.map(function(p){
+    return {x:ox+(p.lon-minLon)*kx*scale,y:h-(oy+(p.lat-minLat)*scale)};
+  });
+}
+/*PURE-END*/
+(function(){
+var $=function(id){return document.getElementById(id);};
+var settings=sanitizeSettings(JSON.parse(localStorage.getItem("dtz-gps-settings")||"{}"));
+var recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-gps-recent")||"[]"));
+var trip=newTrip("Trip"),watchId=null,demoTimer=null,paused=false,running=false,lastBeep=0,wakeLock=null,clearArmed=false;
+function saveSettings(){localStorage.setItem("dtz-gps-settings",JSON.stringify(settings));}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(msg,cls){var s=$("status");s.textContent=msg;s.className=cls||"";}
+function applySettings(){
+  document.querySelectorAll(".unit-btn").forEach(function(b){b.classList.toggle("on",b.dataset.unit===settings.unit);});
+  $("speedUnitLabel").textContent=unitLabel(settings.unit);
+  $("alertSpeed").value=settings.alertSpeed;$("beepChk").checked=settings.beep;$("wakeChk").checked=settings.wake;
+}
+function renderRecent(){
+  var ul=$("recentList");
+  if(!recent.length){ul.innerHTML="<li>No saved trips yet. Finish a trip and it will appear here.</li>";return;}
+  ul.innerHTML=recent.map(function(r){
+    return "<li><b>"+escXml(r.name)+"</b> - "+escXml(r.date)+"<br>"+fmtDist(r.distanceM,settings.unit)
+      +" - max "+Math.round(convertSpeed(r.maxKmh,settings.unit))+" "+unitLabel(settings.unit)
+      +" - avg "+Math.round(convertSpeed(r.avgKmh,settings.unit))+" "+unitLabel(settings.unit)
+      +" - "+fmtClock(r.movingSec)+" moving - "+r.points+" points</li>";
+  }).join("");
+}
+function drawRoute(){
+  var c=$("route"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  var cs=getComputedStyle(document.documentElement);
+  ctx.fillStyle=cs.getPropertyValue("--bar").trim()||"#0a0b0d";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=cs.getPropertyValue("--line").trim()||"#34373f";ctx.lineWidth=1;
+  for(var i=1;i<6;i++){ctx.beginPath();ctx.moveTo(W*i/6,0);ctx.lineTo(W*i/6,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,H*i/6);ctx.lineTo(W,H*i/6);ctx.stroke();}
+  ctx.fillStyle=cs.getPropertyValue("--muted").trim()||"#b8b4a8";ctx.font="16px sans-serif";
+  if(trip.points.length<2){ctx.fillText("Your route will draw here as you move.",24,44);return;}
+  var xy=projectPoints(trip.points,W,H,36);
+  ctx.strokeStyle=cs.getPropertyValue("--route").trim()||"#ffb020";ctx.lineWidth=4;ctx.lineJoin="round";
+  ctx.beginPath();xy.forEach(function(p,i){if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.stroke();
+  function dot(p,color,label){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,9,0,7);ctx.fill();
+    ctx.fillStyle=cs.getPropertyValue("--ink").trim()||"#fff";ctx.fillText(label,p.x+13,p.y+5);}
+  dot(xy[0],cs.getPropertyValue("--good").trim()||"#4ade80","Start");
+  dot(xy[xy.length-1],cs.getPropertyValue("--warn").trim()||"#ff5d5d","Now");
+}
+function render(pt){
+  var s=tripStats(trip),cur=pt&&pt.speedKmh!=null?pt.speedKmh:0;
+  var num=$("speedNum");num.textContent=Math.round(convertSpeed(cur,settings.unit));
+  var over=settings.alertSpeed>0&&cur>settings.alertSpeed;
+  num.classList.toggle("over",over);
+  if(over&&settings.beep&&Date.now()-lastBeep>5000){lastBeep=Date.now();beep();
+    if(navigator.vibrate)navigator.vibrate(200);}
+  $("stDistance").textContent=fmtDist(s.distanceM,settings.unit);
+  $("stMax").textContent=Math.round(convertSpeed(s.maxKmh,settings.unit))+" "+unitLabel(settings.unit);
+  $("stAvg").textContent=Math.round(convertSpeed(s.avgKmh,settings.unit))+" "+unitLabel(settings.unit);
+  $("stTime").textContent=fmtClock(s.movingSec);
+  $("stPoints").textContent=s.points;
+  if(pt){
+    $("stHeading").textContent=pt.heading!=null?cardinal(pt.heading)+" "+Math.round(pt.heading)+" deg":"-";
+    $("stAlt").textContent=pt.alt!=null&&isFinite(pt.alt)?Math.round(pt.alt)+" m":"-";
+    $("stAcc").textContent=pt.acc!=null&&isFinite(pt.acc)?Math.round(pt.acc)+" m":"-";
+    $("stPos").textContent=pt.lat.toFixed(5)+", "+pt.lon.toFixed(5);
+  }
+  $("gpxBtn").disabled=trip.points.length<2;$("csvBtn").disabled=trip.points.length<2;
+  drawRoute();
+}
+function beep(){
+  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    var ctx=beep.ctx||(beep.ctx=new AC()),o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=880;g.gain.value=0.12;o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+0.25);}catch(e){}
+}
+function setRunningUI(){
+  $("startBtn").disabled=running;$("demoBtn").disabled=running;
+  $("pauseBtn").disabled=!running;$("stopBtn").disabled=!running;
+  $("pauseBtn").textContent=paused?"Resume":"Pause";
+}
+function requestWake(){
+  if(settings.wake&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){wakeLock=w;}).catch(function(){});}
+}
+function releaseWake(){if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null;}}
+function beginTrip(demo){
+  trip=newTrip($("tripName").value.trim()||(demo?"Demo trip":"Trip"));
+  paused=false;running=true;setRunningUI();requestWake();render(null);
+}
+function feed(pt){
+  if(paused)return;
+  var r=addPoint(trip,pt);
+  if(r.accepted){render(pt);
+    setStatus("Tracking. "+trip.points.length+" GPS points, accuracy "+(pt.acc?Math.round(pt.acc)+" m":"unknown")+".","good");
+  }else if(r.reason==="poor-accuracy"){setStatus("Waiting for a better GPS fix (accuracy over 60 m is ignored). Go outdoors for a clearer sky view.");}
+}
+function stopTracking(save){
+  if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);
+  watchId=null;if(demoTimer){clearInterval(demoTimer);demoTimer=null;}
+  running=false;paused=false;releaseWake();setRunningUI();
+  if(save&&trip.points.length>=2){
+    var s=tripStats(trip);
+    recent.unshift({name:trip.name,date:new Date().toLocaleString(),distanceM:s.distanceM,
+      maxKmh:s.maxKmh,avgKmh:s.avgKmh,movingSec:s.movingSec,points:s.points});
+    recent=sanitizeRecent(recent);
+    localStorage.setItem("dtz-gps-recent",JSON.stringify(recent));renderRecent();
+    setStatus("Trip saved on this device. Download the GPX to open the route in a map app.","good");
+    toast("Trip saved");
+  }else if(save){setStatus("Trip stopped. Not enough GPS points to save yet.");}
+  render(trip.points[trip.points.length-1]||null);
+}
+$("startBtn").addEventListener("click",function(){
+  if(!navigator.geolocation){setStatus("This browser has no geolocation. Try the demo trip, or open the page on your phone.","bad");return;}
+  beginTrip(false);setStatus("Asking for location permission. Allow it, then start moving.");
+  watchId=navigator.geolocation.watchPosition(function(pos){
+    feed({lat:pos.coords.latitude,lon:pos.coords.longitude,t:pos.timestamp||Date.now(),
+      acc:pos.coords.accuracy,alt:pos.coords.altitude,speed:pos.coords.speed,heading:pos.coords.heading});
+  },function(err){
+    setStatus(err.code===1?"Location permission was denied. Allow location for this site in your browser settings, then tap Start again."
+      :"GPS could not get a fix yet. Go outdoors, keep the screen on, and wait a few seconds.","bad");
+    if(err.code===1)stopTracking(false);
+  },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+});
+$("demoBtn").addEventListener("click",function(){
+  beginTrip(true);
+  var pts=demoRoute(Date.now()),i=0;
+  setStatus("Demo trip playing: a simulated Karachi ride. No real location is used.");
+  demoTimer=setInterval(function(){
+    if(i>=pts.length){stopTracking(true);setStatus("Demo trip finished and saved. Now try Start GPS trip on your phone.","good");return;}
+    var p=pts[i++];p.t=Date.now();feed(p);
+  },450);
+});
+$("pauseBtn").addEventListener("click",function(){
+  paused=!paused;setRunningUI();
+  setStatus(paused?"Paused. GPS points are not being recorded.":"Resumed. Tracking again.",paused?"":"good");
+});
+$("stopBtn").addEventListener("click",function(){stopTracking(true);});
+$("resetBtn").addEventListener("click",function(){
+  if(running)stopTracking(false);
+  trip=newTrip("Trip");$("speedNum").textContent="0";
+  ["stHeading","stAlt","stAcc","stPos"].forEach(function(id){$(id).textContent="-";});
+  render(null);setStatus("Trip reset. Tap Start GPS trip when you are ready.");
+});
+document.querySelectorAll(".unit-btn").forEach(function(b){
+  b.addEventListener("click",function(){settings.unit=b.dataset.unit;saveSettings();applySettings();
+    render(trip.points[trip.points.length-1]||null);renderRecent();});
+});
+$("alertSpeed").addEventListener("change",function(){settings=sanitizeSettings({unit:settings.unit,alertSpeed:$("alertSpeed").value,beep:settings.beep,wake:settings.wake});saveSettings();applySettings();});
+$("beepChk").addEventListener("change",function(){settings.beep=$("beepChk").checked;saveSettings();});
+$("wakeChk").addEventListener("change",function(){settings.wake=$("wakeChk").checked;saveSettings();if(running&&settings.wake)requestWake();});
+$("hudBtn").addEventListener("click",function(){
+  document.body.classList.toggle("hud");
+  toast(document.body.classList.contains("hud")?"HUD mirror on: reflect it on the windscreen":"HUD mirror off");
+});
+function download(name,text,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function fileBase(){return "dtz-trip-"+new Date().toISOString().slice(0,10);}
+$("gpxBtn").addEventListener("click",function(){download(fileBase()+".gpx",buildGpx(trip),"application/gpx+xml");toast("GPX downloaded");});
+$("csvBtn").addEventListener("click",function(){download(fileBase()+".csv",buildCsv(trip),"text/csv");toast("CSV downloaded");});
+$("copyBtn").addEventListener("click",function(){
+  var text=summaryText(trip,settings.unit);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Summary copied");},function(){toast("Copy failed in this browser");});
+  }else toast("Copy is not available in this browser");
+});
+$("waBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(summaryText(trip,settings.unit)),"_blank","noopener");
+});
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;$("clearRecentBtn").textContent="Tap again to clear all recent trips";
+    setTimeout(function(){clearArmed=false;$("clearRecentBtn").textContent="Clear recent trips";},4000);return;}
+  recent=[];localStorage.removeItem("dtz-gps-recent");renderRecent();
+  clearArmed=false;$("clearRecentBtn").textContent="Clear recent trips";toast("Recent trips cleared");
+});
+applySettings();renderRecent();render(null);setRunningUI();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
