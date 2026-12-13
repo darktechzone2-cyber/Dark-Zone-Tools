@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Guitar Tuner Online - Tune by Microphone | Dark Tech Zone</title>
+<meta name="description" content="Tune your guitar, ukulele, violin or bass free in your browser with your microphone. Reference tones, cents needle and auto string detection. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Guitar Tuner Online - Tune by Microphone">
+<meta property="og:description" content="Pluck a string, watch the needle, tune until it turns green. Free, no signup, works on phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/guitar-tuner-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/guitar-tuner-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Guitar Tuner Studio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://darktechzon.site/guitar-tuner-studio/"}</script>
+<style>
+/* Hallmark - genre: modern-minimal - macrostructure: Workbench - theme: custom warm wood - stamp: DTZ Tool #143 */
+/* critique: the cents needle and big note name are the signature, string buttons second, one primary action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; spacing REFLEX kept for compact phone controls */
+:root{
+--paper:#f6f1e7;--surface:#fffdf8;--surface-2:#efe6d4;--ink:#2b2118;--muted:#6f5f4c;
+--line:#ddd0b8;--accent:#b45309;--accent-dark:#92400e;--accent-soft:#fef3c7;
+--slate:#241a12;--on-slate:#f5ead9;--on-accent:#ffffff;--focus:#b45309;
+--shadow:rgba(43,33,24,.18);--good:#15803d;--good-soft:#dcfce7;--bad:#b91c1c;--flat:#1d4ed8;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--slate);color:var(--on-slate)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-slate);text-decoration:none;font-size:15px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.trust span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
+button{font-family:var(--font-body);font-size:15px;font-weight:600;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-dark)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{font-size:14px;font-weight:600;color:var(--muted)}
+select,input[type="range"]{font-family:var(--font-body);font-size:15px}
+select{padding:10px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);min-height:44px;width:100%}
+input[type="range"]{width:100%;min-height:32px}
+.slider{margin-top:10px}
+.slider .val{font-variant-numeric:tabular-nums;color:var(--ink)}
+#gauge{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:18px 14px 12px;text-align:center}
+#noteName{font-family:var(--font-display);font-size:76px;line-height:1;font-weight:600}
+#noteName.in-tune{color:var(--good)}
+#freqLine{color:var(--muted);font-variant-numeric:tabular-nums;margin-top:6px}
+#centsLine{font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+#centsLine.in-tune{color:var(--good)}
+#centsLine.flat{color:var(--flat)}
+#centsLine.sharp{color:var(--bad)}
+#needleTrack{position:relative;height:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;margin:16px 4px 6px}
+#needleCentre{position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;background:var(--good);transform:translateX(-50%);border-radius:2px}
+#needle{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--surface);box-shadow:0 2px 8px var(--shadow);transform:translate(-50%,-50%);transition:left .12s ease}
+#needle.in-tune{background:var(--good)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#guideLine{font-weight:600;margin-top:10px;min-height:24px}
+.strings{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:9px;margin-top:12px}
+.string-btn{padding:12px 6px;text-align:center}
+.string-btn b{font-size:20px;display:block;font-family:var(--font-display)}
+.string-btn small{color:var(--muted);font-variant-numeric:tabular-nums}
+.string-btn.heard{border-color:var(--good);background:var(--good-soft)}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0;font-variant-numeric:tabular-nums}
+.stats b{font-size:20px;display:block}
+.stats span{color:var(--muted);font-size:13px}
+#status{margin-top:12px;font-weight:600}
+#status.err{color:var(--bad)}
+#status.ok{color:var(--good)}
+ul.notes{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+#recentList{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+@media (prefers-reduced-motion:reduce){#needle{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span class="brand">Dark Tech Zone</span>
+<nav><a href="https://darktechzon.site/">All tools</a><a href="https://darktechzon.site/voice-changer-studio/">Voice Changer</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Free Guitar Tuner Online</h1>
+<p class="lede">Pluck a string near your microphone and tune until the needle turns green.</p>
+<div class="trust"><span>100% free</span><span>No signup</span><span>Nothing uploaded</span><span>Works on phone</span></div>
+
+<div class="grid">
+<section class="panel" aria-labelledby="tunerHead">
+<h2 id="tunerHead">Tuner</h2>
+<p class="hint">Start the microphone, pluck one string at a time, and adjust the tuning peg slowly.</p>
+<div id="gauge">
+<div id="noteName">--</div>
+<div id="freqLine">No pitch heard yet</div>
+<div id="centsLine">Waiting</div>
+<div id="needleTrack"><div id="needleCentre"></div><div id="needle"></div></div>
+<div class="scale"><span>-50 cents flat</span><span>in tune</span><span>+50 cents sharp</span></div>
+<div id="guideLine">Press Start microphone, or try the demo tone first.</div>
+</div>
+<div class="row">
+<button id="micBtn" class="primary" type="button">Start microphone</button>
+<button id="demoBtn" type="button">Try demo tone</button>
+<button id="stopBtn" type="button" disabled>Stop</button>
+</div>
+<div class="stats">
+<div><b id="statHeard">0</b><span>readings</span></div>
+<div><b id="statBest">--</b><span>closest cents</span></div>
+<div><b id="statString">--</b><span>nearest string</span></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<div>
+<section class="panel" aria-labelledby="instHead">
+<h2 id="instHead">Instrument and strings</h2>
+<p class="hint">Tap a string to hear its reference tone. The tuner highlights the string it hears.</p>
+<label for="tuningSelect">Tuning</label>
+<select id="tuningSelect"></select>
+<div class="strings" id="stringRow"></div>
+<div class="slider">
+<label for="a4Range">Reference pitch A4: <span class="val" id="a4Val">440 Hz</span></label>
+<input type="range" id="a4Range" min="415" max="466" step="1" value="440">
+</div>
+<div class="row">
+<button id="lockBtn" type="button" aria-pressed="false">Lock to tapped string</button>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="shareHead">
+<h2 id="shareHead">Share your tuning</h2>
+<p class="hint">Copy a short summary or download a small report of this session.</p>
+<div class="row">
+<button id="copyBtn" type="button">Copy summary</button>
+<button id="reportBtn" type="button">Download report</button>
+<button id="waBtn" type="button">WhatsApp share</button>
+</div>
+<h2 style="margin-top:18px">Recent tunings</h2>
+<ul id="recentList"></ul>
+<div class="row"><button id="clearRecentBtn" type="button">Clear recent</button></div>
+</section>
+</div>
+</div>
+
+<section class="panel" aria-labelledby="howHead">
+<h2 id="howHead">How to tune well</h2>
+<ul class="notes">
+<li>Pluck one open string at a time, close to the phone or laptop microphone, in a quiet room.</li>
+<li>Flat means the pitch is too low: tighten the peg a little. Sharp means too high: loosen it a little.</li>
+<li>Within 5 cents of centre counts as in tune here. Always tune up to the note, not down to it.</li>
+<li>New strings stretch. Tune, play for a minute, then check again.</li>
+<li>Microphone audio is analysed on this device only. Nothing is recorded or uploaded.</li>
+<li>Very low bass notes need a microphone that can hear them; the reference tones still work for tuning by ear.</li>
+</ul>
+</section>
+<footer>DTZ Guitar Tuner Studio by Dark Tech Zone. Learn. Build. Secure.</footer>
+</main>
+<script>
+"use strict";
+var NOTE_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var TUNINGS={
+ guitar:{label:"Guitar - standard E A D G B E",strings:[["E2",40],["A2",45],["D3",50],["G3",55],["B3",59],["E4",64]]},
+ dropd:{label:"Guitar - Drop D",strings:[["D2",38],["A2",45],["D3",50],["G3",55],["B3",59],["E4",64]]},
+ ukulele:{label:"Ukulele - G C E A",strings:[["G4",67],["C4",60],["E4",64],["A4",69]]},
+ violin:{label:"Violin - G D A E",strings:[["G3",55],["D4",62],["A4",69],["E5",76]]},
+ bass:{label:"Bass guitar - E A D G",strings:[["E1",28],["A1",33],["D2",38],["G2",43]]},
+ chromatic:{label:"Chromatic - any note",strings:[]}
+};
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
+function midiToFreq(midi,a4){return (a4||440)*Math.pow(2,(midi-69)/12);}
+function freqToMidi(freq,a4){return 69+12*Math.log2(freq/(a4||440));}
+function noteNameOfMidi(midi){var m=Math.round(midi);return NOTE_NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);}
+function centsBetween(freq,target){return 1200*Math.log2(freq/target);}
+function analyseFreq(freq,a4){
+ if(!isFinite(freq)||freq<25||freq>2000)return null;
+ var midiFloat=freqToMidi(freq,a4);
+ var midi=Math.round(midiFloat);
+ var target=midiToFreq(midi,a4);
+ return {freq:freq,midi:midi,name:noteNameOfMidi(midi),target:target,cents:centsBetween(freq,target)};
+}
+function nearestString(freq,tuningKey,a4){
+ var t=TUNINGS[tuningKey];
+ if(!t||!t.strings.length||!isFinite(freq)||freq<=0)return null;
+ var best=null;
+ for(var i=0;i<t.strings.length;i++){
+  var target=midiToFreq(t.strings[i][1],a4);
+  var cents=centsBetween(freq,target);
+  if(!best||Math.abs(cents)<Math.abs(best.cents)){
+   best={index:i,name:t.strings[i][0],midi:t.strings[i][1],target:target,cents:cents};
+  }
+ }
+ return best;
+}
+function guideFor(cents){
+ if(!isFinite(cents))return "Waiting for a clear note.";
+ if(Math.abs(cents)<=5)return "In tune. Leave that peg alone.";
+ if(cents<0)return "Flat by "+Math.abs(Math.round(cents))+" cents. Tighten the peg a little.";
+ return "Sharp by "+Math.round(cents)+" cents. Loosen the peg a little.";
+}
+function autoCorrelate(buffer,sampleRate){
+ var size=buffer.length;
+ var rms=0;
+ for(var i=0;i<size;i++)rms+=buffer[i]*buffer[i];
+ rms=Math.sqrt(rms/size);
+ if(rms<0.01)return -1;
+ var r1=0,r2=size-1,threshold=0.2;
+ for(var a=0;a<size/2;a++){if(Math.abs(buffer[a])<threshold){r1=a;break;}}
+ for(var b=1;b<size/2;b++){if(Math.abs(buffer[size-b])<threshold){r2=size-b;break;}}
+ var buf=buffer.slice(r1,r2);
+ var n=buf.length;
+ if(n<64)return -1;
+ var correlations=new Array(n).fill(0);
+ for(var lag=0;lag<n;lag++){
+  var sum=0;
+  for(var j=0;j<n-lag;j++)sum+=buf[j]*buf[j+lag];
+  correlations[lag]=sum;
+ }
+ var d=0;
+ while(d<n-1&&correlations[d]>correlations[d+1])d++;
+ var maxVal=-1,maxPos=-1;
+ for(var k=d;k<n;k++){
+  if(correlations[k]>maxVal){maxVal=correlations[k];maxPos=k;}
+ }
+ if(maxPos<=0)return -1;
+ var x1=correlations[maxPos-1]||0,x2=correlations[maxPos],x3=correlations[maxPos+1]||0;
+ var denom=(x1-2*x2+x3);
+ var shift=denom!==0?0.5*(x1-x3)/denom:0;
+ var period=maxPos+shift;
+ if(period<=0)return -1;
+ var freq=sampleRate/period;
+ if(freq<25||freq>2000)return -1;
+ return freq;
+}
+function sanitizeSettings(raw){
+ var s={tuning:"guitar",a4:440,locked:false,lockedIndex:0};
+ if(raw&&typeof raw==="object"){
+  if(TUNINGS[raw.tuning])s.tuning=raw.tuning;
+  if(isFinite(raw.a4))s.a4=clamp(Math.round(raw.a4),415,466);
+  s.locked=raw.locked===true;
+  if(isFinite(raw.lockedIndex))s.lockedIndex=clamp(Math.round(raw.lockedIndex),0,11);
+ }
+ return s;
+}
+function sanitizeRecent(raw){
+ if(!Array.isArray(raw))return [];
+ return raw.filter(function(r){return r&&typeof r==="object"&&typeof r.text==="string";})
+  .slice(0,10).map(function(r){return {text:String(r.text).slice(0,160),when:String(r.when||"").slice(0,40)};});
+}
+function buildSummary(state){
+ var lines=["DTZ Guitar Tuner Studio"];
+ lines.push("Tuning: "+(TUNINGS[state.tuning]?TUNINGS[state.tuning].label:state.tuning));
+ lines.push("Reference A4: "+state.a4+" Hz");
+ if(state.lastName){
+  lines.push("Last note heard: "+state.lastName+" at "+state.lastFreq.toFixed(1)+" Hz ("+(state.lastCents>=0?"+":"")+Math.round(state.lastCents)+" cents)");
+ }else{
+  lines.push("Last note heard: none yet");
+ }
+ lines.push("Readings this session: "+state.readings);
+ lines.push("Free tuner: https://darktechzon.site/guitar-tuner-studio/");
+ return lines.join("\n");
+}
+function buildReport(state,dateStr){
+ return buildSummary(state)+"\nDate: "+dateStr+"\nGuide: "+guideFor(state.lastCents)+"\nMicrophone audio never left this device.\n";
+}
+if(typeof module!=="undefined"&&module.exports){
+ module.exports={NOTE_NAMES:NOTE_NAMES,TUNINGS:TUNINGS,clamp:clamp,midiToFreq:midiToFreq,freqToMidi:freqToMidi,noteNameOfMidi:noteNameOfMidi,centsBetween:centsBetween,analyseFreq:analyseFreq,nearestString:nearestString,guideFor:guideFor,autoCorrelate:autoCorrelate,sanitizeSettings:sanitizeSettings,sanitizeRecent:sanitizeRecent,buildSummary:buildSummary,buildReport:buildReport};
+}
+if(typeof document!=="undefined"){
+(function(){
+ var LS_SETTINGS="dtz-guitar-tuner-settings",LS_RECENT="dtz-guitar-tuner-recent";
+ var settings=sanitizeSettings(JSON.parse(localStorage.getItem(LS_SETTINGS)||"null"));
+ var recent=sanitizeRecent(JSON.parse(localStorage.getItem(LS_RECENT)||"null"));
+ var state={tuning:settings.tuning,a4:settings.a4,readings:0,lastName:"",lastFreq:0,lastCents:NaN,best:Infinity};
+ var audioCtx=null,analyser=null,micStream=null,rafId=null,demoNodes=null,clearArmed=false,savedThisSession=false;
+ function $(id){return document.getElementById(id);}
+ function setStatus(msg,kind){var el=$("status");el.textContent=msg||"";el.className=kind||"";}
+ function saveSettings(){localStorage.setItem(LS_SETTINGS,JSON.stringify(settings));}
+ function saveRecent(){localStorage.setItem(LS_RECENT,JSON.stringify(recent));}
+ function renderRecent(){
+  var ul=$("recentList");ul.innerHTML="";
+  if(!recent.length){var li=document.createElement("li");li.textContent="No tunings saved yet. Tune a string and stop to save one.";ul.appendChild(li);return;}
+  recent.forEach(function(r){var li=document.createElement("li");li.textContent=r.text+(r.when?" ("+r.when+")":"");ul.appendChild(li);});
+ }
+ function renderStrings(heardIndex){
+  var row=$("stringRow");row.innerHTML="";
+  var t=TUNINGS[settings.tuning];
+  if(!t.strings.length){
+   var p=document.createElement("p");p.className="hint";p.textContent="Chromatic mode hears any note. Pick an instrument to get string buttons.";
+   row.appendChild(p);return;
+  }
+  t.strings.forEach(function(s,i){
+   var btn=document.createElement("button");btn.type="button";btn.className="string-btn";
+   if(i===heardIndex)btn.classList.add("heard");
+   if(settings.locked&&i===settings.lockedIndex)btn.setAttribute("aria-pressed","true");
+   var b=document.createElement("b");b.textContent=s[0];
+   var small=document.createElement("small");small.textContent=midiToFreq(s[1],settings.a4).toFixed(1)+" Hz";
+   btn.appendChild(b);btn.appendChild(small);
+   btn.addEventListener("click",function(){
+    settings.lockedIndex=i;saveSettings();renderStrings(heardIndex);
+    playTone(midiToFreq(s[1],settings.a4),2.2);
+    setStatus("Reference tone: "+s[0]+" at "+midiToFreq(s[1],settings.a4).toFixed(1)+" Hz.","ok");
+   });
+   row.appendChild(btn);
+  });
+ }
+ function ensureCtx(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+ }
+ function playTone(freq,seconds){
+  var ctx=ensureCtx();
+  var gain=ctx.createGain();
+  gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.35,ctx.currentTime+0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+seconds);
+  gain.connect(ctx.destination);
+  [1,2,3].forEach(function(mult,idx){
+   var osc=ctx.createOscillator();osc.type="sine";osc.frequency.value=freq*mult;
+   var g=ctx.createGain();g.gain.value=1/(idx+1);
+   osc.connect(g);g.connect(gain);osc.start();osc.stop(ctx.currentTime+seconds+0.05);
+  });
+ }
+ function showReading(freq){
+  var info=analyseFreq(freq,settings.a4);
+  if(!info)return;
+  var near=nearestString(freq,settings.tuning,settings.a4);
+  var cents=info.cents,heardIndex=-1,label=info.name;
+  if(settings.locked&&TUNINGS[settings.tuning].strings.length){
+   var s=TUNINGS[settings.tuning].strings[settings.lockedIndex];
+   if(s){cents=centsBetween(freq,midiToFreq(s[1],settings.a4));heardIndex=settings.lockedIndex;label=s[0];}
+  }else if(near&&Math.abs(near.cents)<=100){
+   cents=near.cents;heardIndex=near.index;label=near.name;
+  }
+  state.readings++;state.lastName=label;state.lastFreq=freq;state.lastCents=cents;
+  if(Math.abs(cents)<Math.abs(state.best))state.best=cents;
+  var inTune=Math.abs(cents)<=5;
+  var noteEl=$("noteName");noteEl.textContent=label;noteEl.className=inTune?"in-tune":"";
+  $("freqLine").textContent=freq.toFixed(1)+" Hz heard, target "+(near&&heardIndex>=0?near.target.toFixed(1):info.target.toFixed(1))+" Hz";
+  var centsEl=$("centsLine");
+  centsEl.textContent=inTune?"In tune":(cents<0?Math.round(cents)+" cents flat":"+"+Math.round(cents)+" cents sharp");
+  centsEl.className=inTune?"in-tune":(cents<0?"flat":"sharp");
+  var needle=$("needle");
+  needle.style.left=(50+clamp(cents,-50,50))+"%";
+  needle.className=inTune?"in-tune":"";
+  $("guideLine").textContent=guideFor(cents);
+  $("statHeard").textContent=state.readings;
+  $("statBest").textContent=isFinite(state.best)?Math.round(state.best):"--";
+  $("statString").textContent=label;
+  renderStrings(heardIndex);
+ }
+ function loop(){
+  if(!analyser)return;
+  var buf=new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(buf);
+  var freq=autoCorrelate(buf,audioCtx.sampleRate);
+  if(freq>0)showReading(freq);
+  rafId=requestAnimationFrame(loop);
+ }
+ function stopAll(save){
+  if(rafId)cancelAnimationFrame(rafId);rafId=null;
+  if(micStream){micStream.getTracks().forEach(function(t){t.stop();});micStream=null;}
+  if(demoNodes){demoNodes.forEach(function(n){try{n.stop();}catch(e){}});demoNodes=null;}
+  analyser=null;
+  $("micBtn").disabled=false;$("demoBtn").disabled=false;$("stopBtn").disabled=true;
+  if(save&&state.readings>0&&!savedThisSession){
+   savedThisSession=true;
+   recent.unshift({text:TUNINGS[settings.tuning].label+" - last "+state.lastName+" "+(state.lastCents>=0?"+":"")+Math.round(state.lastCents)+" cents, "+state.readings+" readings",when:new Date().toLocaleDateString()});
+   recent=sanitizeRecent(recent);saveRecent();renderRecent();
+  }
+ }
+ $("micBtn").addEventListener("click",function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   setStatus("This browser cannot open the microphone. Use the reference tones to tune by ear.","err");return;
+  }
+  setStatus("Asking for microphone permission...");
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){
+   var ctx=ensureCtx();
+   micStream=stream;analyser=ctx.createAnalyser();analyser.fftSize=4096;
+   ctx.createMediaStreamSource(stream).connect(analyser);
+   $("micBtn").disabled=true;$("demoBtn").disabled=true;$("stopBtn").disabled=false;
+   setStatus("Listening. Pluck one string at a time.","ok");loop();
+  }).catch(function(){
+   setStatus("Microphone permission was denied. Allow it in the browser, or use the reference tones.","err");
+  });
+ });
+ $("demoBtn").addEventListener("click",function(){
+  var ctx=ensureCtx();
+  analyser=ctx.createAnalyser();analyser.fftSize=4096;
+  var target=midiToFreq(45,settings.a4);
+  var detuned=target*Math.pow(2,-18/1200);
+  var osc=ctx.createOscillator();osc.type="sine";osc.frequency.value=detuned;
+  var gain=ctx.createGain();gain.gain.value=0.25;
+  osc.connect(gain);gain.connect(analyser);gain.connect(ctx.destination);
+  osc.start();demoNodes=[osc];
+  $("micBtn").disabled=true;$("demoBtn").disabled=true;$("stopBtn").disabled=false;
+  setStatus("Demo tone playing: an A string 18 cents flat. Tighten in your head, then stop.","ok");loop();
+ });
+ $("stopBtn").addEventListener("click",function(){stopAll(true);setStatus("Stopped. Session saved to recent tunings.","ok");});
+ var select=$("tuningSelect");
+ Object.keys(TUNINGS).forEach(function(key){
+  var opt=document.createElement("option");opt.value=key;opt.textContent=TUNINGS[key].label;select.appendChild(opt);
+ });
+ select.value=settings.tuning;
+ select.addEventListener("change",function(){
+  settings.tuning=select.value;state.tuning=select.value;settings.lockedIndex=0;
+  saveSettings();renderStrings(-1);setStatus("Tuning: "+TUNINGS[select.value].label,"ok");
+ });
+ var a4=$("a4Range");a4.value=settings.a4;$("a4Val").textContent=settings.a4+" Hz";
+ a4.addEventListener("input",function(){
+  settings.a4=parseInt(a4.value,10);state.a4=settings.a4;
+  $("a4Val").textContent=settings.a4+" Hz";saveSettings();renderStrings(-1);
+ });
+ var lockBtn=$("lockBtn");
+ lockBtn.setAttribute("aria-pressed",settings.locked?"true":"false");
+ lockBtn.addEventListener("click",function(){
+  settings.locked=!settings.locked;
+  lockBtn.setAttribute("aria-pressed",settings.locked?"true":"false");
+  saveSettings();renderStrings(-1);
+  setStatus(settings.locked?"Locked: cents are measured against the tapped string only.":"Unlocked: nearest string is detected automatically.","ok");
+ });
+ $("copyBtn").addEventListener("click",function(){
+  var text=buildSummary(state);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){setStatus("Summary copied.","ok");},function(){setStatus("Copy failed in this browser.","err");});
+  }else setStatus("Copy is not available in this browser.","err");
+ });
+ $("reportBtn").addEventListener("click",function(){
+  var blob=new Blob([buildReport(state,new Date().toISOString().slice(0,10))],{type:"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="dtz-guitar-tuner-report-"+new Date().toISOString().slice(0,10)+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  setStatus("Report downloaded.","ok");
+ });
+ $("waBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(buildSummary(state)),"_blank","noopener");
+ });
+ $("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";return;}
+  clearArmed=false;this.textContent="Clear recent";recent=[];saveRecent();renderRecent();
+  setStatus("Recent tunings cleared.","ok");
+ });
+ renderStrings(-1);renderRecent();
+})();
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

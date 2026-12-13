@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Document Scanner - Scan Papers to PDF with Your Phone | Dark Tech Zone</title>
+<meta name="description" content="Scan documents, certificates and notes into a clean multi-page PDF free in your browser. Magic colour, grayscale and black-and-white modes. No signup, nothing uploaded.">
+<meta property="og:title" content="Free Document Scanner - Scan Papers to PDF with Your Phone">
+<meta property="og:description" content="Photograph a paper, clean it up, download a multi-page PDF. Free, no signup, works on phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darktechzon.site/document-scanner-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://darktechzon.site/document-scanner-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Document Scanner Studio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://darktechzon.site/document-scanner-studio/"}</script>
+<style>
+/* Hallmark - genre: modern-minimal - macrostructure: Workbench - theme: custom slate paper - stamp: DTZ Tool #142 */
+/* critique: the scanned page preview is the signature, controls second, one primary action, no invented metrics */
+/* waive: shared DTZ splash snippet carries its own colours and animation, outside tool UI; canvas sample-document colours are artwork, not UI; spacing REFLEX kept for compact phone controls */
+:root{
+--paper:#eef1f4;--surface:#ffffff;--surface-2:#e3e9ee;--ink:#17242e;--muted:#54687a;
+--line:#c9d4dd;--accent:#0f766e;--accent-dark:#115e59;--accent-soft:#ccfbf1;
+--slate:#12222e;--on-slate:#e6f2f0;--on-accent:#ffffff;--focus:#0f766e;
+--shadow:rgba(18,34,46,.18);--good:#166534;--good-soft:#dcfce7;--bad:#b91c1c;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--radius:14px;--radius-s:9px;--max:1080px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px 48px}
+header.bar{background:var(--slate);color:var(--on-slate)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.bar .brand{font-weight:700}
+.bar nav{margin-left:auto;display:flex;gap:18px}
+.bar nav a{color:var(--on-slate);text-decoration:none;font-size:15px}
+h1{text-wrap:balance;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.trust span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
+button{font-family:var(--font-body);font-size:15px;font-weight:600;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:var(--surface-2)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:hover{background:var(--accent-dark)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{font-size:14px;font-weight:600;color:var(--muted)}
+input[type="range"]{width:100%;min-height:32px}
+.slider{margin-top:10px}
+.slider .val{font-variant-numeric:tabular-nums;color:var(--ink)}
+#previewWrap{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px;text-align:center}
+#preview{max-width:100%;height:auto;background:var(--surface);box-shadow:0 2px 14px var(--shadow)}
+#emptyMsg{color:var(--muted);padding:36px 10px}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0;font-variant-numeric:tabular-nums}
+.stats b{font-size:20px;display:block}
+.stats span{color:var(--muted);font-size:13px}
+#pageList{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumb{border:2px solid var(--line);border-radius:var(--radius-s);padding:6px;background:var(--surface);cursor:pointer;text-align:center;width:96px}
+.thumb[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.thumb img{width:100%;height:96px;object-fit:cover;border-radius:5px;display:block}
+.thumb small{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status{margin-top:12px;font-weight:600}
+#status.err{color:var(--bad)}
+#status.ok{color:var(--good)}
+ul.notes{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+#recentList{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+.drop-on{outline:3px dashed var(--accent);outline-offset:-6px}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<span class="brand">Dark Tech Zone</span>
+<nav><a href="https://darktechzon.site/">All tools</a><a href="https://darktechzon.site/guides/">Guides</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Scan a paper. Get a clean PDF.</h1>
+<p class="lede">Photograph documents, certificates or class notes and turn them into a tidy multi-page PDF, right on your phone.</p>
+<div class="trust"><span>100% free</span><span>No signup</span><span>Nothing uploaded</span><span>Works on phone</span></div>
+
+<div class="grid">
+<section class="panel" id="scanPanel">
+<h2>1. Add pages</h2>
+<p class="hint">Use your camera, pick photos, drag and drop, or paste an image. Up to 30 pages, 25 MB each.</p>
+<div class="row">
+<button id="cameraBtn" class="primary" type="button">Take photo</button>
+<button id="pickBtn" type="button">Choose photos</button>
+<button id="sampleBtn" type="button">Try sample document</button>
+</div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+<input id="fileInput" type="file" accept="image/*" multiple hidden>
+<div id="pageList" aria-label="Scanned pages"></div>
+<div class="row">
+<button id="moveUpBtn" type="button">Move page earlier</button>
+<button id="moveDownBtn" type="button">Move page later</button>
+<button id="deleteBtn" type="button">Delete page</button>
+<button id="clearBtn" type="button">Clear all</button>
+</div>
+<div class="stats">
+<div><b id="statPages">0</b><span>pages</span></div>
+<div><b id="statMode">Magic colour</b><span>mode</span></div>
+<div><b id="statSize">-</b><span>page size</span></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h2>2. Clean it up</h2>
+<p class="hint">Magic colour whitens the paper and keeps stamps and signatures. Black and white is best for plain text forms.</p>
+<div class="row" id="modeRow">
+<button type="button" data-mode="original">Original</button>
+<button type="button" data-mode="magic">Magic colour</button>
+<button type="button" data-mode="gray">Grayscale</button>
+<button type="button" data-mode="bw">Black and white</button>
+</div>
+<div class="slider"><label for="brightRange">Brightness <span class="val" id="brightVal">0</span></label>
+<input id="brightRange" type="range" min="-60" max="60" step="1" value="0"></div>
+<div class="slider"><label for="contrastRange">Contrast <span class="val" id="contrastVal">0</span></label>
+<input id="contrastRange" type="range" min="-60" max="60" step="1" value="0"></div>
+<div class="slider"><label for="cropRange">Trim edges <span class="val" id="cropVal">0%</span></label>
+<input id="cropRange" type="range" min="0" max="20" step="1" value="0"></div>
+<div class="slider"><label for="threshRange">Text strength (black and white) <span class="val" id="threshVal">12</span></label>
+<input id="threshRange" type="range" min="2" max="40" step="1" value="12"></div>
+<div class="row">
+<button id="rotateBtn" type="button">Rotate page 90 degrees</button>
+<button id="resetBtn" type="button">Reset adjustments</button>
+</div>
+</section>
+</div>
+
+<section class="panel">
+<h2>Preview</h2>
+<p class="hint">This is exactly what goes into your PDF.</p>
+<div id="previewWrap"><p id="emptyMsg">No page yet. Take a photo or try the sample document.</p><canvas id="preview" hidden aria-label="Preview of the scanned page"></canvas></div>
+<div class="row">
+<button id="pdfBtn" class="primary" type="button">Download PDF (all pages)</button>
+<button id="jpgBtn" type="button">Download this page as JPG</button>
+<button id="copyBtn" type="button">Copy summary</button>
+<button id="reportBtn" type="button">Download report</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Recent scans</h2>
+<p class="hint">Only the count, mode and date are remembered on this device. Your documents are never stored.</p>
+<ul id="recentList"></ul>
+<div class="row"><button id="clearRecentBtn" type="button">Clear recent scans</button></div>
+</section>
+
+<section class="panel">
+<h2>Good to know</h2>
+<ul class="notes">
+<li>Everything runs in your browser. Photos are never uploaded to any server.</li>
+<li>For the cleanest scan, lay the paper flat, use daylight, and fill the frame. Trim edges removes the table around the paper.</li>
+<li>This tool cleans the image; it does not straighten a tilted page or read the text (no OCR).</li>
+<li>Black and white mode makes the smallest PDF and suits forms. Magic colour keeps stamps, photos and signatures.</li>
+<li>Check every page is readable before you submit it anywhere official.</li>
+</ul>
+</section>
+<footer>DTZ Document Scanner Studio, a free tool by Dark Tech Zone. Learn. Build. Secure.</footer>
+</main>
+<script>
+"use strict";
+var MODES=["original","magic","gray","bw"];
+var MODE_LABELS={original:"Original",magic:"Magic colour",gray:"Grayscale",bw:"Black and white"};
+var MAX_PAGES=30,MAX_BYTES=25*1024*1024;
+function isMode(m){return MODES.indexOf(m)>=0;}
+function clamp(v,lo,hi){return v<lo?lo:(v>hi?hi:v);}
+function luminance(r,g,b){return 0.299*r+0.587*g+0.114*b;}
+function copyData(data){var out=new Uint8ClampedArray(data.length);out.set(data);return out;}
+function grayscaleData(data){var out=copyData(data);for(var i=0;i<out.length;i+=4){var y=Math.round(luminance(out[i],out[i+1],out[i+2]));out[i]=y;out[i+1]=y;out[i+2]=y;}return out;}
+function stretchData(data){
+  var hist=new Array(256).fill(0),total=data.length/4,i,y;
+  for(i=0;i<data.length;i+=4){y=Math.round(luminance(data[i],data[i+1],data[i+2]));hist[y]++;}
+  var loCount=total*0.01,hiCount=total*0.99,acc=0,lo=0,hi=255;
+  for(i=0;i<256;i++){acc+=hist[i];if(acc>=loCount){lo=i;break;}}
+  acc=0;for(i=0;i<256;i++){acc+=hist[i];if(acc>=hiCount){hi=i;break;}}
+  if(hi-lo<20){return copyData(data);}
+  var out=copyData(data),scale=255/(hi-lo);
+  for(i=0;i<out.length;i+=4){for(var c=0;c<3;c++){out[i+c]=clamp(Math.round((out[i+c]-lo)*scale),0,255);}}
+  return out;
+}
+function brightnessContrast(data,brightness,contrast){
+  var b=clamp(+brightness||0,-100,100),c=clamp(+contrast||0,-100,100);
+  var factor=(259*(c+255))/(255*(259-c));
+  var out=copyData(data);
+  for(var i=0;i<out.length;i+=4){for(var ch=0;ch<3;ch++){out[i+ch]=clamp(Math.round(factor*(out[i+ch]-128)+128+b),0,255);}}
+  return out;
+}
+function adaptiveThreshold(data,w,h,radius,offset){
+  var gray=new Float64Array(w*h),i,x,y;
+  for(i=0;i<w*h;i++){gray[i]=luminance(data[i*4],data[i*4+1],data[i*4+2]);}
+  var integral=new Float64Array((w+1)*(h+1));
+  for(y=0;y<h;y++){var rowSum=0;for(x=0;x<w;x++){rowSum+=gray[y*w+x];integral[(y+1)*(w+1)+(x+1)]=integral[y*(w+1)+(x+1)]+rowSum;}}
+  var out=new Uint8ClampedArray(data.length);
+  var r=Math.max(2,Math.round(radius)||12),off=+offset||0;
+  for(y=0;y<h;y++){for(x=0;x<w;x++){
+    var x1=Math.max(0,x-r),x2=Math.min(w-1,x+r),y1=Math.max(0,y-r),y2=Math.min(h-1,y+r);
+    var count=(x2-x1+1)*(y2-y1+1);
+    var sum=integral[(y2+1)*(w+1)+(x2+1)]-integral[y1*(w+1)+(x2+1)]-integral[(y2+1)*(w+1)+x1]+integral[y1*(w+1)+x1];
+    var mean=sum/count;
+    var v=gray[y*w+x]<mean-off?0:255;
+    var o=(y*w+x)*4;out[o]=v;out[o+1]=v;out[o+2]=v;out[o+3]=255;
+  }}
+  return out;
+}
+function processPixels(data,w,h,settings){
+  var s=sanitizeSettings(settings),out;
+  if(s.mode==="bw"){out=adaptiveThreshold(data,w,h,Math.max(4,Math.round(Math.min(w,h)/40)),s.threshold);}
+  else if(s.mode==="gray"){out=stretchData(grayscaleData(data));}
+  else if(s.mode==="magic"){out=stretchData(data);}
+  else{out=copyData(data);}
+  if(s.brightness!==0||s.contrast!==0){out=brightnessContrast(out,s.brightness,s.contrast);}
+  return out;
+}
+function rotatedSize(w,h,rotation){var r=((rotation%360)+360)%360;return (r===90||r===270)?{w:h,h:w}:{w:w,h:h};}
+function cropRect(w,h,marginPct){
+  var m=clamp(+marginPct||0,0,40)/100;
+  var x=Math.round(w*m),y=Math.round(h*m);
+  return {x:x,y:y,w:Math.max(1,w-2*x),h:Math.max(1,h-2*y)};
+}
+function fitSize(w,h,maxSide){
+  if(w<=maxSide&&h<=maxSide){return {w:w,h:h};}
+  var s=maxSide/Math.max(w,h);
+  return {w:Math.max(1,Math.round(w*s)),h:Math.max(1,Math.round(h*s))};
+}
+function buildPdf(pages){
+  var enc=new TextEncoder(),parts=[],offsets=[],pos=0;
+  function push(bytes){parts.push(bytes);pos+=bytes.length;}
+  function pushStr(s){push(enc.encode(s));}
+  pushStr("%PDF-1.4\n");
+  var pageObjs=[],contentObjs=[],imageObjs=[];
+  var nextObj=3;
+  pages.forEach(function(){pageObjs.push(nextObj++);contentObjs.push(nextObj++);imageObjs.push(nextObj++);});
+  var totalObjs=nextObj-1;
+  var objBodies={};
+  objBodies[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  objBodies[2]="<< /Type /Pages /Kids ["+pageObjs.map(function(n){return n+" 0 R";}).join(" ")+"] /Count "+pages.length+" >>";
+  pages.forEach(function(p,i){
+    var pw=595,ph=842;
+    var scale=Math.min(pw/p.width,ph/p.height);
+    var dw=Math.round(p.width*scale),dh=Math.round(p.height*scale);
+    var dx=Math.round((pw-dw)/2),dy=Math.round((ph-dh)/2);
+    objBodies[pageObjs[i]]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pw+" "+ph+"] /Resources << /XObject << /Im"+i+" "+imageObjs[i]+" 0 R >> >> /Contents "+contentObjs[i]+" 0 R >>";
+    var content="q "+dw+" 0 0 "+dh+" "+dx+" "+dy+" cm /Im"+i+" Do Q";
+    objBodies[contentObjs[i]]={stream:enc.encode(content),dict:"<< /Length "+content.length+" >>"};
+    objBodies[imageObjs[i]]={stream:p.jpeg,dict:"<< /Type /XObject /Subtype /Image /Width "+p.width+" /Height "+p.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.jpeg.length+" >>"};
+  });
+  for(var n=1;n<=totalObjs;n++){
+    offsets[n]=pos;
+    pushStr(n+" 0 obj\n");
+    var body=objBodies[n];
+    if(typeof body==="string"){pushStr(body+"\n");}
+    else{pushStr(body.dict+"\nstream\n");push(body.stream);pushStr("\nendstream\n");}
+    pushStr("endobj\n");
+  }
+  var xrefPos=pos;
+  pushStr("xref\n0 "+(totalObjs+1)+"\n0000000000 65535 f \n");
+  for(var k=1;k<=totalObjs;k++){pushStr(String(offsets[k]).padStart(10,"0")+" 00000 n \n");}
+  pushStr("trailer\n<< /Size "+(totalObjs+1)+" /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF\n");
+  var out=new Uint8Array(pos),at=0;
+  parts.forEach(function(part){out.set(part,at);at+=part.length;});
+  return out;
+}
+function validateFile(name,size,type){
+  if(!size||size<=0){return {ok:false,error:"That file is empty."};}
+  if(size>MAX_BYTES){return {ok:false,error:"That photo is over 25 MB. Pick a smaller one."};}
+  var t=(type||"").toLowerCase();
+  if(t&&t.indexOf("image/")!==0){return {ok:false,error:"That is not an image file."};}
+  if(!t&&!/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(name||"")){return {ok:false,error:"That is not an image file."};}
+  return {ok:true};
+}
+function sanitizeSettings(s){
+  s=s||{};
+  return {
+    mode:isMode(s.mode)?s.mode:"magic",
+    brightness:clamp(Math.round(+s.brightness||0),-60,60),
+    contrast:clamp(Math.round(+s.contrast||0),-60,60),
+    crop:clamp(Math.round(+s.crop||0),0,20),
+    threshold:clamp(Math.round(s.threshold==null?12:+s.threshold),2,40)
+  };
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)){return [];}
+  return list.filter(function(r){return r&&typeof r==="object";}).slice(0,10).map(function(r){
+    return {pages:clamp(Math.round(+r.pages||0),0,MAX_PAGES),mode:isMode(r.mode)?r.mode:"magic",date:String(r.date||"").slice(0,40)};
+  }).filter(function(r){return r.pages>0;});
+}
+function fmtBytes(n){
+  if(!n||n<0){return "0 B";}
+  if(n<1024){return n+" B";}
+  if(n<1024*1024){return (n/1024).toFixed(1)+" KB";}
+  return (n/(1024*1024)).toFixed(2)+" MB";
+}
+function dateStamp(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function pdfName(d){return "dtz-scan-"+dateStamp(d)+".pdf";}
+function pageName(d,n){return "dtz-scan-page-"+n+"-"+dateStamp(d)+".jpg";}
+function summaryText(info){
+  return "DTZ Document Scanner Studio\nPages: "+info.pages+"\nMode: "+(MODE_LABELS[info.mode]||info.mode)+"\nScanned free at https://darktechzon.site/document-scanner-studio/ (nothing uploaded)";
+}
+function reportText(info){
+  return summaryText(info)+"\nDate: "+info.date+"\n\nNotes:\n- Processed entirely in the browser; no photo was uploaded.\n- Mode used: "+(MODE_LABELS[info.mode]||info.mode)+".\n- Check every page is readable before official submission.\n";
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={MODES:MODES,MODE_LABELS:MODE_LABELS,isMode:isMode,luminance:luminance,grayscaleData:grayscaleData,stretchData:stretchData,brightnessContrast:brightnessContrast,adaptiveThreshold:adaptiveThreshold,processPixels:processPixels,rotatedSize:rotatedSize,cropRect:cropRect,fitSize:fitSize,buildPdf:buildPdf,validateFile:validateFile,sanitizeSettings:sanitizeSettings,sanitizeRecent:sanitizeRecent,fmtBytes:fmtBytes,pdfName:pdfName,pageName:pageName,summaryText:summaryText,reportText:reportText};
+}
+if(typeof document!=="undefined"){
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var settings=sanitizeSettings(JSON.parse(localStorage.getItem("dtz-docscan-settings")||"{}"));
+  var recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-docscan-recent")||"[]"));
+  var pages=[],current=0,clearArmed=false,recentArmed=false;
+  function setStatus(msg,kind){var el=$("status");el.textContent=msg;el.className=kind||"";}
+  function saveSettings(){localStorage.setItem("dtz-docscan-settings",JSON.stringify(settings));}
+  function saveRecent(){localStorage.setItem("dtz-docscan-recent",JSON.stringify(recent));renderRecent();}
+  function renderRecent(){
+    var ul=$("recentList");ul.innerHTML="";
+    if(!recent.length){var li=document.createElement("li");li.textContent="No scans yet on this device.";ul.appendChild(li);return;}
+    recent.forEach(function(r){var li=document.createElement("li");li.textContent=r.pages+(r.pages===1?" page":" pages")+", "+MODE_LABELS[r.mode]+", "+r.date;ul.appendChild(li);});
+  }
+  function syncControls(){
+    document.querySelectorAll("#modeRow button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===settings.mode?"true":"false");});
+    $("brightRange").value=settings.brightness;$("brightVal").textContent=settings.brightness;
+    $("contrastRange").value=settings.contrast;$("contrastVal").textContent=settings.contrast;
+    $("cropRange").value=settings.crop;$("cropVal").textContent=settings.crop+"%";
+    $("threshRange").value=settings.threshold;$("threshVal").textContent=settings.threshold;
+    $("statMode").textContent=MODE_LABELS[settings.mode];
+  }
+  function renderPageList(){
+    var list=$("pageList");list.innerHTML="";
+    pages.forEach(function(p,i){
+      var btn=document.createElement("button");btn.type="button";btn.className="thumb";
+      btn.setAttribute("aria-pressed",i===current?"true":"false");
+      btn.setAttribute("aria-label","Page "+(i+1)+": "+p.name);
+      var img=document.createElement("img");img.src=p.thumb;img.alt="";
+      var small=document.createElement("small");small.textContent=(i+1)+". "+p.name;
+      btn.appendChild(img);btn.appendChild(small);
+      btn.addEventListener("click",function(){current=i;renderPageList();renderPreview();});
+      list.appendChild(btn);
+    });
+    $("statPages").textContent=pages.length;
+  }
+  function renderPageToCanvas(page,maxSide){
+    var crop=cropRect(page.w,page.h,settings.crop);
+    var rot=rotatedSize(crop.w,crop.h,page.rotation);
+    var fit=fitSize(rot.w,rot.h,maxSide);
+    var scale=fit.w/rot.w;
+    var src=document.createElement("canvas");src.width=crop.w;src.height=crop.h;
+    src.getContext("2d").drawImage(page.source,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h);
+    var out=document.createElement("canvas");out.width=fit.w;out.height=fit.h;
+    var ctx=out.getContext("2d");
+    ctx.translate(fit.w/2,fit.h/2);ctx.rotate(page.rotation*Math.PI/180);ctx.scale(scale,scale);
+    ctx.drawImage(src,-crop.w/2,-crop.h/2);
+    var imgData=ctx.getImageData(0,0,fit.w,fit.h);
+    var processed=processPixels(imgData.data,fit.w,fit.h,settings);
+    imgData.data.set(processed);ctx.putImageData(imgData,0,0);
+    return out;
+  }
+  function renderPreview(){
+    var canvas=$("preview"),empty=$("emptyMsg");
+    if(!pages.length){canvas.hidden=true;empty.hidden=false;$("statSize").textContent="-";return;}
+    var rendered=renderPageToCanvas(pages[current],1100);
+    canvas.width=rendered.width;canvas.height=rendered.height;
+    canvas.getContext("2d").drawImage(rendered,0,0);
+    canvas.hidden=false;empty.hidden=true;
+    $("statSize").textContent=rendered.width+" x "+rendered.height;
+  }
+  function refresh(){syncControls();renderPageList();renderPreview();saveSettings();}
+  function addPage(source,w,h,name){
+    if(pages.length>=MAX_PAGES){setStatus("Page limit reached (30). Download this PDF, then clear and start the next one.","err");return false;}
+    var thumbC=document.createElement("canvas");var fit=fitSize(w,h,160);
+    thumbC.width=fit.w;thumbC.height=fit.h;thumbC.getContext("2d").drawImage(source,0,0,fit.w,fit.h);
+    pages.push({source:source,w:w,h:h,name:name,rotation:0,thumb:thumbC.toDataURL("image/jpeg",0.7)});
+    current=pages.length-1;
+    return true;
+  }
+  function loadFile(file){
+    var check=validateFile(file.name,file.size,file.type);
+    if(!check.ok){setStatus(check.error,"err");return;}
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      if(addPage(img,img.naturalWidth,img.naturalHeight,file.name||"photo")){
+        setStatus("Page "+pages.length+" added: "+(file.name||"photo")+".","ok");refresh();
+      }
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);setStatus("Could not open that image. Try a JPG or PNG photo.","err");};
+    img.src=url;
+  }
+  function makeSample(){
+    var c=document.createElement("canvas");c.width=900;c.height=1200;
+    var x=c.getContext("2d");
+    x.fillStyle="#cfd6da";x.fillRect(0,0,900,1200);
+    var grad=x.createLinearGradient(0,0,900,1200);grad.addColorStop(0,"rgba(255,255,255,0.25)");grad.addColorStop(1,"rgba(60,70,80,0.35)");
+    x.fillStyle="#e8e4d8";x.fillRect(70,60,760,1080);
+    x.fillStyle=grad;x.fillRect(70,60,760,1080);
+    x.fillStyle="#22303c";x.textAlign="center";
+    x.font="bold 40px Georgia,serif";x.fillText("CERTIFICATE OF ACHIEVEMENT",450,170);
+    x.font="24px Georgia,serif";x.fillText("This is to certify that",450,250);
+    x.font="bold 44px Georgia,serif";x.fillText("Hassnain Ali",450,330);
+    x.font="24px Georgia,serif";
+    x.fillText("has successfully completed the",450,410);
+    x.fillText("Dark Tech Zone Computer Course",450,455);
+    x.fillText("with distinction in the final examination.",450,500);
+    x.textAlign="left";x.font="22px Georgia,serif";
+    x.fillText("Course: Computer Fundamentals",140,620);
+    x.fillText("Grade: A+",140,675);
+    x.fillText("Date: 13 December 2026",140,730);
+    x.strokeStyle="#22303c";x.lineWidth=2;
+    x.beginPath();x.moveTo(140,950);x.lineTo(380,950);x.stroke();
+    x.beginPath();x.moveTo(520,950);x.lineTo(760,950);x.stroke();
+    x.font="20px Georgia,serif";x.fillText("Principal",140,990);x.fillText("Examiner",520,990);
+    x.strokeStyle="#0f766e";x.lineWidth=5;
+    x.beginPath();x.arc(660,800,78,0,Math.PI*2);x.stroke();
+    x.fillStyle="#0f766e";x.textAlign="center";x.font="bold 22px Georgia,serif";
+    x.fillText("DARK TECH",660,790);x.fillText("ZONE",660,822);
+    if(addPage(c,900,1200,"sample-certificate")){setStatus("Sample document added. Try Magic colour, then Black and white.","ok");refresh();}
+  }
+  function downloadBlob(blob,name){
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }
+  function canvasJpeg(canvas,quality){
+    return new Promise(function(resolve){canvas.toBlob(function(b){b.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf));});},"image/jpeg",quality);});
+  }
+  function recordRecent(){
+    recent.unshift({pages:pages.length,mode:settings.mode,date:new Date().toLocaleString()});
+    recent=sanitizeRecent(recent);saveRecent();
+  }
+  $("cameraBtn").addEventListener("click",function(){$("cameraInput").click();});
+  $("pickBtn").addEventListener("click",function(){$("fileInput").click();});
+  $("sampleBtn").addEventListener("click",makeSample);
+  $("cameraInput").addEventListener("change",function(e){if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";});
+  $("fileInput").addEventListener("change",function(e){Array.prototype.forEach.call(e.target.files,loadFile);e.target.value="";});
+  document.addEventListener("paste",function(e){
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){if(items[i].type.indexOf("image/")===0){loadFile(items[i].getAsFile());}}
+  });
+  var panel=$("scanPanel");
+  ["dragenter","dragover"].forEach(function(ev){panel.addEventListener(ev,function(e){e.preventDefault();panel.classList.add("drop-on");});});
+  ["dragleave","drop"].forEach(function(ev){panel.addEventListener(ev,function(e){e.preventDefault();panel.classList.remove("drop-on");});});
+  panel.addEventListener("drop",function(e){Array.prototype.forEach.call(e.dataTransfer.files,loadFile);});
+  document.querySelectorAll("#modeRow button").forEach(function(b){
+    b.addEventListener("click",function(){settings.mode=b.dataset.mode;refresh();});
+  });
+  [["brightRange","brightness"],["contrastRange","contrast"],["cropRange","crop"],["threshRange","threshold"]].forEach(function(pair){
+    $(pair[0]).addEventListener("input",function(e){settings[pair[1]]=+e.target.value;syncControls();renderPreview();saveSettings();});
+  });
+  $("rotateBtn").addEventListener("click",function(){
+    if(!pages.length){setStatus("Add a page first.","err");return;}
+    pages[current].rotation=(pages[current].rotation+90)%360;renderPreview();
+    setStatus("Page "+(current+1)+" rotated.","ok");
+  });
+  $("resetBtn").addEventListener("click",function(){
+    settings=sanitizeSettings({mode:settings.mode});refresh();setStatus("Adjustments reset.","ok");
+  });
+  $("deleteBtn").addEventListener("click",function(){
+    if(!pages.length){setStatus("No page to delete.","err");return;}
+    pages.splice(current,1);current=Math.max(0,Math.min(current,pages.length-1));
+    refresh();setStatus("Page deleted. "+pages.length+" left.","ok");
+  });
+  $("moveUpBtn").addEventListener("click",function(){
+    if(current<=0){setStatus("This is already the first page.","err");return;}
+    var t=pages[current-1];pages[current-1]=pages[current];pages[current]=t;current--;refresh();
+  });
+  $("moveDownBtn").addEventListener("click",function(){
+    if(current>=pages.length-1){setStatus("This is already the last page.","err");return;}
+    var t=pages[current+1];pages[current+1]=pages[current];pages[current]=t;current++;refresh();
+  });
+  $("clearBtn").addEventListener("click",function(){
+    if(!pages.length){setStatus("Nothing to clear.","err");return;}
+    if(!clearArmed){clearArmed=true;$("clearBtn").textContent="Tap again to clear all pages";
+      setTimeout(function(){clearArmed=false;$("clearBtn").textContent="Clear all";},4000);return;}
+    pages=[];current=0;clearArmed=false;$("clearBtn").textContent="Clear all";
+    refresh();setStatus("All pages cleared.","ok");
+  });
+  $("pdfBtn").addEventListener("click",function(){
+    if(!pages.length){setStatus("Add at least one page first.","err");return;}
+    setStatus("Building your PDF...","");
+    var jobs=pages.map(function(p){
+      var canvas=renderPageToCanvas(p,2000);
+      return canvasJpeg(canvas,0.85).then(function(jpeg){return {jpeg:jpeg,width:canvas.width,height:canvas.height};});
+    });
+    Promise.all(jobs).then(function(rendered){
+      var pdf=buildPdf(rendered);
+      downloadBlob(new Blob([pdf],{type:"application/pdf"}),pdfName(new Date()));
+      recordRecent();
+      setStatus("PDF downloaded: "+pages.length+(pages.length===1?" page":" pages")+", "+fmtBytes(pdf.length)+".","ok");
+    }).catch(function(){setStatus("PDF build failed on this device. Try fewer pages.","err");});
+  });
+  $("jpgBtn").addEventListener("click",function(){
+    if(!pages.length){setStatus("Add at least one page first.","err");return;}
+    var canvas=renderPageToCanvas(pages[current],2000);
+    canvas.toBlob(function(b){downloadBlob(b,pageName(new Date(),current+1));recordRecent();
+      setStatus("Page "+(current+1)+" downloaded as JPG ("+fmtBytes(b.size)+").","ok");},"image/jpeg",0.9);
+  });
+  $("copyBtn").addEventListener("click",function(){
+    var text=summaryText({pages:pages.length,mode:settings.mode});
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){setStatus("Summary copied.","ok");},
+        function(){setStatus("Copy was blocked by the browser.","err");});
+    }else{setStatus("Copy is not available in this browser.","err");}
+  });
+  $("reportBtn").addEventListener("click",function(){
+    var text=reportText({pages:pages.length,mode:settings.mode,date:new Date().toLocaleString()});
+    downloadBlob(new Blob([text],{type:"text/plain"}),"dtz-scan-report-"+dateStamp(new Date())+".txt");
+    setStatus("Report downloaded.","ok");
+  });
+  $("shareBtn").addEventListener("click",function(){
+    var text=summaryText({pages:pages.length,mode:settings.mode});
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  $("clearRecentBtn").addEventListener("click",function(){
+    if(!recentArmed){recentArmed=true;$("clearRecentBtn").textContent="Tap again to clear";
+      setTimeout(function(){recentArmed=false;$("clearRecentBtn").textContent="Clear recent scans";},4000);return;}
+    recent=[];recentArmed=false;$("clearRecentBtn").textContent="Clear recent scans";saveRecent();
+    setStatus("Recent scans cleared.","ok");
+  });
+  renderRecent();refresh();
+})();
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
