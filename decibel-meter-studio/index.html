@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decibel Meter Online Free - Sound Level Meter | Dark Tech Zone</title>
+<meta name="description" content="Free online decibel meter. Measure sound level in dB with your phone microphone, see min, max and average, graph the noise and download a report. No signup.">
+<link rel="canonical" href="https://darktechzon.site/decibel-meter-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decibel Meter Online Free - Sound Level Meter">
+<meta property="og:description" content="Measure sound level in dB with your microphone. Live graph, min/max/average, noise log and report download. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/decibel-meter-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Decibel Meter Studio","url":"https://darktechzon.site/decibel-meter-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser decibel meter that measures sound level in dB with your microphone, with live graph, statistics and report download."}</script>
+<style>
+/* Hallmark · genre: modern-minimal · tone: utilitarian · signature: one huge live dB readout over a scrolling noise graph · waive: splash snippet colours are shared DTZ brand, kept as shipped */
+:root{
+--paper:#f7f8f7;--surface:#ffffff;--surface-2:#eef1ee;--ink:#17201a;--muted:#5b6a60;--line:#d9e0da;
+--accent:#0f766e;--accent-ink:#ffffff;--warn:#b45309;--danger:#b91c1c;--good:#15803d;
+--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;
+--radius:14px;--shadow:0 1px 3px rgba(23,32,26,.08);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand small{display:block;font-weight:500;color:var(--muted);letter-spacing:0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.bigdb{font-size:clamp(72px,18vw,132px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bigdb small{font-size:.28em;font-weight:600;color:var(--muted)}
+.level-label{font-size:20px;font-weight:700}
+.level-note{color:var(--muted);max-width:44ch}
+.meter{height:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:14px 0 6px}
+.meter-fill{height:100%;width:0%;background:var(--good);transition:width .12s linear,background-color .2s linear}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+canvas#graph{width:100%;height:180px;display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font:inherit;font-weight:650;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 18px;cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface-2);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+label.field{display:block;margin:12px 0}
+label.field span{display:block;font-weight:650;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text],select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 22px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:650}
+tr.now td{background:var(--surface-2);font-weight:700}
+ul.recent{list-style:none;margin:0;padding:0}
+ul.recent li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.note{color:var(--muted);font-size:14px}
+.status{font-weight:650;min-height:24px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.meter-fill,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Decibel Meter Studio</h1>
+<p class="lede">Measure the sound level around you in decibels, right in your browser. Nothing is recorded or uploaded, and there is no signup.</p>
+
+<section class="panel" aria-label="Live sound level">
+<div class="readout">
+<div class="bigdb"><span id="dbValue">--</span><small> dB</small></div>
+<div>
+<div class="level-label" id="levelLabel">Ready when you are</div>
+<div class="level-note" id="levelNote">Tap Start microphone, or run the demo to see how it works.</div>
+</div>
+</div>
+<div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+<div class="scale"><span>0</span><span>30 quiet</span><span>60 talk</span><span>85 loud</span><span>120</span></div>
+<canvas id="graph" width="900" height="180" aria-label="Scrolling graph of recent sound levels"></canvas>
+<div class="row">
+<button class="primary" id="startBtn" type="button">Start microphone</button>
+<button id="demoBtn" type="button">Run demo</button>
+<button id="stopBtn" type="button" disabled>Stop</button>
+<button id="resetBtn" type="button">Reset stats</button>
+</div>
+<p class="status" id="status" role="status"></p>
+<div class="stats">
+<div class="stat"><b id="statMin">--</b><span>Minimum dB</span></div>
+<div class="stat"><b id="statAvg">--</b><span>Average dB (Leq)</span></div>
+<div class="stat"><b id="statMax">--</b><span>Maximum dB</span></div>
+<div class="stat"><b id="statPeak">--</b><span>Peak hold dB</span></div>
+<div class="stat"><b id="statTime">0:00</b><span>Session time</span></div>
+<div class="stat"><b id="statScore">--</b><span>Noise score / 100</span></div>
+</div>
+</section>
+
+<section class="panel" aria-label="Settings">
+<h2>Settings</h2>
+<div class="grid2">
+<label class="field"><span>Calibration offset: <b id="calVal">94</b> dB</span>
+<input type="range" id="calRange" min="70" max="110" step="1" value="94">
+<span class="note">Phone microphones are not factory calibrated. If a known meter reads 70 dB where this page reads 66 dB, raise the offset by 4.</span></label>
+<label class="field"><span>Loud alert above: <b id="alertVal">85</b> dB</span>
+<input type="range" id="alertRange" min="50" max="110" step="1" value="85">
+<span class="note">The readout turns red above this level. Optional beep and vibration below.</span></label>
+<label class="field"><span>Alert sound and vibration</span>
+<select id="alertMode"><option value="off">Off</option><option value="beep">Beep</option><option value="vibrate">Vibrate</option><option value="both">Beep and vibrate</option></select></label>
+<label class="field"><span>Session name (for the report)</span>
+<input type="text" id="sessionName" maxlength="60" placeholder="e.g. Generator room, Street outside shop"></label>
+</div>
+<div class="row">
+<button id="copyBtn" type="button">Copy summary</button>
+<button id="csvBtn" type="button">Download noise log CSV</button>
+<button id="reportBtn" type="button">Download report</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+</div>
+</section>
+
+<section class="panel" aria-label="Sound comparison">
+<h2>How loud is that?</h2>
+<table>
+<thead><tr><th>Sound</th><th>Typical level</th></tr></thead>
+<tbody id="compareBody"></tbody>
+</table>
+<p class="note">Levels above about 85 dB can damage hearing with long exposure. This page is a guide, not a certified safety instrument.</p>
+</section>
+
+<section class="panel" aria-label="Recent sessions">
+<h2>Recent sessions</h2>
+<ul class="recent" id="recentList"></ul>
+<div class="row"><button class="danger" id="clearRecentBtn" type="button">Clear recent sessions</button></div>
+</section>
+
+<section class="panel" aria-label="Good to know">
+<h2>Good to know</h2>
+<p class="note">Your microphone audio is analysed on this device only. No recording is saved and nothing is sent to a server. Keep the phone still and away from wind for steadier readings. The average shown is an energy average (Leq), the same method real sound level meters use, so short loud bursts count more than quiet gaps.</p>
+</section>
+
+<footer>
+<p>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a>. More free tools, no signup, at darktechzon.site.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*PURE-START*/
+function clampDb(v){if(!isFinite(v))return 0;return Math.max(0,Math.min(130,v));}
+function rmsToDb(rms,offset){if(!(rms>0))return 0;return clampDb(20*Math.log10(rms)+offset);}
+function peakToDb(peak,offset){if(!(peak>0))return 0;return clampDb(20*Math.log10(peak)+offset);}
+function dbLabel(db){
+ if(db<25)return{label:"Very quiet",note:"Like a whisper or a quiet bedroom at night."};
+ if(db<40)return{label:"Quiet",note:"Like a library or a calm room."};
+ if(db<55)return{label:"Moderate",note:"Like a quiet office or light rain."};
+ if(db<70)return{label:"Normal conversation",note:"Like talking at arm's length or a TV at home."};
+ if(db<85)return{label:"Loud",note:"Like busy traffic or a vacuum cleaner."};
+ if(db<100)return{label:"Very loud",note:"Like a motorcycle or a power tool. Limit your time here."};
+ return{label:"Dangerously loud",note:"Like a siren close by. Move away and protect your ears."};}
+function noiseScore(db){return Math.max(0,Math.min(100,Math.round(db/1.2)));}
+function leqFromEnergy(energySum,count){if(!count||!(energySum>0))return 0;return clampDb(10*Math.log10(energySum/count));}
+function newStats(){return{count:0,min:Infinity,max:0,peak:0,energy:0};}
+function addSample(st,db,peakDb){db=clampDb(db);st.count++;if(db<st.min)st.min=db;if(db>st.max)st.max=db;if(peakDb>st.peak)st.peak=clampDb(peakDb);st.energy+=Math.pow(10,db/10);return st;}
+function statsView(st){if(!st.count)return{min:0,avg:0,max:0,peak:0};return{min:st.min,avg:leqFromEnergy(st.energy,st.count),max:st.max,peak:st.peak};}
+function fmtClock(sec){sec=Math.max(0,Math.floor(sec));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;function p(n){return (n<10?"0":"")+n;}return h>0?h+":"+p(m)+":"+p(s):m+":"+p(s);}
+function fmtDb(v){return isFinite(v)?String(Math.round(v)):"--";}
+var COMPARE=[["Whisper",30],["Quiet library",40],["Light rain",50],["Normal conversation",60],["Busy traffic",75],["Vacuum cleaner",80],["Motorcycle",90],["Power saw",100],["Siren close by",110],["Jet taking off nearby",120]];
+function compareRowIndex(db){var best=0,bd=1e9;for(var i=0;i<COMPARE.length;i++){var d=Math.abs(COMPARE[i][1]-db);if(d<bd){bd=d;best=i;}}return best;}
+function demoDb(t){var base=52+14*Math.sin(t/6)+8*Math.sin(t/1.7+1.3);var burst=(Math.sin(t/11)>0.86)?16:0;return clampDb(base+burst);}
+function sanitizeSettings(o){o=o&&typeof o==="object"?o:{};function num(v,lo,hi,def){v=Number(v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):def;}
+ return{cal:num(o.cal,70,110,94),alert:num(o.alert,50,110,85),alertMode:["off","beep","vibrate","both"].indexOf(o.alertMode)>=0?o.alertMode:"off",name:String(o.name||"").slice(0,60)};}
+function sanitizeRecent(a){if(!Array.isArray(a))return[];var out=[];for(var i=0;i<a.length&&out.length<10;i++){var r=a[i];if(!r||typeof r!=="object")continue;
+ out.push({name:String(r.name||"Session").slice(0,60),date:String(r.date||"").slice(0,30),min:clampDb(Number(r.min)||0),avg:clampDb(Number(r.avg)||0),max:clampDb(Number(r.max)||0),seconds:Math.max(0,Math.floor(Number(r.seconds)||0)),demo:!!r.demo});}return out;}
+function buildCsv(log){var lines=["seconds,db"];for(var i=0;i<log.length;i++)lines.push(log[i][0].toFixed(1)+","+log[i][1].toFixed(1));return lines.join("\n")+"\n";}
+function buildSummary(name,view,seconds,demo){return (name?name+" - ":"")+"Sound level"+(demo?" (demo)":"")+": average "+fmtDb(view.avg)+" dB, min "+fmtDb(view.min)+" dB, max "+fmtDb(view.max)+" dB over "+fmtClock(seconds)+". Measured free with DTZ Decibel Meter Studio: https://darktechzon.site/decibel-meter-studio/";}
+function buildReport(name,view,seconds,demo,cal){return "DTZ Decibel Meter Studio report\n"+(name?"Session: "+name+"\n":"")+(demo?"Mode: demo (simulated)\n":"Mode: microphone\n")+"Duration: "+fmtClock(seconds)+"\nMinimum: "+fmtDb(view.min)+" dB\nAverage (Leq): "+fmtDb(view.avg)+" dB\nMaximum: "+fmtDb(view.max)+" dB\nPeak hold: "+fmtDb(view.peak)+" dB\nCalibration offset: "+cal+" dB\nNote: phone microphones are not certified instruments. Treat readings as a guide.\nhttps://darktechzon.site/decibel-meter-studio/\n";}
+function meterPct(db){return Math.max(0,Math.min(100,clampDb(db)/1.2));}
+function meterBand(db,alert){if(db>=alert)return"danger";if(db>=70)return"warn";return"good";}
+/*PURE-END*/
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var settings=sanitizeSettings(JSON.parse(localStorage.getItem("dtz-db-settings")||"{}"));
+var recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-db-recent")||"[]"));
+var stats=newStats(),log=[],history=[],running=false,demo=false,startAt=0,elapsedBefore=0,timer=null,lastAlert=0;
+var audioCtx=null,stream=null,analyser=null,rafId=null;
+$("calRange").value=settings.cal;$("alertRange").value=settings.alert;$("alertMode").value=settings.alertMode;$("sessionName").value=settings.name;
+$("calVal").textContent=settings.cal;$("alertVal").textContent=settings.alert;
+var tbody=$("compareBody");
+COMPARE.forEach(function(r){var tr=document.createElement("tr");tr.innerHTML="<td></td><td>"+r[1]+" dB</td>";tr.firstChild.textContent=r[0];tbody.appendChild(tr);});
+function saveSettings(){settings=sanitizeSettings({cal:$("calRange").value,alert:$("alertRange").value,alertMode:$("alertMode").value,name:$("sessionName").value});
+ $("calVal").textContent=settings.cal;$("alertVal").textContent=settings.alert;localStorage.setItem("dtz-db-settings",JSON.stringify(settings));}
+["calRange","alertRange","alertMode","sessionName"].forEach(function(id){$(id).addEventListener("input",saveSettings);});
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function setStatus(msg){$("status").textContent=msg;}
+function drawGraph(){var c=$("graph"),ctx=c.getContext("2d"),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle="#c3cec5";ctx.lineWidth=1;[30,60,85].forEach(function(db){var y=H-(db/120)*H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();});
+ if(history.length<2)return;ctx.strokeStyle="#0f766e";ctx.lineWidth=3;ctx.beginPath();
+ history.forEach(function(db,i){var x=i/(119)*W,y=H-(Math.min(120,db)/120)*H;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();}
+function render(db){var view=statsView(stats),info=dbLabel(db);
+ $("dbValue").textContent=fmtDb(db);$("levelLabel").textContent=info.label;$("levelNote").textContent=info.note;
+ var fill=$("meterFill");fill.style.width=meterPct(db)+"%";
+ fill.style.background=meterBand(db,settings.alert)==="danger"?"var(--danger)":meterBand(db,settings.alert)==="warn"?"var(--warn)":"var(--good)";
+ $("statMin").textContent=fmtDb(view.min);$("statAvg").textContent=fmtDb(view.avg);$("statMax").textContent=fmtDb(view.max);
+ $("statPeak").textContent=fmtDb(view.peak);$("statScore").textContent=noiseScore(view.avg);
+ var rows=tbody.rows,idx=compareRowIndex(db);for(var i=0;i<rows.length;i++)rows[i].className=i===idx?"now":"";
+ drawGraph();}
+function tickClock(){$("statTime").textContent=fmtClock(elapsedBefore+(running?(Date.now()-startAt)/1000:0));}
+function maybeAlert(db){if(db<settings.alert||settings.alertMode==="off")return;var now=Date.now();if(now-lastAlert<3000)return;lastAlert=now;
+ if(settings.alertMode==="vibrate"||settings.alertMode==="both"){if(navigator.vibrate)navigator.vibrate(200);}
+ if(settings.alertMode==="beep"||settings.alertMode==="both"){try{var ac=audioCtx||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.15);}catch(e){}}}
+function pushSample(db,peakDb){addSample(stats,db,peakDb);history.push(db);if(history.length>120)history.shift();
+ var sec=elapsedBefore+(Date.now()-startAt)/1000;if(!log.length||sec-log[log.length-1][0]>=0.5)log.push([sec,db]);
+ if(log.length>7200)log.shift();render(db);maybeAlert(db);}
+function begin(isDemo){running=true;demo=isDemo;startAt=Date.now();
+ $("startBtn").disabled=true;$("demoBtn").disabled=true;$("stopBtn").disabled=false;
+ timer=setInterval(tickClock,250);tickClock();}
+function finish(save){if(!running)return;running=false;elapsedBefore+=(Date.now()-startAt)/1000;
+ clearInterval(timer);if(rafId)cancelAnimationFrame(rafId);
+ if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+ if(audioCtx){audioCtx.close();audioCtx=null;}
+ $("startBtn").disabled=false;$("demoBtn").disabled=false;$("stopBtn").disabled=true;tickClock();
+ var view=statsView(stats);
+ if(save&&stats.count>4){recent.unshift({name:settings.name||(demo?"Demo session":"Microphone session"),date:new Date().toLocaleString(),min:Math.round(view.min),avg:Math.round(view.avg),max:Math.round(view.max),seconds:Math.floor(elapsedBefore),demo:demo});
+  recent=sanitizeRecent(recent);localStorage.setItem("dtz-db-recent",JSON.stringify(recent));renderRecent();}
+ setStatus("Stopped. Average "+fmtDb(view.avg)+" dB, max "+fmtDb(view.max)+" dB over "+fmtClock(elapsedBefore)+".");}
+function micLoop(){if(!running||demo)return;var buf=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buf);
+ var sum=0,peak=0;for(var i=0;i<buf.length;i++){sum+=buf[i]*buf[i];var a=Math.abs(buf[i]);if(a>peak)peak=a;}
+ var rms=Math.sqrt(sum/buf.length);pushSample(rmsToDb(rms,settings.cal),peakToDb(peak,settings.cal));
+ rafId=requestAnimationFrame(micLoop);}
+$("startBtn").addEventListener("click",function(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus("This browser does not allow microphone access here. Try Chrome, or run the demo.");return;}
+ setStatus("Asking for microphone permission...");
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){
+  stream=s;audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  var src=audioCtx.createMediaStreamSource(s);analyser=audioCtx.createAnalyser();analyser.fftSize=2048;src.connect(analyser);
+  begin(false);setStatus("Measuring. Audio stays on this device, nothing is recorded.");micLoop();
+ }).catch(function(){setStatus("Microphone permission was refused. Allow it in the browser, or run the demo.");});});
+var demoTimer=null;
+$("demoBtn").addEventListener("click",function(){begin(true);setStatus("Demo running with simulated street noise. Tap Stop when ready.");
+ var t0=Date.now();demoTimer=setInterval(function(){if(!running){clearInterval(demoTimer);return;}
+  var t=(Date.now()-t0)/1000,db=demoDb(t);pushSample(db,db+6);},200);});
+$("stopBtn").addEventListener("click",function(){finish(true);});
+$("resetBtn").addEventListener("click",function(){stats=newStats();log=[];history=[];elapsedBefore=0;if(running)startAt=Date.now();
+ $("dbValue").textContent="--";["statMin","statAvg","statMax","statPeak","statScore"].forEach(function(id){$(id).textContent="--";});
+ tickClock();drawGraph();setStatus("Stats reset.");});
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function currentSeconds(){return elapsedBefore+(running?(Date.now()-startAt)/1000:0);}
+$("copyBtn").addEventListener("click",function(){var text=buildSummary(settings.name,statsView(stats),currentSeconds(),demo);
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied");},function(){toast(text);});}else toast(text);});
+$("csvBtn").addEventListener("click",function(){if(!log.length){toast("Measure something first, then download the log");return;}
+ download("dtz-noise-log.csv",buildCsv(log),"text/csv");toast("Noise log downloaded");});
+$("reportBtn").addEventListener("click",function(){if(!stats.count){toast("Measure something first, then download the report");return;}
+ download("dtz-decibel-report.txt",buildReport(settings.name,statsView(stats),currentSeconds(),demo,settings.cal),"text/plain");toast("Report downloaded");});
+$("shareBtn").addEventListener("click",function(){var text=buildSummary(settings.name,statsView(stats),currentSeconds(),demo);
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");});
+function renderRecent(){var ul=$("recentList");ul.innerHTML="";
+ if(!recent.length){ul.innerHTML="<li>No sessions yet. Your finished sessions will appear here.</li>";return;}
+ recent.forEach(function(r){var li=document.createElement("li");
+  var left=document.createElement("span");left.textContent=r.name+" - "+r.date;
+  var right=document.createElement("b");right.textContent="avg "+r.avg+" dB, max "+r.max+" dB, "+fmtClock(r.seconds);
+  li.appendChild(left);li.appendChild(right);ul.appendChild(li);});}
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear all";setTimeout(function(){$("clearRecentBtn").textContent="Clear recent sessions";clearArmed=false;},3000);return;}
+ recent=[];localStorage.setItem("dtz-db-recent","[]");renderRecent();this.textContent="Clear recent sessions";clearArmed=false;toast("Recent sessions cleared");});
+renderRecent();drawGraph();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
