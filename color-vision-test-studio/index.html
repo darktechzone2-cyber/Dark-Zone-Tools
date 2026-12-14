@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Blindness Test Online Free — DTZ Color Vision Test Studio</title>
+<meta name="description" content="Free color blindness test online: read the hidden numbers in dot plates, check red-green and blue-yellow vision, download your result. No signup.">
+<meta name="keywords" content="color blindness test, colour blindness test online free, ishihara test online, color vision test, red green color blindness test, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/color-vision-test-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Color Vision Test Studio — Free Color Blindness Test">
+<meta property="og:description" content="Read the hidden numbers in the dot plates and check your red-green and blue-yellow color vision. Free, no signup.">
+<meta property="og:url" content="https://darktechzon.site/color-vision-test-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Color Vision Test Studio","url":"https://darktechzon.site/color-vision-test-studio/","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online color blindness screening test with generated dot plates for red-green and blue-yellow vision. No signup."}</script>
+<style>
+/* Hallmark · genre: editorial · tone: calm clinic card · signature: the dot plate itself, big and centred */
+/* critique: hero is the test, not marketing copy; waive: splash colours are the shared DTZ snippet */
+:root{
+  --paper:#f4f6f1; --ink:#1c2a22; --muted:#5c6b60; --card:#ffffff; --line:#dbe3d8;
+  --accent:#166534; --accent-ink:#f0fdf4; --warm:#c2410c; --soft:#e8f0e6; --bad:#b91c1c;
+  --radius:14px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 16px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:840px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel h2{margin:0 0 10px;font-size:19px}
+canvas#plate{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:var(--soft);border-radius:50%}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+input,select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#answerInput{flex:1;min-width:140px;font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;margin:12px 0 5px}
+select{width:100%}
+.note{color:var(--muted);font-size:14px}
+.big{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+.ok{color:var(--accent);font-weight:700}.miss{color:var(--bad);font-weight:700}
+ul{padding-left:20px;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--accent-ink);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>Color Vision Test Studio</h1>
+<p class="lede">Read the number hidden in each dot plate. A free screening check for red-green and blue-yellow color vision, right in your browser.</p>
+
+<div class="grid">
+<section class="panel" aria-label="Test plate">
+<canvas id="plate" width="640" height="640" aria-label="Color dot test plate"></canvas>
+<div class="progress"><i id="progressFill"></i></div>
+<div class="meta"><span id="plateLabel">Ready when you are</span><span id="timerLabel">0:00</span></div>
+<div class="row">
+<input id="answerInput" inputmode="numeric" autocomplete="off" placeholder="Number you see" aria-label="Number you see in the plate" disabled>
+<button id="submitBtn" class="primary" disabled>Submit</button>
+<button id="noNumberBtn" disabled>I see no number</button>
+</div>
+<p class="note" id="status">Press Start test. The first plate is a practice plate that almost everyone can read.</p>
+</section>
+
+<section class="panel" aria-label="Test controls and result">
+<h2>Your test</h2>
+<label for="plateCount">Number of plates</label>
+<select id="plateCount">
+<option value="8">Quick test, 8 plates</option>
+<option value="12" selected>Standard test, 12 plates</option>
+<option value="16">Full test, 16 plates</option>
+</select>
+<label for="difficulty">Plate difficulty</label>
+<select id="difficulty">
+<option value="normal" selected>Normal</option>
+<option value="hard">Hard, closer colours</option>
+</select>
+<div class="row">
+<button id="startBtn" class="primary">Start test</button>
+<button id="restartBtn" disabled>Restart</button>
+<button id="platePngBtn">Download plate PNG</button>
+</div>
+<h2 style="margin-top:22px">Result</h2>
+<div class="big" id="scoreBig">--</div>
+<p id="resultText" class="note">Your score and what it suggests will appear here after the last plate.</p>
+<div id="breakdown"></div>
+<div class="row">
+<button id="copyBtn" disabled>Copy summary</button>
+<button id="reportBtn" disabled>Download report</button>
+<button id="shareBtn" disabled>WhatsApp share</button>
+</div>
+<h2 style="margin-top:22px">Recent tests</h2>
+<div id="recentList" class="note">No tests yet on this device.</div>
+<div class="row"><button id="clearRecentBtn">Clear recent</button></div>
+</section>
+</div>
+
+<section class="panel" style="margin-top:18px">
+<h2>Before you start</h2>
+<ul>
+<li>Turn your screen brightness up and switch off night mode, blue-light filter and tinted glasses.</li>
+<li>Hold the phone at arm's length, in normal daylight if you can.</li>
+<li>Answer with the first number you see. If there is no number for you, tap "I see no number" instead of guessing.</li>
+<li>Every test generates fresh plates and fresh numbers, so you can retest or challenge a friend.</li>
+</ul>
+<p class="note">Honest note: this is a screening check on an uncalibrated screen, not a medical diagnosis. Plate colours vary between phones. If you miss several plates, or color vision matters for your job, driving or studies, get a proper test from an eye specialist.</p>
+</section>
+<footer>DTZ Color Vision Test Studio, a free tool by Dark Tech Zone. Nothing is uploaded and no account is needed. Your recent results stay in this browser only.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+/*PURE-START*/
+function mulberry32(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var PLATE_TYPES=["demo","red-green","blue-yellow","red-green","red-green","blue-yellow","red-green","red-green","blue-yellow","red-green","red-green","blue-yellow","red-green","red-green","blue-yellow","red-green"];
+function makePlates(count,seed){
+  count=[8,12,16].indexOf(count)>=0?count:12;
+  var rnd=mulberry32(seed||1),plates=[];
+  for(var i=0;i<count;i++){
+    var num=i===0?12:Math.floor(rnd()*90)+10;
+    plates.push({num:num,type:PLATE_TYPES[i%PLATE_TYPES.length],seed:Math.floor(rnd()*1000000000)+1});
+  }
+  return plates;
+}
+function validAnswer(v){return typeof v==="string"&&/^\d{1,2}$/.test(v.trim());}
+function scoreTest(plates,answers){
+  var correct=0,byType={},rows=[];
+  plates.forEach(function(p,i){
+    var given=(answers[i]==null?"":String(answers[i]).trim());
+    var ok=given===String(p.num);
+    if(ok)correct++;
+    if(!byType[p.type])byType[p.type]={total:0,correct:0};
+    byType[p.type].total++;if(ok)byType[p.type].correct++;
+    rows.push({num:p.num,type:p.type,given:given,ok:ok});
+  });
+  var scored=plates.length-1,scoredCorrect=correct-(rows[0]&&rows[0].ok?1:0);
+  return {correct:correct,total:plates.length,scored:scored,scoredCorrect:scoredCorrect,
+    pct:scored>0?Math.round(scoredCorrect/scored*100):0,byType:byType,rows:rows};
+}
+function interpret(result){
+  var rg=result.byType["red-green"]||{total:0,correct:0};
+  var by=result.byType["blue-yellow"]||{total:0,correct:0};
+  var rgMiss=rg.total-rg.correct,byMiss=by.total-by.correct;
+  if(result.pct>=90)return{level:"Normal color vision likely",detail:"You read nearly every plate. On this screen, your color vision looks normal."};
+  if(rgMiss>=2&&byMiss===0)return{level:"Possible red-green color blindness",detail:"You missed red-green plates but read the blue-yellow ones. This pattern is typical of red-green color vision deficiency. A specialist test can confirm the type and strength."};
+  if(byMiss>=2&&rgMiss===0)return{level:"Possible blue-yellow difficulty",detail:"You missed blue-yellow plates but read the red-green ones. This is less common and worth checking with an eye specialist."};
+  if(result.pct>=60)return{level:"Some plates missed",detail:"You read most plates but missed a few. Screen settings, lighting or a mild deficiency can all cause this. Retest in daylight, and see a specialist if it repeats."};
+  return{level:"Many plates missed",detail:"You missed many plates on this screen. Check brightness and night mode, then retest. If the result repeats, book a proper color vision test with an eye specialist."};
+}
+function fmtTime(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function sanitizeSettings(o){
+  o=o&&typeof o==="object"?o:{};
+  return{count:[8,12,16].indexOf(o.count)>=0?o.count:12,
+    difficulty:o.difficulty==="hard"?"hard":"normal"};
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(function(x){return x&&typeof x==="object"&&isFinite(x.pct);}).slice(0,10).map(function(x){
+    return{date:String(x.date||"").slice(0,24),pct:Math.max(0,Math.min(100,Math.round(x.pct))),
+      correct:Math.max(0,Math.round(x.correct||0)),total:Math.max(0,Math.round(x.total||0)),
+      seconds:Math.max(0,Math.round(x.seconds||0)),level:String(x.level||"").slice(0,60)};
+  });
+}
+function typeLabel(t){return t==="demo"?"Practice":t==="red-green"?"Red-green":"Blue-yellow";}
+function buildSummary(result,seconds){
+  var v=interpret(result);
+  return "DTZ Color Vision Test: I scored "+result.scoredCorrect+"/"+result.scored+" ("+result.pct+"%) in "+fmtTime(seconds)+". "+v.level+". Try it free: https://darktechzon.site/color-vision-test-studio/";
+}
+function buildReport(result,seconds,dateStr){
+  var v=interpret(result),lines=[];
+  lines.push("DTZ Color Vision Test Studio - result report");
+  lines.push("Date: "+dateStr);
+  lines.push("Score: "+result.scoredCorrect+" of "+result.scored+" scored plates ("+result.pct+"%), practice plate not counted");
+  lines.push("Time: "+fmtTime(seconds));
+  lines.push("Reading: "+v.level);
+  lines.push(v.detail);
+  lines.push("");
+  lines.push("Plate by plate:");
+  result.rows.forEach(function(r,i){
+    lines.push((i+1)+". "+typeLabel(r.type)+" plate, number "+r.num+", you answered "+(r.given===""?"no number":r.given)+" - "+(r.ok?"correct":"missed"));
+  });
+  lines.push("");
+  lines.push("Honest note: this is a screening check on an uncalibrated screen, not a medical diagnosis. If color vision matters for your job, driving or studies, get a proper test from an eye specialist.");
+  lines.push("Free tool: https://darktechzon.site/color-vision-test-studio/");
+  return lines.join("\n");
+}
+function generateDots(seed,size){
+  var rnd=mulberry32(seed),dots=[],step=size/26;
+  for(var gy=0;gy<26;gy++)for(var gx=0;gx<26;gx++){
+    var x=(gx+0.5)*step+(rnd()-0.5)*step*0.55;
+    var y=(gy+0.5)*step+(rnd()-0.5)*step*0.55;
+    var dx=x-size/2,dy=y-size/2;
+    if(dx*dx+dy*dy>(size/2-step*0.4)*(size/2-step*0.4))continue;
+    dots.push({x:x,y:y,r:step*(0.30+rnd()*0.20),shade:rnd()});
+  }
+  return dots;
+}
+var PALETTES={
+  "demo":{inside:["#8a5a2b","#a06a33","#7c4f24","#b07a3e"],outside:["#5b7a4a","#6d8a56","#4d6b3f","#7d9a63"]},
+  "red-green":{inside:["#c65a2e","#d06a35","#b84f28","#cf7a3a","#a85a30"],outside:["#6a8a4f","#7a9a58","#5d7d45","#86a862","#74915a"]},
+  "blue-yellow":{inside:["#3a6ea8","#4678b4","#2f639c","#5284bc"],outside:["#b8a24a","#c4ae55","#ab9640","#cbb763"]}
+};
+function pickColor(type,inside,shade,hard){
+  var p=PALETTES[type]||PALETTES["red-green"];
+  var list=inside?p.inside:p.outside;
+  return list[Math.min(list.length-1,Math.floor(shade*list.length))];
+}
+/*PURE-END*/
+
+var state={plates:[],answers:[],index:0,startedAt:0,timer:null,seconds:0,done:false,result:null,settings:sanitizeSettings(null),clearArmed:false};
+try{state.settings=sanitizeSettings(JSON.parse(localStorage.getItem("dtz-cvt-settings")||"null"));}catch(e){}
+$("plateCount").value=String(state.settings.count);
+$("difficulty").value=state.settings.difficulty;
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+function saveSettings(){state.settings=sanitizeSettings({count:parseInt($("plateCount").value,10),difficulty:$("difficulty").value});
+  try{localStorage.setItem("dtz-cvt-settings",JSON.stringify(state.settings));}catch(e){}}
+$("plateCount").addEventListener("change",saveSettings);
+$("difficulty").addEventListener("change",saveSettings);
+
+function drawPlate(plate){
+  var cv=$("plate"),ctx=cv.getContext("2d"),size=cv.width;
+  ctx.clearRect(0,0,size,size);
+  var mask=document.createElement("canvas");mask.width=size;mask.height=size;
+  var mctx=mask.getContext("2d");
+  mctx.fillStyle="#000";mctx.textAlign="center";mctx.textBaseline="middle";
+  mctx.font="800 "+Math.round(size*0.52)+"px Arial, sans-serif";
+  mctx.fillText(String(plate.num),size/2,size/2+size*0.02);
+  var data=mctx.getImageData(0,0,size,size).data;
+  var hard=state.settings.difficulty==="hard"&&plate.type!=="demo";
+  generateDots(plate.seed,size).forEach(function(d){
+    var xi=Math.max(0,Math.min(size-1,Math.round(d.x))),yi=Math.max(0,Math.min(size-1,Math.round(d.y)));
+    var inside=data[(yi*size+xi)*4+3]>120;
+    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fillStyle=pickColor(plate.type,inside,d.shade,hard);
+    ctx.globalAlpha=hard?0.82:1;
+    ctx.fill();ctx.globalAlpha=1;
+  });
+}
+function showPlate(){
+  var p=state.plates[state.index];
+  drawPlate(p);
+  $("plateLabel").textContent="Plate "+(state.index+1)+" of "+state.plates.length+(p.type==="demo"?" (practice)":"");
+  $("progressFill").style.width=Math.round(state.index/state.plates.length*100)+"%";
+  $("answerInput").value="";$("answerInput").focus();
+}
+function setRunning(on){
+  $("answerInput").disabled=!on;$("submitBtn").disabled=!on;$("noNumberBtn").disabled=!on;
+  $("restartBtn").disabled=!on&&!state.done;
+  $("plateCount").disabled=on;$("difficulty").disabled=on;
+}
+function startTest(){
+  saveSettings();
+  state.plates=makePlates(state.settings.count,Math.floor(Math.random()*1000000000)+1);
+  state.answers=[];state.index=0;state.done=false;state.result=null;state.seconds=0;
+  state.startedAt=Date.now();
+  clearInterval(state.timer);
+  state.timer=setInterval(function(){state.seconds=Math.floor((Date.now()-state.startedAt)/1000);$("timerLabel").textContent=fmtTime(state.seconds);},500);
+  $("timerLabel").textContent="0:00";
+  $("scoreBig").textContent="--";$("breakdown").innerHTML="";
+  $("resultText").textContent="Test running. Read each plate and submit the number you see.";
+  $("copyBtn").disabled=true;$("reportBtn").disabled=true;$("shareBtn").disabled=true;
+  $("status").textContent="Practice plate first. Type the number you see, then Submit.";
+  setRunning(true);showPlate();
+}
+function answer(value){
+  if(state.done||!state.plates.length)return;
+  state.answers[state.index]=value;
+  state.index++;
+  if(state.index>=state.plates.length){finishTest();return;}
+  $("status").textContent="Plate "+(state.index+1)+". Type the number you see, or tap I see no number.";
+  showPlate();
+}
+function finishTest(){
+  state.done=true;clearInterval(state.timer);
+  state.seconds=Math.floor((Date.now()-state.startedAt)/1000);
+  $("timerLabel").textContent=fmtTime(state.seconds);
+  $("progressFill").style.width="100%";
+  $("plateLabel").textContent="Test complete";
+  state.result=scoreTest(state.plates,state.answers);
+  var v=interpret(state.result);
+  $("scoreBig").textContent=state.result.scoredCorrect+"/"+state.result.scored+" ("+state.result.pct+"%)";
+  $("resultText").textContent=v.level+". "+v.detail;
+  $("status").textContent="Done in "+fmtTime(state.seconds)+". Copy your summary, download the report, or restart for fresh plates.";
+  var html="<table><tr><th>Plate</th><th>Type</th><th>Number</th><th>You said</th><th></th></tr>";
+  state.result.rows.forEach(function(r,i){
+    html+="<tr><td>"+(i+1)+"</td><td>"+typeLabel(r.type)+"</td><td>"+r.num+"</td><td>"+(r.given===""?"no number":r.given)+"</td><td class=\""+(r.ok?"ok":"miss")+"\">"+(r.ok?"Correct":"Missed")+"</td></tr>";
+  });
+  $("breakdown").innerHTML=html+"</table>";
+  $("copyBtn").disabled=false;$("reportBtn").disabled=false;$("shareBtn").disabled=false;
+  setRunning(false);$("restartBtn").disabled=false;
+  saveRecent(v.level);
+}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-cvt-recent")||"[]"));}catch(e){return[];}}
+function renderRecent(){
+  var list=loadRecent();
+  if(!list.length){$("recentList").textContent="No tests yet on this device.";return;}
+  $("recentList").innerHTML=list.map(function(r){
+    return "<div>"+r.date+" - "+r.correct+"/"+r.total+" ("+r.pct+"%) in "+fmtTime(r.seconds)+" - "+r.level+"</div>";
+  }).join("");
+}
+function saveRecent(level){
+  var list=loadRecent();
+  list.unshift({date:new Date().toLocaleDateString(),pct:state.result.pct,correct:state.result.scoredCorrect,total:state.result.scored,seconds:state.seconds,level:level});
+  try{localStorage.setItem("dtz-cvt-recent",JSON.stringify(sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+$("startBtn").addEventListener("click",startTest);
+$("restartBtn").addEventListener("click",startTest);
+$("submitBtn").addEventListener("click",function(){
+  var v=$("answerInput").value.trim();
+  if(!validAnswer(v)){toast("Type the number you see, or tap I see no number");$("answerInput").focus();return;}
+  answer(v);
+});
+$("answerInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("submitBtn").click();});
+$("noNumberBtn").addEventListener("click",function(){answer("");});
+$("platePngBtn").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.download="dtz-color-vision-plate.png";a.href=$("plate").toDataURL("image/png");a.click();
+  toast("Plate PNG downloaded");
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!state.result)return;
+  var text=buildSummary(state.result,state.seconds);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied");});}
+  else toast(text);
+});
+$("reportBtn").addEventListener("click",function(){
+  if(!state.result)return;
+  var blob=new Blob([buildReport(state.result,state.seconds,new Date().toLocaleString())],{type:"text/plain"});
+  var a=document.createElement("a");a.download="dtz-color-vision-report.txt";a.href=URL.createObjectURL(blob);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);toast("Report downloaded");
+});
+$("shareBtn").addEventListener("click",function(){
+  if(!state.result)return;
+  window.open("https://wa.me/?text="+encodeURIComponent(buildSummary(state.result,state.seconds)),"_blank","noopener");
+});
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!state.clearArmed){state.clearArmed=true;$("clearRecentBtn").textContent="Tap again to clear";setTimeout(function(){state.clearArmed=false;$("clearRecentBtn").textContent="Clear recent";},3000);return;}
+  try{localStorage.removeItem("dtz-cvt-recent");}catch(e){}
+  state.clearArmed=false;$("clearRecentBtn").textContent="Clear recent";renderRecent();toast("Recent tests cleared");
+});
+drawPlate({num:12,type:"demo",seed:424242});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
