@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Khata Book Free Online | DTZ Digital Khata Studio</title>
+<meta name="description" content="Free digital khata book for your shop. Record udhaar and payments for every customer, see balances, overdue amounts and WhatsApp reminders. No signup, data stays in your browser.">
+<meta name="keywords" content="digital khata, khata book online, udhaar book, credit ledger, customer ledger, shop khata app free, hisaab kitab, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/digital-khata-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Digital Khata Studio: Free Udhaar Ledger">
+<meta property="og:description" content="Your shop khata in the browser: customers, udhaar, payments, balances, overdue list and WhatsApp reminders. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/digital-khata-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Digital Khata Studio","url":"https://darktechzon.site/digital-khata-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free digital khata book: record customer udhaar and payments, track balances and overdue amounts, copy WhatsApp reminders and export backups. No signup, data stays in your browser."}</script>
+<style>
+/* Hallmark · genre: editorial · tone: paper register, ruled lines, ink and stamp colours · signature: the balance sentence, set large like a ledger line */
+/* critique: a khata is a ruled paper book, so the page is paper; waive: splash colours are the shared DTZ snippet */
+:root{
+  --paper:#f6f1e5; --ink:#1d2433; --muted:#6b6a5e; --card:#fffdf6; --line:#ddd3ba;
+  --accent:#14532d; --accent-ink:#f2fbf4; --soft:#efe8d4; --gave:#b3261e; --got:#177245;
+  --gavebg:#fbeae8; --gotbg:#e6f4ec; --warn:#7a5200; --warnbg:#fdf3d7;
+  --radius:12px; --shadow:rgba(60,50,20,.14);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px var(--shadow);margin-bottom:16px}
+.card h2{font-family:var(--serif);font-size:21px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.stat.receive .n{color:var(--gave)} .stat.pay .n{color:var(--got)} .stat.over .n{color:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:13px;color:var(--muted)}
+.field.grow{flex:1 1 160px}
+input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:15px;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 14px;cursor:pointer}
+button:hover{filter:brightness(.97)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.gave-btn{background:var(--gave);border-color:var(--gave);color:var(--accent-ink)}
+button.got-btn{background:var(--got);border-color:var(--got);color:var(--accent-ink)}
+button.danger{color:var(--gave)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cust{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+.cust[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.cust .nm{font-weight:700;overflow-wrap:anywhere}
+.cust .sub{font-size:13px;color:var(--muted)}
+.cust .bal{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bal.receive{color:var(--gave)} .bal.pay{color:var(--got)} .bal.zero{color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--warnbg);color:var(--warn)}
+.balance-line{font-family:var(--serif);font-size:clamp(20px,3.4vw,27px);line-height:1.3;margin:4px 0 12px;overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.gave{color:var(--gave);font-weight:700} td.got{color:var(--got);font-weight:700}
+.entry-note{color:var(--muted);font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+.note{background:var(--warnbg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{body{background:var(--card)} .noprint{display:none} .card{box-shadow:none;border:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Free tools, no signup</small></div>
+</header>
+<h1>Digital Khata Book</h1>
+<p class="lede">Your shop udhaar register in the browser. Add customers, record what you gave and what you got, and every balance adds itself up. Nothing is uploaded and there is no account: your khata stays on this device.</p>
+
+<section class="stats" aria-label="Khata totals">
+<div class="stat receive"><div class="n" id="statReceive">Rs 0</div><div class="l">To receive from customers</div></div>
+<div class="stat pay"><div class="n" id="statPay">Rs 0</div><div class="l">You have to pay</div></div>
+<div class="stat over"><div class="n" id="statOverdue">Rs 0</div><div class="l" id="statOverdueLabel">Overdue (past due date)</div></div>
+<div class="stat"><div class="n" id="statToday">Rs 0</div><div class="l" id="statTodayLabel">Given today</div></div>
+</section>
+
+<div class="grid">
+<div>
+<section class="card">
+<h2>Customers</h2>
+<div class="controls">
+<div class="field grow"><label for="searchInput">Search name or phone</label><input id="searchInput" type="text" placeholder="Type to search" autocomplete="off"></div>
+<div class="field"><label for="filterSelect">Show</label>
+<select id="filterSelect">
+<option value="all">Everyone</option>
+<option value="receive">Owes you</option>
+<option value="pay">You owe</option>
+<option value="overdue">Overdue</option>
+<option value="settled">Settled (zero)</option>
+</select></div>
+<div class="field"><label for="sortSelect">Sort</label>
+<select id="sortSelect">
+<option value="balance">Biggest balance</option>
+<option value="recent">Recently active</option>
+<option value="name">Name A to Z</option>
+</select></div>
+</div>
+<div id="customerList"></div>
+</section>
+
+<section class="card noprint">
+<h2>Add a customer</h2>
+<div class="controls">
+<div class="field grow"><label for="newName">Customer name</label><input id="newName" type="text" placeholder="e.g. Ahmed Raza" autocomplete="off"></div>
+<div class="field grow"><label for="newPhone">Phone (optional, for WhatsApp)</label><input id="newPhone" type="tel" placeholder="03xx xxxxxxx" autocomplete="off"></div>
+</div>
+<div class="controls">
+<div class="field"><label for="openingType">Opening balance</label>
+<select id="openingType">
+<option value="none">No opening balance</option>
+<option value="gave">Already owes you</option>
+<option value="got">You already owe them</option>
+</select></div>
+<div class="field"><label for="openingAmount">Opening amount (Rs)</label><input id="openingAmount" type="text" inputmode="decimal" placeholder="0"></div>
+<button id="addCustomerBtn" class="primary" type="button">Add customer</button>
+</div>
+<p class="small">Use the opening balance when you copy an old paper khata into this book, so nobody starts from the wrong number.</p>
+</section>
+</div>
+
+<div>
+<section class="card" id="detailCard">
+<h2 id="detailTitle">Pick a customer</h2>
+<div id="detailBody"><div class="empty">Add a customer, or load the sample khata below to see how it works.</div></div>
+</section>
+
+<section class="card noprint">
+<h2>Backup and reports</h2>
+<div class="controls">
+<div class="field grow"><label for="shopName">Your shop name (used in reminders)</label><input id="shopName" type="text" placeholder="e.g. DTZ General Store" autocomplete="off"></div>
+</div>
+<div class="row">
+<button id="exportBtn" type="button">Download backup</button>
+<button id="importBtn" type="button">Restore backup</button>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<button id="csvBtn" type="button">Download all entries (CSV)</button>
+<button id="sampleBtn" type="button">Load sample khata</button>
+<button id="clearBtn" class="danger" type="button">Delete whole khata</button>
+</div>
+<p class="small" id="backupLine">No backup downloaded yet in this browser.</p>
+</section>
+
+<div class="note noprint"><strong>Keep your khata safe.</strong> Entries live only in this browser on this device. Clearing browser data, or losing the phone, deletes them. Download a backup after busy days and keep the file somewhere safe, like your WhatsApp saved messages or Google Drive.</div>
+</div>
+</div>
+
+<footer>DTZ Digital Khata Studio by Dark Tech Zone. Free forever, no signup, no watermark. Balances are calculated on your device; always confirm big amounts with the customer.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/*LOGIC-START*/
+function parseAmountToPaisa(text){
+  if(typeof text!=="string") return null;
+  var t=text.trim().replace(/,/g,"").replace(/^rs\.?\s*/i,"");
+  if(!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+  var parts=t.split(".");
+  var rupees=parseInt(parts[0],10);
+  var paisa=parts[1]?parseInt((parts[1]+"0").slice(0,2),10):0;
+  var total=rupees*100+paisa;
+  if(!isFinite(total)||total<=0||total>100000000000) return null;
+  return total;
+}
+function formatRs(paisa){
+  var sign=paisa<0?"-":"";
+  var abs=Math.abs(Math.round(paisa));
+  var rupees=Math.floor(abs/100), p=abs%100;
+  var s=String(rupees).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  if(p) s+="."+(p<10?"0":"")+p;
+  return sign+"Rs "+s;
+}
+function balanceOf(entries){
+  var b=0;
+  for(var i=0;i<entries.length;i++){
+    if(entries[i].type==="gave") b+=entries[i].amount;
+    else if(entries[i].type==="got") b-=entries[i].amount;
+  }
+  return b;
+}
+function balanceSentence(name,balance){
+  if(balance>0) return name+" owes you "+formatRs(balance)+".";
+  if(balance<0) return "You owe "+name+" "+formatRs(-balance)+".";
+  return name+" is settled. Nothing to pay either way.";
+}
+function sortEntries(entries){
+  return entries.slice().sort(function(a,b){
+    if(a.date!==b.date) return a.date<b.date?-1:1;
+    return (a.created||0)-(b.created||0);
+  });
+}
+function runningBalances(entries){
+  var out=[],b=0,sorted=sortEntries(entries);
+  for(var i=0;i<sorted.length;i++){
+    b+=sorted[i].type==="gave"?sorted[i].amount:-sorted[i].amount;
+    out.push({entry:sorted[i],balance:b});
+  }
+  return out;
+}
+function overdueAmount(entries,today){
+  var queue=[],sorted=sortEntries(entries);
+  for(var i=0;i<sorted.length;i++){
+    var e=sorted[i];
+    if(e.type==="gave"){ queue.push({left:e.amount,due:e.due||""}); }
+    else{
+      var pay=e.amount;
+      while(pay>0&&queue.length){
+        var take=Math.min(pay,queue[0].left);
+        queue[0].left-=take; pay-=take;
+        if(queue[0].left===0) queue.shift();
+      }
+    }
+  }
+  var total=0;
+  for(var j=0;j<queue.length;j++){
+    if(queue[j].due&&queue[j].due<today) total+=queue[j].left;
+  }
+  return total;
+}
+function khataTotals(customers,today){
+  var receive=0,pay=0,overdue=0,overduePeople=0,todayGave=0,todayGot=0,active=0;
+  customers.forEach(function(c){
+    var b=balanceOf(c.entries);
+    if(b>0){receive+=b;active++;}
+    if(b<0){pay+=-b;active++;}
+    var od=overdueAmount(c.entries,today);
+    if(od>0){overdue+=od;overduePeople++;}
+    c.entries.forEach(function(e){
+      if(e.date===today){ if(e.type==="gave")todayGave+=e.amount; else todayGot+=e.amount; }
+    });
+  });
+  return {receive:receive,pay:pay,overdue:overdue,overduePeople:overduePeople,todayGave:todayGave,todayGot:todayGot,active:active};
+}
+function normalizePhone(phone){
+  var d=String(phone||"").replace(/\D/g,"");
+  if(d.indexOf("0092")===0) d=d.slice(2);
+  if(d.charAt(0)==="0") d="92"+d.slice(1);
+  if(d.length===10&&d.charAt(0)==="3") d="92"+d;
+  return d.length>=11&&d.length<=15?d:"";
+}
+function reminderText(shopName,customer,today){
+  var b=balanceOf(customer.entries);
+  var shop=shopName?shopName:"our shop";
+  var lines=["Assalam o Alaikum "+customer.name+",","This is a friendly reminder from "+shop+"."];
+  if(b>0) lines.push("Your khata balance is "+formatRs(b)+" to pay.");
+  else if(b<0) lines.push("Your khata balance is "+formatRs(-b)+" in your favour. We owe you this amount.");
+  else lines.push("Your khata is settled. Thank you.");
+  var od=overdueAmount(customer.entries,today);
+  if(od>0) lines.push(formatRs(od)+" of it is past its due date.");
+  lines.push("Please confirm this balance, and let us know if anything looks wrong. Shukriya.");
+  return lines.join("\n");
+}
+function statementText(shopName,customer){
+  var lines=[(shopName||"Khata statement"),"Customer: "+customer.name];
+  if(customer.phone) lines.push("Phone: "+customer.phone);
+  lines.push("");
+  runningBalances(customer.entries).forEach(function(r){
+    var e=r.entry;
+    lines.push(e.date+"  "+(e.type==="gave"?"You gave ":"You got  ")+formatRs(e.amount)+(e.note?"  ("+e.note+")":"")+"  Balance: "+formatRs(r.balance));
+  });
+  lines.push("");
+  lines.push(balanceSentence(customer.name,balanceOf(customer.entries)));
+  return lines.join("\n");
+}
+function csvEscape(v){
+  var s=String(v==null?"":v);
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function entriesCsv(customers){
+  var rows=[["Customer","Phone","Date","Type","Amount (Rs)","Note","Due date","Balance after (Rs)"].join(",")];
+  customers.forEach(function(c){
+    runningBalances(c.entries).forEach(function(r){
+      var e=r.entry;
+      rows.push([c.name,c.phone||"",e.date,e.type==="gave"?"You gave":"You got",(e.amount/100).toFixed(2),e.note||"",e.due||"",(r.balance/100).toFixed(2)].map(csvEscape).join(","));
+    });
+  });
+  return rows.join("\n");
+}
+function sanitizeKhata(data){
+  if(!data||typeof data!=="object"||!Array.isArray(data.customers)) return null;
+  var customers=[];
+  data.customers.slice(0,2000).forEach(function(c){
+    if(!c||typeof c.name!=="string"||!c.name.trim()) return;
+    var entries=[];
+    (Array.isArray(c.entries)?c.entries:[]).slice(0,20000).forEach(function(e){
+      if(!e||(e.type!=="gave"&&e.type!=="got")) return;
+      var amount=Math.round(Number(e.amount));
+      if(!isFinite(amount)||amount<=0||amount>100000000000) return;
+      var date=/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")?e.date:"1970-01-01";
+      entries.push({id:String(e.id||Math.random().toString(36).slice(2)),type:e.type,amount:amount,
+        note:String(e.note||"").slice(0,200),date:date,
+        due:/^\d{4}-\d{2}-\d{2}$/.test(e.due||"")?e.due:"",
+        created:Number(e.created)||0});
+    });
+    customers.push({id:String(c.id||Math.random().toString(36).slice(2)),
+      name:c.name.trim().slice(0,80),phone:String(c.phone||"").slice(0,30),entries:entries});
+  });
+  return {shopName:String(data.shopName||"").slice(0,80),customers:customers,
+    lastBackup:typeof data.lastBackup==="string"?data.lastBackup:""};
+}
+function sampleKhata(today){
+  function daysAgo(n){var d=new Date(today+"T12:00:00");d.setDate(d.getDate()-n);return d.toISOString().slice(0,10);}
+  return {shopName:"Sample General Store",lastBackup:"",customers:[
+    {id:"sample1",name:"Ahmed Raza",phone:"0300 1234567",entries:[
+      {id:"s1a",type:"gave",amount:250000,note:"Opening balance from paper khata",date:daysAgo(12),due:daysAgo(2),created:1},
+      {id:"s1b",type:"gave",amount:85000,note:"Atta 10kg, cheeni 2kg",date:daysAgo(4),due:"",created:2},
+      {id:"s1c",type:"got",amount:100000,note:"Cash paid",date:daysAgo(1),due:"",created:3}]},
+    {id:"sample2",name:"Fatima Bibi",phone:"",entries:[
+      {id:"s2a",type:"gave",amount:64000,note:"Doodh, anday, sabzi",date:daysAgo(3),due:"",created:4},
+      {id:"s2b",type:"got",amount:64000,note:"Paid in full",date:daysAgo(0),due:"",created:5}]},
+    {id:"sample3",name:"Bilal Traders (supplier)",phone:"0321 7654321",entries:[
+      {id:"s3a",type:"got",amount:500000,note:"Stock received, payment pending",date:daysAgo(6),due:"",created:6},
+      {id:"s3b",type:"gave",amount:200000,note:"Part payment sent",date:daysAgo(2),due:"",created:7}]}
+  ]};
+}
+/*LOGIC-END*/
+var STORE_KEY="dtz-khata-v1";
+function todayLocal(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var state={shopName:"",customers:[],lastBackup:""};
+var selectedId="";
+var entryType="gave";
+var confirmAction="";
+function load(){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){var clean=sanitizeKhata(JSON.parse(raw));if(clean)state=clean;}
+  }catch(e){}
+  if(state.customers.length)selectedId=state.customers[0].id;
+}
+function save(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){toast("Could not save in this browser. Download a backup now.");}
+}
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function selected(){
+  for(var i=0;i<state.customers.length;i++)if(state.customers[i].id===selectedId)return state.customers[i];
+  return null;
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("Copy failed on this browser.");}
+    ta.remove();
+  }
+}
+function renderStats(){
+  var t=khataTotals(state.customers,todayLocal());
+  document.getElementById("statReceive").textContent=formatRs(t.receive);
+  document.getElementById("statPay").textContent=formatRs(t.pay);
+  document.getElementById("statOverdue").textContent=formatRs(t.overdue);
+  document.getElementById("statOverdueLabel").textContent=t.overduePeople?
+    "Overdue from "+t.overduePeople+(t.overduePeople===1?" customer":" customers"):"Overdue (past due date)";
+  document.getElementById("statToday").textContent=formatRs(t.todayGave);
+  document.getElementById("statTodayLabel").textContent="Given today, got "+formatRs(t.todayGot);
+  document.getElementById("backupLine").textContent=state.lastBackup?
+    "Last backup downloaded: "+state.lastBackup+". Keep that file safe.":
+    "No backup downloaded yet in this browser.";
+}
+function visibleCustomers(){
+  var q=document.getElementById("searchInput").value.trim().toLowerCase();
+  var filter=document.getElementById("filterSelect").value;
+  var sort=document.getElementById("sortSelect").value;
+  var today=todayLocal();
+  var list=state.customers.filter(function(c){
+    if(q&&(c.name+" "+(c.phone||"")).toLowerCase().indexOf(q)===-1)return false;
+    var b=balanceOf(c.entries);
+    if(filter==="receive")return b>0;
+    if(filter==="pay")return b<0;
+    if(filter==="settled")return b===0;
+    if(filter==="overdue")return overdueAmount(c.entries,today)>0;
+    return true;
+  });
+  list.sort(function(a,b){
+    if(sort==="name")return a.name.localeCompare(b.name);
+    if(sort==="recent"){
+      var la=a.entries.length?Math.max.apply(null,a.entries.map(function(e){return e.created||0;})):0;
+      var lb=b.entries.length?Math.max.apply(null,b.entries.map(function(e){return e.created||0;})):0;
+      return lb-la;
+    }
+    return Math.abs(balanceOf(b.entries))-Math.abs(balanceOf(a.entries));
+  });
+  return list;
+}
+function renderList(){
+  var box=document.getElementById("customerList");
+  var list=visibleCustomers();
+  if(!state.customers.length){
+    box.innerHTML='<div class="empty">No customers yet. Add your first customer below, or load the sample khata.</div>';
+    return;
+  }
+  if(!list.length){box.innerHTML='<div class="empty">Nobody matches this search or filter.</div>';return;}
+  var today=todayLocal();
+  box.innerHTML=list.map(function(c){
+    var b=balanceOf(c.entries);
+    var od=overdueAmount(c.entries,today);
+    var cls=b>0?"receive":b<0?"pay":"zero";
+    var sub=b>0?"owes you":b<0?"you owe":"settled";
+    return '<button type="button" class="cust" data-customer="'+esc(c.id)+'" aria-current="'+(c.id===selectedId)+'">'+
+      '<span><span class="nm">'+esc(c.name)+'</span><br><span class="sub">'+esc(c.phone||"No phone")+
+      (od>0?' <span class="tag">Overdue '+esc(formatRs(od))+'</span>':"")+'</span></span>'+
+      '<span class="bal '+cls+'">'+esc(formatRs(Math.abs(b)))+'<br><span class="sub">'+sub+'</span></span></button>';
+  }).join("");
+  box.querySelectorAll("[data-customer]").forEach(function(btn){
+    btn.addEventListener("click",function(){selectedId=btn.getAttribute("data-customer");confirmAction="";render();});
+  });
+}
+function renderDetail(){
+  var title=document.getElementById("detailTitle");
+  var body=document.getElementById("detailBody");
+  var c=selected();
+  if(!c){
+    title.textContent="Pick a customer";
+    body.innerHTML='<div class="empty">Add a customer, or load the sample khata below to see how it works.</div>';
+    return;
+  }
+  var today=todayLocal();
+  var b=balanceOf(c.entries);
+  var od=overdueAmount(c.entries,today);
+  title.textContent=c.name;
+  var phoneDigits=normalizePhone(c.phone);
+  var reminder=reminderText(state.shopName,c,today);
+  var waLink=phoneDigits?"https://wa.me/"+phoneDigits+"?text="+encodeURIComponent(reminder):"";
+  var rows=runningBalances(c.entries).slice().reverse().map(function(r){
+    var e=r.entry;
+    return "<tr><td>"+esc(e.date)+(e.due?'<br><span class="entry-note">due '+esc(e.due)+"</span>":"")+
+      (e.note?'<br><span class="entry-note">'+esc(e.note)+"</span>":"")+"</td>"+
+      '<td class="num '+(e.type==="gave"?"gave":"got")+'">'+(e.type==="gave"?"Gave ":"Got ")+esc(formatRs(e.amount))+"</td>"+
+      '<td class="num">'+esc(formatRs(r.balance))+"</td>"+
+      '<td class="num noprint"><button type="button" class="danger" data-delete-entry="'+esc(e.id)+'">'+
+      (confirmAction==="entry:"+e.id?"Tap again to delete":"Delete")+"</button></td></tr>";
+  }).join("");
+  body.innerHTML=
+    '<p class="balance-line">'+esc(balanceSentence(c.name,b))+'</p>'+
+    (od>0?'<p><span class="tag">Overdue '+esc(formatRs(od))+"</span></p>":"")+
+    '<p class="small">'+esc(c.phone?("Phone: "+c.phone):"No phone saved for this customer.")+"</p>"+
+    '<div class="controls noprint">'+
+      '<div class="field"><label>Entry type</label><div class="row">'+
+      '<button type="button" id="typeGave" aria-pressed="'+(entryType==="gave")+'">You gave (udhaar)</button>'+
+      '<button type="button" id="typeGot" aria-pressed="'+(entryType==="got")+'">You got (payment)</button></div></div>'+
+    "</div>"+
+    '<div class="controls noprint">'+
+      '<div class="field"><label for="entryAmount">Amount (Rs)</label><input id="entryAmount" type="text" inputmode="decimal" placeholder="500"></div>'+
+      '<div class="field grow"><label for="entryNote">Note (optional)</label><input id="entryNote" type="text" placeholder="e.g. Atta, cheeni, doodh" autocomplete="off"></div>'+
+      '<div class="field"><label for="entryDate">Date</label><input id="entryDate" type="date" value="'+today+'"></div>'+
+      '<div class="field"><label for="entryDue">Due date (optional)</label><input id="entryDue" type="date"></div>'+
+      '<button type="button" id="addEntryBtn" class="'+(entryType==="gave"?"gave-btn":"got-btn")+'">'+
+        (entryType==="gave"?"Add: you gave":"Add: you got")+"</button>"+
+    "</div>"+
+    (c.entries.length?
+      "<table><thead><tr><th>Date and note</th><th class=\"num\">Entry</th><th class=\"num\">Balance</th><th class=\"num noprint\"></th></tr></thead><tbody>"+rows+"</tbody></table>":
+      '<div class="empty">No entries yet for this customer.</div>')+
+    '<div class="row noprint" style="margin-top:14px">'+
+      '<button type="button" id="copyReminderBtn">Copy WhatsApp reminder</button>'+
+      (waLink?'<a href="'+esc(waLink)+'" target="_blank" rel="noopener"><button type="button">Open WhatsApp reminder</button></a>':"")+
+      '<button type="button" id="copyStatementBtn">Copy statement</button>'+
+      '<button type="button" id="downloadStatementBtn">Download statement</button>'+
+      '<button type="button" id="printBtn">Print</button>'+
+      '<button type="button" id="deleteCustomerBtn" class="danger">'+
+        (confirmAction==="customer:"+c.id?"Tap again to delete customer":"Delete customer")+"</button>"+
+    "</div>";
+  document.getElementById("typeGave").addEventListener("click",function(){entryType="gave";renderDetail();});
+  document.getElementById("typeGot").addEventListener("click",function(){entryType="got";renderDetail();});
+  document.getElementById("addEntryBtn").addEventListener("click",addEntry);
+  document.getElementById("entryAmount").addEventListener("keydown",function(ev){if(ev.key==="Enter")addEntry();});
+  document.getElementById("copyReminderBtn").addEventListener("click",function(){copyText(reminder,"Reminder copied. Paste it in WhatsApp.");});
+  document.getElementById("copyStatementBtn").addEventListener("click",function(){copyText(statementText(state.shopName,c),"Statement copied.");});
+  document.getElementById("downloadStatementBtn").addEventListener("click",function(){
+    download("khata-"+c.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".txt",statementText(state.shopName,c));
+    toast("Statement downloaded.");
+  });
+  document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+  document.getElementById("deleteCustomerBtn").addEventListener("click",function(){
+    if(confirmAction!=="customer:"+c.id){confirmAction="customer:"+c.id;renderDetail();toast("Tap delete again to remove this customer and all entries.");return;}
+    state.customers=state.customers.filter(function(x){return x.id!==c.id;});
+    selectedId=state.customers.length?state.customers[0].id:"";
+    confirmAction="";save();render();toast("Customer deleted.");
+  });
+  body.querySelectorAll("[data-delete-entry]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-delete-entry");
+      if(confirmAction!=="entry:"+id){confirmAction="entry:"+id;renderDetail();toast("Tap delete again to remove this entry.");return;}
+      c.entries=c.entries.filter(function(e){return e.id!==id;});
+      confirmAction="";save();render();toast("Entry deleted. Balance updated.");
+    });
+  });
+}
+function addEntry(){
+  var c=selected();if(!c)return;
+  var amount=parseAmountToPaisa(document.getElementById("entryAmount").value);
+  if(!amount){toast("Enter a correct amount, like 500 or 1,250.");return;}
+  var date=document.getElementById("entryDate").value||todayLocal();
+  var due=entryType==="gave"?document.getElementById("entryDue").value:"";
+  c.entries.push({id:uid(),type:entryType,amount:amount,
+    note:document.getElementById("entryNote").value.trim().slice(0,200),
+    date:date,due:due,created:Date.now()});
+  save();render();
+  toast((entryType==="gave"?"Udhaar added: ":"Payment added: ")+formatRs(amount)+". "+balanceSentence(c.name,balanceOf(c.entries)));
+}
+function render(){renderStats();renderList();renderDetail();}
+document.getElementById("searchInput").addEventListener("input",renderList);
+document.getElementById("filterSelect").addEventListener("change",renderList);
+document.getElementById("sortSelect").addEventListener("change",renderList);
+document.getElementById("addCustomerBtn").addEventListener("click",function(){
+  var name=document.getElementById("newName").value.trim();
+  if(!name){toast("Write the customer name first.");return;}
+  var openingType=document.getElementById("openingType").value;
+  var entries=[];
+  if(openingType!=="none"){
+    var amount=parseAmountToPaisa(document.getElementById("openingAmount").value);
+    if(!amount){toast("Enter the opening amount, or choose no opening balance.");return;}
+    entries.push({id:uid(),type:openingType,amount:amount,note:"Opening balance",date:todayLocal(),due:"",created:Date.now()});
+  }
+  var c={id:uid(),name:name.slice(0,80),phone:document.getElementById("newPhone").value.trim().slice(0,30),entries:entries};
+  state.customers.push(c);selectedId=c.id;
+  document.getElementById("newName").value="";
+  document.getElementById("newPhone").value="";
+  document.getElementById("openingAmount").value="";
+  document.getElementById("openingType").value="none";
+  save();render();toast(name+" added to your khata.");
+});
+document.getElementById("shopName").addEventListener("input",function(ev){
+  state.shopName=ev.target.value.slice(0,80);save();renderDetail();
+});
+document.getElementById("exportBtn").addEventListener("click",function(){
+  if(!state.customers.length){toast("Your khata is empty. Nothing to back up yet.");return;}
+  state.lastBackup=todayLocal();save();
+  download("dtz-khata-backup-"+todayLocal()+".json",JSON.stringify(state,null,2),"application/json");
+  renderStats();toast("Backup downloaded. Keep this file safe.");
+});
+document.getElementById("importBtn").addEventListener("click",function(){
+  document.getElementById("importFile").click();
+});
+document.getElementById("importFile").addEventListener("change",function(ev){
+  var file=ev.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var clean=sanitizeKhata(JSON.parse(String(reader.result)));
+      if(!clean)throw new Error("bad file");
+      state=clean;
+      selectedId=state.customers.length?state.customers[0].id:"";
+      document.getElementById("shopName").value=state.shopName;
+      save();render();toast("Backup restored: "+state.customers.length+" customers.");
+    }catch(e){toast("That file is not a DTZ khata backup.");}
+  };
+  reader.readAsText(file);
+  ev.target.value="";
+});
+document.getElementById("csvBtn").addEventListener("click",function(){
+  if(!state.customers.length){toast("Your khata is empty. Nothing to download yet.");return;}
+  download("dtz-khata-entries-"+todayLocal()+".csv",entriesCsv(state.customers),"text/csv");
+  toast("All entries downloaded as CSV.");
+});
+document.getElementById("sampleBtn").addEventListener("click",function(){
+  if(state.customers.length&&confirmAction!=="sample"){
+    confirmAction="sample";toast("Sample will replace your current khata. Tap sample again to confirm.");return;
+  }
+  state=sampleKhata(todayLocal());
+  selectedId=state.customers[0].id;confirmAction="";
+  document.getElementById("shopName").value=state.shopName;
+  save();render();toast("Sample khata loaded. Ahmed owes you, Fatima is settled, Bilal is a supplier you owe.");
+});
+document.getElementById("clearBtn").addEventListener("click",function(){
+  if(!state.customers.length){toast("Your khata is already empty.");return;}
+  if(confirmAction!=="clear"){confirmAction="clear";toast("Tap delete again to erase the whole khata from this browser.");return;}
+  state={shopName:state.shopName,customers:[],lastBackup:""};
+  selectedId="";confirmAction="";save();render();toast("Whole khata deleted from this browser.");
+});
+load();
+document.getElementById("shopName").value=state.shopName;
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
