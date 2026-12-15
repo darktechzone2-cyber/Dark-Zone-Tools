@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Card Maker Online Free | DTZ Business Card Maker Studio</title>
+<meta name="description" content="Free business card maker online: design front and back cards with a QR contact code, download print-ready PNG and an A4 sheet. No signup.">
+<meta name="keywords" content="business card maker, business card maker online free, visiting card maker, qr business card, printable business cards, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/business-card-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Business Card Maker Studio: Free Visiting Card Maker">
+<meta property="og:description" content="Design a front and back business card with a scan-to-save QR code. Download print-ready files free, no signup.">
+<meta property="og:url" content="https://darktechzon.site/business-card-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Business Card Maker Studio","url":"https://darktechzon.site/business-card-maker-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online business card maker with front and back designs, QR contact code and print-ready downloads. No signup."}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Hallmark · genre: editorial · tone: print-shop workbench · signature: the card itself, front and back, large */
+/* critique: the preview is the product; waive: splash colours are the shared DTZ snippet, template colours live in JS data */
+:root{
+  --paper:#f3efe7; --ink:#221d15; --muted:#6f6455; --card:#fffdf8; --line:#e3dacb;
+  --accent:#9a3412; --accent-ink:#fff7ed; --soft:#efe7d8; --ok:#166534;
+  --radius:14px; --shadow:rgba(34,29,21,.16); --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 10px;font-size:19px}
+canvas.cardview{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 28px var(--shadow)}
+.sideLabel{font-weight:700;margin:4px 0 8px}
+.sideLabel span{color:var(--muted);font-weight:500;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.templates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tpl{padding:8px;text-align:left}
+.tpl i{display:block;height:44px;border-radius:8px;margin-bottom:6px;border:1px solid var(--line)}
+.tpl.active{outline:3px solid var(--accent);outline-offset:1px}
+.note{color:var(--muted);font-size:14px}
+ul{padding-left:20px;margin:8px 0}
+.recentItem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.recentItem small{color:var(--muted);display:block}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--accent-ink);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>Business Card Maker Studio</h1>
+<p class="lede">Design a front and back visiting card with a QR code that saves your contact when scanned. Download print-ready files, free in your browser.</p>
+
+<div class="grid">
+<div>
+<section class="panel" aria-label="Card preview">
+<p class="sideLabel">Front <span>1050 x 600 px, print size 3.5 x 2 inch at 300 dpi</span></p>
+<canvas id="frontCanvas" class="cardview" width="1050" height="600" aria-label="Business card front preview"></canvas>
+<p class="sideLabel" style="margin-top:18px">Back <span>QR code and your brand</span></p>
+<canvas id="backCanvas" class="cardview" width="1050" height="600" aria-label="Business card back preview"></canvas>
+<div class="row">
+<button id="frontPngBtn" class="primary" type="button">Download front PNG</button>
+<button id="backPngBtn" type="button">Download back PNG</button>
+</div>
+<div class="row">
+<button id="sheetFrontBtn" type="button">A4 print sheet, front (10 cards)</button>
+<button id="sheetBackBtn" type="button">A4 print sheet, back</button>
+</div>
+<div class="row">
+<button id="vcfBtn" type="button">Download contact (.vcf)</button>
+<button id="copyBtn" type="button">Copy summary</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+</div>
+<p class="note" id="status">Your details stay in this browser. Nothing is uploaded and no account is needed.</p>
+</section>
+
+<section class="panel" aria-label="Recent designs">
+<h2>Recent designs</h2>
+<div id="recentList"><p class="note">No saved designs yet. Download a card and it will appear here on this device.</p></div>
+<div class="row"><button id="clearRecentBtn" type="button">Clear recent designs</button></div>
+</section>
+</div>
+
+<div>
+<section class="panel" aria-label="Card details">
+<h2>Your details</h2>
+<label for="nameInput">Full name</label>
+<input id="nameInput" autocomplete="name" maxlength="48" placeholder="Your full name">
+<label for="titleInput">Job title</label>
+<input id="titleInput" maxlength="48" placeholder="Owner, Manager, Designer">
+<label for="businessInput">Business name</label>
+<input id="businessInput" maxlength="56" placeholder="Your shop or company name">
+<label for="taglineInput">Tagline</label>
+<input id="taglineInput" maxlength="72" placeholder="One short line about your work">
+<div class="two">
+<div><label for="phoneInput">Phone</label><input id="phoneInput" inputmode="tel" maxlength="24" placeholder="+92 300 0000000"></div>
+<div><label for="whatsappInput">WhatsApp number</label><input id="whatsappInput" inputmode="tel" maxlength="24" placeholder="+92 300 0000000"></div>
+</div>
+<label for="emailInput">Email</label>
+<input id="emailInput" inputmode="email" maxlength="64" placeholder="you@example.com">
+<label for="websiteInput">Website</label>
+<input id="websiteInput" inputmode="url" maxlength="80" placeholder="yourshop.com">
+<label for="addressInput">Address or city</label>
+<input id="addressInput" maxlength="80" placeholder="Main Bazaar, Lahore">
+<div class="row">
+<button id="sampleBtn" type="button">Load sample design</button>
+<button id="clearBtn" type="button">Clear details</button>
+</div>
+</section>
+
+<section class="panel" aria-label="Design">
+<h2>Design</h2>
+<div class="templates" id="templateGrid"></div>
+<label for="qrMode">QR code on the back</label>
+<select id="qrMode">
+<option value="vcard">Save my contact (recommended)</option>
+<option value="whatsapp">Open WhatsApp chat</option>
+<option value="website">Open my website</option>
+<option value="none">No QR code</option>
+</select>
+<label for="logoInput">Logo or photo (optional)</label>
+<input id="logoInput" type="file" accept="image/*">
+<div class="row"><button id="removeLogoBtn" type="button">Remove logo</button></div>
+<p class="note">No logo? Your initials are drawn instead. The logo file is never uploaded and is not saved after you close the page.</p>
+</section>
+
+<section class="panel" aria-label="Printing tips">
+<h2>Printing tips</h2>
+<ul>
+<li>For a print shop, send the front and back PNG files. They are already 300 dpi.</li>
+<li>At home, print the A4 sheet at 100 percent scale, then cut along the guide lines.</li>
+<li>Test the QR code with your own phone before printing many cards.</li>
+</ul>
+</section>
+</div>
+</div>
+
+<footer>Free tool by Dark Tech Zone. Your card details are stored only in your browser on this device.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/*PURE-START*/
+var CARD_W=1050, CARD_H=600;
+var TEMPLATES=[
+ {id:"midnight",name:"Midnight Gold",layout:"side",bg:"#0f1b2d",panel:"#16283f",accent:"#f5b942",text:"#ffffff",muted:"#c7d2e0"},
+ {id:"clean",name:"Clean Green",layout:"side",bg:"#ffffff",panel:"#eef4ee",accent:"#166534",text:"#14231a",muted:"#5c6b60"},
+ {id:"emerald",name:"Emerald Top",layout:"top",bg:"#064e3b",panel:"#065f46",accent:"#a7f3d0",text:"#ffffff",muted:"#d1fae5"},
+ {id:"coral",name:"Coral Split",layout:"split",bg:"#fff7ed",panel:"#ea580c",accent:"#ea580c",text:"#431407",muted:"#7c4a2d"},
+ {id:"royal",name:"Royal Centre",layout:"center",bg:"#23204d",panel:"#2e2a63",accent:"#fbbf24",text:"#ffffff",muted:"#d6d3f5"},
+ {id:"mono",name:"Mono Minimal",layout:"center",bg:"#f8fafc",panel:"#e2e8f0",accent:"#111827",text:"#111827",muted:"#475569"}
+];
+var FIELDS=["name","title","business","tagline","phone","whatsapp","email","website","address"];
+function cleanText(v,max){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||80);}
+function sanitizeDesign(d){
+  d=(d&&typeof d==="object")?d:{};
+  var out={};
+  FIELDS.forEach(function(f){out[f]=cleanText(d[f],f==="address"||f==="website"?80:64);});
+  out.template=TEMPLATES.some(function(t){return t.id===d.template;})?d.template:"midnight";
+  out.qrMode=["vcard","whatsapp","website","none"].indexOf(d.qrMode)>=0?d.qrMode:"vcard";
+  return out;
+}
+function templateById(id){for(var i=0;i<TEMPLATES.length;i++)if(TEMPLATES[i].id===id)return TEMPLATES[i];return TEMPLATES[0];}
+function initials(name,business){
+  var src=cleanText(name)||cleanText(business);
+  if(!src)return "DTZ";
+  var parts=src.split(" ").filter(Boolean);
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+function digitsOnly(v){return String(v||"").replace(/\D/g,"");}
+function normalizeUrl(v){
+  v=cleanText(v,120); if(!v)return "";
+  if(!/^https?:\/\//i.test(v))v="https://"+v;
+  return v;
+}
+function contactLines(d){
+  d=sanitizeDesign(d); var lines=[];
+  if(d.phone)lines.push({label:"Phone",value:d.phone});
+  if(d.whatsapp&&digitsOnly(d.whatsapp)!==digitsOnly(d.phone))lines.push({label:"WhatsApp",value:d.whatsapp});
+  if(d.email)lines.push({label:"Email",value:d.email});
+  if(d.website)lines.push({label:"Web",value:d.website.replace(/^https?:\/\//i,"")});
+  if(d.address)lines.push({label:"Address",value:d.address});
+  return lines;
+}
+function escapeVCard(v){return String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+function buildVCard(d){
+  d=sanitizeDesign(d);
+  var lines=["BEGIN:VCARD","VERSION:3.0"];
+  lines.push("FN:"+escapeVCard(d.name||d.business||"Contact"));
+  if(d.business)lines.push("ORG:"+escapeVCard(d.business));
+  if(d.title)lines.push("TITLE:"+escapeVCard(d.title));
+  if(d.phone)lines.push("TEL;TYPE=CELL:"+escapeVCard(d.phone));
+  if(d.whatsapp&&digitsOnly(d.whatsapp)!==digitsOnly(d.phone))lines.push("TEL;TYPE=WORK:"+escapeVCard(d.whatsapp));
+  if(d.email)lines.push("EMAIL:"+escapeVCard(d.email));
+  if(d.website)lines.push("URL:"+escapeVCard(normalizeUrl(d.website)));
+  if(d.address)lines.push("ADR;TYPE=WORK:;;"+escapeVCard(d.address)+";;;;");
+  if(d.tagline)lines.push("NOTE:"+escapeVCard(d.tagline));
+  lines.push("END:VCARD");
+  return lines.join("\r\n")+"\r\n";
+}
+function qrPayload(d){
+  d=sanitizeDesign(d);
+  if(d.qrMode==="none")return "";
+  if(d.qrMode==="whatsapp"){
+    var n=digitsOnly(d.whatsapp||d.phone);
+    return n?"https://wa.me/"+n:"";
+  }
+  if(d.qrMode==="website")return normalizeUrl(d.website);
+  return buildVCard(d);
+}
+function qrCaption(d){
+  d=sanitizeDesign(d);
+  if(d.qrMode==="whatsapp")return "Scan to chat on WhatsApp";
+  if(d.qrMode==="website")return "Scan to visit our website";
+  if(d.qrMode==="none")return "";
+  return "Scan to save my contact";
+}
+function wrapText(text,maxChars,maxLines){
+  var words=cleanText(text,300).split(" ").filter(Boolean), lines=[], cur="";
+  words.forEach(function(w){
+    if(!cur)cur=w;
+    else if((cur+" "+w).length<=maxChars)cur+=" "+w;
+    else{lines.push(cur);cur=w;}
+  });
+  if(cur)lines.push(cur);
+  if(lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,"")+"...";
+  }
+  return lines;
+}
+function fitSize(text,startSize,maxWidth,charRatio){
+  var size=startSize, ratio=charRatio||0.56;
+  while(size>18&&String(text||"").length*size*ratio>maxWidth)size-=2;
+  return size;
+}
+function printSheetLayout(){
+  var pageW=2480,pageH=3508,cols=2,rows=5,gapX=70,gapY=56;
+  var totalW=cols*CARD_W+(cols-1)*gapX, totalH=rows*CARD_H+(rows-1)*gapY;
+  var startX=Math.round((pageW-totalW)/2), startY=Math.round((pageH-totalH)/2);
+  var cells=[];
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)
+    cells.push({x:startX+c*(CARD_W+gapX),y:startY+r*(CARD_H+gapY),w:CARD_W,h:CARD_H});
+  return {pageW:pageW,pageH:pageH,cells:cells};
+}
+function slugify(v){
+  var s=cleanText(v,60).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s||"business-card";
+}
+function fileName(d,side){d=sanitizeDesign(d);return slugify(d.business||d.name)+"-card-"+side+".png";}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){return x&&typeof x==="object"&&x.design;}).slice(0,10).map(function(x){
+    return {date:cleanText(x.date,24),design:sanitizeDesign(x.design)};
+  });
+}
+function buildSummary(d){
+  d=sanitizeDesign(d);
+  var lines=["Business card made with DTZ Business Card Maker Studio"];
+  if(d.name)lines.push("Name: "+d.name);
+  if(d.business)lines.push("Business: "+d.business);
+  lines.push("Template: "+templateById(d.template).name);
+  lines.push("QR code: "+(qrCaption(d)||"None"));
+  lines.push("Make yours free: https://darktechzon.site/business-card-maker-studio/");
+  return lines.join("\n");
+}
+var SAMPLE={name:"Ahmed Khan",title:"Owner",business:"Khan Mobile Shop",tagline:"Mobile phones, accessories and easy repair",phone:"+92 300 0000000",whatsapp:"+92 300 0000000",email:"khanmobile@example.com",website:"khanmobile.example.com",address:"Main Bazaar, Lahore",template:"midnight",qrMode:"vcard"};
+/*PURE-END*/
+
+function $(id){return document.getElementById(id);}
+var logoImg=null, clearArmed=false;
+var inputs={name:"nameInput",title:"titleInput",business:"businessInput",tagline:"taglineInput",phone:"phoneInput",whatsapp:"whatsappInput",email:"emailInput",website:"websiteInput",address:"addressInput"};
+var state=sanitizeDesign(loadJson("dtz-bcard-settings",SAMPLE));
+
+function loadJson(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+function saveJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+
+function readForm(){
+  var d={template:state.template,qrMode:$("qrMode").value};
+  FIELDS.forEach(function(f){d[f]=$(inputs[f]).value;});
+  state=sanitizeDesign(d);
+  saveJson("dtz-bcard-settings",state);
+  return state;
+}
+function fillForm(d){
+  state=sanitizeDesign(d);
+  FIELDS.forEach(function(f){$(inputs[f]).value=state[f];});
+  $("qrMode").value=state.qrMode;
+  markTemplates(); render();
+}
+function markTemplates(){
+  var btns=$("templateGrid").querySelectorAll("button");
+  btns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tpl")===state.template);});
+}
+function buildTemplateGrid(){
+  var grid=$("templateGrid"); grid.innerHTML="";
+  TEMPLATES.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tpl"; b.setAttribute("data-tpl",t.id);
+    var sw=document.createElement("i"); sw.style.background=t.bg; sw.style.borderBottom="10px solid "+t.accent;
+    b.appendChild(sw); b.appendChild(document.createTextNode(t.name));
+    b.addEventListener("click",function(){state.template=t.id;readForm();markTemplates();render();});
+    grid.appendChild(b);
+  });
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawLogo(ctx,d,t,cx,cy,r){
+  ctx.save();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.clip();
+  if(logoImg){
+    var s=Math.max((r*2)/logoImg.width,(r*2)/logoImg.height);
+    ctx.drawImage(logoImg,cx-(logoImg.width*s)/2,cy-(logoImg.height*s)/2,logoImg.width*s,logoImg.height*s);
+  }else{
+    ctx.fillStyle=t.accent;ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.fillStyle=t.bg;ctx.font="800 "+Math.round(r*0.92)+"px Arial,sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(initials(d.name,d.business),cx,cy+2);
+  }
+  ctx.restore();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle=t.accent;ctx.lineWidth=5;ctx.stroke();
+}
+function text(ctx,value,x,y,size,color,weight,align){
+  ctx.fillStyle=color;ctx.font=(weight||700)+" "+size+"px Arial,sans-serif";
+  ctx.textAlign=align||"left";ctx.textBaseline="alphabetic";
+  ctx.fillText(value,x,y);
+}
+function drawQr(ctx,payload,x,y,size){
+  if(!payload||typeof qrcode==="undefined")return false;
+  try{
+    var qr=qrcode(0,"M"); qr.addData(payload); qr.make();
+    var count=qr.getModuleCount(), quiet=4, cell=size/(count+quiet*2);
+    ctx.fillStyle="#ffffff"; roundRect(ctx,x,y,size,size,18); ctx.fill();
+    ctx.fillStyle="#111827";
+    for(var r=0;r<count;r++)for(var c=0;c<count;c++)
+      if(qr.isDark(r,c))ctx.fillRect(x+(c+quiet)*cell,y+(r+quiet)*cell,Math.ceil(cell),Math.ceil(cell));
+    return true;
+  }catch(e){return false;}
+}
+
+function drawFront(ctx,d){
+  var t=templateById(d.template);
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,CARD_W,CARD_H);
+  var lines=contactLines(d);
+  var name=d.name||"Your Name", biz=d.business||"Your Business";
+  if(t.layout==="side"){
+    ctx.fillStyle=t.accent;ctx.fillRect(0,0,26,CARD_H);
+    ctx.fillStyle=t.panel;ctx.fillRect(26,0,300,CARD_H);
+    drawLogo(ctx,d,t,176,190,92);
+    wrapText(biz,16,2).forEach(function(ln,i){text(ctx,ln,176,350+i*40,fitSize(ln,34,270),t.text,800,"center");});
+    if(d.tagline)wrapText(d.tagline,24,2).forEach(function(ln,i){text(ctx,ln,176,452+i*30,23,t.muted,500,"center");});
+    text(ctx,name,392,150,fitSize(name,62,600),t.text,800);
+    if(d.title)text(ctx,d.title.toUpperCase(),394,202,27,t.accent,800);
+    ctx.fillStyle=t.accent;ctx.fillRect(394,232,120,6);
+    lines.slice(0,5).forEach(function(ln,i){
+      text(ctx,ln.label,394,300+i*56,24,t.muted,700);
+      text(ctx,ln.value,560,300+i*56,fitSize(ln.value,30,420),t.text,600);
+    });
+  }else if(t.layout==="top"){
+    ctx.fillStyle=t.panel;ctx.fillRect(0,0,CARD_W,190);
+    ctx.fillStyle=t.accent;ctx.fillRect(0,190,CARD_W,8);
+    drawLogo(ctx,d,t,130,95,66);
+    text(ctx,biz,232,92,fitSize(biz,52,760),t.text,800);
+    if(d.tagline)text(ctx,d.tagline,234,142,fitSize(d.tagline,28,760),t.muted,500);
+    text(ctx,name,80,300,fitSize(name,64,880),t.text,800);
+    if(d.title)text(ctx,d.title.toUpperCase(),82,350,27,t.accent,800);
+    lines.slice(0,4).forEach(function(ln,i){
+      var col=i%2,row=Math.floor(i/2),x=80+col*500,y=440+row*72;
+      text(ctx,ln.label,x,y,23,t.muted,700);
+      text(ctx,ln.value,x,y+38,fitSize(ln.value,29,440),t.text,600);
+    });
+  }else if(t.layout==="split"){
+    ctx.fillStyle=t.panel;ctx.fillRect(700,0,350,CARD_H);
+    drawLogo(ctx,d,t,875,190,96);
+    wrapText(biz,16,2).forEach(function(ln,i){text(ctx,ln,875,362+i*40,fitSize(ln,34,300),t.bg,800,"center");});
+    if(d.tagline)wrapText(d.tagline,24,2).forEach(function(ln,i){text(ctx,ln,875,472+i*30,23,t.bg,500,"center");});
+    text(ctx,name,70,150,fitSize(name,60,590),t.text,800);
+    if(d.title)text(ctx,d.title.toUpperCase(),72,202,27,t.accent,800);
+    ctx.fillStyle=t.accent;ctx.fillRect(72,232,120,6);
+    lines.slice(0,5).forEach(function(ln,i){
+      text(ctx,ln.label,72,300+i*56,24,t.muted,700);
+      text(ctx,ln.value,238,300+i*56,fitSize(ln.value,30,420),t.text,600);
+    });
+  }else{
+    ctx.strokeStyle=t.accent;ctx.lineWidth=4;ctx.strokeRect(34,34,CARD_W-68,CARD_H-68);
+    drawLogo(ctx,d,t,525,138,72);
+    text(ctx,name,525,292,fitSize(name,62,880),t.text,800,"center");
+    var sub=[d.title,biz].filter(Boolean).join("  |  ");
+    if(sub)text(ctx,sub,525,342,fitSize(sub,30,880),t.accent,700,"center");
+    if(d.tagline)text(ctx,d.tagline,525,392,fitSize(d.tagline,27,880),t.muted,500,"center");
+    var contact=lines.slice(0,3).map(function(ln){return ln.value;}).join("   ");
+    if(contact)text(ctx,contact,525,478,fitSize(contact,28,900),t.text,600,"center");
+    if(lines.length>3)text(ctx,lines.slice(3).map(function(ln){return ln.value;}).join("   "),525,526,26,t.muted,500,"center");
+  }
+}
+function drawBack(ctx,d){
+  var t=templateById(d.template);
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,CARD_W,CARD_H);
+  ctx.fillStyle=t.accent;ctx.fillRect(0,CARD_H-22,CARD_W,22);
+  var payload=qrPayload(d), hasQr=!!payload;
+  var cx=hasQr?330:525;
+  drawLogo(ctx,d,t,cx,205,104);
+  var biz=d.business||d.name||"Your Business";
+  wrapText(biz,hasQr?20:30,2).forEach(function(ln,i){
+    text(ctx,ln,cx,392+i*46,fitSize(ln,44,hasQr?560:900),t.text,800,"center");
+  });
+  if(d.tagline)wrapText(d.tagline,hasQr?32:52,2).forEach(function(ln,i){
+    text(ctx,ln,cx,500+i*34,26,t.muted,500,"center");
+  });
+  if(hasQr){
+    var ok=drawQr(ctx,payload,690,110,320);
+    text(ctx,ok?qrCaption(d):"QR unavailable offline",850,486,27,t.text,700,"center");
+    if(d.phone)text(ctx,d.phone,850,532,27,t.muted,600,"center");
+  }
+}
+function render(){
+  var d=readForm();
+  drawFront($("frontCanvas").getContext("2d"),d);
+  drawBack($("backCanvas").getContext("2d"),d);
+}
+function downloadBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function remember(d){
+  var list=sanitizeRecent(loadJson("dtz-bcard-recent",[]));
+  list.unshift({date:new Date().toISOString().slice(0,10),design:d});
+  saveJson("dtz-bcard-recent",sanitizeRecent(list));
+  renderRecent();
+}
+function renderRecent(){
+  var list=sanitizeRecent(loadJson("dtz-bcard-recent",[])), box=$("recentList");
+  box.innerHTML="";
+  if(!list.length){box.innerHTML='<p class="note">No saved designs yet. Download a card and it will appear here on this device.</p>';return;}
+  list.forEach(function(item){
+    var row=document.createElement("div");row.className="recentItem";
+    var left=document.createElement("div");
+    left.textContent=item.design.business||item.design.name||"Business card";
+    var small=document.createElement("small");
+    small.textContent=(item.design.name||"")+" - "+templateById(item.design.template).name+" - "+item.date;
+    left.appendChild(small);
+    var btn=document.createElement("button");btn.type="button";btn.textContent="Load";
+    btn.addEventListener("click",function(){fillForm(item.design);toast("Design loaded");window.scrollTo({top:0,behavior:"smooth"});});
+    row.appendChild(left);row.appendChild(btn);box.appendChild(row);
+  });
+}
+function downloadCard(side){
+  var d=readForm();
+  if(!d.name&&!d.business){toast("Add your name or business name first");return;}
+  var c=document.createElement("canvas");c.width=CARD_W;c.height=CARD_H;
+  if(side==="front")drawFront(c.getContext("2d"),d);else drawBack(c.getContext("2d"),d);
+  c.toBlob(function(blob){
+    if(!blob){toast("Download failed in this browser");return;}
+    downloadBlob(blob,fileName(d,side));remember(d);
+    $("status").textContent="Downloaded the "+side+" card at 1050 x 600 px. Test the QR code before printing many copies.";
+    toast("Card downloaded");
+  },"image/png");
+}
+function downloadSheet(side){
+  var d=readForm();
+  if(!d.name&&!d.business){toast("Add your name or business name first");return;}
+  var layout=printSheetLayout();
+  var c=document.createElement("canvas");c.width=layout.pageW;c.height=layout.pageH;
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,layout.pageW,layout.pageH);
+  layout.cells.forEach(function(cell){
+    ctx.save();ctx.translate(cell.x,cell.y);
+    if(side==="front")drawFront(ctx,d);else drawBack(ctx,d);
+    ctx.restore();
+    ctx.strokeStyle="#9ca3af";ctx.lineWidth=2;ctx.strokeRect(cell.x,cell.y,cell.w,cell.h);
+  });
+  c.toBlob(function(blob){
+    if(!blob){toast("Download failed in this browser");return;}
+    downloadBlob(blob,slugify(d.business||d.name)+"-a4-sheet-"+side+".png");remember(d);
+    $("status").textContent="A4 sheet downloaded with 10 cards. Print at 100 percent scale and cut along the guide lines.";
+    toast("Print sheet downloaded");
+  },"image/png");
+}
+
+FIELDS.forEach(function(f){$(inputs[f]).addEventListener("input",render);});
+$("qrMode").addEventListener("change",render);
+$("frontPngBtn").addEventListener("click",function(){downloadCard("front");});
+$("backPngBtn").addEventListener("click",function(){downloadCard("back");});
+$("sheetFrontBtn").addEventListener("click",function(){downloadSheet("front");});
+$("sheetBackBtn").addEventListener("click",function(){downloadSheet("back");});
+$("vcfBtn").addEventListener("click",function(){
+  var d=readForm();
+  downloadBlob(new Blob([buildVCard(d)],{type:"text/vcard"}),slugify(d.name||d.business)+".vcf");
+  toast("Contact file downloaded");
+});
+$("copyBtn").addEventListener("click",function(){
+  var textOut=buildSummary(readForm());
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(textOut).then(function(){toast("Summary copied");},function(){toast("Copy failed");});
+  else toast("Copy is not available in this browser");
+});
+$("shareBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(buildSummary(readForm())),"_blank");
+});
+$("sampleBtn").addEventListener("click",function(){fillForm(SAMPLE);toast("Sample design loaded");});
+$("clearBtn").addEventListener("click",function(){
+  var keep={template:state.template,qrMode:state.qrMode};
+  FIELDS.forEach(function(f){keep[f]="";});
+  fillForm(keep);toast("Details cleared");
+});
+$("logoInput").addEventListener("change",function(){
+  var file=this.files&&this.files[0]; if(!file)return;
+  if(file.size>8*1024*1024){toast("Logo is too large. Use an image under 8 MB.");return;}
+  var img=new Image();
+  img.onload=function(){logoImg=img;render();toast("Logo added");};
+  img.onerror=function(){toast("That image could not be opened");};
+  img.src=URL.createObjectURL(file);
+});
+$("removeLogoBtn").addEventListener("click",function(){logoImg=null;$("logoInput").value="";render();toast("Logo removed");});
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";return;}
+  clearArmed=false;this.textContent="Clear recent designs";
+  saveJson("dtz-bcard-recent",[]);renderRecent();toast("Recent designs cleared");
+});
+
+buildTemplateGrid();
+fillForm(state);
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
