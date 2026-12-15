@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Test Free Online | DTZ Typing Speed Test Studio</title>
+<meta name="description" content="Free typing speed test in your browser. Measure words per minute, accuracy and consistency with a daily challenge, personal bests and a result certificate. No signup.">
+<meta name="keywords" content="typing speed test, wpm test, typing test online free, words per minute, typing practice, daily typing challenge, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/typing-speed-test-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Typing Speed Test Studio: Free WPM Test">
+<meta property="og:description" content="Test your typing speed and accuracy, beat your personal best, take the daily challenge and download your result certificate. Free, no signup.">
+<meta property="og:url" content="https://darktechzon.site/typing-speed-test-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Typing Speed Test Studio","url":"https://darktechzon.site/typing-speed-test-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free typing speed test measuring words per minute, accuracy and consistency, with a daily challenge, personal bests and a downloadable result certificate. No signup."}</script>
+<style>
+/* Hallmark · genre: modern-minimal · tone: focused practice room · signature: the passage itself, large mono type with a live caret */
+/* critique: passage is the product; waive: splash colours are the shared DTZ snippet, canvas certificate colours read tokens */
+:root{
+  --paper:#10141d; --ink:#eef2f8; --muted:#9aa7ba; --card:#171e2b; --line:#2a3548;
+  --accent:#f5b53f; --accent-ink:#221a05; --soft:#1e2839; --good:#3ecf8e; --bad:#ff6b5e; --badbg:rgba(255,107,94,.16);
+  --radius:14px; --shadow:rgba(0,0,0,.45);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px var(--shadow)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+select,input[type=text]{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:var(--font);font-size:15px}
+button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:10px 16px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+#passage{font-family:var(--mono);font-size:clamp(19px,3.4vw,25px);line-height:1.75;letter-spacing:.01em;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;cursor:text;user-select:none;min-height:150px;overflow-wrap:break-word}
+#passage .ch{color:var(--muted);border-radius:3px}
+#passage .ch.ok{color:var(--good)}
+#passage .ch.err{color:var(--bad);background:var(--badbg)}
+#passage .ch.cur{box-shadow:inset 2px 0 0 var(--accent)}
+#typeBox{position:absolute;opacity:0;pointer-events:none;height:1px;width:1px}
+.hint{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.bar{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--accent);width:0%}
+.result{display:none;margin-top:16px;border:1px solid var(--accent);border-radius:12px;padding:16px;background:var(--soft)}
+.result.show{display:block}
+.result h2{margin:0 0 4px;font-size:24px}
+.result p{margin:4px 0;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2.sec{font-size:20px;margin:0 0 10px}
+ul.recent{list-style:none;margin:0;padding:0}
+ul.recent li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ul.recent li:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:13.5px;margin-top:28px}
+footer a{color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 18px;border-radius:99px;display:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Free tools, no signup</small></div>
+</header>
+<h1>Typing Speed Test</h1>
+<p class="lede">Tap the passage and start typing. Your words per minute, accuracy and consistency update live, and the daily challenge is the same passage for everyone.</p>
+
+<section class="card" aria-label="Typing test">
+<div class="controls">
+<div class="field"><label for="category">Passage type</label>
+<select id="category">
+<option value="general">General English</option>
+<option value="tech">Tech and computers</option>
+<option value="pakistan">Pakistan</option>
+<option value="roman">Roman Urdu</option>
+<option value="code">Code and numbers</option>
+</select></div>
+<div class="field"><label for="duration">Test length</label>
+<select id="duration">
+<option value="15">15 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">60 seconds</option>
+<option value="120">120 seconds</option>
+</select></div>
+<button id="newBtn" type="button">New passage</button>
+<button id="dailyBtn" type="button" class="secondary">Daily challenge</button>
+<button id="restartBtn" type="button" class="secondary">Restart</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="statWpm">0</b><span>words per minute</span></div>
+<div class="stat"><b id="statAcc">100%</b><span>accuracy</span></div>
+<div class="stat"><b id="statTime">30</b><span>seconds left</span></div>
+<div class="stat"><b id="statBest">-</b><span>personal best</span></div>
+</div>
+
+<div id="passage" role="textbox" aria-label="Typing passage. Tap here and type the text." tabindex="0"></div>
+<input id="typeBox" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the passage here">
+<div class="bar"><i id="progressBar"></i></div>
+<p class="hint" id="hint">Tap the passage, then type. The timer starts on your first key. Backspace fixes mistakes. Nothing is uploaded.</p>
+
+<div class="result" id="result" aria-live="polite">
+<h2 id="resultTitle">Result</h2>
+<p id="resultLine"></p>
+<p id="resultLevel"></p>
+<div class="actions">
+<button id="againBtn" type="button">Try again</button>
+<button id="certBtn" type="button" class="secondary">Download certificate PNG</button>
+<button id="copyBtn" type="button" class="secondary">Copy summary</button>
+<button id="shareBtn" type="button" class="secondary">Share on WhatsApp</button>
+</div>
+</div>
+</section>
+
+<div class="grid">
+<section class="card">
+<h2 class="sec">Recent results</h2>
+<ul class="recent" id="recentList"><li>No results yet. Finish a test and it will appear here.</li></ul>
+<div class="actions"><button id="clearBtn" type="button" class="secondary">Clear history</button></div>
+</section>
+<section class="card">
+<h2 class="sec">What your speed means</h2>
+<table>
+<tr><th>Speed</th><th>Level</th></tr>
+<tr><td>Under 20 WPM</td><td>Beginner, keep practising daily</td></tr>
+<tr><td>20 to 35 WPM</td><td>Average phone and casual typing</td></tr>
+<tr><td>35 to 50 WPM</td><td>Good office and student speed</td></tr>
+<tr><td>50 to 70 WPM</td><td>Fast, professional level</td></tr>
+<tr><td>70 WPM and above</td><td>Expert typist</td></tr>
+</table>
+<p class="hint">One word counts as five characters, the standard typing-test rule. Accuracy matters as much as speed, so slow down a little if errors climb.</p>
+</section>
+</div>
+
+<footer>
+<p>More free tools at <a href="https://darktechzon.site/">darktechzon.site</a>. Learn. Build. Secure.</p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+/*CORE-START*/
+var PASSAGES={
+general:["the quick brown fox jumps over the lazy dog near the river bank","good habits grow slowly when you practise a little every single day","a clear mind and a steady hand can finish almost any hard task","reading good books opens doors that money alone can never open","the morning sun rose over the quiet town and birds began to sing","small steps taken with care will carry you farther than big leaps","honest work done on time earns trust that lasts for many years","when the rain stopped the children ran outside to play in the park"],
+tech:["a strong password and two factor login keep your account safe online","the new phone has a bright screen a fast chip and a long battery life","free tools on the web help students learn build and secure their work","always back up your files before you update the system or change a disk","a fast website loads in seconds and keeps visitors coming back again","learn one new skill each month and your future self will thank you","the keyboard shortcut saves time when you repeat the same task daily","good code is simple to read easy to test and hard to break by mistake"],
+pakistan:["karachi is the largest city of pakistan and a busy port on the sea","lahore is famous for its old fort its gardens and its tasty food","the mountains of gilgit baltistan draw travellers from all over the world","cricket is loved in every street and village across pakistan","multan is known as the city of saints and sweet mangoes in summer","the indus river flows from the high mountains down to the arabian sea","islamabad sits at the foot of the margalla hills with wide green roads","hard working people in every province keep the country moving forward"],
+roman:["mehnat karne walon ki kabhi haar nahi hoti ye baat hamesha yaad rakho","aaj ka kaam kal par mat choro warna waqt haath se nikal jaye ga","ilm hasil karna har insan par farz hai aur ye roshni ka rasta hai","dost wohi hota hai jo mushkil waqt mein saath khara rahe hamesha","sabar aur shukar se zindagi mein sukoon aur barkat dono aate hain","apne walidain ki khidmat karo kyun ke un ki dua sab se bari daulat hai","waqt ki qadar karo kyun ke guzra hua waqt kabhi wapas nahi aata","sach bolna asaan nahi lekin is ka phal hamesha meetha hota hai"],
+code:["const total = price * count + tax; return total.toFixed(2);","if (user.isLoggedIn && user.score >= 100) { showBadge(); }","for (let i = 0; i < 10; i++) { console.log(i * i); }","fetch('/api/data').then(r => r.json()).then(show).catch(fail);","the order 4821 was placed on 2026-12-15 for 1750 rupees only","call 0300 1234567 between 9 and 5 from monday to friday please","version 2.4.1 fixed 38 bugs and cut load time by 42 percent","mix 250 grams flour 2 eggs 100 ml milk and a pinch of salt"]
+};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function buildPassage(category,seed,seconds){
+  var pool=PASSAGES[category]||PASSAGES.general;
+  var rnd=mulberry32(seed>>>0);
+  var order=pool.map(function(_,i){return i});
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+  var target=Math.max(160,Math.round(seconds*7));
+  var out=[],len=0,k=0;
+  while(len<target){var s=pool[order[k%order.length]];out.push(s);len+=s.length+1;k++}
+  return out.join(" ");
+}
+function dailySeed(dateStr){return hashStr("dtz-daily-"+dateStr)}
+function computeStats(target,typed,seconds){
+  var n=Math.min(typed.length,target.length),correct=0;
+  for(var i=0;i<n;i++){if(typed[i]===target[i])correct++}
+  var errors=n-correct;
+  var mins=Math.max(seconds,0.001)/60;
+  var gross=n/5/mins, net=correct/5/mins;
+  return{typed:n,correct:correct,errors:errors,
+    accuracy:n?Math.round(correct/n*100):100,
+    grossWpm:Math.round(gross),wpm:Math.round(net),
+    words:Math.round(n/5)};
+}
+function consistency(samples){
+  if(!samples||samples.length<2)return 100;
+  var mean=samples.reduce(function(a,b){return a+b},0)/samples.length;
+  if(mean<=0)return 100;
+  var v=samples.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/samples.length;
+  var cv=Math.sqrt(v)/mean;
+  return Math.max(0,Math.min(100,Math.round(100-cv*100)));
+}
+function levelFor(wpm){
+  if(wpm<20)return"Beginner";
+  if(wpm<35)return"Average";
+  if(wpm<50)return"Good";
+  if(wpm<70)return"Fast professional";
+  return"Expert";
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(function(r){return r&&isFinite(r.wpm)&&isFinite(r.accuracy)})
+    .slice(0,10).map(function(r){return{wpm:Math.max(0,Math.round(r.wpm)),
+      accuracy:Math.max(0,Math.min(100,Math.round(r.accuracy))),
+      seconds:[15,30,60,120].indexOf(r.seconds)>=0?r.seconds:30,
+      category:String(r.category||"general").slice(0,20),
+      daily:!!r.daily,date:String(r.date||"").slice(0,30)}});
+}
+function summaryText(r){
+  return "My typing speed: "+r.wpm+" WPM, "+r.accuracy+"% accuracy, "+r.consistency+"% consistency ("+r.seconds+"s test, "+levelFor(r.wpm)+") on DTZ Typing Speed Test Studio. Try it free: https://darktechzon.site/typing-speed-test-studio/";
+}
+/*CORE-END*/
+
+var $=function(id){return document.getElementById(id)};
+var state={target:"",typed:"",started:0,timer:null,seconds:30,category:"general",daily:false,finished:false,samples:[],lastSampleAt:0,lastTypedLen:0,lastResult:null,clearArmed:false};
+function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none"},2200)}
+function bestKey(){return "dtz-typing-best-"+state.category+"-"+state.seconds+(state.daily?"-daily":"")}
+function showBest(){var b=localStorage.getItem(bestKey());$("statBest").textContent=b?b+" WPM":"-"}
+function render(){
+  var p=$("passage");p.innerHTML="";
+  for(var i=0;i<state.target.length;i++){
+    var s=document.createElement("span");s.className="ch";
+    if(i<state.typed.length)s.className+=" "+(state.typed[i]===state.target[i]?"ok":"err");
+    if(i===state.typed.length)s.className+=" cur";
+    s.textContent=state.target[i];p.appendChild(s);
+  }
+  var elapsed=state.started?(Date.now()-state.started)/1000:0;
+  var st=computeStats(state.target,state.typed,Math.max(elapsed,1));
+  $("statWpm").textContent=state.typed.length?st.wpm:0;
+  $("statAcc").textContent=st.accuracy+"%";
+  $("progressBar").style.width=Math.min(100,state.typed.length/state.target.length*100)+"%";
+}
+function setup(daily){
+  clearInterval(state.timer);
+  state.category=$("category").value;state.seconds=parseInt($("duration").value,10);
+  state.daily=!!daily;state.typed="";state.started=0;state.finished=false;state.samples=[];state.lastTypedLen=0;
+  var seed=daily?dailySeed(new Date().toISOString().slice(0,10)):Math.floor(Math.random()*1e9);
+  state.target=buildPassage(state.category,seed,state.seconds);
+  $("typeBox").value="";$("statTime").textContent=state.seconds;
+  $("result").className="result";
+  $("hint").textContent=daily?"Daily challenge loaded. Same passage for everyone today. Tap and type.":"Tap the passage, then type. The timer starts on your first key. Backspace fixes mistakes. Nothing is uploaded.";
+  showBest();render();
+}
+function tick(){
+  var left=state.seconds-(Date.now()-state.started)/1000;
+  $("statTime").textContent=Math.max(0,Math.ceil(left));
+  if(Date.now()-state.lastSampleAt>=1000){
+    state.samples.push(state.typed.length-state.lastTypedLen);
+    state.lastTypedLen=state.typed.length;state.lastSampleAt=Date.now();
+  }
+  render();
+  if(left<=0)finish();
+}
+function finish(){
+  if(state.finished)return;state.finished=true;clearInterval(state.timer);
+  var elapsed=state.started?Math.min(state.seconds,(Date.now()-state.started)/1000):state.seconds;
+  var st=computeStats(state.target,state.typed,Math.max(elapsed,1));
+  var r={wpm:st.wpm,grossWpm:st.grossWpm,accuracy:st.accuracy,errors:st.errors,words:st.words,
+    consistency:consistency(state.samples),seconds:state.seconds,category:state.category,daily:state.daily,
+    date:new Date().toISOString().slice(0,10)};
+  state.lastResult=r;
+  var prev=parseInt(localStorage.getItem(bestKey())||"0",10);
+  var isBest=r.wpm>prev&&r.typed!==0;
+  if(r.wpm>prev)localStorage.setItem(bestKey(),String(r.wpm));
+  showBest();
+  var recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-typing-recent")||"[]"));
+  recent.unshift(r);recent=sanitizeRecent(recent);
+  localStorage.setItem("dtz-typing-recent",JSON.stringify(recent));renderRecent();
+  $("resultTitle").textContent=r.wpm+" WPM"+(isBest?" - new personal best":"");
+  $("resultLine").textContent=r.accuracy+"% accuracy, "+r.consistency+"% consistency, "+r.errors+" errors, about "+r.words+" words in "+r.seconds+" seconds"+(r.daily?", daily challenge":"")+".";
+  $("resultLevel").textContent="Level: "+levelFor(r.wpm)+". "+(r.accuracy<90?"Slow down a little and accuracy will lift your score.":"Clean typing. Try a longer test or the code passage next.");
+  $("result").className="result show";
+  $("hint").textContent="Test finished. Try again, download your certificate, or challenge a friend on WhatsApp.";
+}
+function renderRecent(){
+  var recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-typing-recent")||"[]"));
+  var ul=$("recentList");ul.innerHTML="";
+  if(!recent.length){ul.innerHTML="<li>No results yet. Finish a test and it will appear here.</li>";return}
+  recent.forEach(function(r){
+    var li=document.createElement("li");
+    li.textContent=r.wpm+" WPM, "+r.accuracy+"% accuracy, "+r.seconds+"s, "+r.category+(r.daily?", daily":"")+" - "+r.date;
+    ul.appendChild(li);
+  });
+}
+$("passage").addEventListener("click",function(){$("typeBox").focus()});
+$("passage").addEventListener("keydown",function(){$("typeBox").focus()});
+$("typeBox").addEventListener("input",function(){
+  if(state.finished)return;
+  var v=$("typeBox").value;
+  if(v.length>state.target.length)v=v.slice(0,state.target.length);
+  if(!state.started&&v.length>0){state.started=Date.now();state.lastSampleAt=Date.now();state.timer=setInterval(tick,200)}
+  state.typed=v;render();
+  if(state.typed.length>=state.target.length)finish();
+});
+$("newBtn").addEventListener("click",function(){setup(false);$("typeBox").focus()});
+$("dailyBtn").addEventListener("click",function(){setup(true);$("typeBox").focus();toast("Daily challenge loaded")});
+$("restartBtn").addEventListener("click",function(){setup(state.daily);$("typeBox").focus()});
+$("againBtn").addEventListener("click",function(){setup(state.daily);$("typeBox").focus()});
+$("category").addEventListener("change",function(){setup(false)});
+$("duration").addEventListener("change",function(){setup(false)});
+$("clearBtn").addEventListener("click",function(){
+  if(!state.clearArmed){state.clearArmed=true;$("clearBtn").textContent="Tap again to clear";return}
+  state.clearArmed=false;$("clearBtn").textContent="Clear history";
+  localStorage.removeItem("dtz-typing-recent");renderRecent();toast("History cleared");
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!state.lastResult)return;
+  var text=summaryText(state.lastResult);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied")},function(){toast(text)})}
+  else toast(text);
+});
+$("shareBtn").addEventListener("click",function(){
+  if(!state.lastResult)return;
+  window.open("https://wa.me/?text="+encodeURIComponent(summaryText(state.lastResult)),"_blank");
+});
+$("certBtn").addEventListener("click",function(){
+  var r=state.lastResult;if(!r)return;
+  var cs=getComputedStyle(document.documentElement);
+  var c=document.createElement("canvas");c.width=1200;c.height=800;
+  var x=c.getContext("2d");
+  x.fillStyle=cs.getPropertyValue("--paper").trim();x.fillRect(0,0,1200,800);
+  x.strokeStyle=cs.getPropertyValue("--accent").trim();x.lineWidth=6;x.strokeRect(36,36,1128,728);
+  x.textAlign="center";
+  x.fillStyle=cs.getPropertyValue("--accent").trim();x.font="700 34px Arial";
+  x.fillText("DARK TECH ZONE",600,130);
+  x.fillStyle=cs.getPropertyValue("--ink").trim();x.font="700 54px Arial";
+  x.fillText("Typing Speed Certificate",600,215);
+  x.font="800 150px Arial";x.fillText(r.wpm+" WPM",600,400);
+  x.font="400 34px Arial";x.fillStyle=cs.getPropertyValue("--muted").trim();
+  x.fillText(r.accuracy+"% accuracy  ·  "+r.consistency+"% consistency  ·  "+levelFor(r.wpm),600,480);
+  x.fillText(r.seconds+" second test  ·  "+r.category+(r.daily?"  ·  daily challenge":"")+"  ·  "+r.date,600,540);
+  x.font="400 28px Arial";
+  x.fillText("darktechzon.site/typing-speed-test-studio",600,660);
+  var a=document.createElement("a");
+  a.download="dtz-typing-certificate-"+r.wpm+"wpm.png";
+  a.href=c.toDataURL("image/png");a.click();toast("Certificate downloaded");
+});
+try{
+  var saved=JSON.parse(localStorage.getItem("dtz-typing-settings")||"{}");
+  if(saved.category&&PASSAGES[saved.category])$("category").value=saved.category;
+  if([15,30,60,120].indexOf(saved.seconds)>=0)$("duration").value=String(saved.seconds);
+}catch(e){}
+["category","duration"].forEach(function(id){$(id).addEventListener("change",function(){
+  localStorage.setItem("dtz-typing-settings",JSON.stringify({category:$("category").value,seconds:parseInt($("duration").value,10)}));
+})});
+setup(false);renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
