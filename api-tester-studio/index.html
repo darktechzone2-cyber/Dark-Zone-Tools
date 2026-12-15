@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Tester Online Free | DTZ API Tester Studio</title>
+<meta name="description" content="Test REST APIs free in your browser: send GET, POST, PUT, PATCH and DELETE requests, inspect status, headers and JSON, copy cURL. No signup, no install.">
+<meta name="keywords" content="api tester online free, rest api tester, test api online, postman alternative free, curl generator, json api tester, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/api-tester-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ API Tester Studio: Free REST API Tester Online">
+<meta property="og:description" content="Send API requests from your browser, inspect status, time, headers and JSON, run simple checks and copy cURL. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/api-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ API Tester Studio","url":"https://www.darktechzon.site/api-tester-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online REST API tester: send requests, inspect responses, run checks and copy cURL, all in the browser with no signup."}</script>
+<style>
+/* Hallmark - genre: developer console - tone: precise, instrument-like - signature: the request bar itself */
+:root{
+  --paper:#f4f2ec; --ink:#17202b; --muted:#5c6875; --card:#fffdf8; --line:#ddd6c7;
+  --accent:#0b6e5d; --accent-ink:#f2fffb; --soft:#e7f0ec; --console:#101820; --console-ink:#d7e6dd;
+  --ok:#137547; --warn:#9a6a00; --bad:#b3261e; --radius:14px; --shadow:rgba(23,32,43,.14);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --mono:ui-monospace,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px;box-shadow:0 8px 24px var(--shadow)}
+.panel h2{margin:0 0 10px;font-size:19px}
+.reqbar{display:flex;gap:8px;flex-wrap:wrap}
+.reqbar select{flex:0 0 118px;font-weight:800}
+.reqbar input{flex:1 1 220px;font-family:var(--mono);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.on{background:var(--soft);outline:2px solid var(--accent);outline-offset:-2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{font-family:var(--mono);font-size:13px;resize:vertical}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.presets{grid-template-columns:minmax(0,1fr)}}
+.presets button{text-align:left;padding:10px 12px}
+.presets small{display:block;color:var(--muted);font-weight:600;font-family:var(--mono);font-size:11px;overflow-wrap:anywhere}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.stats b{font-size:20px}
+.stats span{color:var(--muted);font-size:13px;display:block}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:800;font-size:13px}
+.pill.ok{background:var(--soft);color:var(--ok)}
+.pill.warn{background:#fdf3d7;color:var(--warn)}
+.pill.bad{background:#fbe9e7;color:var(--bad)}
+.console{background:var(--console);color:var(--console-ink);border-radius:10px;padding:14px;font-family:var(--mono);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;margin:0}
+.note{color:var(--muted);font-size:14px}
+.err{background:#fbe9e7;border:1px solid var(--bad);border-radius:10px;padding:12px 14px;margin-top:14px}
+.checkline{font-weight:700;margin-top:8px}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-family:var(--mono);font-weight:700;width:38%}
+.recentItem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.recentItem small{color:var(--muted);display:block;font-family:var(--mono);overflow-wrap:anywhere}
+.recentItem button{padding:7px 12px}
+ul{padding-left:20px;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--accent-ink);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div class="brand">Dark Tech Zone<small>Free tools, no signup</small></div>
+</header>
+
+<h1>API Tester Studio</h1>
+<p class="lede">Send REST API requests straight from your browser and inspect the real response: status, time, size, headers and JSON. Run simple checks, copy the same request as cURL, and keep a private history on this device. Nothing is uploaded to Dark Tech Zone; your browser talks directly to the API you enter.</p>
+
+<div class="panel">
+  <h2>Try a public API</h2>
+  <div class="presets" id="presets"></div>
+  <p class="note">These public demo APIs allow browser requests. Your own API must also allow CORS, or the browser will block the response (explained below).</p>
+</div>
+
+<div class="grid">
+<section class="panel" aria-label="Request">
+  <h2>Request</h2>
+  <div class="reqbar">
+    <select id="method" aria-label="HTTP method">
+      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option>
+    </select>
+    <input id="url" type="url" inputmode="url" placeholder="https://api.example.com/users/1" value="https://jsonplaceholder.typicode.com/posts/1">
+    <button id="send" class="primary" type="button">Send</button>
+  </div>
+
+  <label for="headers">Headers (one per line, Name: value)</label>
+  <textarea id="headers" rows="3" placeholder="Accept: application/json"></textarea>
+
+  <label for="bodyType">Body type</label>
+  <select id="bodyType">
+    <option value="none">No body</option>
+    <option value="json" selected>JSON</option>
+    <option value="text">Plain text</option>
+    <option value="form">Form (key=value&amp;key2=value2)</option>
+  </select>
+  <label for="body">Body (used by POST, PUT and PATCH)</label>
+  <textarea id="body" rows="6" placeholder='{"title":"hello","body":"from DTZ","userId":1}'></textarea>
+  <div class="row">
+    <button id="prettyBody" type="button">Format JSON body</button>
+    <button id="copyCurl" type="button">Copy as cURL</button>
+    <button id="clearReq" type="button">Clear</button>
+  </div>
+
+  <label for="expectStatus">Check: expected status (optional, e.g. 200)</label>
+  <input id="expectStatus" type="number" min="100" max="599" placeholder="200">
+  <label for="expectText">Check: response must contain (optional)</label>
+  <input id="expectText" type="text" placeholder="userId">
+  <p class="note">Safety: never paste a real secret key into a shared computer. This page never sends your headers anywhere except the API address you enter, and history below stores header names only, never their values.</p>
+</section>
+
+<section class="panel" aria-label="Response">
+  <h2>Response</h2>
+  <div class="stats">
+    <div><span>Status</span><b id="statStatus">-</b></div>
+    <div><span>Time</span><b id="statTime">-</b></div>
+    <div><span>Size</span><b id="statSize">-</b></div>
+    <div><span>Verdict</span><b id="statVerdict">-</b></div>
+  </div>
+  <div id="checks"></div>
+  <div id="errorBox"></div>
+  <label for="jsonPath">Find a value in JSON (e.g. $.title or $.data[0].id)</label>
+  <div class="reqbar">
+    <input id="jsonPath" type="text" placeholder="$.title">
+    <button id="findPath" type="button">Find</button>
+  </div>
+  <p id="pathResult" class="note"></p>
+  <div class="row">
+    <button id="viewPretty" class="on" type="button">Pretty</button>
+    <button id="viewRaw" type="button">Raw</button>
+    <button id="copyBody" type="button">Copy response</button>
+    <button id="downloadBody" type="button">Download response</button>
+  </div>
+  <label>Body</label>
+  <pre class="console" id="respBody">Press Send, or pick a public API above.</pre>
+  <label>Response headers</label>
+  <div id="respHeaders"><p class="note">No response yet.</p></div>
+</section>
+</div>
+
+<section class="panel">
+  <h2>Recent requests on this device</h2>
+  <div id="recent"><p class="note">No requests yet.</p></div>
+  <div class="row">
+    <button id="clearRecent" type="button">Clear history</button>
+    <button id="shareWa" type="button">Share on WhatsApp</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Why a request can fail in the browser</h2>
+  <ul>
+    <li><b>CORS:</b> the API must send an Access-Control-Allow-Origin header for this site. If it does not, the browser hides the response even though the API may be fine in Postman or cURL. Use Copy as cURL to test the same request outside the browser.</li>
+    <li><b>Mixed content:</b> an https page cannot call a plain http API. Use the https address of the API.</li>
+    <li><b>Wrong address or server down:</b> check the URL, then try one of the public presets above to confirm your connection works.</li>
+    <li><b>Timeout:</b> requests here stop after 20 seconds so the page never hangs forever.</li>
+  </ul>
+</section>
+
+<footer>DTZ API Tester Studio by Dark Tech Zone. Free forever, no account, no API key needed for this tool itself. Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/*CORE-START*/
+var METHODS=["GET","POST","PUT","PATCH","DELETE","HEAD"];
+var PRESETS=[
+ {name:"JSONPlaceholder post",method:"GET",url:"https://jsonplaceholder.typicode.com/posts/1",headers:"Accept: application/json",bodyType:"none",body:"",expectStatus:"200",expectText:"userId"},
+ {name:"GitHub user octocat",method:"GET",url:"https://api.github.com/users/octocat",headers:"Accept: application/vnd.github+json",bodyType:"none",body:"",expectStatus:"200",expectText:"login"},
+ {name:"JSONPlaceholder create post",method:"POST",url:"https://jsonplaceholder.typicode.com/posts",headers:"Accept: application/json",bodyType:"json",body:"{\"title\":\"hello\",\"body\":\"from DTZ\",\"userId\":1}",expectStatus:"201",expectText:"hello"},
+ {name:"Agify name guess",method:"GET",url:"https://api.agify.io?name=hassnain",headers:"Accept: application/json",bodyType:"none",body:"",expectStatus:"200",expectText:"age"}
+];
+function normalizeUrl(raw){
+  var s=String(raw||"").trim();
+  if(!s) return {ok:false,error:"Enter an API address first."};
+  if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) s="https://"+s;
+  var u;
+  try{u=new URL(s);}catch(e){return {ok:false,error:"That address is not a valid URL."};}
+  if(u.protocol!=="https:"&&u.protocol!=="http:") return {ok:false,error:"Only http and https API addresses work here."};
+  return {ok:true,url:u.toString(),host:u.host};
+}
+function parseHeaders(text){
+  var out={},errors=[];
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    var t=line.trim(); if(!t) return;
+    var i=t.indexOf(":");
+    if(i<1){errors.push(t);return;}
+    var name=t.slice(0,i).trim(),value=t.slice(i+1).trim();
+    if(!/^[A-Za-z0-9-]+$/.test(name)){errors.push(t);return;}
+    out[name]=value;
+  });
+  return {headers:out,errors:errors};
+}
+function headerNamesOnly(headers){return Object.keys(headers||{});}
+function contentTypeFor(bodyType){
+  if(bodyType==="json")return "application/json";
+  if(bodyType==="form")return "application/x-www-form-urlencoded";
+  if(bodyType==="text")return "text/plain";
+  return "";
+}
+function buildRequest(input){
+  var m=String(input.method||"GET").toUpperCase();
+  if(METHODS.indexOf(m)<0) return {ok:false,error:"Pick a valid HTTP method."};
+  var n=normalizeUrl(input.url);
+  if(!n.ok) return n;
+  var h=parseHeaders(input.headers);
+  if(h.errors.length) return {ok:false,error:"Fix these header lines (Name: value): "+h.errors.join(" | ")};
+  var headers={}; Object.keys(h.headers).forEach(function(k){headers[k]=h.headers[k];});
+  var body=null,bodyType=input.bodyType||"none";
+  var canBody=(m==="POST"||m==="PUT"||m==="PATCH");
+  if(canBody&&bodyType!=="none"&&String(input.body||"").trim()!==""){
+    body=String(input.body);
+    if(bodyType==="json"){
+      try{JSON.parse(body);}catch(e){return {ok:false,error:"Body is not valid JSON: "+e.message};}
+    }
+    var hasCt=Object.keys(headers).some(function(k){return k.toLowerCase()==="content-type";});
+    if(!hasCt) headers["Content-Type"]=contentTypeFor(bodyType);
+  }
+  return {ok:true,method:m,url:n.url,host:n.host,headers:headers,body:body,bodyType:canBody?bodyType:"none"};
+}
+function shellQuote(s){return "'"+String(s).replace(/'/g,"'\\''")+"'";}
+function buildCurl(req){
+  var parts=["curl","-X",req.method,shellQuote(req.url)];
+  Object.keys(req.headers||{}).forEach(function(k){parts.push("-H",shellQuote(k+": "+req.headers[k]));});
+  if(req.body!=null) parts.push("--data",shellQuote(req.body));
+  return parts.join(" ");
+}
+function statusClass(status){
+  if(status>=200&&status<300)return "ok";
+  if(status>=300&&status<500)return "warn";
+  return "bad";
+}
+function statusLabel(status){
+  var map={200:"OK",201:"Created",204:"No Content",301:"Moved Permanently",302:"Found",304:"Not Modified",400:"Bad Request",401:"Unauthorized",403:"Forbidden",404:"Not Found",405:"Method Not Allowed",422:"Unprocessable Entity",429:"Too Many Requests",500:"Internal Server Error",502:"Bad Gateway",503:"Service Unavailable"};
+  return map[status]||"";
+}
+function formatBytes(n){
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1)+" KB";
+  return (n/(1024*1024)).toFixed(2)+" MB";
+}
+function prettyJson(text){
+  try{return {ok:true,text:JSON.stringify(JSON.parse(text),null,2)};}
+  catch(e){return {ok:false,text:String(text||"")};}
+}
+function getJsonPath(obj,path){
+  var p=String(path||"").trim();
+  if(p==="$"||p==="")return {ok:true,value:obj};
+  if(p.charAt(0)!=="$")return {ok:false,error:"Start the path with $ e.g. $.title"};
+  var rest=p.slice(1),cur=obj;
+  var re=/\.([A-Za-z0-9_]+)|\[(\d+)\]/g,m,consumed=0;
+  while((m=re.exec(rest))!==null){
+    if(m.index!==consumed)return {ok:false,error:"Path part not understood near: "+rest.slice(consumed)};
+    consumed=re.lastIndex;
+    var key=m[1]!==undefined?m[1]:Number(m[2]);
+    if(cur===null||typeof cur!=="object"||!(key in cur))return {ok:false,error:"Not found: "+p};
+    cur=cur[key];
+  }
+  if(consumed!==rest.length)return {ok:false,error:"Path part not understood near: "+rest.slice(consumed)};
+  return {ok:true,value:cur};
+}
+function runChecks(status,bodyText,expectStatus,expectText){
+  var checks=[];
+  var es=String(expectStatus||"").trim();
+  if(es!==""){
+    var want=Number(es);
+    checks.push({label:"Status is "+want,pass:status===want,detail:"got "+status});
+  }
+  var et=String(expectText||"");
+  if(et!==""){
+    checks.push({label:"Response contains \""+et+"\"",pass:String(bodyText||"").indexOf(et)>=0,detail:String(bodyText||"").indexOf(et)>=0?"found":"not found"});
+  }
+  return checks;
+}
+function sanitizeHistoryEntry(req,status,ms,when){
+  return {method:req.method,url:req.url,headerNames:headerNamesOnly(req.headers),bodyType:req.bodyType||"none",status:status||0,ms:Math.round(ms||0),when:when||0};
+}
+function summaryText(req,status,ms,size){
+  return "DTZ API Tester: "+req.method+" "+req.url+" -> "+status+(statusLabel(status)?" "+statusLabel(status):"")+" in "+Math.round(ms)+" ms, "+formatBytes(size)+". Free tool: https://www.darktechzon.site/api-tester-studio/";
+}
+/*CORE-END*/
+
+var $=function(id){return document.getElementById(id);};
+var lastResponse=null,viewMode="pretty",clearArmed=false;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function currentInput(){
+  return {method:$("method").value,url:$("url").value,headers:$("headers").value,bodyType:$("bodyType").value,body:$("body").value};
+}
+function loadPreset(p){
+  $("method").value=p.method;$("url").value=p.url;$("headers").value=p.headers;
+  $("bodyType").value=p.bodyType;$("body").value=p.body;
+  $("expectStatus").value=p.expectStatus;$("expectText").value=p.expectText;
+  toast(p.name+" loaded. Press Send.");
+}
+PRESETS.forEach(function(p){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML=esc(p.method+" - "+p.name)+"<small>"+esc(p.url)+"</small>";
+  b.addEventListener("click",function(){loadPreset(p);});
+  $("presets").appendChild(b);
+});
+function renderRecent(){
+  var list=[];
+  try{list=JSON.parse(localStorage.getItem("dtz-api-tester-history")||"[]");}catch(e){list=[];}
+  if(!list.length){$("recent").innerHTML='<p class="note">No requests yet.</p>';return;}
+  $("recent").innerHTML="";
+  list.forEach(function(item){
+    var d=document.createElement("div");d.className="recentItem";
+    var left=document.createElement("div");
+    left.innerHTML="<b>"+esc(item.method)+"</b> "+esc(item.status||"failed")+" - "+esc(item.ms)+" ms<small>"+esc(item.url)+"</small>";
+    var b=document.createElement("button");b.type="button";b.textContent="Load";
+    b.addEventListener("click",function(){
+      $("method").value=item.method;$("url").value=item.url;
+      $("headers").value=(item.headerNames||[]).map(function(n){return n+": ";}).join("\n");
+      toast("Loaded. Header values are never stored, so re-type any you need.");
+    });
+    d.appendChild(left);d.appendChild(b);$("recent").appendChild(d);
+  });
+}
+function saveHistory(req,status,ms){
+  var list=[];
+  try{list=JSON.parse(localStorage.getItem("dtz-api-tester-history")||"[]");}catch(e){list=[];}
+  list.unshift(sanitizeHistoryEntry(req,status,ms,Date.now()));
+  list=list.slice(0,10);
+  try{localStorage.setItem("dtz-api-tester-history",JSON.stringify(list));}catch(e){}
+  renderRecent();
+}
+function showBody(){
+  if(!lastResponse)return;
+  if(viewMode==="pretty"){
+    var p=prettyJson(lastResponse.text);
+    $("respBody").textContent=p.ok?p.text:(lastResponse.text||"(empty body)");
+  }else{
+    $("respBody").textContent=lastResponse.text||"(empty body)";
+  }
+  $("viewPretty").classList.toggle("on",viewMode==="pretty");
+  $("viewRaw").classList.toggle("on",viewMode==="raw");
+}
+async function send(){
+  var req=buildRequest(currentInput());
+  $("errorBox").innerHTML="";$("checks").innerHTML="";$("pathResult").textContent="";
+  if(!req.ok){
+    $("errorBox").innerHTML='<div class="err">'+esc(req.error)+"</div>";
+    return;
+  }
+  var btn=$("send");btn.disabled=true;btn.textContent="Sending...";
+  $("statStatus").textContent="...";$("statVerdict").textContent="...";
+  var started=performance.now();
+  var ctrl=new AbortController();
+  var timer=setTimeout(function(){ctrl.abort();},20000);
+  try{
+    var opts={method:req.method,headers:req.headers,signal:ctrl.signal};
+    if(req.body!=null)opts.body=req.body;
+    var res=await fetch(req.url,opts);
+    var text=req.method==="HEAD"?"":await res.text();
+    var ms=performance.now()-started;
+    var size=new Blob([text]).size;
+    lastResponse={req:req,status:res.status,text:text,ms:ms,size:size};
+    $("statStatus").innerHTML='<span class="pill '+statusClass(res.status)+'">'+res.status+(statusLabel(res.status)?" "+esc(statusLabel(res.status)):"")+"</span>";
+    $("statTime").textContent=Math.round(ms)+" ms";
+    $("statSize").textContent=formatBytes(size);
+    $("statVerdict").textContent=res.ok?"Success":"HTTP error";
+    var rows="";
+    res.headers.forEach(function(v,k){rows+="<tr><td>"+esc(k)+"</td><td>"+esc(v)+"</td></tr>";});
+    $("respHeaders").innerHTML=rows?"<table>"+rows+"</table>":'<p class="note">No readable headers (CORS may hide some).</p>';
+    var checks=runChecks(res.status,text,$("expectStatus").value,$("expectText").value);
+    $("checks").innerHTML=checks.map(function(c){
+      return '<div class="checkline '+(c.pass?"pass":"fail")+'">'+(c.pass?"PASS":"FAIL")+" - "+esc(c.label)+" ("+esc(c.detail)+")</div>";
+    }).join("");
+    showBody();
+    saveHistory(req,res.status,ms);
+  }catch(err){
+    var ms2=performance.now()-started;
+    lastResponse=null;
+    $("statStatus").textContent="Failed";$("statTime").textContent=Math.round(ms2)+" ms";
+    $("statSize").textContent="-";$("statVerdict").textContent="No response";
+    var why=err&&err.name==="AbortError"
+      ?"The request timed out after 20 seconds. The API may be slow or down."
+      :"The browser could not read a response. Most common cause: the API does not allow CORS for this site, the address is wrong, or the server is down. The same request may still work in cURL or Postman; use Copy as cURL to check.";
+    $("errorBox").innerHTML='<div class="err"><b>Request failed.</b> '+esc(why)+"</div>";
+    $("respBody").textContent="No response body.";
+    $("respHeaders").innerHTML='<p class="note">No response headers.</p>';
+    saveHistory(req,0,ms2);
+  }finally{
+    clearTimeout(timer);btn.disabled=false;btn.textContent="Send";
+  }
+}
+$("send").addEventListener("click",send);
+$("url").addEventListener("keydown",function(e){if(e.key==="Enter")send();});
+$("prettyBody").addEventListener("click",function(){
+  var p=prettyJson($("body").value);
+  if(p.ok){$("body").value=p.text;toast("JSON body formatted.");}
+  else toast("Body is not valid JSON yet.");
+});
+$("copyCurl").addEventListener("click",async function(){
+  var req=buildRequest(currentInput());
+  if(!req.ok){toast(req.error);return;}
+  try{await navigator.clipboard.writeText(buildCurl(req));toast("cURL command copied.");}
+  catch(e){toast("Copy failed in this browser.");}
+});
+$("clearReq").addEventListener("click",function(){
+  $("url").value="";$("headers").value="";$("body").value="";
+  $("expectStatus").value="";$("expectText").value="";toast("Request cleared.");
+});
+$("viewPretty").addEventListener("click",function(){viewMode="pretty";showBody();});
+$("viewRaw").addEventListener("click",function(){viewMode="raw";showBody();});
+$("copyBody").addEventListener("click",async function(){
+  if(!lastResponse){toast("Send a request first.");return;}
+  try{await navigator.clipboard.writeText(lastResponse.text);toast("Response copied.");}
+  catch(e){toast("Copy failed in this browser.");}
+});
+$("downloadBody").addEventListener("click",function(){
+  if(!lastResponse){toast("Send a request first.");return;}
+  var isJson=prettyJson(lastResponse.text).ok;
+  var blob=new Blob([lastResponse.text],{type:isJson?"application/json":"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="dtz-api-response-"+lastResponse.status+(isJson?".json":".txt");
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+$("findPath").addEventListener("click",function(){
+  if(!lastResponse){toast("Send a request first.");return;}
+  var parsed;
+  try{parsed=JSON.parse(lastResponse.text);}
+  catch(e){$("pathResult").textContent="Response is not JSON, so paths cannot be searched.";return;}
+  var r=getJsonPath(parsed,$("jsonPath").value);
+  $("pathResult").textContent=r.ok
+    ?$("jsonPath").value+" = "+(typeof r.value==="object"?JSON.stringify(r.value):String(r.value))
+    :r.error;
+});
+$("clearRecent").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";setTimeout(function(){clearArmed=false;$("clearRecent").textContent="Clear history";},3000);return;}
+  try{localStorage.removeItem("dtz-api-tester-history");}catch(e){}
+  clearArmed=false;this.textContent="Clear history";renderRecent();toast("History cleared.");
+});
+$("shareWa").addEventListener("click",function(){
+  var text=lastResponse
+    ?summaryText(lastResponse.req,lastResponse.status,lastResponse.ms,lastResponse.size)
+    :"Free API Tester by Dark Tech Zone: test REST APIs in your browser, no signup. https://www.darktechzon.site/api-tester-studio/";
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
