@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudoku Online Free | DTZ Sudoku Studio</title>
+<meta name="description" content="Play free Sudoku online with Easy to Expert puzzles, a daily puzzle, notes, hints and a solver for your own puzzle. No signup, works on phone.">
+<meta name="keywords" content="sudoku online free, play sudoku, daily sudoku, sudoku solver, hard sudoku, sudoku printable, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/sudoku-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Sudoku Studio: Free Sudoku Online">
+<meta property="og:description" content="Play Easy to Expert Sudoku, solve today's daily puzzle, or paste your own puzzle and get its solution. Free, no signup.">
+<meta property="og:url" content="https://darktechzon.site/sudoku-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Sudoku Studio","url":"https://darktechzon.site/sudoku-studio/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online Sudoku with four difficulties, a daily puzzle, notes, hints, printing and a puzzle solver. No signup."}</script>
+<style>
+/* Hallmark · genre: editorial · tone: newspaper puzzle page · signature: the board itself, large, with thick box lines */
+/* critique: board is the product; waive: splash colours are the shared DTZ snippet */
+:root{
+  --paper:#f6f1e7; --ink:#1e2a24; --muted:#5f6f66; --card:#fffdf6; --line:#ddd3bd;
+  --accent:#0f6b4f; --accent-ink:#f2fff8; --soft:#e9f2ec; --peer:#eef3e6; --same:#cfe6d8;
+  --given:#1e2a24; --user:#0f6b4f; --bad:#b3261e; --badbg:#fbe9e7; --note:#7a8a80;
+  --radius:14px; --shadow:rgba(30,42,36,.16); --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 10px;font-size:19px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.stats b{font-size:18px}
+.stats span{color:var(--muted);font-size:13px;display:block}
+.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:3px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card);max-width:540px;margin:0 auto}
+.cell{aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);color:var(--user);font:inherit;font-size:clamp(17px,4.6vw,26px);font-weight:700;cursor:pointer;padding:0;position:relative;display:flex;align-items:center;justify-content:center}
+.cell:nth-child(3n){border-right:2px solid var(--ink)}
+.cell:nth-child(9n){border-right:0}
+.cell.r3,.cell.r6{border-bottom:2px solid var(--ink)}
+.cell.r9{border-bottom:0}
+.cell.given{color:var(--given);font-weight:800}
+.cell.peer{background:var(--peer)}
+.cell.same{background:var(--same)}
+.cell.sel{outline:3px solid var(--accent);outline-offset:-3px}
+.cell.bad{color:var(--bad);background:var(--badbg)}
+.cell .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:92%;height:92%;font-size:clamp(8px,2vw,11px);color:var(--note);font-weight:600;line-height:1}
+.cell .notes i{font-style:normal;display:flex;align-items:center;justify-content:center}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;max-width:540px;margin:14px auto 0}
+.pad button{padding:10px 0;font-size:19px}
+.pad button small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.pad button.done{opacity:.35}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.on{background:var(--soft);outline:2px solid var(--accent);outline-offset:-2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.diff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.diff button{padding:10px 4px}
+.diff small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.diff button.on small{color:var(--accent)}
+.note{color:var(--muted);font-size:14px}
+ul{padding-left:20px;margin:8px 0}
+.recentItem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.recentItem small{color:var(--muted);display:block}
+.win{background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--accent-ink);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{header,.lede,.pad,.row,#sideCol,footer,#toast{display:none}.wrap{padding:0}.panel{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>Sudoku Studio</h1>
+<p class="lede">Play free Sudoku in your browser. Four difficulties, one daily puzzle for everyone, notes and hints, and a solver for a puzzle you are stuck on.</p>
+
+<div class="grid">
+<div>
+<section class="panel" aria-label="Sudoku board">
+<div class="stats">
+<div><b id="diffLabel">Easy</b><span>Difficulty</span></div>
+<div><b id="timer">0:00</b><span>Time</span></div>
+<div><b id="mistakes">0</b><span>Mistakes</span></div>
+<div><b id="filled">0 / 81</b><span>Filled</span></div>
+<div><b id="best">-</b><span>Best time</span></div>
+</div>
+<div class="board" id="board" role="grid" aria-label="Sudoku grid"></div>
+<div class="pad" id="pad" aria-label="Number pad"></div>
+<div class="win" id="winBox" hidden></div>
+<div class="row">
+<button id="notesBtn" type="button">Notes: off</button>
+<button id="eraseBtn" type="button">Erase</button>
+<button id="undoBtn" type="button">Undo</button>
+<button id="hintBtn" type="button">Hint</button>
+<button id="checkBtn" type="button">Check</button>
+<button id="pauseBtn" type="button">Pause</button>
+</div>
+<p class="note" id="status">Tap a cell, then tap a number. Keyboard works too: arrows move, 1 to 9 fill, N toggles notes.</p>
+</section>
+
+<section class="panel" aria-label="Recent games">
+<h2>Recent games</h2>
+<div id="recentList"><p class="note">No finished games yet on this device.</p></div>
+<div class="row"><button id="clearRecentBtn" type="button">Clear recent games</button></div>
+</section>
+</div>
+
+<div id="sideCol">
+<section class="panel" aria-label="New game">
+<h2>New game</h2>
+<div class="diff" id="diffRow">
+<button type="button" data-diff="easy">Easy<small>about 40 clues</small></button>
+<button type="button" data-diff="medium">Medium<small>about 32 clues</small></button>
+<button type="button" data-diff="hard">Hard<small>about 26 clues</small></button>
+<button type="button" data-diff="expert">Expert<small>about 22 clues</small></button>
+</div>
+<div class="row">
+<button id="newBtn" class="primary" type="button">New puzzle</button>
+<button id="dailyBtn" type="button">Today's daily puzzle</button>
+<button id="restartBtn" type="button">Restart this puzzle</button>
+</div>
+<p class="note">Every puzzle is generated on your device and checked to have exactly one solution. The daily puzzle is the same for everyone today, so you can challenge a friend fairly.</p>
+<div class="row">
+<button id="printBtn" type="button">Print puzzle</button>
+<button id="copyBtn" type="button">Copy summary</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+</div>
+<label for="mistakeToggle">Mistake checking</label>
+<select id="mistakeToggle">
+<option value="on">On: wrong numbers turn red and count as mistakes</option>
+<option value="off">Off: play without warnings</option>
+</select>
+</section>
+
+<section class="panel" aria-label="Solve your own puzzle">
+<h2>Stuck on a puzzle?</h2>
+<p class="note">Paste any Sudoku as 81 characters: digits for clues, and 0 or a dot for empty cells. Rows can be on separate lines. We solve it and load it on the board.</p>
+<label for="importInput">Your puzzle</label>
+<textarea id="importInput" rows="4" placeholder="530070000600195000098000060800060003400803001700020006060000280000419005000080079"></textarea>
+<div class="row">
+<button id="importBtn" class="primary" type="button">Load and check</button>
+<button id="solveBtn" type="button">Show solution</button>
+<button id="sampleBtn" type="button">Use sample puzzle</button>
+</div>
+<p class="note" id="importStatus">A puzzle with no solution, or more than one solution, is reported honestly instead of guessed.</p>
+</section>
+
+<section class="panel" aria-label="How to play">
+<h2>How to play</h2>
+<ul>
+<li>Fill every row, column and 3 by 3 box with the digits 1 to 9, each exactly once.</li>
+<li>Use Notes to pencil in candidates, then turn notes off to place a final number.</li>
+<li>Hint fills one correct cell. Check marks every wrong cell without ending the game.</li>
+<li>Your game, best times and recent results stay in this browser. Nothing is uploaded.</li>
+</ul>
+</section>
+</div>
+</div>
+<footer>Dark Tech Zone free tools. Sudoku Studio runs fully in your browser: no signup, no upload, no watermark.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/*CORE-START*/
+var DIFFS={easy:{label:"Easy",givens:40},medium:{label:"Medium",givens:32},hard:{label:"Hard",givens:26},expert:{label:"Expert",givens:22}};
+function mulberry32(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,rng){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function candidates(grid,i){
+  if(grid[i])return [];
+  var used={},r=Math.floor(i/9),c=i%9,k;
+  for(k=0;k<9;k++){used[grid[r*9+k]]=1;used[grid[k*9+c]]=1;}
+  var br=r-r%3,bc=c-c%3;
+  for(var dr=0;dr<3;dr++)for(var dc=0;dc<3;dc++)used[grid[(br+dr)*9+bc+dc]]=1;
+  var out=[];for(k=1;k<=9;k++)if(!used[k])out.push(k);
+  return out;
+}
+function solveCount(grid,limit){
+  var g=grid.slice(),count=0,solution=null;
+  function rec(){
+    if(count>=limit)return;
+    var best=-1,bestC=null;
+    for(var i=0;i<81;i++){if(!g[i]){var cs=candidates(g,i);if(cs.length===0)return;if(!bestC||cs.length<bestC.length){best=i;bestC=cs;if(cs.length===1)break;}}}
+    if(best===-1){count++;if(!solution)solution=g.slice();return;}
+    for(var j=0;j<bestC.length;j++){g[best]=bestC[j];rec();g[best]=0;if(count>=limit)return;}
+  }
+  rec();
+  return {count:count,solution:solution};
+}
+function fullGrid(rng){
+  var g=new Array(81).fill(0);
+  function rec(){
+    var best=-1,bestC=null;
+    for(var i=0;i<81;i++){if(!g[i]){var cs=candidates(g,i);if(!bestC||cs.length<bestC.length){best=i;bestC=cs;}}}
+    if(best===-1)return true;
+    var order=shuffled(bestC,rng);
+    for(var j=0;j<order.length;j++){g[best]=order[j];if(rec())return true;g[best]=0;}
+    return false;
+  }
+  rec();return g;
+}
+function generatePuzzle(diff,seed){
+  var rng=mulberry32(seed),target=(DIFFS[diff]||DIFFS.easy).givens;
+  var solution=fullGrid(rng),puzzle=solution.slice(),givens=81;
+  var order=shuffled(Array.from({length:81},function(_,i){return i;}),rng);
+  for(var pass=0;pass<3&&givens>target;pass++){
+    for(var k=0;k<81&&givens>target;k++){
+      var i=order[k];if(!puzzle[i])continue;
+      var keep=puzzle[i];puzzle[i]=0;
+      if(solveCount(puzzle,2).count!==1){puzzle[i]=keep;}else{givens--;}
+    }
+    order=shuffled(order,rng);
+  }
+  return {puzzle:puzzle,solution:solution,givens:givens};
+}
+function parsePuzzle(text){
+  var clean=String(text||"").replace(/[^0-9.]/g,"");
+  if(clean.length!==81)return {error:"Need exactly 81 cells. You pasted "+clean.length+"."};
+  var grid=clean.split("").map(function(ch){return ch==="."?0:Number(ch);});
+  for(var i=0;i<81;i++){
+    if(!grid[i])continue;
+    var v=grid[i];grid[i]=0;
+    var clash=candidates(grid,i).indexOf(v)===-1;
+    grid[i]=v;
+    if(clash)return {error:"Clue "+v+" in row "+(Math.floor(i/9)+1)+", column "+(i%9+1)+" clashes with another clue."};
+  }
+  var res=solveCount(grid,2);
+  if(res.count===0)return {error:"This puzzle has no solution. Check the clues you pasted."};
+  return {grid:grid,solution:res.solution,unique:res.count===1};
+}
+function dailySeed(dateStr){
+  var h=2166136261,s="dtz-sudoku-"+dateStr;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+  return h>>>0;
+}
+function fmtTime(sec){sec=Math.max(0,Math.floor(sec));var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+function remainingCounts(grid){
+  var counts=[0,9,9,9,9,9,9,9,9,9];
+  grid.forEach(function(v){if(v>=1&&v<=9)counts[v]--;});
+  return counts;
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){return x&&typeof x==="object";}).slice(0,10).map(function(x){
+    return {diff:String(x.diff||"easy").slice(0,10),seconds:Math.max(0,Math.min(86400,Number(x.seconds)||0)),
+      mistakes:Math.max(0,Math.min(999,Number(x.mistakes)||0)),hints:Math.max(0,Math.min(81,Number(x.hints)||0)),
+      daily:!!x.daily,when:String(x.when||"").slice(0,30)};
+  });
+}
+function summaryText(s){
+  return "DTZ Sudoku Studio: "+(s.daily?"daily puzzle":(DIFFS[s.diff]?DIFFS[s.diff].label:s.diff))+
+    (s.won?" solved in "+fmtTime(s.seconds):" in progress, "+fmtTime(s.seconds)+" so far")+
+    ", mistakes "+s.mistakes+", hints "+s.hints+". Play free: https://darktechzon.site/sudoku-studio/";
+}
+/*CORE-END*/
+
+var $=function(id){return document.getElementById(id);};
+var state={diff:"easy",daily:false,puzzle:[],solution:[],grid:[],notes:[],given:[],sel:-1,notesMode:false,
+  mistakes:0,hints:0,seconds:0,running:false,paused:false,won:false,history:[],checkMistakes:true};
+var timerId=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function read(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+function buildBoard(){
+  var b=$("board");b.innerHTML="";
+  for(var i=0;i<81;i++){
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="cell r"+(Math.floor(i/9)+1);btn.dataset.i=i;
+    btn.setAttribute("role","gridcell");
+    btn.addEventListener("click",function(){selectCell(Number(this.dataset.i));});
+    b.appendChild(btn);
+  }
+  var pad=$("pad");pad.innerHTML="";
+  for(var n=1;n<=9;n++){
+    var pb=document.createElement("button");
+    pb.type="button";pb.dataset.n=n;
+    pb.innerHTML=n+"<small></small>";
+    pb.addEventListener("click",function(){place(Number(this.dataset.n));});
+    pad.appendChild(pb);
+  }
+}
+function peers(i){
+  var r=Math.floor(i/9),c=i%9,set={};
+  for(var k=0;k<9;k++){set[r*9+k]=1;set[k*9+c]=1;}
+  var br=r-r%3,bc=c-c%3;
+  for(var dr=0;dr<3;dr++)for(var dc=0;dc<3;dc++)set[(br+dr)*9+bc+dc]=1;
+  delete set[i];return set;
+}
+function render(){
+  var cells=$("board").children,peer=state.sel>=0?peers(state.sel):{},selVal=state.sel>=0?state.grid[state.sel]:0;
+  for(var i=0;i<81;i++){
+    var el=cells[i],v=state.grid[i];
+    el.className="cell r"+(Math.floor(i/9)+1)+(state.given[i]?" given":"")+(peer[i]?" peer":"")+
+      (selVal&&v===selVal&&i!==state.sel?" same":"")+(i===state.sel?" sel":"")+
+      (state.checkMistakes&&v&&!state.given[i]&&state.solution.length&&v!==state.solution[i]?" bad":"");
+    if(v){el.textContent=v;}
+    else if(state.notes[i]&&state.notes[i].length){
+      var html='<span class="notes">';
+      for(var n=1;n<=9;n++)html+="<i>"+(state.notes[i].indexOf(n)>=0?n:"")+"</i>";
+      el.innerHTML=html+"</span>";
+    }else{el.textContent="";}
+    el.setAttribute("aria-label","Row "+(Math.floor(i/9)+1)+" column "+(i%9+1)+(v?", "+v:", empty"));
+  }
+  var counts=remainingCounts(state.grid),pad=$("pad").children;
+  for(var n2=1;n2<=9;n2++){
+    pad[n2-1].querySelector("small").textContent=counts[n2]>0?counts[n2]+" left":"done";
+    pad[n2-1].classList.toggle("done",counts[n2]<=0);
+  }
+  $("diffLabel").textContent=(state.daily?"Daily ":"")+(DIFFS[state.diff]?DIFFS[state.diff].label:state.diff);
+  $("timer").textContent=fmtTime(state.seconds);
+  $("mistakes").textContent=state.mistakes;
+  $("filled").textContent=state.grid.filter(Boolean).length+" / 81";
+  var best=read("dtz-sudoku-best",{})[state.diff];
+  $("best").textContent=best?fmtTime(best):"-";
+  $("notesBtn").textContent="Notes: "+(state.notesMode?"on":"off");
+  $("notesBtn").classList.toggle("on",state.notesMode);
+  $("pauseBtn").textContent=state.paused?"Resume":"Pause";
+  document.querySelectorAll("#diffRow button").forEach(function(b){b.classList.toggle("on",b.dataset.diff===state.diff&&!state.daily);});
+}
+function selectCell(i){state.sel=i;render();}
+function snapshot(){state.history.push(JSON.stringify({grid:state.grid,notes:state.notes,mistakes:state.mistakes}));if(state.history.length>200)state.history.shift();}
+function place(n){
+  if(state.won||state.paused)return;
+  var i=state.sel;
+  if(i<0){toast("Tap a cell first.");return;}
+  if(state.given[i]){toast("That is a given clue.");return;}
+  snapshot();
+  if(state.notesMode){
+    if(state.grid[i]){state.history.pop();return;}
+    var idx=state.notes[i].indexOf(n);
+    if(idx>=0)state.notes[i].splice(idx,1);else state.notes[i].push(n);
+  }else{
+    if(state.grid[i]===n){state.grid[i]=0;}
+    else{
+      state.grid[i]=n;state.notes[i]=[];
+      if(state.checkMistakes&&state.solution.length&&n!==state.solution[i])state.mistakes++;
+      var p=peers(i);
+      Object.keys(p).forEach(function(k){var j=Number(k);var x=state.notes[j].indexOf(n);if(x>=0)state.notes[j].splice(x,1);});
+    }
+  }
+  saveGame();render();checkWin();
+}
+function checkWin(){
+  if(state.won||!state.solution.length)return;
+  for(var i=0;i<81;i++)if(state.grid[i]!==state.solution[i])return;
+  state.won=true;state.running=false;
+  var best=read("dtz-sudoku-best",{});
+  if(!best[state.diff]||state.seconds<best[state.diff]){best[state.diff]=state.seconds;store("dtz-sudoku-best",best);}
+  var recent=sanitizeRecent(read("dtz-sudoku-recent",[]));
+  recent.unshift({diff:state.diff,seconds:state.seconds,mistakes:state.mistakes,hints:state.hints,daily:state.daily,when:todayStr()});
+  store("dtz-sudoku-recent",sanitizeRecent(recent));
+  var box=$("winBox");box.hidden=false;
+  box.textContent="Solved in "+fmtTime(state.seconds)+" with "+state.mistakes+" mistake"+(state.mistakes===1?"":"s")+" and "+state.hints+" hint"+(state.hints===1?"":"s")+". Well played.";
+  $("status").textContent="Puzzle complete. Start a new one or share your result.";
+  renderRecent();render();
+}
+function startGame(diff,seed,daily,puzzle,solution){
+  state.diff=diff;state.daily=!!daily;
+  state.puzzle=puzzle;state.solution=solution;state.grid=puzzle.slice();
+  state.given=puzzle.map(function(v){return v!==0;});
+  state.notes=Array.from({length:81},function(){return [];});
+  state.sel=-1;state.mistakes=0;state.hints=0;state.seconds=0;state.won=false;state.paused=false;state.history=[];
+  state.running=true;
+  $("winBox").hidden=true;
+  $("status").textContent=daily?"Daily puzzle for "+todayStr()+". Same puzzle for everyone today.":
+    DIFFS[diff].label+" puzzle ready, "+puzzle.filter(Boolean).length+" clues, one solution.";
+  saveGame();render();
+}
+function newGame(diff,daily){
+  $("status").textContent="Generating a puzzle with one solution...";
+  setTimeout(function(){
+    var seed=daily?dailySeed(todayStr()):Math.floor(Math.random()*4294967295);
+    var g=generatePuzzle(daily?"medium":diff,seed);
+    startGame(daily?"medium":diff,seed,daily,g.puzzle,g.solution);
+  },30);
+}
+function saveGame(){
+  store("dtz-sudoku-game",{diff:state.diff,daily:state.daily,puzzle:state.puzzle,solution:state.solution,
+    grid:state.grid,notes:state.notes,mistakes:state.mistakes,hints:state.hints,seconds:state.seconds,won:state.won});
+}
+function restoreGame(){
+  var s=read("dtz-sudoku-game",null);
+  if(!s||!Array.isArray(s.puzzle)||s.puzzle.length!==81)return false;
+  state.diff=s.diff||"easy";state.daily=!!s.daily;state.puzzle=s.puzzle;state.solution=s.solution||[];
+  state.grid=s.grid;state.notes=s.notes;state.given=s.puzzle.map(function(v){return v!==0;});
+  state.mistakes=s.mistakes||0;state.hints=s.hints||0;state.seconds=s.seconds||0;state.won=!!s.won;
+  state.running=!state.won;
+  $("status").textContent="Your saved game was restored on this device.";
+  if(state.won){$("winBox").hidden=false;$("winBox").textContent="This puzzle was solved in "+fmtTime(state.seconds)+".";}
+  render();return true;
+}
+function renderRecent(){
+  var recent=sanitizeRecent(read("dtz-sudoku-recent",[])),box=$("recentList");
+  if(!recent.length){box.innerHTML='<p class="note">No finished games yet on this device.</p>';return;}
+  box.innerHTML="";
+  recent.forEach(function(r){
+    var div=document.createElement("div");div.className="recentItem";
+    div.innerHTML="<div><b>"+(r.daily?"Daily":(DIFFS[r.diff]?DIFFS[r.diff].label:r.diff))+"</b> solved in "+fmtTime(r.seconds)+
+      "<small>"+r.when+" , mistakes "+r.mistakes+" , hints "+r.hints+"</small></div>";
+    box.appendChild(div);
+  });
+}
+var clearArm=false;
+function wire(){
+  document.querySelectorAll("#diffRow button").forEach(function(b){
+    b.addEventListener("click",function(){state.diff=b.dataset.diff;newGame(b.dataset.diff,false);});
+  });
+  $("newBtn").addEventListener("click",function(){newGame(state.diff,false);});
+  $("dailyBtn").addEventListener("click",function(){newGame("medium",true);});
+  $("restartBtn").addEventListener("click",function(){
+    startGame(state.diff,0,state.daily,state.puzzle.slice(),state.solution.slice());
+    toast("Puzzle restarted.");
+  });
+  $("notesBtn").addEventListener("click",function(){state.notesMode=!state.notesMode;render();});
+  $("eraseBtn").addEventListener("click",function(){
+    var i=state.sel;if(i<0||state.given[i]||state.won)return;
+    snapshot();state.grid[i]=0;state.notes[i]=[];saveGame();render();
+  });
+  $("undoBtn").addEventListener("click",function(){
+    var prev=state.history.pop();if(!prev){toast("Nothing to undo.");return;}
+    var s=JSON.parse(prev);state.grid=s.grid;state.notes=s.notes;state.mistakes=s.mistakes;
+    saveGame();render();
+  });
+  $("hintBtn").addEventListener("click",function(){
+    if(state.won)return;
+    var wrong=[];
+    for(var i=0;i<81;i++)if(!state.given[i]&&state.grid[i]!==state.solution[i])wrong.push(i);
+    if(!wrong.length){toast("Nothing left to hint.");return;}
+    var i=state.sel>=0&&wrong.indexOf(state.sel)>=0?state.sel:wrong[Math.floor(Math.random()*wrong.length)];
+    snapshot();state.grid[i]=state.solution[i];state.notes[i]=[];state.sel=i;state.hints++;
+    $("status").textContent="Hint placed in row "+(Math.floor(i/9)+1)+", column "+(i%9+1)+".";
+    saveGame();render();checkWin();
+  });
+  $("checkBtn").addEventListener("click",function(){
+    var wrong=0,empty=0;
+    for(var i=0;i<81;i++){if(!state.grid[i])empty++;else if(state.grid[i]!==state.solution[i])wrong++;}
+    $("status").textContent=wrong?wrong+" wrong cell"+(wrong===1?"":"s")+" marked red, "+empty+" still empty.":
+      "No mistakes so far. "+empty+" cells still empty.";
+    if(!state.checkMistakes)toast("Turn mistake checking on to see red marks.");
+    render();
+  });
+  $("pauseBtn").addEventListener("click",function(){
+    state.paused=!state.paused;
+    $("board").style.visibility=state.paused?"hidden":"visible";
+    $("status").textContent=state.paused?"Paused. The board is hidden so the timer stays fair.":"Resumed.";
+    render();
+  });
+  $("mistakeToggle").addEventListener("change",function(){
+    state.checkMistakes=this.value==="on";store("dtz-sudoku-check",state.checkMistakes);render();
+  });
+  $("printBtn").addEventListener("click",function(){window.print();});
+  $("copyBtn").addEventListener("click",function(){
+    var text=summaryText({diff:state.diff,daily:state.daily,won:state.won,seconds:state.seconds,mistakes:state.mistakes,hints:state.hints});
+    if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Summary copied.");});
+    else toast(text);
+  });
+  $("shareBtn").addEventListener("click",function(){
+    var text=summaryText({diff:state.diff,daily:state.daily,won:state.won,seconds:state.seconds,mistakes:state.mistakes,hints:state.hints});
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  });
+  $("importBtn").addEventListener("click",function(){
+    var res=parsePuzzle($("importInput").value);
+    if(res.error){$("importStatus").textContent=res.error;return;}
+    startGame("medium",0,false,res.grid,res.solution);
+    $("importStatus").textContent=res.unique?"Loaded. This puzzle has exactly one solution. Good luck.":
+      "Loaded, but this puzzle has more than one solution, so hints follow the first solution found.";
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  $("solveBtn").addEventListener("click",function(){
+    var res=parsePuzzle($("importInput").value);
+    if(res.error){$("importStatus").textContent=res.error;return;}
+    startGame("medium",0,false,res.grid,res.solution);
+    state.grid=res.solution.slice();state.won=true;state.running=false;
+    $("importStatus").textContent=res.unique?"Solution shown on the board. It is the only solution.":
+      "One solution shown on the board. This puzzle has more than one solution.";
+    saveGame();render();
+  });
+  $("sampleBtn").addEventListener("click",function(){
+    $("importInput").value="530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+    $("importStatus").textContent="Sample loaded in the box. Tap Load and check to play it.";
+  });
+  $("clearRecentBtn").addEventListener("click",function(){
+    if(!clearArm){clearArm=true;this.textContent="Tap again to clear";setTimeout(function(){clearArm=false;$("clearRecentBtn").textContent="Clear recent games";},3000);return;}
+    store("dtz-sudoku-recent",[]);clearArm=false;this.textContent="Clear recent games";renderRecent();toast("Recent games cleared.");
+  });
+  document.addEventListener("keydown",function(e){
+    if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+    if(e.key>="1"&&e.key<="9")place(Number(e.key));
+    else if(e.key==="Backspace"||e.key==="Delete")$("eraseBtn").click();
+    else if(e.key.toLowerCase()==="n")$("notesBtn").click();
+    else if(e.key.indexOf("Arrow")===0&&state.sel>=0){
+      e.preventDefault();
+      var r=Math.floor(state.sel/9),c=state.sel%9;
+      if(e.key==="ArrowUp")r=Math.max(0,r-1);if(e.key==="ArrowDown")r=Math.min(8,r+1);
+      if(e.key==="ArrowLeft")c=Math.max(0,c-1);if(e.key==="ArrowRight")c=Math.min(8,c+1);
+      selectCell(r*9+c);
+    }
+  });
+}
+buildBoard();wire();
+state.checkMistakes=read("dtz-sudoku-check",true);
+$("mistakeToggle").value=state.checkMistakes?"on":"off";
+renderRecent();
+if(!restoreGame())newGame("easy",false);
+timerId=setInterval(function(){
+  if(state.running&&!state.paused&&!state.won){state.seconds++;$("timer").textContent=fmtTime(state.seconds);if(state.seconds%10===0)saveGame();}
+},1000);
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
