@@ -305,8 +305,9 @@ function scanTotals(entries, groups) {
     wastedPercent: totalSize > 0 ? Math.round((wasted / totalSize) * 1000) / 10 : 0
   };
 }
-function freeSentence(totals) {
+function freeSentence(totals, scanned) {
   if (!totals.files) return 'Add your files to see how much space duplicates are wasting.';
+  if (scanned === false) return totals.files + ' files ready (' + formatBytes(totals.totalSize) + '). Press Scan now to compare them by content.';
   if (!totals.groups) return 'No exact duplicates found. Your ' + totals.files + ' files are all different.';
   return 'You can free ' + formatBytes(totals.wasted) + ' by deleting ' + totals.extraCopies +
     ' extra ' + (totals.extraCopies === 1 ? 'copy' : 'copies') + ' from ' + totals.groups +
@@ -421,6 +422,7 @@ var addedCounter = 0;
 var scanning = false;
 var cancelScan = false;
 var isSample = false;
+var hasScanned = false;
 var recentArmed = false;
 
 function $(id) { return document.getElementById(id); }
@@ -446,7 +448,7 @@ function renderStats() {
   $('statSize').textContent = formatBytes(t.totalSize);
   $('statGroups').textContent = t.groups;
   $('statWasted').textContent = formatBytes(t.wasted);
-  $('freeLine').textContent = freeSentence(t);
+  $('freeLine').textContent = freeSentence(t, hasScanned);
   $('storageFill').style.transform = 'scaleX(' + (t.totalSize ? Math.min(1, t.wasted / t.totalSize) : 0) + ')';
   $('storageLabel').textContent = t.groups
     ? 'Extra copies hold ' + formatBytes(t.wasted) + ', which is ' + t.wastedPercent + '% of everything you scanned.'
@@ -553,7 +555,7 @@ function addFiles(fileList, paths) {
     fileById[id] = file;
     added++;
   });
-  if (added) { isSample = false; resetResults(); }
+  if (added) { isSample = false; hasScanned = false; resetResults(); }
   renderStats();
   if (added) toast(added + ' files added' + (skipped ? ', ' + skipped + ' already in the list skipped' : '') + '. Now press Scan now.');
   else if (skipped) toast('Those files are already in the list.');
@@ -677,6 +679,7 @@ function scan() {
       $('progressWrap').classList.add('hidden');
       return;
     }
+    hasScanned = true;
     groups = buildDuplicateGroups(entries);
     applyKeepStrategy();
     renderResults();
@@ -706,7 +709,7 @@ $('addFolderBtn').addEventListener('click', function () { $('folderInput').click
 $('fileInput').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
 $('folderInput').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
 $('clearBtn').addEventListener('click', function () {
-  entries = []; fileById = {}; isSample = false;
+  entries = []; fileById = {}; isSample = false; hasScanned = false;
   resetResults();
   $('statusText').textContent = 'Add at least two files, then scan.';
   toast('Cleared.');
