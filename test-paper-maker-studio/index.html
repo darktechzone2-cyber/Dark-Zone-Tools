@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Paper Maker Free Online | DTZ Test Paper Maker Studio</title>
+<meta name="description" content="Make a printable school test paper free in your browser: MCQs, short and long questions, automatic marks total, separate answer key and MCQ bubble sheet. No signup, nothing uploaded.">
+<meta name="keywords" content="test paper maker, exam paper maker, question paper maker, mcq paper maker, bubble sheet maker, answer key maker, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/test-paper-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Test Paper Maker Studio: Paper, Answer Key and Bubble Sheet">
+<meta property="og:description" content="Type your questions once and print a clean test paper, a separate answer key and an MCQ bubble sheet. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/test-paper-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Test Paper Maker Studio","url":"https://darktechzon.site/test-paper-maker-studio/","applicationCategory":"EducationApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Make a printable test paper with MCQs, short and long questions, answer key and bubble sheet in your browser. No signup, nothing uploaded."}</script>
+<style>
+/* Hallmark · genre: utilitarian · tone: school register, ink navy on paper white, red-pencil accent · signature: the live paper preview that updates as you type · waive: splash snippet colours (shared DTZ splash, waived in every shipped tool) · critique: paper-first, controls stay quiet */
+:root{
+--paper:#f7f5ef;--surface:#ffffff;--ink:#16233b;--muted:#5b6a82;--line:#d9d4c7;
+--accent:#b3261e;--accent-ink:#ffffff;--navy:#16233b;--ok:#1c7c3c;--warn:#9a6200;
+--soft:#eef1f6;--radius:14px;--font:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif;
+--shadow:0 2px 10px rgba(22,35,59,.08);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:46px;height:46px;border-radius:50%}
+header.top .brand{font-weight:800;letter-spacing:.4px}
+header.top .brand small{display:block;color:var(--muted);font-weight:600}
+h1{font-family:var(--font);font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{font-family:var(--font);font-size:20px;margin:0 0 6px}
+.card p.hint{color:var(--muted);margin:0 0 14px;font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--navy);background:var(--navy);color:var(--surface);padding:10px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:var(--surface);color:var(--navy)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.pill.bad{color:var(--accent)}
+.pill.good{color:var(--ok)}
+#warnBox{color:var(--warn);font-size:14px;margin:8px 0 0;padding-left:18px}
+.qitem{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--surface)}
+.qitem .qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700}
+.qitem .qtext{font-weight:700;margin:4px 0}
+.qitem .qopts{color:var(--muted);font-size:14px}
+.qitem .qbtns button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;margin:6px 4px 0 0}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px 26px;font-family:var(--font);box-shadow:var(--shadow)}
+.paper .school{text-align:center;font-size:22px;font-weight:800}
+.paper .meta{text-align:center;color:var(--muted);margin:2px 0 10px}
+.paper .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:8px 0;font-weight:700}
+.paper h3{margin:18px 0 4px;font-size:17px}
+.paper .instr{font-style:italic;color:var(--muted);margin:0 0 8px}
+.paper ol{margin:0;padding-left:22px}
+.paper li{margin:10px 0}
+.paper .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 18px;margin-top:4px}
+.paper .lines{border-bottom:1px dotted var(--muted);height:26px}
+.paper .marks{float:right;font-weight:700}
+.bubble{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;margin-top:10px}
+.bubble .brow{display:flex;align-items:center;gap:8px;font-weight:700}
+.bubble .circ{width:26px;height:26px;border:1.6px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:var(--surface);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+body{background:var(--surface)}
+.wrap>*{display:none!important}
+.wrap>#printArea{display:block!important}
+.paper{border:none;box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Test Paper Maker</h1>
+<p class="lede">Type your questions once. Print a clean test paper, a separate answer key for yourself, and an MCQ bubble sheet for your class. Free, no signup, and everything stays in your browser.</p>
+
+<div class="grid">
+<div>
+<section class="card" aria-label="Paper details">
+<h2>1. Paper details</h2>
+<p class="hint">These lines print at the top of the paper.</p>
+<label for="school">School or academy name</label>
+<input id="school" type="text" placeholder="e.g. Bright Future Academy" maxlength="80">
+<div class="row">
+<div><label for="cls">Class</label><input id="cls" type="text" placeholder="e.g. Class 8" maxlength="30"></div>
+<div><label for="subject">Subject</label><input id="subject" type="text" placeholder="e.g. English" maxlength="40"></div>
+</div>
+<div class="row3">
+<div><label for="term">Test name</label><input id="term" type="text" placeholder="e.g. Monthly Test" maxlength="40"></div>
+<div><label for="pdate">Date</label><input id="pdate" type="date"></div>
+<div><label for="ptime">Time allowed</label><input id="ptime" type="text" placeholder="e.g. 1 hour" maxlength="20"></div>
+</div>
+<div class="row">
+<div><label for="target">Target total marks (optional)</label><input id="target" type="number" min="0" max="1000" placeholder="e.g. 50"></div>
+<div><label for="teacher">Teacher name (optional)</label><input id="teacher" type="text" placeholder="e.g. Sir Ahmed" maxlength="40"></div>
+</div>
+<div class="stats" id="stats"></div>
+<ul id="warnBox"></ul>
+</section>
+
+<section class="card" aria-label="Add a question">
+<h2>2. Add questions</h2>
+<p class="hint">Add one by one, or paste many at once below.</p>
+<label for="qtype">Question type</label>
+<select id="qtype">
+<option value="mcq">MCQ (4 options)</option>
+<option value="short">Short question</option>
+<option value="long">Long question</option>
+</select>
+<label for="qtext">Question</label>
+<textarea id="qtext" placeholder="Write the question here" maxlength="600"></textarea>
+<div id="mcqFields">
+<div class="row">
+<div><label for="optA">Option A</label><input id="optA" type="text" maxlength="160"></div>
+<div><label for="optB">Option B</label><input id="optB" type="text" maxlength="160"></div>
+<div><label for="optC">Option C</label><input id="optC" type="text" maxlength="160"></div>
+<div><label for="optD">Option D</label><input id="optD" type="text" maxlength="160"></div>
+</div>
+<label for="qans">Correct answer</label>
+<select id="qans"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+</div>
+<div class="row">
+<div><label for="qmarks">Marks</label><input id="qmarks" type="number" min="1" max="100" value="1"></div>
+<div><label for="qanswer">Answer for key (short / long, optional)</label><input id="qanswer" type="text" placeholder="Short answer note" maxlength="300"></div>
+</div>
+<button class="btn" id="addBtn" type="button">Add question</button>
+<button class="btn alt" id="sampleBtn" type="button">Load sample paper</button>
+
+<label for="bulk">Paste many questions at once</label>
+<p class="hint">One question per line. MCQ: <b>Question | A | B | C | D | B</b> (last part is the correct letter). Short: <b>S: question | 2</b>. Long: <b>L: question | 5</b>. The number after the bar is marks.</p>
+<textarea id="bulk" placeholder="Which city is the capital of Pakistan? | Karachi | Islamabad | Lahore | Quetta | B&#10;S: Write two uses of water. | 2&#10;L: Write an essay on your school. | 10"></textarea>
+<button class="btn alt" id="bulkBtn" type="button">Add pasted questions</button>
+</section>
+
+<section class="card" aria-label="Your questions">
+<h2>3. Your questions</h2>
+<p class="hint">Use the buttons to move, edit or delete. Shuffling makes a second version of the same paper so neighbours cannot copy.</p>
+<button class="btn alt" id="shuffleQBtn" type="button">Shuffle MCQ order</button>
+<button class="btn alt" id="shuffleOBtn" type="button">Shuffle MCQ options</button>
+<button class="btn alt" id="clearBtn" type="button">Clear all questions</button>
+<div id="qlist"></div>
+</section>
+
+<section class="card" aria-label="Save and share">
+<h2>4. Save, print and share</h2>
+<p class="hint">Print opens your printer dialog. Choose Save as PDF there if you want a file.</p>
+<button class="btn red" id="printPaperBtn" type="button">Print test paper</button>
+<button class="btn" id="printKeyBtn" type="button">Print answer key</button>
+<button class="btn" id="printBubbleBtn" type="button">Print bubble sheet</button>
+<br>
+<button class="btn alt" id="saveBtn" type="button">Save paper in browser</button>
+<button class="btn alt" id="backupBtn" type="button">Download backup</button>
+<button class="btn alt" id="copyBtn" type="button">Copy summary</button>
+<button class="btn alt" id="waBtn" type="button">Share on WhatsApp</button>
+<label for="restoreFile">Restore a backup file</label>
+<input id="restoreFile" type="file" accept=".json,application/json">
+<div id="savedList"></div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-label="Live preview">
+<h2>Live preview</h2>
+<p class="hint">This is exactly what prints. The answer key and bubble sheet print separately, never on the student paper.</p>
+<div id="preview"></div>
+</section>
+<section class="card" aria-label="Honest notes">
+<h2>Good to know</h2>
+<p class="hint">Your paper is saved only in this browser on this phone or computer. Download a backup before clearing browser data. Check every answer yourself before printing, especially after shuffling options. For Urdu questions, type or paste Urdu text and it will print as written.</p>
+</section>
+</div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+<footer>DTZ Test Paper Maker Studio by Dark Tech Zone. Free for every teacher and student. <a href="https://darktechzon.site/">More free tools</a></footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script id="core">
+(function(){
+'use strict';
+var LETTERS=['A','B','C','D'];
+function clamp(n,lo,hi){n=Number(n);if(!isFinite(n))n=lo;return Math.min(hi,Math.max(lo,n));}
+function clean(s,max){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,max||600);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function makeQ(type,text,options,ans,marks,answer){
+  type=['mcq','short','long'].indexOf(type)>=0?type:'short';
+  var opts=[];
+  if(type==='mcq'){for(var i=0;i<4;i++)opts.push(clean((options||[])[i],160));}
+  return {type:type,text:clean(text,600),options:opts,ans:clamp(Math.round(ans||0),0,3),marks:clamp(Math.round(marks||1),1,100),answer:clean(answer,300)};
+}
+function parseBulk(text){
+  var out=[],errors=[];
+  String(text||'').split(/\r?\n/).forEach(function(line,idx){
+    line=line.trim();if(!line)return;
+    var parts=line.split('|').map(function(p){return p.trim();});
+    var head=parts[0];
+    if(/^s:/i.test(head)||/^l:/i.test(head)){
+      var type=/^s:/i.test(head)?'short':'long';
+      var qtext=head.replace(/^[sl]:/i,'').trim();
+      var marks=parts[1]?Number(parts[1]):(type==='short'?2:5);
+      if(!qtext){errors.push('Line '+(idx+1)+': question is empty');return;}
+      out.push(makeQ(type,qtext,[],0,marks,parts[2]||''));
+      return;
+    }
+    if(parts.length>=6){
+      var letter=parts[5].toUpperCase().replace(/[^A-D]/g,'');
+      if(!letter){errors.push('Line '+(idx+1)+': correct answer letter missing');return;}
+      if(!head||parts.slice(1,5).some(function(o){return !o;})){errors.push('Line '+(idx+1)+': question or an option is empty');return;}
+      out.push(makeQ('mcq',head,parts.slice(1,5),LETTERS.indexOf(letter),parts[6]?Number(parts[6]):1,''));
+      return;
+    }
+    errors.push('Line '+(idx+1)+': could not read it. Use Question | A | B | C | D | B, or start with S: or L:');
+  });
+  return {questions:out,errors:errors};
+}
+function totals(qs){
+  var t={count:qs.length,mcq:0,short:0,long:0,marks:0,mcqMarks:0,shortMarks:0,longMarks:0};
+  qs.forEach(function(q){t[q.type]++;t.marks+=q.marks;t[q.type+'Marks']+=q.marks;});
+  return t;
+}
+function validate(qs,target){
+  var w=[],seen={};
+  if(!qs.length)w.push('No questions yet. Add questions or load the sample paper.');
+  qs.forEach(function(q,i){
+    var key=q.text.toLowerCase();
+    if(seen[key])w.push('Question '+(i+1)+' looks like a duplicate of question '+seen[key]+'.');
+    else seen[key]=i+1;
+    if(q.type==='mcq'){
+      var opts=q.options.map(function(o){return o.toLowerCase();});
+      if(opts.some(function(o){return !o;}))w.push('MCQ '+(i+1)+' has an empty option.');
+      if(new Set(opts).size<4)w.push('MCQ '+(i+1)+' has two options that read the same.');
+    }
+  });
+  var t=totals(qs);
+  if(target>0&&qs.length&&t.marks!==target)w.push('Total is '+t.marks+' marks but your target is '+target+' ('+(t.marks<target?'add '+(target-t.marks):'remove '+(t.marks-target))+' marks).');
+  return w;
+}
+function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function shuffled(arr,rand){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}
+  return a;
+}
+function shuffleMcqOrder(qs,rand){
+  var mcqs=qs.filter(function(q){return q.type==='mcq';});
+  var rest=qs.filter(function(q){return q.type!=='mcq';});
+  return shuffled(mcqs,rand).concat(rest);
+}
+function shuffleOptions(qs,rand){
+  return qs.map(function(q){
+    if(q.type!=='mcq')return q;
+    var order=shuffled([0,1,2,3],rand);
+    var copy=makeQ('mcq',q.text,order.map(function(i){return q.options[i];}),order.indexOf(q.ans),q.marks,q.answer);
+    return copy;
+  });
+}
+function answerKeyLines(qs){
+  var lines=[],n=0;
+  ['mcq','short','long'].forEach(function(type){
+    qs.filter(function(q){return q.type===type;}).forEach(function(q){
+      n++;
+      if(type==='mcq')lines.push(n+'. '+LETTERS[q.ans]+' — '+q.options[q.ans]);
+      else lines.push(n+'. '+q.text+(q.answer?' — '+q.answer:' — (teacher to mark)'));
+    });
+  });
+  return lines;
+}
+function sanitizePaper(p){
+  if(!p||typeof p!=='object')return null;
+  var qs=Array.isArray(p.questions)?p.questions.slice(0,200).map(function(q){
+    if(!q||typeof q!=='object')return null;
+    return makeQ(q.type,q.text,q.options,q.ans,q.marks,q.answer);
+  }).filter(function(q){return q&&q.text;}):[];
+  return {
+    school:clean(p.school,80),cls:clean(p.cls,30),subject:clean(p.subject,40),
+    term:clean(p.term,40),date:clean(p.date,20),time:clean(p.time,20),
+    target:clamp(Math.round(p.target||0),0,1000),teacher:clean(p.teacher,40),
+    questions:qs,savedAt:clean(p.savedAt,40)
+  };
+}
+function summary(p){
+  var t=totals(p.questions);
+  var name=[p.cls,p.subject,p.term].filter(Boolean).join(' ');
+  return 'Test paper ready: '+(name||'Untitled paper')+' — '+t.count+' questions ('+t.mcq+' MCQ, '+t.short+' short, '+t.long+' long), total '+t.marks+' marks. Made free with DTZ Test Paper Maker Studio: https://darktechzon.site/test-paper-maker-studio/';
+}
+function samplePaper(){
+  return sanitizePaper({
+    school:'Bright Future Academy',cls:'Class 8',subject:'English',term:'Monthly Test',
+    date:'',time:'1 hour',target:30,teacher:'',
+    questions:[
+      makeQ('mcq','Which city is the capital of Pakistan?',['Karachi','Islamabad','Lahore','Quetta'],1,1),
+      makeQ('mcq','Choose the correct spelling.',['Enviroment','Environment','Envirenment','Enviornment'],1,1),
+      makeQ('mcq','He ___ to school every day.',['go','goes','going','gone'],1,1),
+      makeQ('mcq','The opposite of "ancient" is:',['old','modern','past','early'],1,1),
+      makeQ('mcq','Which one is a noun?',['quickly','beautiful','honesty','run'],2,1),
+      makeQ('short','Write two uses of water in daily life.',[],0,2,'Drinking, cooking, washing, farming (any two).'),
+      makeQ('short','Make a sentence with the word "brave".',[],0,2,'Any correct sentence.'),
+      makeQ('short','Change into passive voice: She wrote a letter.',[],0,2,'A letter was written by her.'),
+      makeQ('long','Write a paragraph of 8 to 10 lines on "My School".',[],0,10,'Mark for ideas, grammar and handwriting.'),
+      makeQ('long','Write an application to your principal for two days leave.',[],0,9,'Mark for format, reason and closing.')
+    ]
+  });
+}
+var api={LETTERS:LETTERS,clamp:clamp,clean:clean,esc:esc,makeQ:makeQ,parseBulk:parseBulk,totals:totals,validate:validate,rng:rng,shuffled:shuffled,shuffleMcqOrder:shuffleMcqOrder,shuffleOptions:shuffleOptions,answerKeyLines:answerKeyLines,sanitizePaper:sanitizePaper,summary:summary,samplePaper:samplePaper};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZPaper=api;
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+var C=window.DTZPaper;
+var $=function(id){return document.getElementById(id);};
+var paper=C.sanitizePaper({questions:[]});
+var editIndex=-1,clearArmed=false;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function readMeta(){
+  paper.school=C.clean($('school').value,80);paper.cls=C.clean($('cls').value,30);
+  paper.subject=C.clean($('subject').value,40);paper.term=C.clean($('term').value,40);
+  paper.date=$('pdate').value;paper.time=C.clean($('ptime').value,20);
+  paper.target=C.clamp(Math.round(Number($('target').value)||0),0,1000);
+  paper.teacher=C.clean($('teacher').value,40);
+}
+function writeMeta(){
+  $('school').value=paper.school;$('cls').value=paper.cls;$('subject').value=paper.subject;
+  $('term').value=paper.term;$('pdate').value=paper.date;$('ptime').value=paper.time;
+  $('target').value=paper.target||'';$('teacher').value=paper.teacher;
+}
+function sectionHtml(type,title,instr){
+  var qs=paper.questions.filter(function(q){return q.type===type;});
+  if(!qs.length)return '';
+  var t=C.totals(paper.questions);
+  var marks=type==='mcq'?t.mcqMarks:type==='short'?t.shortMarks:t.longMarks;
+  var h='<h3>'+title+' <span class="marks">('+marks+' marks)</span></h3><p class="instr">'+instr+'</p><ol>';
+  qs.forEach(function(q){
+    h+='<li>'+C.esc(q.text)+' <span class="marks">('+q.marks+')</span>';
+    if(type==='mcq'){
+      h+='<div class="opts">'+q.options.map(function(o,i){return '<div>'+C.LETTERS[i]+') '+C.esc(o)+'</div>';}).join('')+'</div>';
+    }else{
+      var lines=type==='short'?3:8;
+      for(var i=0;i<lines;i++)h+='<div class="lines"></div>';
+    }
+    h+='</li>';
+  });
+  return h+'</ol>';
+}
+function paperHtml(){
+  var t=C.totals(paper.questions);
+  var meta=[paper.cls,paper.subject,paper.term].filter(Boolean).join(' · ');
+  var h='<div class="paper">';
+  h+='<div class="school">'+C.esc(paper.school||'Your School Name')+'</div>';
+  h+='<div class="meta">'+C.esc(meta||'Class · Subject · Test')+'</div>';
+  h+='<div class="bar"><span>Name: ____________________</span><span>Roll No: __________</span></div>';
+  h+='<div class="bar"><span>Total Marks: '+t.marks+'</span><span>Time: '+C.esc(paper.time||'—')+'</span><span>Date: '+C.esc(paper.date||'—')+'</span></div>';
+  if(!paper.questions.length)h+='<p class="instr">Your questions will appear here. Add questions on the left, or load the sample paper to see a finished example.</p>';
+  h+=sectionHtml('mcq','Section A: Multiple Choice Questions','Choose the correct answer. Each question carries the marks shown.');
+  h+=sectionHtml('short','Section B: Short Questions','Answer briefly in the lines given.');
+  h+=sectionHtml('long','Section C: Long Questions','Answer in detail.');
+  if(paper.teacher)h+='<p class="instr" style="text-align:right">Teacher: '+C.esc(paper.teacher)+'</p>';
+  return h+'</div>';
+}
+function keyHtml(){
+  var lines=C.answerKeyLines(paper.questions);
+  var h='<div class="paper"><div class="school">Answer Key</div>';
+  h+='<div class="meta">'+C.esc([paper.school,paper.cls,paper.subject,paper.term].filter(Boolean).join(' · '))+'</div>';
+  h+='<p class="instr">For the teacher only. Do not give this page to students.</p><ol>';
+  lines.forEach(function(l){h+='<li>'+C.esc(l.replace(/^\d+\.\s*/,''))+'</li>';});
+  return h+'</ol></div>';
+}
+function bubbleHtml(){
+  var mcqs=paper.questions.filter(function(q){return q.type==='mcq';});
+  var h='<div class="paper"><div class="school">MCQ Bubble Sheet</div>';
+  h+='<div class="meta">'+C.esc([paper.school,paper.cls,paper.subject,paper.term].filter(Boolean).join(' · '))+'</div>';
+  h+='<div class="bar"><span>Name: ____________________</span><span>Roll No: __________</span><span>Date: '+C.esc(paper.date||'—')+'</span></div>';
+  h+='<p class="instr">Fill one circle completely for each question. Use a dark pencil or pen.</p>';
+  if(!mcqs.length)h+='<p class="instr">Add MCQ questions first. The bubble sheet is made from your MCQs.</p>';
+  h+='<div class="bubble">';
+  mcqs.forEach(function(q,i){
+    h+='<div class="brow"><span>'+(i+1)+'.</span>'+C.LETTERS.map(function(l){return '<span class="circ">'+l+'</span>';}).join('')+'</div>';
+  });
+  return h+'</div></div>';
+}
+function render(){
+  readMeta();
+  var t=C.totals(paper.questions);
+  var warns=C.validate(paper.questions,paper.target);
+  $('stats').innerHTML=
+    '<span class="pill">'+t.count+' questions</span>'+
+    '<span class="pill">'+t.mcq+' MCQ</span><span class="pill">'+t.short+' short</span><span class="pill">'+t.long+' long</span>'+
+    '<span class="pill '+(paper.target&&t.marks!==paper.target?'bad':'good')+'">Total '+t.marks+' marks'+(paper.target?' / '+paper.target:'')+'</span>';
+  $('warnBox').innerHTML=warns.map(function(w){return '<li>'+C.esc(w)+'</li>';}).join('');
+  var list=$('qlist');
+  if(!paper.questions.length){list.innerHTML='<p class="hint">No questions yet.</p>';}
+  else list.innerHTML=paper.questions.map(function(q,i){
+    var opts=q.type==='mcq'?'<div class="qopts">'+q.options.map(function(o,j){return C.LETTERS[j]+') '+C.esc(o)+(j===q.ans?' (correct)':'');}).join(' · ')+'</div>':'';
+    return '<div class="qitem"><div class="qhead"><span>Q'+(i+1)+' · '+q.type.toUpperCase()+' · '+q.marks+' marks</span></div>'+
+      '<div class="qtext">'+C.esc(q.text)+'</div>'+opts+
+      '<div class="qbtns"><button type="button" data-act="up" data-i="'+i+'">Move up</button>'+
+      '<button type="button" data-act="down" data-i="'+i+'">Move down</button>'+
+      '<button type="button" data-act="edit" data-i="'+i+'">Edit</button>'+
+      '<button type="button" data-act="del" data-i="'+i+'">Delete</button></div></div>';
+  }).join('');
+  $('preview').innerHTML=paperHtml();
+  try{localStorage.setItem('dtz-paper-draft',JSON.stringify(paper));}catch(e){}
+}
+function printHtml(html){
+  if(!paper.questions.length){toast('Add at least one question first');return;}
+  $('printArea').innerHTML=html;
+  window.print();
+}
+$('qtype').addEventListener('change',function(){
+  $('mcqFields').style.display=this.value==='mcq'?'block':'none';
+  $('qmarks').value=this.value==='mcq'?1:this.value==='short'?2:5;
+});
+$('addBtn').addEventListener('click',function(){
+  var type=$('qtype').value;
+  var q=C.makeQ(type,$('qtext').value,[$('optA').value,$('optB').value,$('optC').value,$('optD').value],Number($('qans').value),Number($('qmarks').value),$('qanswer').value);
+  if(!q.text){toast('Write the question first');return;}
+  if(type==='mcq'&&q.options.some(function(o){return !o;})){toast('Fill all 4 options');return;}
+  if(editIndex>=0){paper.questions[editIndex]=q;editIndex=-1;$('addBtn').textContent='Add question';toast('Question updated');}
+  else{paper.questions.push(q);toast('Question added. Total questions: '+paper.questions.length);}
+  $('qtext').value='';$('optA').value='';$('optB').value='';$('optC').value='';$('optD').value='';$('qanswer').value='';
+  render();
+});
+$('bulkBtn').addEventListener('click',function(){
+  var r=C.parseBulk($('bulk').value);
+  if(r.questions.length){paper.questions=paper.questions.concat(r.questions).slice(0,200);$('bulk').value='';}
+  toast(r.questions.length+' questions added'+(r.errors.length?'. '+r.errors[0]:''));
+  render();
+});
+$('sampleBtn').addEventListener('click',function(){
+  paper=C.samplePaper();writeMeta();editIndex=-1;render();
+  toast('Sample paper loaded. Edit it or print it as it is');
+});
+$('qlist').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var i=Number(b.getAttribute('data-i')),act=b.getAttribute('data-act');
+  var qs=paper.questions;
+  if(act==='del'){qs.splice(i,1);toast('Question deleted');}
+  if(act==='up'&&i>0){var t=qs[i-1];qs[i-1]=qs[i];qs[i]=t;}
+  if(act==='down'&&i<qs.length-1){var t2=qs[i+1];qs[i+1]=qs[i];qs[i]=t2;}
+  if(act==='edit'){
+    var q=qs[i];editIndex=i;
+    $('qtype').value=q.type;$('qtype').dispatchEvent(new Event('change'));
+    $('qtext').value=q.text;$('qmarks').value=q.marks;$('qanswer').value=q.answer;
+    if(q.type==='mcq'){$('optA').value=q.options[0];$('optB').value=q.options[1];$('optC').value=q.options[2];$('optD').value=q.options[3];$('qans').value=String(q.ans);}
+    $('addBtn').textContent='Save edited question';
+    $('qtext').focus();
+  }
+  render();
+});
+$('shuffleQBtn').addEventListener('click',function(){
+  paper.questions=C.shuffleMcqOrder(paper.questions,Math.random);render();toast('MCQ order shuffled. Answer key updated with it');
+});
+$('shuffleOBtn').addEventListener('click',function(){
+  paper.questions=C.shuffleOptions(paper.questions,Math.random);render();toast('Options shuffled. Check the answer key before printing');
+});
+$('clearBtn').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear all';setTimeout(function(){clearArmed=false;$('clearBtn').textContent='Clear all questions';},3000);return;}
+  paper.questions=[];clearArmed=false;this.textContent='Clear all questions';render();toast('All questions cleared');
+});
+$('printPaperBtn').addEventListener('click',function(){readMeta();printHtml(paperHtml());});
+$('printKeyBtn').addEventListener('click',function(){readMeta();printHtml(keyHtml());});
+$('printBubbleBtn').addEventListener('click',function(){readMeta();printHtml(bubbleHtml());});
+function savedPapers(){try{return JSON.parse(localStorage.getItem('dtz-papers')||'[]');}catch(e){return [];}}
+function renderSaved(){
+  var list=savedPapers();
+  $('savedList').innerHTML=list.length?'<label>Saved papers in this browser</label>'+list.map(function(p,i){
+    return '<div class="qitem"><div class="qtext">'+C.esc([p.cls,p.subject,p.term].filter(Boolean).join(' ')||'Untitled')+'</div>'+
+    '<div class="qopts">'+p.questions.length+' questions · saved '+C.esc(p.savedAt||'')+'</div>'+
+    '<div class="qbtns"><button type="button" data-load="'+i+'">Load</button><button type="button" data-del="'+i+'">Delete</button></div></div>';
+  }).join(''):'';
+}
+$('saveBtn').addEventListener('click',function(){
+  readMeta();
+  if(!paper.questions.length){toast('Add at least one question first');return;}
+  var copy=C.sanitizePaper(JSON.parse(JSON.stringify(paper)));
+  copy.savedAt=new Date().toISOString().slice(0,10);
+  var list=savedPapers();list.unshift(copy);list=list.slice(0,10);
+  try{localStorage.setItem('dtz-papers',JSON.stringify(list));}catch(e){toast('Browser storage is full');return;}
+  renderSaved();toast('Paper saved in this browser');
+});
+$('savedList').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var list=savedPapers();
+  if(b.hasAttribute('data-load')){paper=C.sanitizePaper(list[Number(b.getAttribute('data-load'))]);writeMeta();render();toast('Saved paper loaded');}
+  if(b.hasAttribute('data-del')){list.splice(Number(b.getAttribute('data-del')),1);try{localStorage.setItem('dtz-papers',JSON.stringify(list));}catch(err){}renderSaved();toast('Saved paper deleted');}
+});
+$('backupBtn').addEventListener('click',function(){
+  readMeta();
+  var blob=new Blob([JSON.stringify(paper,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='dtz-test-paper-'+(paper.subject||'paper').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('Backup downloaded. Keep it safe');
+});
+$('restoreFile').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(txt){
+    var p=C.sanitizePaper(JSON.parse(txt));
+    if(!p||!p.questions.length){toast('That file does not hold a test paper');return;}
+    paper=p;writeMeta();render();toast('Backup restored: '+p.questions.length+' questions');
+  }).catch(function(){toast('Could not read that file');});
+});
+$('copyBtn').addEventListener('click',function(){
+  readMeta();
+  var text=C.summary(paper);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast('Summary copied');});
+  else toast(text);
+});
+$('waBtn').addEventListener('click',function(){
+  readMeta();
+  window.open('https://wa.me/?text='+encodeURIComponent(C.summary(paper)),'_blank','noopener');
+});
+['school','cls','subject','term','pdate','ptime','target','teacher'].forEach(function(id){
+  $(id).addEventListener('input',render);
+});
+try{
+  var draft=localStorage.getItem('dtz-paper-draft');
+  if(draft){var p=C.sanitizePaper(JSON.parse(draft));if(p&&p.questions.length)paper=p;}
+}catch(e){}
+writeMeta();renderSaved();render();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
