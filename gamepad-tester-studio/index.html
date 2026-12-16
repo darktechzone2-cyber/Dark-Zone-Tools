@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamepad Tester Free Online | DTZ Gamepad Tester Studio</title>
+<meta name="description" content="Test your Xbox, PlayStation or PC controller free in the browser: every button, trigger and stick live, a 10-second stick drift test, vibration check and a downloadable report. No signup, nothing uploaded.">
+<meta name="keywords" content="gamepad tester, controller tester, stick drift test, ps5 controller test, xbox controller tester, gamepad test online, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/gamepad-tester-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Gamepad Tester Studio: Test Every Button and Stick">
+<meta property="og:description" content="Connect a controller and see every button, trigger and stick live, measure stick drift, test vibration and download a report. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/gamepad-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Gamepad Tester Studio","url":"https://darktechzon.site/gamepad-tester-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Test controller buttons, triggers and sticks live in your browser, measure stick drift, check vibration and download a report. No signup, nothing uploaded."}</script>
+<style>
+/* Hallmark · genre: utilitarian · tone: arcade test bench, ink navy, signal lime marker · signature: the live verdict sentence over a big controller diagram */
+/* critique: a test bench should read like labelled equipment, not a gaming dashboard; waive: splash colours are the shared DTZ snippet */
+:root{
+  --paper:#10141d; --ink:#e8ecf4; --muted:#9aa6bb; --card:#171d29; --line:#2a3347;
+  --accent:#a3e635; --accent-ink:#16210a; --soft:#1f2739; --amber:#fbbf24; --amberbg:#2b2110;
+  --danger:#f87171; --dangerbg:#2b1414; --good:#4ade80; --bar:#28324a;
+  --radius:12px; --shadow:rgba(0,0,0,.35);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px var(--shadow);margin-bottom:16px}
+.card h2{font-family:var(--serif);font-size:21px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.verdict{font-family:var(--serif);font-size:clamp(21px,3.6vw,29px);line-height:1.3;margin:2px 0 10px;overflow-wrap:break-word}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:13px;color:var(--muted)}
+input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:15px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 14px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{color:var(--muted);font-size:14px}
+.pad-diagram{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+@media(max-width:640px){.pad-diagram{grid-template-columns:1fr}}
+.stickbox{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center}
+.stickpad{position:relative;width:170px;height:170px;margin:6px auto;border:2px solid var(--line);border-radius:50%;background:var(--card)}
+.stickpad .cross-h,.stickpad .cross-v{position:absolute;background:var(--line)}
+.stickpad .cross-h{left:8px;right:8px;top:50%;height:1px}
+.stickpad .cross-v{top:8px;bottom:8px;left:50%;width:1px}
+.stickpad .dead{position:absolute;border:1px dashed var(--amber);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.stickdot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--accent);left:50%;top:50%;transform:translate(-50%,-50%)}
+.axisval{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.btngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:10px 0}
+.btncell{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--soft);font-size:13px}
+.btncell .nm{font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.btncell .tick{color:var(--good);font-weight:800}
+.btncell .meter{height:8px;border-radius:99px;background:var(--bar);overflow:hidden;margin-top:6px}
+.btncell .fill{height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.btncell.on{border-color:var(--accent)}
+.progressbar{height:12px;border-radius:99px;background:var(--bar);overflow:hidden;margin:6px 0}
+.progressbar .fill{height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.log{font-family:var(--mono);font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;max-height:190px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
+.tag.good{background:var(--soft);color:var(--good)}
+.tag.warn{background:var(--amberbg);color:var(--amber)}
+.tag.bad{background:var(--dangerbg);color:var(--danger)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:13px;margin-top:22px}
+footer a{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.progressbar .fill,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div class="brand">Dark Tech Zone<small>Free tools, no signup</small></div>
+</header>
+<h1>Gamepad Tester</h1>
+<p class="lede">Connect an Xbox, PlayStation, Switch or PC controller by USB or Bluetooth, press any button, and watch every button, trigger and stick respond live. Measure stick drift, test vibration and download a report. Free, no account, and nothing leaves your browser.</p>
+
+<div class="stats">
+  <div class="stat"><div class="n" id="statPad">None</div><div class="l">Controller</div></div>
+  <div class="stat"><div class="n" id="statTested">0 / 17</div><div class="l">Buttons tested</div></div>
+  <div class="stat"><div class="n" id="statDrift">Not run</div><div class="l">Stick drift</div></div>
+  <div class="stat"><div class="n" id="statPoll">-</div><div class="l">Polling estimate</div></div>
+</div>
+
+<section class="card">
+  <p class="verdict" id="verdict">No controller seen yet. Connect one and press any button, or try the demo pad.</p>
+  <div class="controls">
+    <div class="field"><label for="slotSel">Controller slot</label>
+      <select id="slotSel"><option value="auto">Auto (first connected)</option><option value="0">Slot 1</option><option value="1">Slot 2</option><option value="2">Slot 3</option><option value="3">Slot 4</option></select></div>
+    <div class="field"><label for="threshSel">Drift threshold</label>
+      <select id="threshSel"><option value="0.05">0.05 (strict)</option><option value="0.1" selected>0.10 (normal)</option><option value="0.15">0.15 (relaxed)</option><option value="0.2">0.20 (very relaxed)</option></select></div>
+    <button id="demoBtn" type="button">Try demo pad</button>
+    <button id="resetBtn" type="button">Reset test</button>
+  </div>
+  <p class="note" id="padInfo">Browsers hide a controller until it sends an input, so press a button after connecting. The demo pad is a simulated controller with a slightly drifting left stick, so you can see every part of the test without hardware.</p>
+  <div class="pad-diagram">
+    <div class="stickbox"><strong>Left stick</strong>
+      <div class="stickpad" id="stickL"><div class="cross-h"></div><div class="cross-v"></div><div class="dead" id="deadL"></div><div class="stickdot" id="dotL"></div></div>
+      <div class="axisval" id="axisL">X 0.000 · Y 0.000</div></div>
+    <div class="stickbox"><strong>Right stick</strong>
+      <div class="stickpad" id="stickR"><div class="cross-h"></div><div class="cross-v"></div><div class="dead" id="deadR"></div><div class="stickdot" id="dotR"></div></div>
+      <div class="axisval" id="axisR">X 0.000 · Y 0.000</div></div>
+  </div>
+  <div class="btngrid" id="btnGrid"></div>
+  <div class="note" id="progressText">Press every button once. A tick means that button has responded at least once.</div>
+  <div class="progressbar"><div class="fill" id="progressFill"></div></div>
+</section>
+
+<section class="card">
+  <h2>Stick drift test</h2>
+  <p class="note">Put the controller down flat, do not touch the sticks, then run the test. For 10 seconds this page records how far each stick sits from centre at rest. A healthy stick rests close to zero.</p>
+  <div class="row">
+    <button id="driftBtn" class="primary" type="button">Run 10-second drift test</button>
+    <span class="note" id="driftStatus">Not run yet.</span>
+  </div>
+  <div id="driftResult"></div>
+</section>
+
+<section class="card">
+  <h2>Vibration test</h2>
+  <p class="note">Sends a short rumble pulse if your browser and controller support it. Firefox and iPhone or iPad browsers usually cannot rumble, and some Bluetooth pads ignore it.</p>
+  <div class="row">
+    <button id="vibWeak" type="button">Weak pulse</button>
+    <button id="vibStrong" type="button">Strong pulse</button>
+    <span class="note" id="vibStatus">Not tested yet.</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Report</h2>
+  <div class="row">
+    <button id="copyBtn" class="primary" type="button">Copy summary</button>
+    <button id="jsonBtn" type="button">Download report JSON</button>
+    <button id="txtBtn" type="button">Download report TXT</button>
+    <button id="waBtn" type="button">Share on WhatsApp</button>
+  </div>
+  <h2 style="margin-top:18px">Input log</h2>
+  <div class="log" id="logBox">Waiting for input.</div>
+  <h2 style="margin-top:18px">Recent tests</h2>
+  <div id="recentBox"><p class="note">No saved tests yet. A test is saved here when you reset or download a report.</p></div>
+  <div class="row"><button id="clearRecent" class="danger" type="button">Clear recent tests</button></div>
+</section>
+
+<section class="card">
+  <h2>Honest notes</h2>
+  <p class="note">This page reads your controller through the browser Gamepad API. It cannot change firmware, calibrate hardware, or certify that a controller is healthy. Drift readings are a resting-position observation, not a repair diagnosis: a stick that rests off-centre can often be masked with a larger in-game deadzone, which the report suggests. Polling rate is estimated from browser timestamps, so treat it as approximate. Button names follow the standard mapping; a non-standard pad may label buttons by number only. Nothing is uploaded and no account is needed.</p>
+</section>
+
+<footer>DTZ Gamepad Tester Studio · <a href="https://darktechzon.site/">More free Dark Tech Zone tools</a> · Learn. Build. Secure.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/*PURE-START*/
+var BUTTON_NAMES=["A / Cross","B / Circle","X / Square","Y / Triangle","Left bumper","Right bumper","Left trigger","Right trigger","Back / Share","Start / Options","Left stick click","Right stick click","D-pad up","D-pad down","D-pad left","D-pad right","Guide / Home"];
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
+function fmt3(v){var n=Number(v)||0;return (n<0?"":"")+n.toFixed(3);}
+function stickMagnitude(x,y){return Math.sqrt(x*x+y*y);}
+function driftVerdict(maxMag,threshold){
+  if(maxMag===null||maxMag===undefined||isNaN(maxMag))return{level:"unknown",label:"Not measured"};
+  if(maxMag<=threshold)return{level:"good",label:"No drift seen"};
+  if(maxMag<=threshold*2)return{level:"warn",label:"Slight drift"};
+  return{level:"bad",label:"Clear drift"};
+}
+function suggestedDeadzone(maxMag){
+  if(!maxMag||isNaN(maxMag))return 0.1;
+  return clamp(Math.ceil((maxMag+0.02)*20)/20,0.05,0.35);
+}
+function testedCount(tested){var c=0;for(var i=0;i<tested.length;i++)if(tested[i])c++;return c;}
+function untestedNames(tested,names){var out=[];for(var i=0;i<names.length;i++)if(!tested[i])out.push(names[i]);return out;}
+function pollEstimate(timestamps){
+  if(!timestamps||timestamps.length<3)return null;
+  var diffs=[];
+  for(var i=1;i<timestamps.length;i++){var d=timestamps[i]-timestamps[i-1];if(d>0&&d<100)diffs.push(d);}
+  if(diffs.length<2)return null;
+  diffs.sort(function(a,b){return a-b;});
+  var med=diffs[Math.floor(diffs.length/2)];
+  return Math.round(1000/med);
+}
+function cleanPadId(id){
+  if(!id)return "Unknown controller";
+  return String(id).replace(/\s*\([^)]*\)\s*$/,"").trim()||String(id);
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  var out=[];
+  for(var i=0;i<list.length&&out.length<10;i++){
+    var r=list[i];if(!r||typeof r!=="object")continue;
+    out.push({when:String(r.when||"").slice(0,40),pad:String(r.pad||"").slice(0,80),
+      tested:clamp(parseInt(r.tested,10)||0,0,17),
+      drift:(r.drift===null||r.drift===undefined||isNaN(Number(r.drift)))?null:clamp(Number(r.drift),0,2)});
+  }
+  return out;
+}
+function buildSummary(s){
+  var lines=[];
+  lines.push("DTZ Gamepad Tester report");
+  lines.push("Controller: "+s.pad);
+  lines.push("Buttons tested: "+s.tested+" of "+s.total);
+  if(s.untested&&s.untested.length)lines.push("Not tested yet: "+s.untested.join(", "));
+  if(s.driftLeft!==null&&s.driftLeft!==undefined)lines.push("Left stick resting offset: "+fmt3(s.driftLeft)+" ("+driftVerdict(s.driftLeft,s.threshold).label+")");
+  if(s.driftRight!==null&&s.driftRight!==undefined)lines.push("Right stick resting offset: "+fmt3(s.driftRight)+" ("+driftVerdict(s.driftRight,s.threshold).label+")");
+  var worst=Math.max(s.driftLeft||0,s.driftRight||0);
+  if(worst>0)lines.push("Suggested in-game deadzone: "+suggestedDeadzone(worst).toFixed(2));
+  if(s.pollHz)lines.push("Polling estimate: about "+s.pollHz+" Hz");
+  lines.push("Vibration: "+s.vibration);
+  lines.push("Tested free at darktechzon.site/gamepad-tester-studio/");
+  return lines.join("\n");
+}
+function demoState(tMs){
+  var t=tMs/1000;
+  var buttons=[];
+  for(var i=0;i<17;i++)buttons.push({pressed:false,value:0});
+  var seq=[0,1,2,3,12,13,14,15,4,5,8,9,10,11,16];
+  var idx=Math.floor(t*1.4)%seq.length;
+  buttons[seq[idx]]={pressed:true,value:1};
+  var trig=(Math.sin(t*1.1)+1)/2;
+  buttons[6]={pressed:trig>0.4,value:trig};
+  buttons[7]={pressed:trig<0.6,value:1-trig};
+  return{
+    id:"DTZ Demo Pad (simulated)",
+    buttons:buttons,
+    axes:[0.13+Math.sin(t*0.7)*0.012,-0.06+Math.cos(t*0.9)*0.012,Math.sin(t*0.8)*0.55,Math.cos(t*0.8)*0.55],
+    timestamp:tMs,mapping:"standard"
+  };
+}
+/*PURE-END*/
+</script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state={demo:false,demoStart:0,tested:new Array(17).fill(false),prevPressed:new Array(17).fill(false),
+  padName:"None",driftLeft:null,driftRight:null,driftRunning:false,vibration:"Not tested yet",
+  timestamps:[],pollHz:null,logLines:[],lastPad:null,clearArmed:false};
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function threshold(){return parseFloat($("threshSel").value)||0.1;}
+function buildGrid(){
+  var g=$("btnGrid");g.innerHTML="";
+  BUTTON_NAMES.forEach(function(name,i){
+    var d=document.createElement("div");d.className="btncell";d.id="btn"+i;
+    d.innerHTML='<div class="nm"><span></span><span class="tick" id="tick'+i+'"></span></div><div class="meter"><div class="fill" id="fill'+i+'"></div></div><div class="axisval" id="val'+i+'">0.00</div>';
+    d.querySelector(".nm span").textContent=(i+1)+". "+name;
+    g.appendChild(d);
+  });
+}
+function addLog(line){
+  var time=new Date().toLocaleTimeString();
+  state.logLines.push(time+"  "+line);
+  if(state.logLines.length>60)state.logLines.shift();
+  $("logBox").textContent=state.logLines.join("\n");
+  $("logBox").scrollTop=$("logBox").scrollHeight;
+}
+function currentPad(){
+  if(state.demo)return demoState(performance.now()-state.demoStart);
+  if(!navigator.getGamepads)return null;
+  var pads=navigator.getGamepads();
+  var sel=$("slotSel").value;
+  if(sel!=="auto"){var p=pads[parseInt(sel,10)];return p&&p.connected?p:null;}
+  for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected)return pads[i];
+  return null;
+}
+function setStick(dotId,axisId,deadId,x,y){
+  var r=68;
+  $(dotId).style.transform="translate(calc(-50% + "+(clamp(x,-1,1)*r)+"px), calc(-50% + "+(clamp(y,-1,1)*r)+"px))";
+  $(axisId).textContent="X "+fmt3(x)+" · Y "+fmt3(y)+" · offset "+fmt3(stickMagnitude(x,y));
+  var d=threshold()*170;
+  var dead=$(deadId);dead.style.width=d+"px";dead.style.height=d+"px";
+}
+function updateVerdict(){
+  var n=testedCount(state.tested);
+  var v=$("verdict");
+  if(state.padName==="None"){v.textContent="No controller seen yet. Connect one and press any button, or try the demo pad.";return;}
+  var parts=[state.padName+" connected."];
+  parts.push(n+" of 17 buttons have responded.");
+  if(state.driftLeft!==null){
+    var worst=Math.max(state.driftLeft,state.driftRight||0);
+    parts.push(driftVerdict(worst,threshold()).label+" at rest (worst offset "+fmt3(worst)+").");
+  }else parts.push("Run the drift test with the sticks untouched.");
+  v.textContent=parts.join(" ");
+}
+function render(pad){
+  if(!pad){
+    state.padName="None";$("statPad").textContent="None";
+    setStick("dotL","axisL","deadL",0,0);setStick("dotR","axisR","deadR",0,0);
+    updateVerdict();return;
+  }
+  state.lastPad=pad;
+  state.padName=cleanPadId(pad.id);
+  $("statPad").textContent=state.demo?"Demo pad":"Connected";
+  $("padInfo").textContent="Controller: "+pad.id+" · mapping: "+(pad.mapping||"non-standard")+" · "+pad.buttons.length+" buttons · "+pad.axes.length+" axes."+(state.demo?" This is simulated: buttons press themselves and the left stick rests off-centre on purpose.":"");
+  var axes=pad.axes||[];
+  setStick("dotL","axisL","deadL",axes[0]||0,axes[1]||0);
+  setStick("dotR","axisR","deadR",axes[2]||0,axes[3]||0);
+  for(var i=0;i<17;i++){
+    var b=pad.buttons[i]||{pressed:false,value:0};
+    var val=clamp(Number(b.value)||0,0,1);
+    if(b.pressed||val>0.35){
+      if(!state.tested[i]){state.tested[i]=true;$("tick"+i).textContent="✓";}
+      if(!state.prevPressed[i])addLog(BUTTON_NAMES[i]+" pressed ("+val.toFixed(2)+")");
+    }
+    state.prevPressed[i]=!!b.pressed;
+    $("fill"+i).style.transform="scaleX("+val+")";
+    $("val"+i).textContent=val.toFixed(2)+(state.tested[i]?" · tested":"");
+    $("btn"+i).classList.toggle("on",!!b.pressed||val>0.35);
+  }
+  var n=testedCount(state.tested);
+  $("statTested").textContent=n+" / 17";
+  $("progressFill").style.transform="scaleX("+(n/17)+")";
+  var missing=untestedNames(state.tested,BUTTON_NAMES);
+  $("progressText").textContent=n===17?"Every standard button has responded at least once.":("Still to test: "+missing.join(", ")+".");
+  if(pad.timestamp){
+    var ts=state.timestamps;
+    if(!ts.length||pad.timestamp>ts[ts.length-1]){ts.push(pad.timestamp);if(ts.length>90)ts.shift();
+      state.pollHz=pollEstimate(ts);
+      $("statPoll").textContent=state.pollHz?("~"+state.pollHz+" Hz"):"-";}
+  }
+  updateVerdict();
+}
+function loop(){render(currentPad());requestAnimationFrame(loop);}
+function resetTest(save){
+  if(save&&state.padName!=="None")saveRecent();
+  state.tested=new Array(17).fill(false);state.prevPressed=new Array(17).fill(false);
+  state.driftLeft=null;state.driftRight=null;state.vibration="Not tested yet";state.timestamps=[];state.pollHz=null;
+  $("statDrift").textContent="Not run";$("statPoll").textContent="-";
+  $("driftStatus").textContent="Not run yet.";$("driftResult").innerHTML="";
+  $("vibStatus").textContent="Not tested yet.";
+  for(var i=0;i<17;i++)$("tick"+i).textContent="";
+  addLog("Test reset.");
+  toast("Test reset. Press every button again.");
+}
+function runDrift(){
+  if(state.driftRunning)return;
+  if(!currentPad()){toast("Connect a controller first, or start the demo pad.");return;}
+  state.driftRunning=true;$("driftBtn").disabled=true;
+  var start=performance.now(),maxL=0,maxR=0,samples=0;
+  $("driftStatus").textContent="Keep hands off the sticks… 10";
+  addLog("Drift test started (10 seconds, hands off).");
+  var iv=setInterval(function(){
+    var pad=currentPad();
+    if(pad){
+      var a=pad.axes||[];
+      maxL=Math.max(maxL,stickMagnitude(a[0]||0,a[1]||0));
+      maxR=Math.max(maxR,stickMagnitude(a[2]||0,a[3]||0));
+      samples++;
+    }
+    var left=Math.ceil(10-(performance.now()-start)/1000);
+    $("driftStatus").textContent="Keep hands off the sticks… "+Math.max(0,left);
+    if(performance.now()-start>=10000){
+      clearInterval(iv);state.driftRunning=false;$("driftBtn").disabled=false;
+      state.driftLeft=maxL;state.driftRight=maxR;
+      var th=threshold(),worst=Math.max(maxL,maxR);
+      $("statDrift").textContent=fmt3(worst);
+      $("driftStatus").textContent="Done. "+samples+" samples over 10 seconds.";
+      function row(name,val){
+        var v=driftVerdict(val,th);
+        var cls=v.level==="good"?"good":(v.level==="warn"?"warn":"bad");
+        return "<tr><td>"+name+"</td><td>"+fmt3(val)+"</td><td><span class='tag "+cls+"'>"+v.label+"</span></td></tr>";
+      }
+      $("driftResult").innerHTML="<table><tr><th>Stick</th><th>Worst resting offset</th><th>Verdict at threshold "+th.toFixed(2)+"</th></tr>"+
+        row("Left stick",maxL)+row("Right stick",maxR)+"</table>"+
+        "<p class='note'>Suggested in-game deadzone: <strong>"+suggestedDeadzone(worst).toFixed(2)+"</strong>. If a stick rests beyond your threshold, that deadzone usually hides the drift in games. This is an observation, not a repair diagnosis.</p>";
+      addLog("Drift test done. Left "+fmt3(maxL)+", right "+fmt3(maxR)+".");
+      updateVerdict();
+    }
+  },50);
+}
+function vibrate(strong){
+  var pad=state.demo?null:currentPad();
+  if(state.demo){state.vibration="Demo pad cannot rumble";$("vibStatus").textContent="The demo pad is simulated, so it cannot rumble. Connect a real controller.";return;}
+  if(!pad){toast("Connect a controller first.");return;}
+  var act=pad.vibrationActuator;
+  if(!act||!act.playEffect){
+    state.vibration="Not supported by this browser or controller";
+    $("vibStatus").textContent="This browser does not expose vibration for this controller. Try Chrome or Edge on desktop or Android.";
+    addLog("Vibration not supported here.");return;
+  }
+  act.playEffect("dual-rumble",{duration:strong?600:300,strongMagnitude:strong?1:0.35,weakMagnitude:strong?0.7:0.2})
+    .then(function(){
+      state.vibration=(strong?"Strong":"Weak")+" pulse sent";
+      $("vibStatus").textContent=(strong?"Strong":"Weak")+" pulse sent. If you felt nothing, check the controller battery and connection.";
+      addLog("Vibration pulse sent ("+(strong?"strong":"weak")+").");
+    })
+    .catch(function(){
+      state.vibration="Pulse was rejected by the browser";
+      $("vibStatus").textContent="The browser rejected the pulse. Press a controller button, then try again.";
+    });
+}
+function summaryState(){
+  return{pad:state.padName,tested:testedCount(state.tested),total:17,
+    untested:untestedNames(state.tested,BUTTON_NAMES),
+    driftLeft:state.driftLeft,driftRight:state.driftRight,threshold:threshold(),
+    pollHz:state.pollHz,vibration:state.vibration};
+}
+function download(name,text,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function loadRecent(){
+  try{return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-gamepad-recent")||"[]"));}catch(e){return[];}
+}
+function saveRecent(){
+  var list=loadRecent();
+  var worst=(state.driftLeft===null)?null:Math.max(state.driftLeft,state.driftRight||0);
+  list.unshift({when:new Date().toLocaleString(),pad:state.padName,tested:testedCount(state.tested),drift:worst});
+  try{localStorage.setItem("dtz-gamepad-recent",JSON.stringify(sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=loadRecent(),box=$("recentBox");
+  if(!list.length){box.innerHTML="<p class='note'>No saved tests yet. A test is saved here when you reset or download a report.</p>";return;}
+  var html="<table><tr><th>When</th><th>Controller</th><th>Buttons</th><th>Worst drift</th></tr>";
+  list.forEach(function(r){
+    html+="<tr><td></td><td></td><td>"+r.tested+" / 17</td><td>"+(r.drift===null?"Not run":fmt3(r.drift))+"</td></tr>";
+  });
+  box.innerHTML=html+"</table>";
+  var rows=box.querySelectorAll("tr");
+  list.forEach(function(r,i){rows[i+1].children[0].textContent=r.when;rows[i+1].children[1].textContent=r.pad;});
+}
+$("demoBtn").addEventListener("click",function(){
+  state.demo=!state.demo;state.demoStart=performance.now();
+  $("demoBtn").textContent=state.demo?"Stop demo pad":"Try demo pad";
+  addLog(state.demo?"Demo pad started.":"Demo pad stopped.");
+  toast(state.demo?"Demo pad on. Watch the buttons and the drifting left stick.":"Demo pad off.");
+});
+$("resetBtn").addEventListener("click",function(){resetTest(true);});
+$("driftBtn").addEventListener("click",runDrift);
+$("vibWeak").addEventListener("click",function(){vibrate(false);});
+$("vibStrong").addEventListener("click",function(){vibrate(true);});
+$("copyBtn").addEventListener("click",function(){
+  var text=buildSummary(summaryState());
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Summary copied.");},function(){toast("Copy failed in this browser.");});
+  }else toast("Copy is not available in this browser.");
+});
+$("jsonBtn").addEventListener("click",function(){
+  var s=summaryState();
+  var report={tool:"DTZ Gamepad Tester Studio",when:new Date().toISOString(),controller:s.pad,
+    buttonsTested:s.tested,buttonsTotal:17,untested:s.untested,
+    drift:{left:s.driftLeft,right:s.driftRight,threshold:s.threshold,
+      suggestedDeadzone:suggestedDeadzone(Math.max(s.driftLeft||0,s.driftRight||0))},
+    pollingEstimateHz:s.pollHz,vibration:s.vibration};
+  download("dtz-gamepad-report.json",JSON.stringify(report,null,2),"application/json");
+  saveRecent();toast("Report JSON downloaded.");
+});
+$("txtBtn").addEventListener("click",function(){
+  download("dtz-gamepad-report.txt",buildSummary(summaryState()),"text/plain");
+  saveRecent();toast("Report TXT downloaded.");
+});
+$("waBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(buildSummary(summaryState())),"_blank","noopener");
+});
+$("clearRecent").addEventListener("click",function(){
+  if(!state.clearArmed){state.clearArmed=true;$("clearRecent").textContent="Tap again to clear";setTimeout(function(){state.clearArmed=false;$("clearRecent").textContent="Clear recent tests";},3000);return;}
+  try{localStorage.removeItem("dtz-gamepad-recent");}catch(e){}
+  state.clearArmed=false;$("clearRecent").textContent="Clear recent tests";renderRecent();toast("Recent tests cleared.");
+});
+window.addEventListener("gamepadconnected",function(e){addLog("Connected: "+e.gamepad.id);toast("Controller connected: "+cleanPadId(e.gamepad.id));});
+window.addEventListener("gamepaddisconnected",function(e){addLog("Disconnected: "+e.gamepad.id);toast("Controller disconnected.");});
+buildGrid();renderRecent();addLog("Ready. Connect a controller and press any button.");
+requestAnimationFrame(loop);
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
