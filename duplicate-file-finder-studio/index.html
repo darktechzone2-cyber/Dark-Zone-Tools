@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duplicate File Finder Free Online | DTZ Duplicate File Finder Studio</title>
+<meta name="description" content="Find exact duplicate photos, videos and files on your phone or computer, see how much space they waste, and download a cleanup list. Free, no signup, nothing is uploaded.">
+<meta name="keywords" content="duplicate file finder, find duplicate photos, duplicate photos remover, free up space, duplicate video finder, storage cleaner, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/duplicate-file-finder-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Duplicate File Finder Studio: Free Up Space">
+<meta property="og:description" content="Scan files in your browser, find exact duplicates by content, see the wasted space and download a cleanup list. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/duplicate-file-finder-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Duplicate File Finder Studio","url":"https://darktechzon.site/duplicate-file-finder-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Find exact duplicate files by content in your browser, see wasted space and download a cleanup list. No signup, nothing uploaded."}</script>
+<style>
+/* Hallmark · genre: utilitarian · tone: storage shelf, slate ink, amber marker · signature: the freeable-space sentence, set large with a storage bar under it */
+/* critique: a cleanup tool should read like a labelled shelf, not a dashboard; waive: splash colours are the shared DTZ snippet */
+:root{
+  --paper:#eef1f0; --ink:#182420; --muted:#5d6b66; --card:#fbfcfb; --line:#cfd8d3;
+  --accent:#0f5c4d; --accent-ink:#f2fbf7; --soft:#e2eae6; --amber:#b45309; --amberbg:#fdf0dd;
+  --danger:#b3261e; --dangerbg:#fbeae8; --keepbg:#e4f2ea; --bar:#d7dfda;
+  --radius:12px; --shadow:rgba(24,36,32,.13);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 6px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px var(--shadow);margin-bottom:16px}
+.card h2{font-family:var(--serif);font-size:21px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.stat.waste .n{color:var(--amber)}
+.free-line{font-family:var(--serif);font-size:clamp(21px,3.6vw,29px);line-height:1.3;margin:2px 0 10px;overflow-wrap:break-word}
+.storagebar{height:14px;border-radius:99px;background:var(--bar);overflow:hidden;margin:0 0 6px}
+.storagebar .fill{height:100%;background:var(--amber);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:13px;color:var(--muted)}
+.field.grow{flex:1 1 170px}
+input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:15px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 14px;cursor:pointer}
+button:hover{filter:brightness(.97)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);background:var(--card);margin-bottom:12px}
+.drop.over{border-color:var(--accent);background:var(--soft);color:var(--ink)}
+.drop strong{color:var(--ink)}
+.progresswrap{margin:12px 0}
+.progressbar{height:12px;border-radius:99px;background:var(--bar);overflow:hidden}
+.progressbar .fill{height:100%;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.group{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px;margin-bottom:12px}
+.group h3{margin:0 0 2px;font-size:16px;overflow-wrap:anywhere}
+.group .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.file-row{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 2px}
+.file-row .grow{flex:1;min-width:0}
+.file-name{font-weight:700;overflow-wrap:anywhere}
+.file-path{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.file-meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--keepbg);color:var(--accent)}
+.tag.del{background:var(--dangerbg);color:var(--danger)}
+.tag.cat{background:var(--amberbg);color:var(--amber)}
+.small{font-size:13px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted)}
+.note{background:var(--amberbg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){.toast,.storagebar .fill,.progressbar .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Free tools, no signup</small></div>
+</header>
+<h1>Duplicate File Finder</h1>
+<p class="lede">The same photo saved five times eats your storage. Add files or a whole folder, and this tool compares their actual content in your browser to find exact duplicates and the space they waste. Nothing is uploaded and there is no account.</p>
+
+<section class="stats" aria-label="Scan totals">
+<div class="stat"><div class="n" id="statFiles">0</div><div class="l">Files added</div></div>
+<div class="stat"><div class="n" id="statSize">0 B</div><div class="l">Total size</div></div>
+<div class="stat"><div class="n" id="statGroups">0</div><div class="l">Duplicate groups</div></div>
+<div class="stat waste"><div class="n" id="statWasted">0 B</div><div class="l">Wasted on copies</div></div>
+</section>
+
+<section class="card">
+<div class="free-line" id="freeLine">Add your files to see how much space duplicates are wasting.</div>
+<div class="storagebar" aria-hidden="true"><div class="fill" id="storageFill"></div></div>
+<div class="small" id="storageLabel">The amber part is space held by extra copies.</div>
+</section>
+
+<section class="card">
+<h2>1. Add files</h2>
+<div class="drop" id="dropZone">
+<strong>Drop files or a folder here</strong><br>
+or use the buttons below. On a phone, open your Downloads or WhatsApp media folder.
+</div>
+<div class="row">
+<button type="button" class="primary" id="addFilesBtn">Add files</button>
+<button type="button" id="addFolderBtn">Add a folder</button>
+<button type="button" id="sampleBtn">Try the sample files</button>
+<button type="button" class="danger" id="clearBtn">Clear all</button>
+</div>
+<input type="file" id="fileInput" multiple class="hidden">
+<input type="file" id="folderInput" multiple webkitdirectory class="hidden">
+<p class="small" id="addedInfo">No files yet. Files are read on this device only, one at a time, and never sent anywhere.</p>
+</section>
+
+<section class="card">
+<h2>2. Scan for exact duplicates</h2>
+<div class="controls">
+<div class="field"><label for="keepSelect">Keep which copy?</label>
+<select id="keepSelect">
+<option value="oldest">The oldest copy</option>
+<option value="newest">The newest copy</option>
+<option value="shortest">Shortest name or path</option>
+<option value="first">First one added</option>
+</select></div>
+<div class="field"><label for="filterSelect">Show</label>
+<select id="filterSelect">
+<option value="all">All duplicates</option>
+<option value="image">Photos and images</option>
+<option value="video">Videos</option>
+<option value="audio">Audio</option>
+<option value="document">Documents</option>
+<option value="other">Other files</option>
+</select></div>
+<div class="field"><label for="sortSelect">Sort groups</label>
+<select id="sortSelect">
+<option value="wasted">Most wasted space</option>
+<option value="copies">Most copies</option>
+<option value="size">Biggest file</option>
+</select></div>
+<div class="field grow"><label for="searchInput">Search file name</label><input id="searchInput" type="text" placeholder="Type to search" autocomplete="off"></div>
+</div>
+<div class="row">
+<button type="button" class="primary" id="scanBtn">Scan now</button>
+<button type="button" id="cancelBtn" disabled>Cancel scan</button>
+<span class="small" id="statusText">Add at least two files, then scan.</span>
+</div>
+<div class="progresswrap hidden" id="progressWrap">
+<div class="progressbar"><div class="fill" id="progressFill"></div></div>
+<div class="small" id="progressText"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Cleanup list</h2>
+<div class="row" style="margin-bottom:10px">
+<button type="button" id="selectExtrasBtn">Tick all extra copies</button>
+<button type="button" id="unselectBtn">Untick all</button>
+<span class="small" id="selectedInfo">Nothing ticked yet.</span>
+</div>
+<div id="results"><div class="empty" id="emptyState">Duplicate groups will appear here after a scan. One copy is marked Keep, the rest are ticked for your cleanup list.</div></div>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="txtBtn">Download cleanup list</button>
+<button type="button" id="csvBtn">Download CSV</button>
+<button type="button" id="copyBtn">Copy summary</button>
+<button type="button" id="waBtn">Share on WhatsApp</button>
+</div>
+</section>
+
+<div class="note"><strong>Honest limits:</strong> a browser cannot delete files from your phone or computer, so this tool gives you the exact list to delete in your Gallery or Files app. It finds exact copies only: the same photo edited, cropped or re-saved at lower quality is a different file and will not match. Very large files are read one at a time, so a huge video can take a while.</div>
+
+<section class="card">
+<h2>Recent scans</h2>
+<div id="recentList"><p class="small">No scans yet on this device. Only totals are remembered here, never file names or content.</p></div>
+<div class="row"><button type="button" class="danger" id="clearRecentBtn">Clear recent scans</button></div>
+</section>
+
+<footer>DTZ Duplicate File Finder Studio by Dark Tech Zone. Free forever, no signup, no upload. Learn. Build. Secure.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*LOGIC-START*/
+function formatBytes(n) {
+  if (!isFinite(n) || n < 0) return '0 B';
+  if (n < 1024) return Math.round(n) + ' B';
+  var units = ['KB', 'MB', 'GB', 'TB'];
+  var v = n / 1024, i = 0;
+  while (v >= 1024 && i < units.length - 1) { v = v / 1024; i++; }
+  var text = v >= 100 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString();
+  return text + ' ' + units[i];
+}
+function extensionOf(name) {
+  var s = String(name || '');
+  var dot = s.lastIndexOf('.');
+  if (dot <= 0 || dot === s.length - 1) return '';
+  return s.slice(dot + 1).toLowerCase();
+}
+function fileCategory(name, type) {
+  var t = String(type || '');
+  if (t.indexOf('image/') === 0) return 'image';
+  if (t.indexOf('video/') === 0) return 'video';
+  if (t.indexOf('audio/') === 0) return 'audio';
+  var ext = extensionOf(name);
+  var map = {
+    image: ['jpg','jpeg','png','gif','webp','bmp','svg','heic','heif','avif','tif','tiff'],
+    video: ['mp4','mkv','mov','avi','webm','3gp','m4v','wmv','flv'],
+    audio: ['mp3','wav','ogg','m4a','aac','flac','opus','amr'],
+    document: ['pdf','doc','docx','xls','xlsx','ppt','pptx','txt','rtf','odt','csv','md','epub']
+  };
+  var cats = ['image','video','audio','document'];
+  for (var i = 0; i < cats.length; i++) {
+    if (map[cats[i]].indexOf(ext) !== -1) return cats[i];
+  }
+  if (t.indexOf('application/pdf') === 0 || t.indexOf('text/') === 0) return 'document';
+  return 'other';
+}
+function categoryLabel(cat) {
+  return { image: 'Photo / image', video: 'Video', audio: 'Audio', document: 'Document', other: 'Other file' }[cat] || 'Other file';
+}
+function sizeCandidates(entries) {
+  var bySize = {};
+  entries.forEach(function (e) {
+    var k = String(e.size);
+    if (!bySize[k]) bySize[k] = [];
+    bySize[k].push(e);
+  });
+  var out = [];
+  Object.keys(bySize).forEach(function (k) {
+    if (bySize[k].length > 1) out = out.concat(bySize[k]);
+  });
+  return out;
+}
+function buildDuplicateGroups(entries) {
+  var byKey = {};
+  entries.forEach(function (e) {
+    if (!e.hash) return;
+    var k = e.size + ':' + e.hash;
+    if (!byKey[k]) byKey[k] = [];
+    byKey[k].push(e);
+  });
+  var groups = [];
+  Object.keys(byKey).forEach(function (k) {
+    var files = byKey[k].slice().sort(function (a, b) { return (a.addedIndex || 0) - (b.addedIndex || 0); });
+    if (files.length < 2) return;
+    groups.push({
+      hash: files[0].hash,
+      size: files[0].size,
+      files: files,
+      copies: files.length,
+      wasted: files[0].size * (files.length - 1),
+      category: fileCategory(files[0].name, files[0].type)
+    });
+  });
+  return sortGroups(groups, 'wasted');
+}
+function sortGroups(groups, mode) {
+  var out = groups.slice();
+  out.sort(function (a, b) {
+    if (mode === 'copies') return (b.copies - a.copies) || (b.wasted - a.wasted);
+    if (mode === 'size') return (b.size - a.size) || (b.wasted - a.wasted);
+    return (b.wasted - a.wasted) || (b.size - a.size);
+  });
+  return out;
+}
+function chooseKeepId(files, strategy) {
+  if (!files.length) return null;
+  var best = files[0];
+  files.forEach(function (f) {
+    if (strategy === 'newest') {
+      if ((f.lastModified || 0) > (best.lastModified || 0)) best = f;
+    } else if (strategy === 'shortest') {
+      var fp = String(f.path || f.name || ''), bp = String(best.path || best.name || '');
+      if (fp.length < bp.length || (fp.length === bp.length && (f.addedIndex || 0) < (best.addedIndex || 0))) best = f;
+    } else if (strategy === 'first') {
+      if ((f.addedIndex || 0) < (best.addedIndex || 0)) best = f;
+    } else {
+      var fm = f.lastModified || 0, bm = best.lastModified || 0;
+      if (fm && (!bm || fm < bm)) best = f;
+      else if (fm === bm && (f.addedIndex || 0) < (best.addedIndex || 0)) best = f;
+    }
+  });
+  return best.id;
+}
+function scanTotals(entries, groups) {
+  var totalSize = entries.reduce(function (s, e) { return s + (e.size || 0); }, 0);
+  var wasted = groups.reduce(function (s, g) { return s + g.wasted; }, 0);
+  var extraCopies = groups.reduce(function (s, g) { return s + g.copies - 1; }, 0);
+  return {
+    files: entries.length,
+    totalSize: totalSize,
+    groups: groups.length,
+    extraCopies: extraCopies,
+    wasted: wasted,
+    wastedPercent: totalSize > 0 ? Math.round((wasted / totalSize) * 1000) / 10 : 0
+  };
+}
+function freeSentence(totals) {
+  if (!totals.files) return 'Add your files to see how much space duplicates are wasting.';
+  if (!totals.groups) return 'No exact duplicates found. Your ' + totals.files + ' files are all different.';
+  return 'You can free ' + formatBytes(totals.wasted) + ' by deleting ' + totals.extraCopies +
+    ' extra ' + (totals.extraCopies === 1 ? 'copy' : 'copies') + ' from ' + totals.groups +
+    ' duplicate ' + (totals.groups === 1 ? 'group' : 'groups') + '.';
+}
+function groupMatches(group, filter, query) {
+  if (filter && filter !== 'all' && group.category !== filter) return false;
+  var q = String(query || '').trim().toLowerCase();
+  if (!q) return true;
+  return group.files.some(function (f) {
+    return String(f.name || '').toLowerCase().indexOf(q) !== -1 ||
+      String(f.path || '').toLowerCase().indexOf(q) !== -1;
+  });
+}
+function cleanupRows(groups, keepByHash, selectedIds) {
+  var selected = {};
+  (selectedIds || []).forEach(function (id) { selected[id] = true; });
+  var rows = [];
+  groups.forEach(function (g, gi) {
+    var keepId = keepByHash[g.hash];
+    g.files.forEach(function (f) {
+      var action = f.id === keepId ? 'keep' : (selected[f.id] ? 'delete' : 'skip');
+      rows.push({
+        group: gi + 1, action: action, name: f.name, path: f.path || f.name,
+        size: f.size, category: g.category, hash: g.hash
+      });
+    });
+  });
+  return rows;
+}
+function csvEscape(v) {
+  var s = String(v == null ? '' : v);
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildCsv(rows) {
+  var lines = ['group,action,file_name,path,size_bytes,size,category,content_hash'];
+  rows.forEach(function (r) {
+    lines.push([r.group, r.action, r.name, r.path, r.size, formatBytes(r.size), r.category, r.hash].map(csvEscape).join(','));
+  });
+  return lines.join('\n') + '\n';
+}
+function buildCleanupText(totals, rows, dateText) {
+  var del = rows.filter(function (r) { return r.action === 'delete'; });
+  var delBytes = del.reduce(function (s, r) { return s + r.size; }, 0);
+  var lines = [
+    'DTZ Duplicate File Finder - cleanup list',
+    'Date: ' + dateText,
+    'Scanned: ' + totals.files + ' files (' + formatBytes(totals.totalSize) + ')',
+    'Duplicate groups: ' + totals.groups + ', wasted on copies: ' + formatBytes(totals.wasted),
+    'Ticked for deletion: ' + del.length + ' files (' + formatBytes(delBytes) + ')',
+    '',
+    'Delete these extra copies in your Gallery or Files app:'
+  ];
+  if (!del.length) lines.push('(none ticked)');
+  del.forEach(function (r, i) {
+    lines.push((i + 1) + '. ' + r.path + ' (' + formatBytes(r.size) + ')');
+  });
+  lines.push('', 'Keep one copy of each group. Made free with DTZ Duplicate File Finder Studio: https://darktechzon.site/duplicate-file-finder-studio/');
+  return lines.join('\n') + '\n';
+}
+function summaryText(totals) {
+  return 'DTZ Duplicate File Finder: scanned ' + totals.files + ' files (' + formatBytes(totals.totalSize) +
+    '), found ' + totals.groups + ' duplicate groups. Deleting ' + totals.extraCopies +
+    ' extra copies frees ' + formatBytes(totals.wasted) + ' (' + totals.wastedPercent +
+    '% of the scanned size). Free tool: https://darktechzon.site/duplicate-file-finder-studio/';
+}
+function sanitizeRecent(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(function (r) {
+    return r && isFinite(r.files) && isFinite(r.groups) && isFinite(r.wasted) && typeof r.when === 'string';
+  }).slice(0, 10).map(function (r) {
+    return {
+      when: r.when.slice(0, 40),
+      files: Math.max(0, Math.floor(r.files)),
+      groups: Math.max(0, Math.floor(r.groups)),
+      wasted: Math.max(0, Math.floor(r.wasted)),
+      sample: !!r.sample
+    };
+  });
+}
+function sampleSpecs() {
+  var day = 86400000, base = 1765000000000;
+  return [
+    { name: 'IMG_2041.jpg', path: 'Camera/IMG_2041.jpg', seed: 'family-photo-', size: 184320, type: 'image/jpeg', lastModified: base },
+    { name: 'IMG_2041 (1).jpg', path: 'WhatsApp/IMG_2041 (1).jpg', seed: 'family-photo-', size: 184320, type: 'image/jpeg', lastModified: base + 2 * day },
+    { name: 'IMG_2041-copy.jpg', path: 'Downloads/IMG_2041-copy.jpg', seed: 'family-photo-', size: 184320, type: 'image/jpeg', lastModified: base + 5 * day },
+    { name: 'birthday-video.mp4', path: 'Camera/birthday-video.mp4', seed: 'birthday-video-', size: 524288, type: 'video/mp4', lastModified: base + day },
+    { name: 'birthday-video (1).mp4', path: 'Downloads/birthday-video (1).mp4', seed: 'birthday-video-', size: 524288, type: 'video/mp4', lastModified: base + 3 * day },
+    { name: 'admission-form.pdf', path: 'Documents/admission-form.pdf', seed: 'admission-form-', size: 92160, type: 'application/pdf', lastModified: base },
+    { name: 'admission-form-2.pdf', path: 'Downloads/admission-form-2.pdf', seed: 'admission-form-', size: 92160, type: 'application/pdf', lastModified: base + 4 * day },
+    { name: 'screenshot.png', path: 'Screenshots/screenshot.png', seed: 'chat-screenshot-', size: 122880, type: 'image/png', lastModified: base + 6 * day },
+    { name: 'screenshot (1).png', path: 'WhatsApp/screenshot (1).png', seed: 'chat-screenshot-', size: 122880, type: 'image/png', lastModified: base + 7 * day },
+    { name: 'naat.mp3', path: 'Music/naat.mp3', seed: 'only-copy-song-', size: 262144, type: 'audio/mpeg', lastModified: base },
+    { name: 'notes.txt', path: 'Documents/notes.txt', seed: 'only-copy-notes-', size: 2048, type: 'text/plain', lastModified: base }
+  ];
+}
+function sampleContent(spec) {
+  var chunk = spec.seed;
+  var out = '';
+  while (out.length < spec.size) out += chunk;
+  return out.slice(0, spec.size);
+}
+/*LOGIC-END*/
+
+var entries = [];
+var fileById = {};
+var groups = [];
+var keepByHash = {};
+var selectedIds = {};
+var addedCounter = 0;
+var scanning = false;
+var cancelScan = false;
+var isSample = false;
+var recentArmed = false;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+var toastTimer = null;
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function totals() { return scanTotals(entries, groups); }
+function selectedList() { return Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }); }
+
+function renderStats() {
+  var t = totals();
+  $('statFiles').textContent = t.files;
+  $('statSize').textContent = formatBytes(t.totalSize);
+  $('statGroups').textContent = t.groups;
+  $('statWasted').textContent = formatBytes(t.wasted);
+  $('freeLine').textContent = freeSentence(t);
+  $('storageFill').style.transform = 'scaleX(' + (t.totalSize ? Math.min(1, t.wasted / t.totalSize) : 0) + ')';
+  $('storageLabel').textContent = t.groups
+    ? 'Extra copies hold ' + formatBytes(t.wasted) + ', which is ' + t.wastedPercent + '% of everything you scanned.'
+    : 'The amber part is space held by extra copies.';
+  $('addedInfo').textContent = entries.length
+    ? entries.length + ' files added (' + formatBytes(t.totalSize) + ')' + (isSample ? ' - these are sample files made in your browser.' : '.') + ' Files are read on this device only and never sent anywhere.'
+    : 'No files yet. Files are read on this device only, one at a time, and never sent anywhere.';
+  renderSelectedInfo();
+}
+function renderSelectedInfo() {
+  var rows = cleanupRows(groups, keepByHash, selectedList());
+  var del = rows.filter(function (r) { return r.action === 'delete'; });
+  var bytes = del.reduce(function (s, r) { return s + r.size; }, 0);
+  $('selectedInfo').textContent = groups.length
+    ? del.length + ' extra copies ticked, freeing ' + formatBytes(bytes) + ' when you delete them.'
+    : 'Nothing ticked yet.';
+}
+function resetResults() {
+  groups = [];
+  keepByHash = {};
+  selectedIds = {};
+  renderResults();
+  renderStats();
+}
+function applyKeepStrategy() {
+  keepByHash = {};
+  selectedIds = {};
+  var strategy = $('keepSelect').value;
+  groups.forEach(function (g) {
+    var keepId = chooseKeepId(g.files, strategy);
+    keepByHash[g.hash] = keepId;
+    g.files.forEach(function (f) { if (f.id !== keepId) selectedIds[f.id] = true; });
+  });
+}
+function renderResults() {
+  var box = $('results');
+  if (!groups.length) {
+    box.innerHTML = '<div class="empty">Duplicate groups will appear here after a scan. One copy is marked Keep, the rest are ticked for your cleanup list.</div>';
+    renderSelectedInfo();
+    return;
+  }
+  var filter = $('filterSelect').value;
+  var query = $('searchInput').value;
+  var shown = sortGroups(groups, $('sortSelect').value).filter(function (g) { return groupMatches(g, filter, query); });
+  if (!shown.length) {
+    box.innerHTML = '<div class="empty">No duplicate groups match this filter or search.</div>';
+    renderSelectedInfo();
+    return;
+  }
+  box.innerHTML = shown.map(function (g) {
+    var keepId = keepByHash[g.hash];
+    var rows = g.files.map(function (f) {
+      var isKeep = f.id === keepId;
+      var when = f.lastModified ? new Date(f.lastModified).toLocaleDateString() : 'date unknown';
+      return '<div class="file-row">' +
+        '<input type="checkbox" data-select="' + esc(f.id) + '"' + (selectedIds[f.id] ? ' checked' : '') + (isKeep ? ' disabled' : '') + ' aria-label="Tick ' + esc(f.name) + ' for deletion">' +
+        '<div class="grow"><div class="file-name">' + esc(f.name) + ' ' +
+        (isKeep ? '<span class="tag">Keep this one</span>' : '<span class="tag del">Extra copy</span>') + '</div>' +
+        '<div class="file-path">' + esc(f.path || f.name) + '</div>' +
+        '<div class="file-meta">' + formatBytes(f.size) + ' · ' + esc(when) + '</div></div>' +
+        (isKeep ? '' : '<button type="button" data-keep="' + esc(g.hash) + '" data-file="' + esc(f.id) + '">Keep this instead</button>') +
+        '</div>';
+    }).join('');
+    return '<div class="group"><h3>' + esc(g.files[0].name) + ' <span class="tag cat">' + esc(categoryLabel(g.category)) + '</span></h3>' +
+      '<div class="meta">' + g.copies + ' identical copies of ' + formatBytes(g.size) + ' each. Deleting the extras frees ' + formatBytes(g.wasted) + '. Content match: ' + esc(g.hash.slice(0, 12)) + '...</div>' +
+      rows + '</div>';
+  }).join('');
+  box.querySelectorAll('[data-select]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      selectedIds[cb.getAttribute('data-select')] = cb.checked;
+      renderSelectedInfo();
+    });
+  });
+  box.querySelectorAll('[data-keep]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var hash = btn.getAttribute('data-keep');
+      var newKeep = btn.getAttribute('data-file');
+      var g = groups.filter(function (x) { return x.hash === hash; })[0];
+      if (!g) return;
+      keepByHash[hash] = newKeep;
+      g.files.forEach(function (f) { selectedIds[f.id] = f.id !== newKeep; });
+      renderResults();
+      toast('Keep copy changed.');
+    });
+  });
+  renderSelectedInfo();
+}
+
+function addFiles(fileList, paths) {
+  var added = 0, skipped = 0;
+  var seen = {};
+  entries.forEach(function (e) { seen[(e.path || e.name) + '|' + e.size + '|' + (e.lastModified || 0)] = true; });
+  Array.prototype.forEach.call(fileList, function (file, i) {
+    var path = (paths && paths[i]) || file.webkitRelativePath || file.name;
+    var key = path + '|' + file.size + '|' + (file.lastModified || 0);
+    if (seen[key]) { skipped++; return; }
+    seen[key] = true;
+    var id = 'f' + (++addedCounter);
+    entries.push({
+      id: id, name: file.name, path: path, size: file.size,
+      type: file.type || '', lastModified: file.lastModified || 0,
+      addedIndex: addedCounter, hash: ''
+    });
+    fileById[id] = file;
+    added++;
+  });
+  if (added) { isSample = false; resetResults(); }
+  renderStats();
+  if (added) toast(added + ' files added' + (skipped ? ', ' + skipped + ' already in the list skipped' : '') + '. Now press Scan now.');
+  else if (skipped) toast('Those files are already in the list.');
+  $('statusText').textContent = entries.length >= 2
+    ? entries.length + ' files ready. Press Scan now.'
+    : 'Add at least two files, then scan.';
+}
+
+function readEntry(entry, prefix, out) {
+  return new Promise(function (resolve) {
+    if (!entry) return resolve();
+    if (entry.isFile) {
+      entry.file(function (file) {
+        out.files.push(file);
+        out.paths.push(prefix + file.name);
+        resolve();
+      }, function () { resolve(); });
+    } else if (entry.isDirectory) {
+      var reader = entry.createReader();
+      var readBatch = function () {
+        reader.readEntries(function (batch) {
+          if (!batch.length) return resolve();
+          Promise.all(Array.prototype.map.call(batch, function (child) {
+            return readEntry(child, prefix + entry.name + '/', out);
+          })).then(readBatch);
+        }, function () { resolve(); });
+      };
+      readBatch();
+    } else resolve();
+  });
+}
+
+function hashFile(file) {
+  return file.arrayBuffer().then(function (buf) {
+    return crypto.subtle.digest('SHA-256', buf);
+  }).then(function (digest) {
+    return Array.prototype.map.call(new Uint8Array(digest), function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  });
+}
+
+function saveRecent(t) {
+  var list = [];
+  try { list = sanitizeRecent(JSON.parse(localStorage.getItem('dtz-dup-recent') || '[]')); } catch (e) { list = []; }
+  list.unshift({
+    when: new Date().toLocaleString(),
+    files: t.files, groups: t.groups, wasted: t.wasted, sample: isSample
+  });
+  list = sanitizeRecent(list);
+  try { localStorage.setItem('dtz-dup-recent', JSON.stringify(list)); } catch (e) {}
+  renderRecent();
+}
+function renderRecent() {
+  var list = [];
+  try { list = sanitizeRecent(JSON.parse(localStorage.getItem('dtz-dup-recent') || '[]')); } catch (e) { list = []; }
+  if (!list.length) {
+    $('recentList').innerHTML = '<p class="small">No scans yet on this device. Only totals are remembered here, never file names or content.</p>';
+    return;
+  }
+  $('recentList').innerHTML = list.map(function (r) {
+    return '<div class="file-row"><div class="grow"><div class="file-name">' + esc(r.when) + (r.sample ? ' (sample)' : '') + '</div>' +
+      '<div class="file-meta">' + r.files + ' files, ' + r.groups + ' duplicate groups, ' + formatBytes(r.wasted) + ' wasted</div></div></div>';
+  }).join('');
+}
+function saveSettings() {
+  try {
+    localStorage.setItem('dtz-dup-settings', JSON.stringify({
+      keep: $('keepSelect').value, filter: $('filterSelect').value, sort: $('sortSelect').value
+    }));
+  } catch (e) {}
+}
+function loadSettings() {
+  try {
+    var s = JSON.parse(localStorage.getItem('dtz-dup-settings') || '{}');
+    if (s.keep) $('keepSelect').value = s.keep;
+    if (s.filter) $('filterSelect').value = s.filter;
+    if (s.sort) $('sortSelect').value = s.sort;
+  } catch (e) {}
+}
+
+function scan() {
+  if (scanning) return;
+  if (entries.length < 2) { toast('Add at least two files first.'); return; }
+  if (!window.crypto || !crypto.subtle) {
+    $('statusText').textContent = 'This browser cannot compare file content here. Open the tool over its https link in a modern browser.';
+    return;
+  }
+  scanning = true;
+  cancelScan = false;
+  $('scanBtn').disabled = true;
+  $('cancelBtn').disabled = false;
+  $('progressWrap').classList.remove('hidden');
+  var candidates = sizeCandidates(entries);
+  var done = 0, failed = 0;
+  $('statusText').textContent = candidates.length
+    ? 'Comparing ' + candidates.length + ' files that share a size with another file...'
+    : 'No two files share a size, so none can be exact duplicates.';
+  var chain = Promise.resolve();
+  candidates.forEach(function (entry) {
+    chain = chain.then(function () {
+      if (cancelScan) return;
+      $('progressText').textContent = 'Checking ' + entry.name + ' (' + (done + 1) + ' of ' + candidates.length + ')';
+      return hashFile(fileById[entry.id]).then(function (h) {
+        entry.hash = h;
+      }).catch(function () {
+        failed++;
+        entry.hash = '';
+      }).then(function () {
+        done++;
+        $('progressFill').style.transform = 'scaleX(' + (done / Math.max(1, candidates.length)) + ')';
+      });
+    });
+  });
+  chain.then(function () {
+    scanning = false;
+    $('scanBtn').disabled = false;
+    $('cancelBtn').disabled = true;
+    if (cancelScan) {
+      $('statusText').textContent = 'Scan cancelled. Press Scan now to run it again.';
+      $('progressWrap').classList.add('hidden');
+      return;
+    }
+    groups = buildDuplicateGroups(entries);
+    applyKeepStrategy();
+    renderResults();
+    renderStats();
+    var t = totals();
+    $('statusText').textContent = t.groups
+      ? 'Done. ' + t.groups + ' duplicate groups found' + (failed ? ', ' + failed + ' files could not be read' : '') + '.'
+      : 'Done. No exact duplicates in these ' + t.files + ' files' + (failed ? ' (' + failed + ' could not be read)' : '') + '.';
+    $('progressText').textContent = 'Compared ' + done + ' candidate files by content.';
+    saveRecent(t);
+    toast(t.groups ? 'You can free ' + formatBytes(t.wasted) + '.' : 'No exact duplicates found.');
+  });
+}
+
+function download(name, text, type) {
+  var blob = new Blob([text], { type: type || 'text/plain' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+$('addFilesBtn').addEventListener('click', function () { $('fileInput').click(); });
+$('addFolderBtn').addEventListener('click', function () { $('folderInput').click(); });
+$('fileInput').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+$('folderInput').addEventListener('change', function () { addFiles(this.files); this.value = ''; });
+$('clearBtn').addEventListener('click', function () {
+  entries = []; fileById = {}; isSample = false;
+  resetResults();
+  $('statusText').textContent = 'Add at least two files, then scan.';
+  toast('Cleared.');
+});
+$('sampleBtn').addEventListener('click', function () {
+  entries = []; fileById = {}; addedCounter = 0;
+  var files = sampleSpecs().map(function (spec) {
+    return new File([sampleContent(spec)], spec.name, { type: spec.type, lastModified: spec.lastModified });
+  });
+  var paths = sampleSpecs().map(function (s) { return s.path; });
+  addFiles(files, paths);
+  isSample = true;
+  renderStats();
+  toast('Sample files added. Press Scan now.');
+});
+var drop = $('dropZone');
+['dragenter', 'dragover'].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+});
+drop.addEventListener('drop', function (e) {
+  var items = e.dataTransfer.items;
+  var out = { files: [], paths: [] };
+  var jobs = [];
+  if (items && items.length && items[0].webkitGetAsEntry) {
+    Array.prototype.forEach.call(items, function (item) {
+      var entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
+      if (entry) jobs.push(readEntry(entry, '', out));
+    });
+    Promise.all(jobs).then(function () {
+      if (out.files.length) addFiles(out.files, out.paths);
+      else addFiles(e.dataTransfer.files);
+    });
+  } else {
+    addFiles(e.dataTransfer.files);
+  }
+});
+document.addEventListener('paste', function (e) {
+  if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) {
+    addFiles(e.clipboardData.files);
+  }
+});
+$('scanBtn').addEventListener('click', scan);
+$('cancelBtn').addEventListener('click', function () { cancelScan = true; });
+$('keepSelect').addEventListener('change', function () {
+  saveSettings();
+  if (groups.length) { applyKeepStrategy(); renderResults(); toast('Keep copy choice updated.'); }
+});
+['filterSelect', 'sortSelect'].forEach(function (id) {
+  $(id).addEventListener('change', function () { saveSettings(); renderResults(); });
+});
+$('searchInput').addEventListener('input', renderResults);
+$('selectExtrasBtn').addEventListener('click', function () {
+  groups.forEach(function (g) {
+    g.files.forEach(function (f) { selectedIds[f.id] = f.id !== keepByHash[g.hash]; });
+  });
+  renderResults();
+});
+$('unselectBtn').addEventListener('click', function () {
+  selectedIds = {};
+  renderResults();
+});
+$('txtBtn').addEventListener('click', function () {
+  if (!groups.length) { toast('Scan first, then download the cleanup list.'); return; }
+  download('dtz-duplicate-cleanup-list.txt',
+    buildCleanupText(totals(), cleanupRows(groups, keepByHash, selectedList()), new Date().toLocaleString()));
+  toast('Cleanup list downloaded.');
+});
+$('csvBtn').addEventListener('click', function () {
+  if (!groups.length) { toast('Scan first, then download the CSV.'); return; }
+  download('dtz-duplicates.csv', buildCsv(cleanupRows(groups, keepByHash, selectedList())), 'text/csv');
+  toast('CSV downloaded.');
+});
+$('copyBtn').addEventListener('click', function () {
+  var text = summaryText(totals());
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('Summary copied.'); }, function () { toast(text); });
+  } else toast(text);
+});
+$('waBtn').addEventListener('click', function () {
+  window.open('https://wa.me/?text=' + encodeURIComponent(summaryText(totals())), '_blank', 'noopener');
+});
+$('clearRecentBtn').addEventListener('click', function () {
+  if (!recentArmed) {
+    recentArmed = true;
+    this.textContent = 'Tap again to clear';
+    setTimeout(function () { recentArmed = false; $('clearRecentBtn').textContent = 'Clear recent scans'; }, 3000);
+    return;
+  }
+  recentArmed = false;
+  this.textContent = 'Clear recent scans';
+  try { localStorage.removeItem('dtz-dup-recent'); } catch (e) {}
+  renderRecent();
+  toast('Recent scans cleared.');
+});
+
+loadSettings();
+renderStats();
+renderResults();
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
