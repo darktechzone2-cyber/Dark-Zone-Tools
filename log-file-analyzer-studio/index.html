@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log File Analyzer Free Online | DTZ Log File Analyzer Studio</title>
+<meta name="description" content="Analyze server and bot log files free in your browser: errors grouped, status codes, top IPs and paths, timeline and search. Nginx, Apache, syslog, JSON and app logs. No signup, nothing uploaded.">
+<meta name="keywords" content="log file analyzer, log viewer online, nginx log analyzer, apache log analyzer, server log parser, error log analyzer, dark tech zone">
+<link rel="canonical" href="https://darktechzon.site/log-file-analyzer-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Log File Analyzer Studio: Find the Errors Fast">
+<meta property="og:description" content="Drop a server or bot log and see grouped errors, status codes, top IPs, top paths and a timeline. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/log-file-analyzer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Log File Analyzer Studio","url":"https://darktechzon.site/log-file-analyzer-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Analyze Nginx, Apache, syslog, JSON and app log files in your browser. Grouped errors, status codes, top IPs and paths, timeline and search. No signup, nothing uploaded."}</script>
+<style>
+/* Hallmark · genre: utilitarian · tone: ops console, slate ink on cool paper, signal-red errors · signature: the timeline strip with error clusters under it · waive: splash snippet colours (shared DTZ splash, waived in every shipped tool) · critique: evidence first, controls stay quiet */
+:root{
+--paper:#eef1f4;--surface:#ffffff;--ink:#17212b;--muted:#5b6b7a;--line:#d3dbe2;
+--accent:#b3261e;--accent-ink:#ffffff;--navy:#17212b;--ok:#1c7c3c;--warn:#9a6200;
+--soft:#e6ecf1;--console:#101820;--console-ink:#d7e3ee;--console-muted:#8fa5b8;
+--radius:14px;--sans:'Segoe UI',Arial,sans-serif;--mono:Consolas,'Courier New',monospace;
+--shadow:0 2px 10px rgba(23,33,43,.08);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:46px;height:46px;border-radius:50%}
+header.top .brand{font-weight:800;letter-spacing:.4px}
+header.top .brand small{display:block;color:var(--muted);font-weight:600}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{font-size:20px;margin:0 0 6px}
+.card p.hint{color:var(--muted);margin:0 0 14px;font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+textarea{resize:vertical;font-family:var(--mono);font-size:13px}
+#pasteBox{min-height:120px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--navy);background:var(--navy);color:var(--surface);padding:10px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:var(--surface);color:var(--navy)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#dropZone{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;background:var(--soft);cursor:pointer}
+#dropZone.over{border-color:var(--accent)}
+#dropZone strong{display:block;font-size:17px}
+#dropZone span{color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.pill.bad{color:var(--accent)}
+.pill.good{color:var(--ok)}
+#verdict{font-size:17px;font-weight:700;margin:4px 0 8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.barRow{display:grid;grid-template-columns:86px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:7px 0;font-size:13px;font-weight:700}
+.barTrack{background:var(--soft);border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
+.barFill{height:100%;width:100%;transform-origin:left;background:var(--navy);border-radius:999px}
+.barFill.err{background:var(--accent)}
+.barFill.warn{background:var(--warn)}
+.barFill.ok{background:var(--ok)}
+#timeline{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid var(--line);padding-top:8px}
+.tlBar{flex:1 1 0;min-width:3px;background:var(--navy);border-radius:3px 3px 0 0;position:relative}
+.tlBar.hasErr{background:var(--accent)}
+.tlLabels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-size:13px}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:var(--soft)}
+.mono{font-family:var(--mono);font-size:13px}
+.console{background:var(--console);color:var(--console-ink);border-radius:var(--radius);padding:14px;overflow-x:auto}
+.entry{border-bottom:1px solid var(--console-muted);padding:9px 2px;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.entry:last-child{border-bottom:none}
+.entry .meta{color:var(--console-muted);font-size:12px}
+.lvl{font-weight:800;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:11px}
+.lvl.ERROR,.lvl.FATAL{background:var(--accent);color:var(--accent-ink)}
+.lvl.WARN{background:var(--warn);color:var(--accent-ink)}
+.lvl.INFO{background:var(--ok);color:var(--accent-ink)}
+.entry pre{white-space:pre-wrap;margin:6px 0 2px;color:var(--console-muted);font-size:12px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 2px}
+.checks label{display:flex;align-items:center;gap:7px;margin:0;font-weight:600}
+.checks input{width:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:var(--surface);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+.small{color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Log File Analyzer</h1>
+<p class="lede">Drop a server or bot log and find the problem fast: errors grouped together, status codes, top IPs and paths, and a timeline of when it happened. Free, no signup, and the log never leaves your browser.</p>
+
+<section class="card" aria-label="Add a log">
+<h2>1. Add your log</h2>
+<p class="hint">Nginx and Apache access logs, syslog, JSON lines, Python and Node app logs, and plain text logs. Several files merge into one analysis. Gzipped .gz logs open too where the browser supports it.</p>
+<div id="dropZone" role="button" tabindex="0" aria-label="Choose log files">
+<strong>Drop log files here, or tap to choose</strong>
+<span>.log, .txt, .json, .jsonl and .gz files. Nothing is uploaded.</span>
+</div>
+<input id="fileInput" type="file" accept=".log,.txt,.json,.jsonl,.gz,text/plain,application/json,application/gzip" multiple hidden>
+<label for="pasteBox">Or paste log lines</label>
+<textarea id="pasteBox" placeholder="Paste lines from your server, bot or hosting panel here"></textarea>
+<div>
+<button class="btn red" id="analyzePasteBtn" type="button">Analyze pasted log</button>
+<button class="btn alt" id="sampleBtn" type="button">Load sample log</button>
+<button class="btn alt" id="clearBtn" type="button">Clear</button>
+</div>
+<p class="small" id="fileName">No log loaded yet. The sample is a made-up bot and web server log with real errors hidden inside.</p>
+</section>
+
+<section class="card" id="resultSection" aria-label="Analysis results" hidden>
+<h2>2. What the log says</h2>
+<p id="verdict"></p>
+<p class="small" id="formatLine"></p>
+<div class="stats" id="stats"></div>
+<h3>Timeline</h3>
+<div id="timeline" aria-label="Log lines over time"></div>
+<div class="tlLabels"><span id="tlStart"></span><span id="tlBucket"></span><span id="tlEnd"></span></div>
+<div class="grid2">
+<div><h3>Levels</h3><div id="levelBars"></div></div>
+<div><h3>Status codes</h3><div id="statusBars"><p class="small">No HTTP status codes in this log.</p></div></div>
+</div>
+</section>
+
+<section class="card" id="clusterSection" aria-label="Grouped errors" hidden>
+<h2>3. Errors, grouped</h2>
+<p class="hint">The same error repeated with different numbers, IDs or IPs counts as one problem. Tap a row to see only those lines.</p>
+<div id="clusters"></div>
+<div class="grid3">
+<div><h3>Top paths</h3><div id="topPaths"><p class="small">No paths in this log.</p></div></div>
+<div><h3>Top IPs</h3><div id="topIps"><p class="small">No IP addresses in this log.</p></div></div>
+<div><h3>Top sources</h3><div id="topSources"><p class="small">No named sources in this log.</p></div></div>
+</div>
+<div id="slowBox"></div>
+</section>
+
+<section class="card" id="entriesSection" aria-label="Log lines" hidden>
+<h2>4. Search the lines</h2>
+<div class="filters">
+<div><label for="searchBox">Search text, IP, path or status</label><input id="searchBox" type="search" placeholder="e.g. timeout, 500, /login, 103.44"></div>
+<div><label for="levelFilter">Level</label><select id="levelFilter"><option value="">All levels</option><option>FATAL</option><option>ERROR</option><option>WARN</option><option>INFO</option><option>DEBUG</option><option>TRACE</option><option>UNKNOWN</option></select></div>
+<div><label for="statusFilter">Status</label><select id="statusFilter"><option value="">All statuses</option><option value="2">2xx success</option><option value="3">3xx redirect</option><option value="4">4xx client error</option><option value="5">5xx server error</option></select></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="problemsToggle"> Problems only</label>
+<label><input type="checkbox" id="regexToggle"> Regex search</label>
+<label><input type="checkbox" id="maskToggle" checked> Mask secrets in exports</label>
+</div>
+<p class="small" id="shownCount"></p>
+<div class="console" id="entriesList"></div>
+<button class="btn alt" id="moreBtn" type="button">Show more lines</button>
+<h3>Share and download</h3>
+<div>
+<button class="btn" id="copySummaryBtn" type="button">Copy summary</button>
+<button class="btn alt" id="waBtn" type="button">WhatsApp share</button>
+<button class="btn alt" id="reportBtn" type="button">Download report</button>
+<button class="btn alt" id="csvBtn" type="button">Download filtered CSV</button>
+<button class="btn alt" id="filteredLogBtn" type="button">Download filtered log</button>
+</div>
+<p class="small">Exports follow the current search and filters. With masking on, passwords, tokens, API keys and long secret strings are hidden in everything you copy or download.</p>
+</section>
+
+<section class="card" aria-label="Recent analyses">
+<h2>Recent analyses</h2>
+<p class="hint">Only the file name, line count and error count are remembered on this device. Log contents are never stored.</p>
+<div id="recentList"><p class="small">Nothing analyzed yet on this device.</p></div>
+<button class="btn alt" id="clearRecentBtn" type="button">Clear recent list</button>
+</section>
+
+<section class="card" aria-label="Honest notes">
+<h2>Good to know</h2>
+<p class="hint">This is a first-look triage tool, not a full monitoring system. It reads up to 300,000 lines per analysis so a phone browser stays alive; very large files should be trimmed first, for example with the last lines from your hosting panel. Syslog lines carry no year, so the current year is assumed. Grouping is a smart guess: two different errors with the same shape can land in one group, so open the lines before you act. Closing the tab removes the log from memory.</p>
+</section>
+
+<footer>Dark Tech Zone. Learn. Build. Secure. More free tools at <a href="https://darktechzon.site/">darktechzon.site</a>.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script id="core">
+(function(){
+'use strict';
+var LEVELS=['FATAL','ERROR','WARN','INFO','DEBUG','TRACE','UNKNOWN'];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function clamp(n,a,b){n=Number(n);if(!isFinite(n))return a;return Math.min(b,Math.max(a,n));}
+function formatBytes(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+function pct(part,total){if(!total)return '0%';var v=part/total*100;return (v<10&&v>0?v.toFixed(1):String(Math.round(v)))+'%';}
+function normalizeLevel(s){
+  if(s==null)return 'UNKNOWN';
+  if(typeof s==='number'){if(s>=60)return 'FATAL';if(s>=50)return 'ERROR';if(s>=40)return 'WARN';if(s>=30)return 'INFO';if(s>=20)return 'DEBUG';if(s>=10)return 'TRACE';return 'UNKNOWN';}
+  var u=String(s).trim().toUpperCase();
+  if(u==='FATAL'||u==='CRITICAL'||u==='CRIT'||u==='EMERG'||u==='ALERT')return 'FATAL';
+  if(u==='ERROR'||u==='ERR'||u==='SEVERE'||u==='EXCEPTION')return 'ERROR';
+  if(u==='WARN'||u==='WARNING')return 'WARN';
+  if(u==='INFO'||u==='INFORMATION'||u==='NOTICE'||u==='LOG')return 'INFO';
+  if(u==='DEBUG'||u==='FINE')return 'DEBUG';
+  if(u==='TRACE'||u==='VERBOSE')return 'TRACE';
+  return 'UNKNOWN';
+}
+function levelFromStatus(status){if(status>=500)return 'ERROR';if(status>=400)return 'WARN';if(status>0)return 'INFO';return 'UNKNOWN';}
+var MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseApacheTime(s){
+  var m=String(s).match(/(\d{1,2})\/([A-Za-z]{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2})\s*([+-]\d{4})?/);
+  if(!m)return null;
+  var mon=MONTHS[m[2].toLowerCase()];if(mon==null)return null;
+  var t=Date.UTC(+m[3],mon,+m[1],+m[4],+m[5],+m[6]);
+  if(m[7]){var sign=m[7][0]==='-'?-1:1;var off=(+m[7].slice(1,3)*60+ +m[7].slice(3,5))*60000;t-=sign*off;}
+  return t;
+}
+function parseTimeValue(v,year){
+  if(v==null||v==='')return null;
+  if(typeof v==='number'){if(v>1e12)return v;if(v>1e9)return v*1000;return null;}
+  var s=String(v).trim();
+  if(/^\d{10}(\.\d+)?$/.test(s))return Math.round(parseFloat(s)*1000);
+  if(/^\d{13}$/.test(s))return +s;
+  var ap=parseApacheTime(s);if(ap!=null)return ap;
+  var m=s.match(/^([A-Za-z]{3})\s+(\d{1,2})\s+(\d{2}):(\d{2}):(\d{2})/);
+  if(m&&MONTHS[m[1].toLowerCase()]!=null)return new Date(year||new Date().getFullYear(),MONTHS[m[1].toLowerCase()],+m[2],+m[3],+m[4],+m[5]).getTime();
+  var iso=s.replace(' ','T').replace(/,(\d{3})$/,'.$1');
+  var t=Date.parse(iso);if(isFinite(t))return t;
+  return null;
+}
+function fmtTime(t){
+  if(t==null||!isFinite(t))return 'no time';
+  var d=new Date(t);function p(x){return (x<10?'0':'')+x;}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function baseEntry(n,raw){return {n:n,raw:raw,time:null,level:'UNKNOWN',source:'',message:raw,format:'Plain text',ip:'',method:'',path:'',status:0,bytes:0,ua:'',durationMs:null,stack:''};}
+function parseAccess(line,n){
+  var m=line.match(/^(\S+)\s+\S+\s+\S+\s+\[([^\]]+)\]\s+"([A-Z]+)\s+([^"\s]+)(?:\s+HTTP\/[\d.]+)?"\s+(\d{3})\s+(\d+|-)(?:\s+"([^"]*)"\s+"([^"]*)")?/);
+  if(!m)return null;
+  var e=baseEntry(n,line);e.format='Nginx/Apache access';e.ip=m[1];e.time=parseApacheTime(m[2]);
+  e.method=m[3];e.path=m[4];e.status=+m[5];e.bytes=m[6]==='-'?0:+m[6];e.ua=m[8]||'';
+  e.level=levelFromStatus(e.status);e.source='web server';
+  e.message=e.method+' '+e.path+' -> '+e.status;
+  return e;
+}
+function parseJsonLine(line,n,year){
+  var s=line.trim();if(s[0]!=='{')return null;
+  var o;try{o=JSON.parse(s);}catch(err){return null;}
+  if(!o||typeof o!=='object')return null;
+  var e=baseEntry(n,line);e.format='JSON lines';
+  e.time=parseTimeValue(o.timestamp!=null?o.timestamp:(o.time!=null?o.time:(o.ts!=null?o.ts:o['@timestamp'])),year);
+  e.level=normalizeLevel(o.level!=null?o.level:(o.severity!=null?o.severity:o.lvl));
+  e.source=String(o.service||o.logger||o.name||o.component||'');
+  e.message=String(o.message!=null?o.message:(o.msg!=null?o.msg:(o.event!=null?o.event:line)));
+  e.ip=String(o.ip||o.remote_addr||o.client_ip||'');
+  e.method=String(o.method||'');e.path=String(o.path||o.url||o.route||'');
+  e.status=Number(o.status||o.status_code||o.code)||0;
+  if(e.status&&e.level==='UNKNOWN')e.level=levelFromStatus(e.status);
+  e.bytes=Number(o.bytes||o.size)||0;
+  var dur=o.duration_ms!=null?o.duration_ms:(o.durationMs!=null?o.durationMs:(o.response_time_ms!=null?o.response_time_ms:null));
+  if(dur!=null&&isFinite(Number(dur)))e.durationMs=Number(dur);
+  if(o.stack||o.traceback)e.stack=String(o.stack||o.traceback);
+  if(o.error&&e.level==='UNKNOWN')e.level='ERROR';
+  if(o.error&&e.message===line)e.message=String(o.error);
+  return e;
+}
+function parseLogfmt(line,n,year){
+  if(!/(^|\s)(level|msg|time|ts)=/.test(line))return null;
+  var kv={},re=/([A-Za-z_][\w.-]*)=("[^"]*"|\S+)/g,m,found=0;
+  while((m=re.exec(line))){kv[m[1].toLowerCase()]=m[2].replace(/^"|"$/g,'');found++;}
+  if(found<2)return null;
+  var e=baseEntry(n,line);e.format='logfmt';
+  e.time=parseTimeValue(kv.time||kv.ts||kv.timestamp,year);
+  e.level=normalizeLevel(kv.level||kv.lvl);
+  e.source=kv.service||kv.logger||kv.component||'';
+  e.message=kv.msg||kv.message||line;
+  e.ip=kv.ip||kv.remote_addr||'';e.method=(kv.method||'').toUpperCase();e.path=kv.path||kv.url||'';
+  e.status=Number(kv.status)||0;if(e.status&&e.level==='UNKNOWN')e.level=levelFromStatus(e.status);
+  if(kv.duration_ms)e.durationMs=Number(kv.duration_ms);
+  else if(kv.rt)e.durationMs=Math.round(Number(kv.rt)*1000);
+  return e;
+}
+function parseSyslog(line,n,year){
+  var m=line.match(/^([A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})\s+(\S+)\s+([A-Za-z0-9_.\/-]+)(?:\[(\d+)\])?:\s?(.*)$/);
+  if(!m)return null;
+  var e=baseEntry(n,line);e.format='Syslog';e.time=parseTimeValue(m[1],year);
+  e.source=m[3];e.message=m[5]||line;
+  var lv=e.message.match(/\b(FATAL|CRITICAL|ERROR|WARN(?:ING)?|INFO|DEBUG|TRACE)\b/i);
+  e.level=lv?normalizeLevel(lv[1]):'INFO';
+  if(/\b(failed|failure|denied|refused|timeout|timed out)\b/i.test(e.message)&&e.level==='INFO')e.level='WARN';
+  return e;
+}
+function parseApp(line,n,year){
+  var m=line.match(/^(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\s*[-|]?\s*(?:\[([^\]]+)\]\s*)?(FATAL|CRITICAL|ERROR|WARN(?:ING)?|INFO|DEBUG|TRACE)?\b\s*[-|:]*\s*(?:\[([^\]]+)\]\s*)?(.*)$/i);
+  if(m&&(m[2]||m[3]||m[4])){
+    var e=baseEntry(n,line);e.format='App log';e.time=parseTimeValue(m[1],year);
+    e.level=normalizeLevel(m[3]||m[2]);
+    e.source=(m[4]||(m[3]?m[2]:'')||'').trim();
+    e.message=(m[5]||'').trim()||line;
+    return e;
+  }
+  var m2=line.match(/^(FATAL|CRITICAL|ERROR|WARN(?:ING)?|INFO|DEBUG|TRACE)\b\s*[-|:]\s*(.*)$/i);
+  if(m2){var e2=baseEntry(n,line);e2.format='App log';e2.level=normalizeLevel(m2[1]);e2.message=m2[2]||line;return e2;}
+  var m3=line.match(/^\[(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}[^\]]*)\]\s*(.*)$/);
+  if(m3){var e3=baseEntry(n,line);e3.format='App log';e3.time=parseTimeValue(m3[1],year);e3.message=m3[2]||line;
+    var lv=e3.message.match(/\b(FATAL|CRITICAL|ERROR|WARN(?:ING)?|INFO|DEBUG|TRACE)\b/i);if(lv)e3.level=normalizeLevel(lv[1]);return e3;}
+  return null;
+}
+function isContinuation(line){
+  return /^\s+\S/.test(line)||/^Traceback \(most recent call last\):/.test(line)||/^\s*File "/.test(line)||/^\s*at\s+[\w$.]+\(/.test(line)||/^Caused by:/.test(line)||/^[A-Za-z_][\w.]*(Error|Exception):/.test(line);
+}
+function parseLine(line,n,year){
+  return parseAccess(line,n)||parseJsonLine(line,n,year)||parseLogfmt(line,n,year)||parseSyslog(line,n,year)||parseApp(line,n,year)||baseEntry(n,line);
+}
+function parseLog(text,opts){
+  opts=opts||{};var cap=opts.cap||300000;var year=opts.year;
+  var lines=String(text||'').split(/\r\n|\r|\n/);
+  var entries=[],blank=0,truncated=false,formats={};
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i];
+    if(!line.trim()){blank++;continue;}
+    if(entries.length>=cap){truncated=true;break;}
+    if(entries.length&&isContinuation(line)){
+      var prev=entries[entries.length-1];
+      prev.stack=(prev.stack?prev.stack+'\n':'')+line;
+      if(/Error|Exception|Traceback/.test(line)&&prev.level!=='FATAL')prev.level='ERROR';
+      continue;
+    }
+    var e=parseLine(line,entries.length+1,year);
+    entries.push(e);formats[e.format]=(formats[e.format]||0)+1;
+  }
+  return {entries:entries,totalLines:lines.length,blank:blank,truncated:truncated,formats:formats};
+}
+function clusterKey(msg){
+  var s=String(msg||'').toLowerCase();
+  s=s.replace(/[0-9a-f]{8}-[0-9a-f-]{27,}/g,'#');
+  s=s.replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g,'#ip');
+  s=s.replace(/"[^"]*"/g,'"#"').replace(/'[^']*'/g,"'#'");
+  s=s.replace(/\b[0-9a-f]{8,}\b/g,'#');
+  s=s.replace(/\d+(?:\.\d+)?/g,'#');
+  s=s.replace(/\s+/g,' ').trim();
+  return s.slice(0,140)||'(empty message)';
+}
+function topCounts(map,limit){
+  return Object.keys(map).map(function(k){return {key:k,count:map[k]};})
+    .sort(function(a,b){return b.count-a.count||(a.key<b.key?-1:1);}).slice(0,limit||10);
+}
+function timeline(entries){
+  var times=entries.filter(function(e){return e.time!=null;}).map(function(e){return e.time;});
+  if(!times.length)return {buckets:[],bucketMs:0,noTime:entries.length,start:null,end:null};
+  var start=Math.min.apply(null,times),end=Math.max.apply(null,times);
+  var sizes=[60000,300000,900000,3600000,21600000,86400000,604800000];
+  var span=Math.max(60000,end-start),size=sizes[sizes.length-1];
+  for(var i=0;i<sizes.length;i++){if(span/sizes[i]<=48){size=sizes[i];break;}}
+  var first=Math.floor(start/size)*size;
+  var count=Math.min(96,Math.floor((end-first)/size)+1);
+  var buckets=[];for(var b=0;b<count;b++)buckets.push({start:first+b*size,total:0,errors:0});
+  entries.forEach(function(e){
+    if(e.time==null)return;
+    var idx=Math.floor((e.time-first)/size);if(idx<0)idx=0;if(idx>=count)idx=count-1;
+    buckets[idx].total++;if(e.level==='ERROR'||e.level==='FATAL')buckets[idx].errors++;
+  });
+  return {buckets:buckets,bucketMs:size,noTime:entries.length-times.length,start:start,end:end};
+}
+function bucketLabel(ms){
+  if(ms<=60000)return 'each bar is 1 minute';
+  if(ms<=300000)return 'each bar is 5 minutes';
+  if(ms<=900000)return 'each bar is 15 minutes';
+  if(ms<=3600000)return 'each bar is 1 hour';
+  if(ms<=21600000)return 'each bar is 6 hours';
+  if(ms<=86400000)return 'each bar is 1 day';
+  return 'each bar is 1 week';
+}
+function analyze(entries){
+  var a={total:entries.length,levels:{},statuses:{},statusClasses:{'2xx':0,'3xx':0,'4xx':0,'5xx':0},
+    ips:{},paths:{},sources:{},formats:{},bytes:0,uniqueIps:0,errors:0,warnings:0,problems:0,
+    start:null,end:null,durations:[],slowPaths:{}};
+  LEVELS.forEach(function(l){a.levels[l]=0;});
+  var clusters={};
+  entries.forEach(function(e){
+    a.levels[e.level]=(a.levels[e.level]||0)+1;
+    a.formats[e.format]=(a.formats[e.format]||0)+1;
+    if(e.level==='ERROR'||e.level==='FATAL')a.errors++;
+    if(e.level==='WARN')a.warnings++;
+    if(e.level==='ERROR'||e.level==='FATAL'||e.level==='WARN'||e.status>=400)a.problems++;
+    if(e.time!=null){if(a.start==null||e.time<a.start)a.start=e.time;if(a.end==null||e.time>a.end)a.end=e.time;}
+    if(e.status){a.statuses[e.status]=(a.statuses[e.status]||0)+1;var c=Math.floor(e.status/100)+'xx';if(a.statusClasses[c]!=null)a.statusClasses[c]++;}
+    if(e.ip)a.ips[e.ip]=(a.ips[e.ip]||0)+1;
+    if(e.path){var p=e.path.split('?')[0];a.paths[p]=(a.paths[p]||0)+1;
+      if(e.durationMs!=null){var sp=a.slowPaths[p]||(a.slowPaths[p]={count:0,total:0,max:0});sp.count++;sp.total+=e.durationMs;sp.max=Math.max(sp.max,e.durationMs);}}
+    if(e.source)a.sources[e.source]=(a.sources[e.source]||0)+1;
+    a.bytes+=e.bytes||0;
+    if(e.durationMs!=null)a.durations.push(e.durationMs);
+    if(e.level==='ERROR'||e.level==='FATAL'){
+      var k=clusterKey(e.message);
+      var cl=clusters[k]||(clusters[k]={key:k,count:0,example:e.message,first:e.time,last:e.time,source:e.source||''});
+      cl.count++;if(e.time!=null){if(cl.first==null||e.time<cl.first)cl.first=e.time;if(cl.last==null||e.time>cl.last)cl.last=e.time;}
+    }
+  });
+  a.uniqueIps=Object.keys(a.ips).length;
+  a.errorRate=a.total?a.errors/a.total:0;
+  a.topIps=topCounts(a.ips,10);a.topPaths=topCounts(a.paths,10);a.topSources=topCounts(a.sources,10);
+  a.topStatuses=topCounts(a.statuses,10);
+  a.clusters=Object.keys(clusters).map(function(k){return clusters[k];})
+    .sort(function(x,y){return y.count-x.count;}).slice(0,12);
+  a.timeline=timeline(entries);
+  if(a.durations.length){
+    var sorted=a.durations.slice().sort(function(x,y){return x-y;});
+    a.duration={count:sorted.length,avg:Math.round(sorted.reduce(function(s,v){return s+v;},0)/sorted.length),
+      p95:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))],max:sorted[sorted.length-1]};
+    a.slowTop=Object.keys(a.slowPaths).map(function(p){var s=a.slowPaths[p];return {key:p,count:s.count,avg:Math.round(s.total/s.count),max:Math.round(s.max)};})
+      .sort(function(x,y){return y.avg-x.avg;}).slice(0,5);
+  }else{a.duration=null;a.slowTop=[];}
+  return a;
+}
+function maskSensitive(s){
+  var out=String(s==null?'':s);
+  out=out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/=-]+/gi,'$1 [masked]');
+  out=out.replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\b/g,'[masked]');
+  out=out.replace(/((?:pass(?:word)?|passwd|pwd|token|api[-_ ]?key|secret|session|cookie|auth(?:orization)?)\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;]+)/gi,'$1[masked]');
+  out=out.replace(/\b[0-9a-f]{32,}\b/gi,'[masked]');
+  out=out.replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'$1***$2');
+  return out;
+}
+function filterEntries(entries,f){
+  f=f||{};var q=String(f.query||'').trim();var rx=null,regexError='';
+  if(q&&f.regex){try{rx=new RegExp(q,'i');}catch(err){regexError=String(err.message||err);}}
+  var out=entries.filter(function(e){
+    if(f.level&&e.level!==f.level)return false;
+    if(f.statusClass&&Math.floor(e.status/100)!==Number(f.statusClass))return false;
+    if(f.problemsOnly&&!(e.level==='ERROR'||e.level==='FATAL'||e.level==='WARN'||e.status>=400))return false;
+    if(q){
+      var hay=[e.raw,e.message,e.source,e.ip,e.path,String(e.status||''),e.level].join(' ');
+      if(rx){if(!rx.test(hay))return false;}
+      else if(hay.toLowerCase().indexOf(q.toLowerCase())<0)return false;
+    }
+    return true;
+  });
+  return {entries:out,regexError:regexError};
+}
+function verdict(a){
+  if(!a.total)return 'No log lines found.';
+  var parts=[a.total.toLocaleString('en-US')+' lines analyzed'];
+  if(a.errors)parts.push(a.errors.toLocaleString('en-US')+' errors ('+pct(a.errors,a.total)+')');
+  else parts.push('no errors found');
+  if(a.warnings)parts.push(a.warnings.toLocaleString('en-US')+' warnings');
+  if(a.statusClasses['5xx'])parts.push(a.statusClasses['5xx']+' server errors (5xx)');
+  if(a.clusters.length)parts.push('biggest problem repeated '+a.clusters[0].count+' times');
+  return parts.join(', ')+'.';
+}
+function summaryText(a,name){
+  var lines=['DTZ Log File Analyzer: '+(name||'log')];
+  lines.push(verdict(a));
+  if(a.start!=null)lines.push('Time range: '+fmtTime(a.start)+' to '+fmtTime(a.end));
+  var fmts=topCounts(a.formats,5).map(function(x){return x.key+' '+x.count;}).join(', ');
+  if(fmts)lines.push('Formats: '+fmts);
+  if(a.topStatuses.length)lines.push('Top status: '+a.topStatuses.slice(0,4).map(function(x){return x.key+' x'+x.count;}).join(', '));
+  if(a.topPaths.length)lines.push('Top path: '+a.topPaths[0].key+' x'+a.topPaths[0].count);
+  if(a.topIps.length)lines.push('Top IP: '+a.topIps[0].key+' x'+a.topIps[0].count+' ('+a.uniqueIps+' unique IPs)');
+  if(a.clusters.length)lines.push('Top error: '+maskSensitive(a.clusters[0].example).slice(0,160)+' (x'+a.clusters[0].count+')');
+  lines.push('Analyzed free at darktechzon.site/log-file-analyzer-studio/ - nothing uploaded.');
+  return lines.join('\n');
+}
+function csvCell(v){var s=String(v==null?'':v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function csvText(entries,mask){
+  var rows=[['line','time','level','source','ip','method','path','status','bytes','message'].join(',')];
+  entries.forEach(function(e){
+    var msg=mask?maskSensitive(e.message):e.message;
+    rows.push([e.n,e.time==null?'':fmtTime(e.time),e.level,e.source,e.ip,e.method,e.path,e.status||'',e.bytes||'',msg].map(csvCell).join(','));
+  });
+  return rows.join('\n');
+}
+function reportText(a,entries,name,mask){
+  var lines=[summaryText(a,name),'','Levels: '+LEVELS.map(function(l){return l+' '+(a.levels[l]||0);}).join(', ')];
+  if(a.clusters.length){lines.push('','Grouped errors:');
+    a.clusters.forEach(function(c,i){lines.push((i+1)+'. x'+c.count+'  '+(mask?maskSensitive(c.example):c.example));});}
+  if(a.topPaths.length){lines.push('','Top paths:');a.topPaths.forEach(function(x){lines.push(x.count+'  '+x.key);});}
+  if(a.topIps.length){lines.push('','Top IPs:');a.topIps.forEach(function(x){lines.push(x.count+'  '+x.key);});}
+  lines.push('','Lines in this export: '+entries.length,'','First matching lines:');
+  entries.slice(0,50).forEach(function(e){lines.push((mask?maskSensitive(e.raw):e.raw));});
+  return lines.join('\n');
+}
+function sampleLog(){
+  var lines=[],ips=['103.44.12.8','182.176.9.21','39.41.77.5','110.93.201.14','66.249.66.1'];
+  var paths=['/','/tools/','/login','/api/chat','/guides/','/wp-login.php','/favicon.ico','/sitemap.xml'];
+  var statuses=[200,200,200,200,301,404,200,500,200,403];
+  for(var i=0;i<40;i++){
+    var min=i*3,hh=9+Math.floor(min/60),mm=min%60;
+    var st=statuses[i%statuses.length];
+    lines.push(ips[i%ips.length]+' - - [16/Dec/2026:'+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+':0'+(i%10)+' +0500] "GET '+paths[i%paths.length]+' HTTP/1.1" '+st+' '+(1200+i*137)+' "https://darktechzon.site/" "Mozilla/5.0 (Linux; Android 14) Chrome/131"');
+  }
+  lines.push('2026-12-16 09:12:04,120 INFO [bot] Polling started, 3 channels joined');
+  lines.push('2026-12-16 09:18:41,552 WARN [bot] Slow reply from upstream after 4200 ms');
+  lines.push('2026-12-16 09:24:10,031 ERROR [bot] Connection timeout to api.example.com after 10000 ms (attempt 1)');
+  lines.push('2026-12-16 09:24:31,884 ERROR [bot] Connection timeout to api.example.com after 10000 ms (attempt 2)');
+  lines.push('2026-12-16 09:25:02,410 ERROR [bot] Connection timeout to api.example.com after 10000 ms (attempt 3)');
+  lines.push('2026-12-16 09:31:55,902 ERROR [store] Payment check failed for order 88412: gateway returned 502');
+  lines.push('Traceback (most recent call last):');
+  lines.push('  File "store.py", line 214, in check_payment');
+  lines.push('    raise GatewayError(response.status)');
+  lines.push('GatewayError: gateway returned 502');
+  lines.push('2026-12-16 09:40:12,100 INFO [bot] User 5521 opened the tools menu');
+  lines.push('{"time":"2026-12-16T09:44:00+05:00","level":"error","service":"api","message":"Database query failed after 812 ms","duration_ms":812}');
+  lines.push('{"time":"2026-12-16T09:45:00+05:00","level":"info","service":"api","message":"Health check ok","duration_ms":42}');
+  lines.push('Dec 16 09:50:01 vps sshd[2214]: Failed password for invalid user admin from 45.155.204.9 port 51234 ssh2');
+  lines.push('Dec 16 09:50:04 vps sshd[2214]: Failed password for invalid user root from 45.155.204.9 port 51240 ssh2');
+  lines.push('level=warn msg="Disk space low" service=host free_mb=812');
+  lines.push('2026-12-16 10:02:44,700 INFO [bot] Backup finished, 214 files copied');
+  return lines.join('\n');
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){return x&&typeof x==='object'&&x.name;}).slice(0,10).map(function(x){
+    return {name:String(x.name).slice(0,90),lines:clamp(x.lines,0,300000),errors:clamp(x.errors,0,300000),at:clamp(x.at,0,4102444800000)};
+  });
+}
+var api={LEVELS:LEVELS,esc:esc,formatBytes:formatBytes,pct:pct,normalizeLevel:normalizeLevel,parseTimeValue:parseTimeValue,
+fmtTime:fmtTime,parseLine:parseLine,parseLog:parseLog,clusterKey:clusterKey,topCounts:topCounts,timeline:timeline,
+bucketLabel:bucketLabel,analyze:analyze,maskSensitive:maskSensitive,filterEntries:filterEntries,verdict:verdict,
+summaryText:summaryText,csvText:csvText,reportText:reportText,sampleLog:sampleLog,sanitizeRecent:sanitizeRecent};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZLog=api;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var C=window.DTZLog;
+function $(id){return document.getElementById(id);}
+var state={entries:[],analysis:null,name:'',shown:200,filtered:[],truncated:false};
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function saveSettings(){
+  try{localStorage.setItem('dtz-log-settings',JSON.stringify({mask:$('maskToggle').checked,regex:$('regexToggle').checked,problems:$('problemsToggle').checked}));}catch(e){}
+}
+function loadSettings(){
+  try{var s=JSON.parse(localStorage.getItem('dtz-log-settings')||'null');if(!s)return;
+    $('maskToggle').checked=s.mask!==false;$('regexToggle').checked=!!s.regex;$('problemsToggle').checked=!!s.problems;}catch(e){}
+}
+function recent(){try{return C.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-log-recent')||'[]'));}catch(e){return[];}}
+function renderRecent(){
+  var list=recent(),box=$('recentList');
+  if(!list.length){box.innerHTML='<p class="small">Nothing analyzed yet on this device.</p>';return;}
+  box.innerHTML='<table><thead><tr><th>Log</th><th class="num">Lines</th><th class="num">Errors</th><th>When</th></tr></thead><tbody>'+
+    list.map(function(x){return '<tr><td>'+C.esc(x.name)+'</td><td class="num">'+x.lines+'</td><td class="num">'+x.errors+'</td><td>'+C.esc(C.fmtTime(x.at))+'</td></tr>';}).join('')+'</tbody></table>';
+}
+function addRecent(name,a){
+  var list=recent();list.unshift({name:name,lines:a.total,errors:a.errors,at:Date.now()});
+  try{localStorage.setItem('dtz-log-recent',JSON.stringify(C.sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+function barRows(rows,max,clsFn){
+  if(!rows.length)return '<p class="small">Nothing to show.</p>';
+  return rows.map(function(r){
+    var pctv=max?Math.max(0.02,r.count/max):0;
+    return '<div class="barRow"><span>'+C.esc(r.key)+'</span><div class="barTrack"><div class="barFill '+(clsFn?clsFn(r.key):'')+'" style="transform:scaleX('+pctv+')"></div></div><span>'+r.count+' ('+C.pct(r.count,state.analysis.total)+')</span></div>';
+  }).join('');
+}
+function topTable(rows,empty){
+  if(!rows.length)return '<p class="small">'+empty+'</p>';
+  return '<table><tbody>'+rows.map(function(r){
+    return '<tr class="clickable" data-q="'+C.esc(r.key)+'" title="Tap to filter"><td class="mono">'+C.esc(r.key)+'</td><td class="num">'+r.count+'</td></tr>';
+  }).join('')+'</tbody></table>';
+}
+function render(){
+  var a=state.analysis;if(!a)return;
+  $('resultSection').hidden=false;$('clusterSection').hidden=false;$('entriesSection').hidden=false;
+  $('verdict').textContent=C.verdict(a);
+  var fmts=C.topCounts(a.formats,6).map(function(x){return x.key+' '+x.count;}).join(', ');
+  $('formatLine').textContent='Formats detected: '+fmts+(state.truncated?' - stopped at 300,000 lines to protect the browser.':'');
+  var pills=[
+    a.total.toLocaleString('en-US')+' lines',
+    a.errors+' errors',a.warnings+' warnings',
+    a.uniqueIps+' unique IPs',
+    C.formatBytes(a.bytes)+' served'
+  ];
+  if(a.start!=null)pills.push(C.fmtTime(a.start)+' to '+C.fmtTime(a.end));
+  if(a.duration)pills.push('avg response '+a.duration.avg+' ms, p95 '+a.duration.p95+' ms');
+  $('stats').innerHTML=pills.map(function(p,i){return '<span class="pill'+(i===1&&a.errors?' bad':'')+'">'+C.esc(p)+'</span>';}).join('');
+  var tl=a.timeline,box=$('timeline');
+  if(tl.buckets.length){
+    var max=Math.max.apply(null,tl.buckets.map(function(b){return b.total;}))||1;
+    box.innerHTML=tl.buckets.map(function(b){
+      var h=Math.max(3,Math.round(b.total/max*112));
+      return '<div class="tlBar'+(b.errors?' hasErr':'')+'" style="height:'+h+'px" title="'+C.esc(C.fmtTime(b.start))+': '+b.total+' lines, '+b.errors+' errors"></div>';
+    }).join('');
+    $('tlStart').textContent=C.fmtTime(tl.start);$('tlEnd').textContent=C.fmtTime(tl.end);
+    $('tlBucket').textContent=C.bucketLabel(tl.bucketMs)+(tl.noTime?' - '+tl.noTime+' lines had no time':'')+' - red bars contain errors';
+  }else{
+    box.innerHTML='<p class="small">No timestamps found, so there is no timeline for this log.</p>';
+    $('tlStart').textContent='';$('tlEnd').textContent='';$('tlBucket').textContent='';
+  }
+  var levelRows=C.LEVELS.filter(function(l){return a.levels[l]>0;}).map(function(l){return {key:l,count:a.levels[l]};});
+  $('levelBars').innerHTML=barRows(levelRows,Math.max.apply(null,levelRows.map(function(r){return r.count;}))||1,function(k){
+    return (k==='ERROR'||k==='FATAL')?'err':(k==='WARN'?'warn':(k==='INFO'?'ok':''));
+  });
+  if(a.topStatuses.length){
+    $('statusBars').innerHTML=barRows(a.topStatuses,a.topStatuses[0].count,function(k){
+      var n=Number(k);return n>=500?'err':(n>=400?'warn':'ok');
+    });
+  }else $('statusBars').innerHTML='<p class="small">No HTTP status codes in this log.</p>';
+  if(a.clusters.length){
+    $('clusters').innerHTML='<table><thead><tr><th>Problem</th><th class="num">Times</th><th>First seen</th><th>Last seen</th></tr></thead><tbody>'+
+      a.clusters.map(function(c){
+        return '<tr class="clickable" data-q="'+C.esc(c.example.slice(0,60))+'" title="Tap to filter"><td class="mono">'+C.esc(C.maskSensitive(c.example))+(c.source?' <span class="small">('+C.esc(c.source)+')</span>':'')+'</td><td class="num">'+c.count+'</td><td>'+C.esc(C.fmtTime(c.first))+'</td><td>'+C.esc(C.fmtTime(c.last))+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }else $('clusters').innerHTML='<p class="small">No errors in this log. That is the result everyone wants.</p>';
+  $('topPaths').innerHTML=topTable(a.topPaths,'No paths in this log.');
+  $('topIps').innerHTML=topTable(a.topIps,'No IP addresses in this log.');
+  $('topSources').innerHTML=topTable(a.topSources,'No named sources in this log.');
+  if(a.slowTop.length){
+    $('slowBox').innerHTML='<h3>Slowest paths (average)</h3>'+topTable(a.slowTop.map(function(s){return {key:s.key+' - avg '+s.avg+' ms, max '+s.max+' ms',count:s.count};}),'');
+  }else $('slowBox').innerHTML='';
+  document.querySelectorAll('tr.clickable').forEach(function(tr){
+    tr.addEventListener('click',function(){
+      $('searchBox').value=tr.getAttribute('data-q')||'';
+      $('regexToggle').checked=false;state.shown=200;renderEntries();
+      $('entriesSection').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  renderEntries();
+}
+function renderEntries(){
+  if(!state.analysis)return;
+  var res=C.filterEntries(state.entries,{
+    query:$('searchBox').value,regex:$('regexToggle').checked,
+    level:$('levelFilter').value,statusClass:$('statusFilter').value,
+    problemsOnly:$('problemsToggle').checked
+  });
+  state.filtered=res.entries;
+  var show=state.filtered.slice(0,state.shown);
+  $('shownCount').textContent=(res.regexError?'Regex problem: '+res.regexError+' - showing unfiltered by search. ':'')+
+    'Showing '+show.length.toLocaleString('en-US')+' of '+state.filtered.length.toLocaleString('en-US')+' matching lines ('+state.entries.length.toLocaleString('en-US')+' total).';
+  $('moreBtn').disabled=state.shown>=state.filtered.length;
+  if(!show.length){$('entriesList').innerHTML='<p>No lines match. Clear the search or filters and try again.</p>';return;}
+  $('entriesList').innerHTML=show.map(function(e){
+    var meta=['#'+e.n,e.time!=null?C.fmtTime(e.time):'',e.source,e.ip,e.status?('status '+e.status):''].filter(Boolean).join(' - ');
+    return '<div class="entry"><span class="lvl '+e.level+'">'+e.level+'</span> <span class="meta">'+C.esc(meta)+'</span><br>'+C.esc(e.message)+
+      (e.stack?'<pre>'+C.esc(e.stack)+'</pre>':'')+'</div>';
+  }).join('');
+}
+function setLog(entries,name,truncated){
+  entries.forEach(function(e,i){e.n=i+1;});
+  state.entries=entries;state.name=name;state.truncated=!!truncated;state.shown=200;
+  state.analysis=C.analyze(entries);
+  $('fileName').textContent=name+': '+entries.length.toLocaleString('en-US')+' lines analyzed in your browser.';
+  render();addRecent(name,state.analysis);
+  toast('Log analyzed: '+state.analysis.errors+' errors found');
+}
+function analyzeText(text,name){
+  var parsed=C.parseLog(text);
+  if(!parsed.entries.length){toast('No log lines found in that text');return;}
+  setLog(parsed.entries,name,parsed.truncated);
+}
+function readFile(file){
+  if(/\.gz$/i.test(file.name)){
+    if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('This browser cannot open .gz files. Unzip it first.'));
+    var reader=file.stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    var chunks=[],dec=new TextDecoder();
+    function step(){return reader.read().then(function(r){
+      if(r.done)return chunks.join('');
+      chunks.push(dec.decode(r.value,{stream:true}));return step();
+    });}
+    return step();
+  }
+  return file.text();
+}
+function handleFiles(files){
+  var list=Array.prototype.slice.call(files||[]);
+  if(!list.length)return;
+  toast('Reading '+list.length+' file'+(list.length>1?'s':'')+' in your browser');
+  var all=[],names=[],truncated=false;
+  var chain=Promise.resolve();
+  list.forEach(function(file){
+    chain=chain.then(function(){return readFile(file);}).then(function(text){
+      var parsed=C.parseLog(text);
+      all=all.concat(parsed.entries);names.push(file.name);
+      if(parsed.truncated)truncated=true;
+    });
+  });
+  chain.then(function(){
+    if(!all.length){toast('No log lines found in those files');return;}
+    setLog(all,names.join(', '),truncated);
+  }).catch(function(err){toast(String(err&&err.message||err));});
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function copyText(text,msg){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');toast(msg);}catch(e){toast('Copy failed, use Download report');}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg);},fallback);
+  }else fallback();
+}
+$('dropZone').addEventListener('click',function(){$('fileInput').click();});
+$('dropZone').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();$('fileInput').click();}});
+$('fileInput').addEventListener('change',function(){handleFiles(this.files);this.value='';});
+['dragenter','dragover'].forEach(function(ev){$('dropZone').addEventListener(ev,function(e){e.preventDefault();$('dropZone').classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){$('dropZone').addEventListener(ev,function(e){e.preventDefault();$('dropZone').classList.remove('over');});});
+$('dropZone').addEventListener('drop',function(e){handleFiles(e.dataTransfer.files);});
+document.addEventListener('paste',function(e){
+  if(document.activeElement===$('pasteBox')||document.activeElement===$('searchBox'))return;
+  var text=e.clipboardData&&e.clipboardData.getData('text');
+  if(text&&text.split('\n').length>2){$('pasteBox').value=text;analyzeText(text,'Pasted log');}
+});
+$('analyzePasteBtn').addEventListener('click',function(){analyzeText($('pasteBox').value,'Pasted log');});
+$('sampleBtn').addEventListener('click',function(){$('pasteBox').value=C.sampleLog();analyzeText(C.sampleLog(),'Sample bot and web server log');});
+$('clearBtn').addEventListener('click',function(){
+  state.entries=[];state.analysis=null;state.filtered=[];
+  $('pasteBox').value='';$('searchBox').value='';
+  $('resultSection').hidden=true;$('clusterSection').hidden=true;$('entriesSection').hidden=true;
+  $('fileName').textContent='No log loaded yet. The sample is a made-up bot and web server log with real errors hidden inside.';
+  toast('Cleared. The log is gone from this tab.');
+});
+['searchBox','levelFilter','statusFilter'].forEach(function(id){
+  $(id).addEventListener('input',function(){state.shown=200;renderEntries();});
+  $(id).addEventListener('change',function(){state.shown=200;renderEntries();});
+});
+['problemsToggle','regexToggle','maskToggle'].forEach(function(id){
+  $(id).addEventListener('change',function(){saveSettings();state.shown=200;renderEntries();});
+});
+$('moreBtn').addEventListener('click',function(){state.shown+=200;renderEntries();});
+$('copySummaryBtn').addEventListener('click',function(){
+  if(state.analysis)copyText(C.summaryText(state.analysis,state.name),'Summary copied');
+});
+$('waBtn').addEventListener('click',function(){
+  if(!state.analysis)return;
+  window.open('https://wa.me/?text='+encodeURIComponent(C.summaryText(state.analysis,state.name)),'_blank','noopener');
+});
+$('reportBtn').addEventListener('click',function(){
+  if(state.analysis){download('dtz-log-report.txt',C.reportText(state.analysis,state.filtered,state.name,$('maskToggle').checked));toast('Report downloaded');}
+});
+$('csvBtn').addEventListener('click',function(){
+  if(state.analysis){download('dtz-log-filtered.csv',C.csvText(state.filtered,$('maskToggle').checked),'text/csv;charset=utf-8');toast('CSV downloaded');}
+});
+$('filteredLogBtn').addEventListener('click',function(){
+  if(!state.analysis)return;
+  var mask=$('maskToggle').checked;
+  var text=state.filtered.map(function(e){
+    var raw=mask?C.maskSensitive(e.raw):e.raw;
+    var stack=e.stack?(mask?C.maskSensitive(e.stack):e.stack):'';
+    return raw+(stack?'\n'+stack:'');
+  }).join('\n');
+  download('dtz-log-filtered.log',text);toast('Filtered log downloaded');
+});
+var clearArmed=false;
+$('clearRecentBtn').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear recent list';
+    var btn=this;setTimeout(function(){clearArmed=false;btn.textContent='Clear recent list';},3000);return;}
+  clearArmed=false;this.textContent='Clear recent list';
+  try{localStorage.removeItem('dtz-log-recent');}catch(e){}
+  renderRecent();toast('Recent list cleared');
+});
+loadSettings();renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
