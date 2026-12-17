@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free VIN Decoder Online: Decode Any Car Chassis Number | Dark Tech Zone</title>
+<meta name="description" content="Decode a 17-character VIN or chassis number free online. Check the check digit, maker, country, model year and plant instantly, then fetch full factory specs. No signup, no account.">
+<meta name="keywords" content="vin decoder, chassis number decoder, vin check, decode vin free, car vin lookup, chassis number check pakistan, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/vin-decoder-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ VIN Decoder Studio — Free VIN and Chassis Number Decoder">
+<meta property="og:description" content="Paste a VIN and see maker, country, model year, plant and check-digit verdict in seconds, with full factory specs. 100% free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/vin-decoder-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ VIN Decoder Studio","url":"https://www.darktechzon.site/vin-decoder-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free VIN and chassis number decoder with check-digit verification, maker, country, model year, plant and factory specs. No signup."}</script>
+<style>
+/* Hallmark · genre: technical · macrostructure: workbench · theme: workshop-plate · enrichment: stamped plate CSS · nav: none · footer: Ft2
+   critique: plate signature carries the page; waive spacing reflex for dense spec tables, splash FAILs (shared snippet), VIN uppercase tracking (plate function), badge eyebrow (DTZ house badge) */
+:root{
+--asphalt:#16181d;--asphalt2:#1f222a;--plate:#f4c81e;--plate-ink:#191407;--paper:#f2efe6;--card:#ffffff;
+--ink:#1c1e24;--muted:#5c6068;--line:#d8d2c2;--good:#14713c;--bad:#b3261e;--warn:#9a6206;--good-bg:#e2f2e6;--bad-bg:#fbe7e5;--warn-bg:#fdf0d3;
+--font-display:"Arial Black","Segoe UI",Arial,sans-serif;--font-body:"Segoe UI",Arial,sans-serif;--font-mono:"Consolas","Courier New",monospace;
+--shadow:5px 5px 0 var(--asphalt);--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+header{text-align:center;padding:14px 0 6px}
+.badge{display:inline-block;background:var(--plate);border:2px solid var(--asphalt);border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--asphalt);transform:rotate(-1.2deg)}
+h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(30px,6vw,52px);line-height:1.04;margin:14px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px}
+.card{background:var(--card);border:2px solid var(--asphalt);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:22px 0}
+.card h2{font-family:var(--font-display);font-size:20px;margin:0 0 6px}
+.card p.sub{color:var(--muted);margin:0 0 14px}
+.plate{background:var(--asphalt);border-radius:var(--radius);padding:18px;color:var(--paper)}
+.plate label{font-weight:700;font-size:14px}
+#vinInput{width:100%;margin-top:8px;background:var(--plate);color:var(--plate-ink);border:3px solid var(--plate-ink);border-radius:10px;
+font-family:var(--font-mono);font-size:clamp(18px,4.4vw,30px);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 12px;text-align:center}
+#vinInput::placeholder{color:var(--plate-ink);opacity:.45;letter-spacing:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font-family:var(--font-body);font-weight:800;font-size:15px;border:2px solid var(--asphalt);border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--card);color:var(--ink);transition:transform .12s ease,opacity .12s ease}
+button:hover{transform:translate(-1px,-1px)}
+button:active{transform:translate(1px,1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.primary{background:var(--plate);color:var(--plate-ink)}
+button.dark{background:var(--asphalt);color:var(--paper)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+.samples{margin-top:14px;color:var(--paper);font-size:14px}
+.samples button{background:transparent;color:var(--plate);border-color:var(--plate);font-family:var(--font-mono);font-size:13px;padding:6px 10px;margin:4px 4px 0 0}
+.count{font-family:var(--font-mono);font-size:13px;color:var(--plate);margin-top:8px;text-align:right}
+.verdict{font-size:18px;font-weight:800;padding:14px 16px;border:2px solid var(--asphalt);border-radius:10px;margin-bottom:14px;display:none}
+.verdict.good{background:var(--good-bg);color:var(--good)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.segments{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.seg{border:2px solid var(--asphalt);border-radius:10px;padding:10px 12px;background:var(--paper);min-width:0}
+.seg b{display:block;font-family:var(--font-mono);font-size:20px;letter-spacing:2px}
+.seg span{font-size:12px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.spec{border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}
+.spec span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.spec b{font-size:16px;overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-weight:800}
+td.mono{font-family:var(--font-mono);font-weight:700}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px;border:1.5px solid var(--asphalt)}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+textarea{width:100%;border:2px solid var(--asphalt);border-radius:10px;padding:12px;font-family:var(--font-mono);font-size:14px;text-transform:uppercase;background:var(--paper);color:var(--ink)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:6px 0}
+.note{background:var(--paper);border:2px solid var(--asphalt);padding:12px 14px;border-radius:10px;color:var(--ink)}
+.recent-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.recent-item .mono{font-family:var(--font-mono);font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}
+footer a{color:var(--ink);font-weight:700}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--asphalt);color:var(--paper);
+padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}button:hover{transform:none}}
+@media print{.plate,.row,#toast,footer .noprint{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">Dark Tech Zone · Free Tool</span>
+<h1>VIN Decoder Studio</h1>
+<p class="lede">Paste any 17-character VIN or chassis number. See the maker, country, model year and plant instantly, verify the check digit, then fetch the full factory specs. No signup, no account.</p>
+</header>
+
+<section class="card" aria-label="Decode a VIN">
+<div class="plate">
+<label for="vinInput">Vehicle identification number (VIN) / chassis number</label>
+<input id="vinInput" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="1HGCM82633A004352" aria-describedby="vinCount">
+<div class="count" id="vinCount">0 / 17 characters</div>
+<div class="row">
+<button class="primary" id="decodeBtn" type="button">Decode VIN</button>
+<button id="pasteBtn" type="button">Paste</button>
+<button id="clearBtn" type="button">Clear</button>
+</div>
+<div class="samples">Try a sample:
+<button type="button" data-sample="1HGCM82633A004352">Honda Accord</button>
+<button type="button" data-sample="5YJ3E1EA2KF317000">Tesla Model 3</button>
+<button type="button" data-sample="WBA3A5C50DF123456">BMW 3 Series</button>
+<button type="button" data-sample="JTDBR32E952012345">Toyota Corolla</button>
+</div>
+</div>
+<div id="resultArea" hidden>
+<div class="verdict" id="verdict" role="status"></div>
+<div class="segments" id="segments" aria-label="VIN sections"></div>
+<div class="grid" id="localSpecs"></div>
+<h2 style="margin-top:22px">Factory specs</h2>
+<p class="sub" id="remoteStatus">Full make, model, engine and body details load from the free NHTSA vehicle database when you decode.</p>
+<div class="grid" id="remoteSpecs"></div>
+<div class="row">
+<button class="dark" id="copyBtn" type="button">Copy report</button>
+<button id="downloadBtn" type="button">Download report</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+<button id="printBtn" type="button">Print</button>
+</div>
+</div>
+</section>
+
+<section class="card" aria-label="Batch decode">
+<h2>Decode many VINs at once</h2>
+<p class="sub">Car dealers and showrooms: paste up to 20 VINs, one per line. Maker, year and check-digit verdict for each, ready to download as CSV. Batch decoding runs on your device.</p>
+<textarea id="batchInput" rows="6" placeholder="1HGCM82633A004352&#10;5YJ3E1EA2KF317000&#10;WBA3A5C50DF123456"></textarea>
+<div class="row">
+<button class="primary" id="batchBtn" type="button">Decode batch</button>
+<button id="batchCsvBtn" type="button" disabled>Download CSV</button>
+</div>
+<div id="batchArea" hidden style="overflow-x:auto;margin-top:14px">
+<table aria-label="Batch results"><thead><tr><th>VIN</th><th>Maker</th><th>Country</th><th>Year</th><th>Check digit</th></tr></thead><tbody id="batchBody"></tbody></table>
+</div>
+</section>
+
+<section class="card" aria-label="Recent decodes">
+<h2>Recent decodes</h2>
+<p class="sub">Saved only in this browser, on this device. Nothing is uploaded to Dark Tech Zone.</p>
+<div id="recentList"><p class="small">No VIN decoded yet.</p></div>
+<div class="row"><button id="clearRecentBtn" type="button">Clear history</button></div>
+</section>
+
+<section class="card" aria-label="Where to find the VIN">
+<h2>Where to find the VIN</h2>
+<ul class="tight">
+<li><strong>Windscreen corner:</strong> a small plate at the bottom of the front glass, driver side, readable from outside.</li>
+<li><strong>Door pillar sticker:</strong> on the driver door frame, with tyre pressures and build date.</li>
+<li><strong>Engine bay / firewall:</strong> stamped into the metal, common on Japanese and Pakistani-assembled cars.</li>
+<li><strong>Registration book:</strong> the chassis number printed on the papers must match the car exactly, character by character.</li>
+</ul>
+<div class="note"><strong>Buying a used car?</strong> Decode the VIN first, then match the stamped chassis number on the car with the registration book. A check-digit mismatch or a different model year than the seller claims is a reason to stop and verify with the excise office before paying.</div>
+</section>
+
+<section class="card" aria-label="Honest notes">
+<h2>Honest notes</h2>
+<ul class="tight">
+<li>The check digit (position 9) is a North American standard. Many Japanese, European and Pakistani-assembled cars do not use it, so a mismatch there does not prove a car is fake.</li>
+<li>Short chassis numbers like <span class="mono">NZE141-1234567</span> are frame numbers, not full 17-character VINs. This tool identifies the model code but cannot check-digit or fetch factory specs for them.</li>
+<li>Model year repeats every 30 years. The tool uses the position-7 rule to pick the cycle and shows both possibilities.</li>
+<li>Factory specs come from the free NHTSA database, strongest for North American market cars. It does not include owner, accident, theft or registration history.</li>
+<li>Never share a full VIN publicly with your number plate and location. Decode privately here; only the VIN you decode is sent to the NHTSA database for specs.</li>
+</ul>
+</section>
+
+<footer>
+<p><strong>Dark Tech Zone</strong>: Learn. Build. Secure.</p>
+<p class="noprint">More free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*PURE-START*/
+var WMI={
+"1HG":"Honda (USA)","2HG":"Honda (Canada)","3HG":"Honda (Mexico)","JHM":"Honda (Japan)","MRH":"Honda (Thailand)","SHH":"Honda (UK)",
+"1FA":"Ford (USA)","1FT":"Ford Truck (USA)","2FA":"Ford (Canada)","3FA":"Ford (Mexico)","WF0":"Ford (Germany)","MAJ":"Ford (India)",
+"1G1":"Chevrolet (USA)","1GC":"Chevrolet Truck (USA)","2G1":"Chevrolet (Canada)","3G1":"Chevrolet (Mexico)","KL1":"GM Korea / Chevrolet","LSG":"SAIC-GM (China)",
+"JTD":"Toyota (Japan)","JT2":"Toyota (Japan)","JT3":"Toyota SUV (Japan)","JT4":"Toyota Truck (Japan)","JT6":"Lexus (Japan)","JTH":"Lexus (Japan)",
+"4T1":"Toyota (USA)","5TD":"Toyota (USA)","5YF":"Toyota (USA)","2T1":"Toyota (Canada)","MR0":"Toyota (Thailand)","MHF":"Toyota (Indonesia)",
+"NMT":"Toyota (Turkey)","SB1":"Toyota (UK)","AHT":"Toyota (South Africa)","8AJ":"Toyota (Argentina)","93R":"Toyota (Brazil)",
+"JN1":"Nissan (Japan)","JN8":"Nissan SUV (Japan)","1N4":"Nissan (USA)","1N6":"Nissan Truck (USA)","3N1":"Nissan (Mexico)","SJN":"Nissan (UK)","MDH":"Nissan (India)",
+"JM1":"Mazda (Japan)","JM3":"Mazda SUV (Japan)","1YV":"Mazda (USA)","MM6":"Mazda (Thailand)",
+"JF1":"Subaru (Japan)","JF2":"Subaru SUV (Japan)","4S3":"Subaru (USA)","4S4":"Subaru SUV (USA)",
+"JS1":"Suzuki (Japan)","JS2":"Suzuki (Japan)","JS3":"Suzuki SUV (Japan)","MA3":"Maruti Suzuki (India)","TSM":"Suzuki (Hungary)","2S3":"Suzuki (Canada)",
+"KMH":"Hyundai (Korea)","KM8":"Hyundai SUV (Korea)","5NP":"Hyundai (USA)","5NM":"Hyundai SUV (USA)","MAL":"Hyundai (India)","NLH":"Hyundai (Turkey)","TMA":"Hyundai (Czechia)",
+"KNA":"Kia (Korea)","KND":"Kia SUV (Korea)","5XX":"Kia (USA)","5XY":"Kia SUV (USA)","U5Y":"Kia (Slovakia)","MZB":"Kia (India)",
+"KPT":"SsangYong / KGM (Korea)","KPA":"SsangYong / KGM (Korea)",
+"WBA":"BMW (Germany)","WBS":"BMW M (Germany)","5UX":"BMW SUV (USA)","WBX":"BMW (Germany)",
+"WDB":"Mercedes-Benz (Germany)","WDD":"Mercedes-Benz (Germany)","WDC":"Mercedes SUV (Germany)","4JG":"Mercedes SUV (USA)","55S":"Mercedes-Benz (USA)",
+"WAU":"Audi (Germany)","WA1":"Audi SUV (Germany)","TRU":"Audi (Hungary)","WVW":"Volkswagen (Germany)","WV1":"Volkswagen Van (Germany)","3VW":"Volkswagen (Mexico)","9BW":"Volkswagen (Brazil)","1V2":"Volkswagen SUV (USA)",
+"WP0":"Porsche (Germany)","WP1":"Porsche SUV (Germany)",
+"SAL":"Land Rover (UK)","SAJ":"Jaguar (UK)","SCF":"Aston Martin (UK)","SCC":"Lotus (UK)",
+"VF1":"Renault (France)","VF3":"Peugeot (France)","VF7":"Citroen (France)","VF6":"Renault Trucks (France)",
+"ZFA":"Fiat (Italy)","ZAR":"Alfa Romeo (Italy)","ZFF":"Ferrari (Italy)","ZHW":"Lamborghini (Italy)","ZAM":"Maserati (Italy)",
+"YS3":"Saab (Sweden)","YV1":"Volvo (Sweden)","YV4":"Volvo SUV (Sweden)","LVY":"Volvo (China)","7JR":"Volvo (USA)",
+"5YJ":"Tesla (USA)","7SA":"Tesla (USA)","LRW":"Tesla (China)","XP7":"Tesla (Germany)",
+"LS5":"Changan (China)","LS4":"Changan (China)","LGX":"BYD (China)","LC0":"BYD (China)","LFP":"FAW (China)","LGB":"Dongfeng (China)","LJD":"Dongfeng Kia (China)",
+"LZW":"SAIC-GM-Wuling (China)","LVS":"Changan Ford (China)","LHG":"GAC Honda (China)","LVH":"Dongfeng Honda (China)","LFM":"FAW Toyota (China)","LVR":"GAC Toyota (China)",
+"1C3":"Chrysler (USA)","1C4":"Jeep (USA)","1C6":"Ram Truck (USA)","2C3":"Chrysler (Canada)","3C4":"Dodge (Mexico)","1D3":"Dodge Truck (USA)","1J4":"Jeep (USA)","1J8":"Jeep (USA)",
+"1B3":"Dodge (USA)","2B3":"Dodge (Canada)","ZAC":"Jeep (Italy)",
+"19U":"Acura (USA)","19X":"Acura (USA)","JH4":"Acura (Japan)","5J6":"Honda SUV (USA)","5FN":"Honda Van (USA)","5FR":"Acura SUV (USA)",
+"6FP":"Ford (Australia)","6G1":"Holden (Australia)","6MM":"Mitsubishi (Australia)","JA3":"Mitsubishi (Japan)","JA4":"Mitsubishi SUV (Japan)","4A3":"Mitsubishi (USA)","MMB":"Mitsubishi (Thailand)",
+"NM0":"Ford (Turkey)","NM4":"Toyota (Turkey)","UU1":"Dacia (Romania)","UU6":"Dacia (Romania)","XTA":"Lada (Russia)","X7L":"Renault (Russia)",
+"9BD":"Fiat (Brazil)","8AP":"Fiat (Argentina)","935":"Citroen (Brazil)","936":"Peugeot (Brazil)","8AD":"Peugeot (Argentina)","8AW":"Volkswagen (Argentina)",
+"MA1":"Mahindra (India)","MAT":"Tata (India)","MEE":"Renault (India)","MBH":"Suzuki (India)","MD2":"Bajaj (India)","ME3":"Royal Enfield (India)","MBJ":"Toyota Kirloskar (India)",
+"PL1":"Proton (Malaysia)","PM2":"Perodua (Malaysia)","MMT":"Mitsubishi (Thailand)","MPA":"Isuzu (Thailand)","MP1":"Isuzu Truck (Thailand)","MRM":"Honda (Thailand)","MNB":"Ford (Thailand)",
+"RFB":"Kymco (Taiwan)","RFV":"SYM (Taiwan)","ZDM":"Ducati (Italy)","WB1":"BMW Motorrad (Germany)","JKA":"Kawasaki (Japan)","JY4":"Yamaha (Japan)","JYA":"Yamaha (Japan)","JH2":"Honda Motorcycle (Japan)"
+};
+var COUNTRY2={"1":"United States","4":"United States","5":"United States","7":"United States","2":"Canada","3":"Mexico","6":"Australia","8":"Argentina","9":"Brazil",
+"J":"Japan","K":"South Korea","L":"China","M":"India / Indonesia / Thailand","N":"Turkey","P":"Philippines / Malaysia","R":"Taiwan","S":"United Kingdom","T":"Czechia / Hungary / Switzerland",
+"U":"Romania","V":"France / Spain","W":"Germany","X":"Russia","Y":"Sweden / Finland","Z":"Italy"};
+var YEAR_CODES={A:[1980,2010],B:[1981,2011],C:[1982,2012],D:[1983,2013],E:[1984,2014],F:[1985,2015],G:[1986,2016],H:[1987,2017],
+J:[1988,2018],K:[1989,2019],L:[1990,2020],M:[1991,2021],N:[1992,2022],P:[1993,2023],R:[1994,2024],S:[1995,2025],T:[1996,2026],
+V:[1997,2027],W:[1998,2028],X:[1999,2029],Y:[2000,2030],"1":[2001,2031],"2":[2002,2032],"3":[2003,2033],"4":[2004,2034],
+"5":[2005,2035],"6":[2006,2036],"7":[2007,2037],"8":[2008,2038],"9":[2009,2039]};
+var TRANS={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+var WEIGHTS=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+function normalizeVin(raw){return String(raw||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").trim();}
+function expectedCheckDigit(vin){
+  vin=normalizeVin(vin);if(vin.length!==17)return null;
+  var sum=0;for(var i=0;i<17;i++){var c=vin[i];var v=(c>="0"&&c<="9")?Number(c):TRANS[c];if(v===undefined)return null;sum+=v*WEIGHTS[i];}
+  var r=sum%11;return r===10?"X":String(r);
+}
+function vinProblems(vin){
+  vin=normalizeVin(vin);var p=[];
+  if(!vin){p.push("Enter a VIN or chassis number first.");return p;}
+  if(/[IOQ]/.test(vin))p.push("Letters I, O and Q are never used in a VIN. Check for 1, 0 or 9 look-alikes.");
+  if(vin.length!==17)p.push("Length is "+vin.length+" characters, a full VIN is 17. Shorter numbers are frame or chassis numbers.");
+  return p;
+}
+function yearOf(vin){
+  vin=normalizeVin(vin);if(vin.length!==17)return null;
+  var code=vin[9],pair=YEAR_CODES[code];if(!pair)return null;
+  var newer=/[A-Z]/.test(vin[6]);
+  return{code:code,year:newer?pair[1]:pair[0],other:newer?pair[0]:pair[1],newerCycle:newer};
+}
+function parseVin(raw){
+  var vin=normalizeVin(raw);
+  var out={vin:vin,length:vin.length,isFull:vin.length===17,problems:vinProblems(vin),
+    wmi:vin.slice(0,3),vds:vin.slice(3,9),vis:vin.slice(9,17),
+    maker:WMI[vin.slice(0,3)]||"Unknown maker code",country:COUNTRY2[vin[0]]||"Unknown",
+    checkChar:vin.length===17?vin[8]:null,expectedCheck:expectedCheckDigit(vin),
+    year:yearOf(vin),plant:vin.length===17?vin[10]:null,serial:vin.length===17?vin.slice(11):null,
+    modelCode:null,frameSerial:null};
+  out.checkOk=out.isFull&&out.expectedCheck!==null?out.checkChar===out.expectedCheck:null;
+  if(!out.isFull&&vin.indexOf("-")>0){var parts=vin.split("-");out.modelCode=parts[0];out.frameSerial=parts.slice(1).join("-");}
+  return out;
+}
+function verdictOf(p){
+  if(!p.vin)return{level:"bad",text:"Enter a VIN or chassis number first."};
+  if(/[IOQ]/.test(p.vin))return{level:"bad",text:"This cannot be a correct VIN: letters I, O and Q are never used. Re-check look-alike characters 1, 0 and 9."};
+  if(!p.isFull)return{level:"warn",text:"Short chassis / frame number ("+p.length+" characters), not a full 17-character VIN. Match it exactly with the registration book."};
+  if(p.checkOk)return{level:"good",text:"Valid format and the check digit matches. Maker: "+p.maker+(p.year?", model year "+p.year.year:"")+"."};
+  return{level:"warn",text:"17 characters, but the check digit does not match (expected "+p.expectedCheck+", found "+p.checkChar+"). Common on non-North-American cars; on a US or Canadian car, re-check every character."};
+}
+var REMOTE_FIELDS=[["Make","Make"],["Model","Model"],["ModelYear","Model year"],["Trim","Trim"],["Series","Series"],
+["BodyClass","Body class"],["VehicleType","Vehicle type"],["Doors","Doors"],["DriveType","Drive type"],
+["EngineCylinders","Engine cylinders"],["DisplacementL","Engine size (litres)"],["FuelTypePrimary","Fuel"],
+["TransmissionStyle","Transmission"],["PlantCountry","Plant country"],["PlantCity","Plant city"],
+["Manufacturer","Manufacturer"],["GVWR","Gross vehicle weight rating"],["ErrorCode","Database note code"]];
+function remoteSpecs(result){
+  if(!result)return[];
+  var out=[];REMOTE_FIELDS.forEach(function(f){var v=result[f[0]];
+    if(v!==undefined&&v!==null&&String(v).trim()!==""&&String(v).trim()!=="Not Applicable")out.push([f[1],String(v).trim()]);});
+  return out;
+}
+function reportText(p,specs){
+  var lines=["DTZ VIN Decoder report","VIN: "+p.vin,"Maker code (WMI): "+p.wmi+" — "+p.maker,"Country / region: "+p.country];
+  if(p.isFull){
+    lines.push("Check digit: "+p.checkChar+" (expected "+p.expectedCheck+") — "+(p.checkOk?"match":"mismatch"));
+    if(p.year)lines.push("Model year: "+p.year.year+" (code "+p.year.code+", other cycle "+p.year.other+")");
+    lines.push("Plant code: "+p.plant,"Serial: "+p.serial);
+  }else if(p.modelCode){lines.push("Model code: "+p.modelCode,"Frame serial: "+p.frameSerial);}
+  if(specs&&specs.length){lines.push("","Factory specs:");specs.forEach(function(s){lines.push(s[0]+": "+s[1]);});}
+  lines.push("","Decoded free at https://www.darktechzon.site/vin-decoder-studio/");
+  return lines.join("\n");
+}
+function batchParse(text){
+  var items=String(text||"").split(/[\s,;]+/).map(normalizeVin).filter(Boolean).slice(0,20);
+  return items.map(parseVin);
+}
+function csvEscape(v){v=String(v===null||v===undefined?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function batchCsv(rows){
+  var head="VIN,Maker,Country,Model year,Check digit,Expected,Check result";
+  var body=rows.map(function(p){return[p.vin,p.maker,p.country,p.year?p.year.year:"",
+    p.checkChar||"",p.expectedCheck||"",p.checkOk===null?"n/a":(p.checkOk?"match":"mismatch")].map(csvEscape).join(",");});
+  return[head].concat(body).join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  var seen={},out=[];
+  list.forEach(function(item){
+    if(!item||typeof item.vin!=="string")return;
+    var vin=normalizeVin(item.vin);if(!vin||seen[vin])return;seen[vin]=1;
+    out.push({vin:vin,maker:String(item.maker||"").slice(0,60),year:item.year?Number(item.year):null,
+      at:Number(item.at)||0});
+  });
+  return out.slice(0,10);
+}
+var SAMPLES=["1HGCM82633A004352","5YJ3E1EA2KF317000","WBA3A5C50DF123456","JTDBR32E952012345"];
+/*PURE-END*/
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.className="show";clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className="";},2600);}
+var current=null,currentSpecs=[],batchRows=[];
+var RECENT_KEY="dtz-vin-recent",DRAFT_KEY="dtz-vin-draft";
+
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem(RECENT_KEY)||"[]"));}catch(e){return[];}}
+function saveRecent(p){
+  var list=loadRecent().filter(function(r){return r.vin!==p.vin;});
+  list.unshift({vin:p.vin,maker:p.maker,year:p.year?p.year.year:null,at:Date.now()});
+  try{localStorage.setItem(RECENT_KEY,JSON.stringify(sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=loadRecent(),box=$("recentList");
+  if(!list.length){box.innerHTML='<p class="small">No VIN decoded yet.</p>';return;}
+  box.innerHTML=list.map(function(r){
+    return '<div class="recent-item"><span><span class="mono">'+esc(r.vin)+'</span> <span class="small">'+esc(r.maker)+(r.year?" · "+r.year:"")+'</span></span>'+
+    '<button type="button" data-recent="'+esc(r.vin)+'">Decode again</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-recent]").forEach(function(b){b.addEventListener("click",function(){
+    $("vinInput").value=b.getAttribute("data-recent");updateCount();decode();window.scrollTo({top:0,behavior:"smooth"});});});
+}
+function specCard(label,value){return '<div class="spec"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';}
+function updateCount(){
+  var v=normalizeVin($("vinInput").value);
+  $("vinCount").textContent=v.length+" / 17 characters"+(v.length===17?" — full VIN":v.length?" — short chassis number":"");
+  try{localStorage.setItem(DRAFT_KEY,v);}catch(e){}
+}
+function decode(){
+  var p=parseVin($("vinInput").value);
+  if(!p.vin){toast("Enter a VIN or chassis number first.");return;}
+  $("vinInput").value=p.vin;updateCount();
+  current=p;currentSpecs=[];
+  $("resultArea").hidden=false;
+  var v=verdictOf(p),box=$("verdict");
+  box.className="verdict "+v.level;box.textContent=v.text;box.style.display="block";
+  if(p.isFull){
+    $("segments").innerHTML=
+      '<div class="seg"><b>'+esc(p.wmi)+'</b><span>Maker code</span></div>'+
+      '<div class="seg"><b>'+esc(p.vds)+'</b><span>Model / body / check</span></div>'+
+      '<div class="seg"><b>'+esc(p.vis)+'</b><span>Year / plant / serial</span></div>';
+    $("localSpecs").innerHTML=
+      specCard("Maker",p.maker)+specCard("Country / region",p.country)+
+      specCard("Model year",p.year?p.year.year+" (code "+p.year.code+")":"Unknown code")+
+      specCard("Other year cycle",p.year?String(p.year.other):"—")+
+      specCard("Check digit",p.checkChar+" — expected "+p.expectedCheck+" ("+(p.checkOk?"match":"mismatch")+")")+
+      specCard("Plant code",p.plant)+specCard("Serial number",p.serial)+
+      specCard("Length","17 characters (full VIN)");
+    fetchRemote(p);
+  }else{
+    $("segments").innerHTML=p.modelCode?
+      '<div class="seg"><b>'+esc(p.modelCode)+'</b><span>Model code</span></div><div class="seg"><b>'+esc(p.frameSerial)+'</b><span>Frame serial</span></div>':
+      '<div class="seg"><b>'+esc(p.vin)+'</b><span>Chassis number</span></div>';
+    $("localSpecs").innerHTML=
+      specCard("Maker code",p.wmi+" — "+p.maker)+specCard("Country / region",p.country)+
+      specCard("Length",p.length+" characters (short chassis number)")+
+      specCard("Check digit","Not used on short frame numbers");
+    $("remoteStatus").textContent="Factory specs need a full 17-character VIN. For a short frame number, match it character by character with the registration book and the stamped plate on the car.";
+    $("remoteSpecs").innerHTML="";
+  }
+  saveRecent(p);
+}
+function fetchRemote(p){
+  $("remoteStatus").textContent="Loading factory specs from the free NHTSA vehicle database...";
+  $("remoteSpecs").innerHTML="";
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;
+    $("remoteStatus").textContent="Factory specs timed out. The local decode above still stands; check your connection and decode again.";}},15000);
+  fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+encodeURIComponent(p.vin)+"?format=json")
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(function(data){
+    if(done)return;done=true;clearTimeout(timer);
+    var result=data&&data.Results&&data.Results[0];
+    currentSpecs=remoteSpecs(result);
+    if(currentSpecs.length>1){
+      $("remoteStatus").textContent="Factory specs from the NHTSA database. Strongest for North American market cars.";
+      $("remoteSpecs").innerHTML=currentSpecs.map(function(s){return specCard(s[0],s[1]);}).join("");
+    }else{
+      $("remoteStatus").textContent="The NHTSA database has no factory record for this VIN, common for Japanese, European and Pakistani-assembled cars. The local decode above still stands.";
+      $("remoteSpecs").innerHTML="";
+    }
+  })
+  .catch(function(){
+    if(done)return;done=true;clearTimeout(timer);
+    $("remoteStatus").textContent="Factory specs could not load (offline or database busy). The local decode above still stands; decode again to retry.";
+  });
+}
+function download(name,text,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+$("decodeBtn").addEventListener("click",decode);
+$("vinInput").addEventListener("input",updateCount);
+$("vinInput").addEventListener("keydown",function(e){if(e.key==="Enter")decode();});
+$("clearBtn").addEventListener("click",function(){$("vinInput").value="";updateCount();$("resultArea").hidden=true;current=null;$("vinInput").focus();});
+$("pasteBtn").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(t){$("vinInput").value=normalizeVin(t);updateCount();decode();})
+    .catch(function(){toast("Paste blocked by the browser. Long-press the box and paste.");});
+  }else toast("Long-press the box and paste.");
+});
+document.querySelectorAll("[data-sample]").forEach(function(b){b.addEventListener("click",function(){
+  $("vinInput").value=b.getAttribute("data-sample");updateCount();decode();});});
+$("copyBtn").addEventListener("click",function(){
+  if(!current)return;
+  var text=reportText(current,currentSpecs);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Report copied.");}).catch(function(){toast("Copy blocked by the browser.");});
+  }else toast("Copy is not available in this browser.");
+});
+$("downloadBtn").addEventListener("click",function(){
+  if(!current)return;download("dtz-vin-"+current.vin+".txt",reportText(current,currentSpecs));toast("Report downloaded.");});
+$("shareBtn").addEventListener("click",function(){
+  if(!current)return;
+  window.open("https://wa.me/?text="+encodeURIComponent(reportText(current,currentSpecs)),"_blank","noopener");});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("batchBtn").addEventListener("click",function(){
+  batchRows=batchParse($("batchInput").value);
+  if(!batchRows.length){toast("Paste at least one VIN, one per line.");return;}
+  $("batchArea").hidden=false;$("batchCsvBtn").disabled=false;
+  $("batchBody").innerHTML=batchRows.map(function(p){
+    var tag=p.checkOk===null?'<span class="tag warn">short</span>':p.checkOk?'<span class="tag good">match</span>':'<span class="tag bad">mismatch</span>';
+    return "<tr><td class='mono'>"+esc(p.vin)+"</td><td>"+esc(p.maker)+"</td><td>"+esc(p.country)+"</td><td>"+(p.year?p.year.year:"—")+"</td><td>"+tag+"</td></tr>";
+  }).join("");
+  toast(batchRows.length+" VIN(s) decoded.");
+});
+$("batchCsvBtn").addEventListener("click",function(){
+  if(!batchRows.length)return;download("dtz-vin-batch.csv",batchCsv(batchRows),"text/csv");toast("CSV downloaded.");});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear history";
+    var btn=this;setTimeout(function(){clearArmed=false;btn.textContent="Clear history";},3500);return;}
+  clearArmed=false;this.textContent="Clear history";
+  try{localStorage.removeItem(RECENT_KEY);}catch(e){}
+  renderRecent();toast("History cleared.");
+});
+try{var draft=localStorage.getItem(DRAFT_KEY);if(draft)$("vinInput").value=draft;}catch(e){}
+updateCount();renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
