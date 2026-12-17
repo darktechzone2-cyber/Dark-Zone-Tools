@@ -251,6 +251,7 @@ function parseVin(raw){
     year:yearOf(vin),plant:vin.length===17?vin[10]:null,serial:vin.length===17?vin.slice(11):null,
     modelCode:null,frameSerial:null};
   out.checkOk=out.isFull&&out.expectedCheck!==null?out.checkChar===out.expectedCheck:null;
+  if(!out.isFull){out.maker="Frame number (no maker code)";out.country="Not coded in a frame number";}
   if(!out.isFull&&vin.indexOf("-")>0){var parts=vin.split("-");out.modelCode=parts[0];out.frameSerial=parts.slice(1).join("-");}
   return out;
 }
@@ -269,7 +270,10 @@ var REMOTE_FIELDS=[["Make","Make"],["Model","Model"],["ModelYear","Model year"],
 function remoteSpecs(result){
   if(!result)return[];
   var out=[];REMOTE_FIELDS.forEach(function(f){var v=result[f[0]];
-    if(v!==undefined&&v!==null&&String(v).trim()!==""&&String(v).trim()!=="Not Applicable")out.push([f[1],String(v).trim()]);});
+    if(v!==undefined&&v!==null&&String(v).trim()!==""&&String(v).trim()!=="Not Applicable"){
+      var s=String(v).trim();
+      if(f[0]==="DisplacementL"&&isFinite(Number(s)))s=(Math.round(Number(s)*10)/10).toFixed(1);
+      out.push([f[1],s]);}});
   return out;
 }
 function reportText(p,specs){
