@@ -60,11 +60,11 @@ textarea{resize:vertical;min-height:56px}
 input[type=range]{width:100%;accent-color:var(--red)}
 input[type=color]{width:52px;height:38px;border:2px solid var(--line);border-radius:10px;background:var(--paper2);padding:2px;cursor:pointer}
 .sliders{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.sliders .lab{margin-top:10px;font-size:12px}
+.sliders .lab{margin-top:14px;font-size:12px}
 .scenes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .scene{height:44px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0;box-shadow:2px 2px 0 var(--ink)}
 .scene.on{outline:3px solid var(--red);outline-offset:2px}
-.s-burst{background:repeating-conic-gradient(from 0deg at 50% 50%,#ffc61a 0 12deg,#f59e0b 12deg 24deg)}
+.s-burst{background:conic-gradient(from 0deg at 50% 50%,#ffc61a 0 30deg,#f59e0b 30deg 60deg,#ffc61a 60deg 90deg,#f59e0b 90deg 120deg,#ffc61a 120deg 150deg,#f59e0b 150deg 180deg,#ffc61a 180deg 210deg,#f59e0b 210deg 240deg,#ffc61a 240deg 270deg,#f59e0b 270deg 300deg,#ffc61a 300deg 330deg,#f59e0b 330deg 360deg)}
 .s-sunset{background:linear-gradient(180deg,#2b1055,#7597de 45%,#ff7e5f 75%,#feb47b)}
 .s-teal{background:radial-gradient(circle at 30% 30%,#2dd4bf,#0e7c74 70%)}
 .s-ink{background:radial-gradient(rgba(255,255,255,.35) 1.4px,transparent 1.5px) 0 0/12px 12px,#191410}
@@ -73,7 +73,7 @@ input[type=color]{width:52px;height:38px;border:2px solid var(--line);border-rad
 .layers{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .layer{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);cursor:pointer;font-size:14px;font-weight:700;text-align:left;width:100%;box-shadow:none}
 .layer:hover{transform:none;box-shadow:none}
-.layer.on{background:var(--yellow)}
+.layer.sel{background:var(--yellow);color:var(--ink)}
 .layer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .check{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-top:12px;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--red)}
@@ -235,7 +235,7 @@ function randomIdea(r){if(r===undefined)r=Math.random();return IDEAS[Math.floor(
 var FONTS={impact:'Impact,"Arial Black",sans-serif',black:'"Arial Black",Arial,sans-serif',round:'"Comic Sans MS","Segoe UI",sans-serif',mono:'"Courier New",monospace',serif:'Georgia,"Times New Roman",serif'};
 var uid=0;
 function textLayer(text,x,y,size){return{id:++uid,type:"text",text:text,x:x,y:y,size:size||92,color:"#ffffff",stroke:"#000000",outline:10,font:"impact",upper:true};}
-function stickerLayer(shape){return{id:++uid,type:"sticker",shape:shape,x:.5,y:.5,size:150,color:"#ffc61a",stroke:"#191410",outline:8};}
+function stickerLayer(shape){return{id:++uid,type:"sticker",shape:shape,x:.78,y:.30,size:150,color:"#ffc61a",stroke:"#191410",outline:8};}
 var state={W:1080,H:1080,scene:"burst",img:null,zoom:1,panx:0,pany:0,bright:100,contrast:100,satur:100,
  layers:[textLayer("WHEN THE CODE WORKS",.5,.10,96),textLayer("ON THE FIRST TRY",.5,.90,96)],sel:null};
 state.sel=state.layers[0].id;
@@ -320,8 +320,12 @@ function drawText(l,cx,cy){
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
   var lines=[];
   raw.split("\n").forEach(function(part){wrapLines(part,fitChars(l.size,1080)).forEach(function(x){lines.push(x);});});
-  var lh=size*1.06,total=lh*lines.length,maxW=0;
+  var maxW=0;
   lines.forEach(function(t){maxW=Math.max(maxW,ctx.measureText(t).width);});
+  var limit=state.W*0.92;
+  if(maxW>limit){size=size*limit/maxW;ctx.font=size+"px "+(FONTS[l.font]||FONTS.impact);
+    maxW=0;lines.forEach(function(t){maxW=Math.max(maxW,ctx.measureText(t).width);});}
+  var lh=size*1.06,total=lh*lines.length;
   lines.forEach(function(t,i){
     var y=cy-total/2+lh*(i+.5);
     if(l.outline>0){ctx.strokeStyle=l.stroke;ctx.lineWidth=l.outline*scale;ctx.strokeText(t,cx,y);}
@@ -343,7 +347,7 @@ function renderList(){
   var box=$("layerList");box.innerHTML="";
   state.layers.forEach(function(l){
     var b=document.createElement("button");b.type="button";
-    b.className="layer"+(l.id===state.sel?" on":"");
+    b.className="layer"+(l.id===state.sel?" sel":"");
     var s=document.createElement("span");
     s.textContent=l.type==="sticker"?("Sticker · "+l.shape):(l.text||"(empty caption)");
     b.appendChild(s);
