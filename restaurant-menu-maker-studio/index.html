@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu Maker Free Online | DTZ Restaurant Menu Maker Studio</title>
+<meta name="description" content="Free online restaurant menu maker. Build a printable menu with categories, prices and Popular, Veg and Spicy tags, download a PNG, print it, or share it on WhatsApp with an order QR code. No signup, nothing uploaded.">
+<meta name="keywords" content="restaurant menu maker, free menu maker online, menu card maker, dhaba menu design, cafe menu maker, WhatsApp menu, printable menu, Dark Tech Zone">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://darktechzon.site/restaurant-menu-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Restaurant Menu Maker Free Online | DTZ Restaurant Menu Maker Studio">
+<meta property="og:description" content="Make a printable restaurant menu free: categories, prices, tags, PNG download, print and WhatsApp order sharing. No signup.">
+<meta property="og:url" content="https://darktechzon.site/restaurant-menu-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Restaurant Menu Maker Free Online | DTZ Restaurant Menu Maker Studio">
+<meta name="twitter:description" content="Free menu maker for restaurants, cafes and dhabas: PNG, print and WhatsApp sharing, no signup.">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Restaurant Menu Maker Studio","url":"https://darktechzon.site/restaurant-menu-maker-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free online restaurant menu maker with printable PNG export, print layout and WhatsApp order sharing. No signup, data stays in the browser.","publisher":{"@type":"Organization","name":"Dark Tech Zone","url":"https://darktechzon.site/"}}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Hallmark · genre: editorial · tone: warm bistro, printed menu sheet · signature: the live menu sheet with dotted price leaders · waivers: none */
+:root{
+  --paper:#f6efe3; --paper-2:#efe4cf; --card:#fffaf0; --ink:#17352a; --ink-2:#33544a;
+  --muted:#6d7a6e; --accent:#c77414; --accent-2:#9a5708; --accent-soft:#f3dfc2;
+  --line:#ddd0b8; --line-2:#cbbd9c; --danger:#a52a1c; --danger-soft:#f7e3dc;
+  --ok:#1e6b4a; --ok-soft:#e2efe4; --warn-soft:#fbf0d3; --shadow:0 18px 44px rgba(42,32,10,.16);
+  --shadow-sm:0 4px 14px rgba(42,32,10,.10);
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius:14px; --radius-sm:9px;
+  --pv-paper:#fffaf0; --pv-ink:#17352a; --pv-accent:#c77414; --pv-muted:#6d7a6e; --pv-line:#ddd0b8;
+  --pv-font:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent-2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.topbar{background:var(--ink);color:var(--paper);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.topbar .brand{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.02em}
+.topbar .brand small{display:block;font-family:var(--font-body);font-size:.78rem;color:var(--accent-soft)}
+.topbar nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.topbar nav a{color:var(--paper);text-decoration:none;font-size:.92rem}
+.topbar nav a:hover{color:var(--accent-soft);text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+.hero{max-width:760px;margin-bottom:26px}
+.hero h1{font-family:var(--font-display);font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;margin:0 0 12px;font-weight:600}
+.hero h1 em{color:var(--accent-2);font-style:italic}
+.hero p{margin:0;color:var(--ink-2);font-size:1.04rem}
+.hero .free-line{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;color:var(--ink-2)}
+.pill svg{width:15px;height:15px;stroke:var(--accent-2)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.panel h2{font-family:var(--font-display);font-size:1.28rem;margin:0 0 4px;font-weight:600}
+.panel .sub{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.86rem;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:10px 12px}
+.field textarea{resize:vertical;min-height:44px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.hint{font-size:.83rem;color:var(--muted);margin-top:5px}
+.checkline{display:flex;align-items:center;gap:9px;font-size:.95rem;padding:8px 0}
+.checkline input{width:18px;height:18px;accent-color:var(--accent-2)}
+.tpl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tpl-btn{border:2px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);padding:8px;cursor:pointer;text-align:left;transition:border-color .18s ease,transform .18s ease}
+.tpl-btn:hover{transform:translateY(-2px)}
+.tpl-btn.active{border-color:var(--accent)}
+.tpl-swatch{height:42px;border-radius:6px;border:1px solid var(--line);margin-bottom:7px;position:relative;overflow:hidden}
+.tpl-swatch i{position:absolute;left:8px;right:8px;height:5px;border-radius:3px}
+.tpl-swatch i:nth-child(1){top:9px}
+.tpl-swatch i:nth-child(2){top:20px;right:26px}
+.tpl-swatch i:nth-child(3){top:31px;right:40px}
+.tpl-btn span{font-size:.83rem;font-weight:600;display:block;line-height:1.3}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);border-radius:var(--radius-sm);padding:10px 16px;cursor:pointer;font-weight:600;font-size:.94rem;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn svg{width:17px;height:17px;stroke:currentColor;flex:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--ink-2)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.btn.accent:hover{background:var(--accent-2)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.danger.armed{background:var(--danger);color:var(--card)}
+.btn.small{padding:6px 11px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cat-block{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;background:var(--paper)}
+.cat-head{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.cat-head input{flex:1;min-width:150px;font-family:var(--font-display);font-size:1.08rem;font-weight:600;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:8px 11px}
+.icon-btn{border:1px solid var(--line-2);background:var(--card);border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:16px;height:16px;stroke:var(--ink-2)}
+.icon-btn.danger svg{stroke:var(--danger)}
+.icon-btn.armed{background:var(--danger);border-color:var(--danger)}
+.icon-btn.armed svg{stroke:var(--card)}
+.item-row{border-top:1px dashed var(--line-2);padding:12px 0 4px}
+.item-grid{display:grid;grid-template-columns:1fr 110px auto;gap:9px;align-items:start}
+.item-grid input,.item-desc{width:100%;background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:.94rem}
+.item-desc{margin-top:8px}
+.item-tools{display:flex;gap:6px}
+.tag-row{display:flex;gap:16px;flex-wrap:wrap;margin:9px 0 8px;font-size:.88rem}
+.tag-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tag-row input{width:16px;height:16px;accent-color:var(--accent-2)}
+.empty-note{color:var(--muted);font-size:.92rem;padding:6px 0 10px}
+.bulk-box{width:100%;min-height:130px;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;resize:vertical}
+.bulk-errors{background:var(--danger-soft);border:1px solid var(--danger);border-radius:var(--radius-sm);padding:11px 14px;margin-top:12px;font-size:.9rem;display:none}
+.bulk-errors.show{display:block}
+.bulk-errors ul{margin:6px 0 0;padding-left:18px}
+.saved-item{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line-2);padding:10px 0;flex-wrap:wrap}
+.saved-item .meta{flex:1;min-width:140px}
+.saved-item .meta b{display:block}
+.saved-item .meta small{color:var(--muted)}
+.stats-line{background:var(--ink);color:var(--paper);border-radius:var(--radius-sm);padding:12px 16px;font-size:.94rem;margin-bottom:14px}
+.stats-line b{color:var(--accent-soft)}
+.warnings{background:var(--warn-soft);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:14px;display:none}
+.warnings.show{display:block}
+.warnings b{font-family:var(--font-display)}
+.warnings ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}
+.preview-col{position:sticky;top:18px}
+.preview-frame{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.sheet{background:var(--pv-paper);color:var(--pv-ink);border:1px solid var(--pv-line);border-radius:6px;padding:36px 34px 28px;box-shadow:var(--shadow);font-family:var(--pv-font)}
+.sheet-head{text-align:center;border-bottom:2px solid var(--pv-accent);padding-bottom:16px;margin-bottom:20px}
+.sheet-head .rule{width:64px;height:3px;background:var(--pv-accent);margin:0 auto 14px;border-radius:2px}
+.sheet-head h2{margin:0;font-size:2rem;line-height:1.15;font-weight:700}
+.sheet-head .tagline{font-style:italic;color:var(--pv-muted);margin-top:6px;font-size:1.02rem}
+.sheet-head .contact{font-family:var(--font-body);font-size:.86rem;color:var(--pv-muted);margin-top:10px;line-height:1.7}
+.sheet-cols{display:grid;grid-template-columns:1fr;gap:6px 34px}
+.sheet-cols.two{grid-template-columns:1fr 1fr}
+.sheet-cat{margin-bottom:20px;break-inside:avoid}
+.sheet-cat h3{margin:0 0 10px;font-size:1.22rem;color:var(--pv-accent);border-bottom:1px solid var(--pv-line);padding-bottom:6px;font-weight:700}
+.sheet-item{margin-bottom:11px}
+.sheet-item .row{display:flex;align-items:baseline;gap:8px}
+.sheet-item .nm{font-weight:700;font-size:1rem}
+.sheet-item .leader{flex:1;border-bottom:2px dotted var(--pv-line);transform:translateY(-3px);min-width:18px}
+.sheet-item .pr{font-weight:700;color:var(--pv-accent);white-space:nowrap;font-family:var(--font-body);font-size:.95rem}
+.sheet-item .ds{font-family:var(--font-body);font-size:.86rem;color:var(--pv-muted);margin-top:2px;line-height:1.45}
+.badge{display:inline-block;font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--pv-accent);color:var(--pv-accent);border-radius:999px;padding:1px 8px;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.sheet-foot{border-top:2px solid var(--pv-accent);margin-top:8px;padding-top:14px;text-align:center;font-family:var(--font-body);font-size:.87rem;color:var(--pv-muted);line-height:1.7}
+.sheet-foot .qr-box{margin:12px auto 4px;width:118px}
+.sheet-foot .qr-box svg{width:118px;height:118px;display:block}
+.sheet-foot .qr-cap{font-size:.8rem}
+.notes{max-width:820px;margin-top:8px}
+.notes h2{font-family:var(--font-display);font-size:1.4rem}
+.notes li{margin-bottom:8px;color:var(--ink-2)}
+footer.site{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+footer.site a{color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:92vw;text-align:center;font-size:.94rem}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .preview-col{position:static}
+  .tpl-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .sheet{padding:26px 20px 22px}
+  .sheet-cols.two{grid-template-columns:1fr}
+  .item-grid{grid-template-columns:1fr 92px auto}
+  .wrap{padding:20px 14px 48px}
+  .panel{padding:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+@media print{
+  body{background:var(--card)}
+  .topbar,.hero,.editor-col,.notes,footer.site,.toast,.no-print{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .layout{display:block}
+  .preview-col{position:static}
+  .preview-frame{background:var(--card);border:none;box-shadow:none;padding:0}
+  .sheet{box-shadow:none;border:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+  <nav>
+    <a href="https://darktechzon.site/">All free tools</a>
+    <a href="https://darktechzon.site/guides/">Guides</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Restaurant Menu Maker, <em>free and ready to print</em></h1>
+    <p>Build a clean menu for your restaurant, cafe or dhaba: add categories and dishes with prices, mark Popular, Veg and Spicy items, then download a PNG, print it, or share it on WhatsApp with an order QR code. Everything runs in your browser.</p>
+    <div class="free-line">
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No signup</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Nothing uploaded</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 21h16"/></svg>PNG, print and WhatsApp</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="editor-col">
+      <section class="panel" aria-labelledby="hRestaurant">
+        <h2 id="hRestaurant">Your restaurant</h2>
+        <p class="sub">These details appear at the top and bottom of the menu sheet.</p>
+        <div class="field"><label for="fName">Restaurant name</label><input id="fName" type="text" maxlength="80" placeholder="Karachi Biryani House" autocomplete="organization"></div>
+        <div class="field"><label for="fTagline">Tagline</label><input id="fTagline" type="text" maxlength="120" placeholder="Hot, fresh and full of flavour"></div>
+        <div class="grid2">
+          <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="tel" maxlength="30" placeholder="021-34567890"></div>
+          <div class="field"><label for="fWhatsapp">WhatsApp number (for orders)</label><input id="fWhatsapp" type="tel" maxlength="30" placeholder="0300 1234567"><div class="hint">Pakistani numbers work as 03xx, +92 or 0092. A valid number adds an order QR code and share link.</div></div>
+        </div>
+        <div class="field"><label for="fAddress">Address</label><input id="fAddress" type="text" maxlength="160" placeholder="Shop 4, Burns Road, Karachi"></div>
+        <div class="grid2">
+          <div class="field"><label for="fHours">Opening hours</label><input id="fHours" type="text" maxlength="80" placeholder="Open daily 11 AM to 12 AM"></div>
+          <div class="field"><label for="fCurrency">Currency label</label><input id="fCurrency" type="text" maxlength="12" placeholder="Rs"></div>
+        </div>
+        <div class="field"><label for="fFooter">Footer note</label><input id="fFooter" type="text" maxlength="160" placeholder="Prices include tax. Home delivery available."></div>
+        <div class="field"><label>Menu template</label><div class="tpl-row" id="templatePicker"></div></div>
+        <div class="grid2">
+          <div class="field"><label for="fLayout">Layout</label>
+            <select id="fLayout"><option value="1">One column</option><option value="2">Two columns</option></select>
+          </div>
+          <div class="field"><label>Prices</label>
+            <label class="checkline"><input id="fShowPrices" type="checkbox" checked> Show prices on the menu</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btnSample" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Load sample menu</button>
+          <button class="btn danger" id="btnClear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m1 0l-1 14H8L7 6"/></svg><span>Clear all</span></button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="hEditor">
+        <h2 id="hEditor">Categories and dishes</h2>
+        <p class="sub">Rename categories inline, reorder with the arrows, and tick Popular, Veg or Spicy on any dish. The preview updates as you type.</p>
+        <div id="editor"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnAddCategory" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add category</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="hBulk">
+        <h2 id="hBulk">Paste a whole menu at once</h2>
+        <p class="sub">One dish per line. Start a category with a hash sign, then write each dish as name, price, description and tags separated by the | sign. Price, description and tags are optional.</p>
+        <label class="sr-only" for="bulkText">Bulk menu text</label>
+        <textarea class="bulk-box" id="bulkText" spellcheck="false" placeholder="# Biryani and Rice&#10;Chicken Biryani | 350 | Sindhi masala, raita and salad | popular, spicy&#10;Beef Biryani | 450 | Slow cooked beef with aloo | popular&#10;Plain Rice | 150&#10;&#10;# Breads&#10;Garlic Naan | 80 | Butter and garlic topping | veg"></textarea>
+        <div class="btn-row">
+          <button class="btn accent" id="btnBulkAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add from text</button>
+        </div>
+        <div class="bulk-errors" id="bulkErrors" role="alert"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="hSaved">
+        <h2 id="hSaved">Saved menus</h2>
+        <p class="sub">Saved in this browser only, up to 10 menus. Your current draft is also kept automatically on this device.</p>
+        <div class="btn-row">
+          <button class="btn primary" id="btnSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save menu</button>
+          <button class="btn danger" id="btnClearSaved" type="button"><span>Clear saved</span></button>
+        </div>
+        <div id="savedList"></div>
+      </section>
+    </div>
+
+    <div class="preview-col">
+      <div class="stats-line" id="statsLine" aria-live="polite"></div>
+      <div class="warnings" id="warningsBox"><b>Before you share, check:</b><ul id="warningsList"></ul></div>
+      <div class="preview-frame">
+        <div class="sheet" id="previewSheet"></div>
+      </div>
+      <section class="panel no-print" aria-labelledby="hExport" style="margin-top:22px">
+        <h2 id="hExport">Download and share</h2>
+        <p class="sub">PNG is rendered at A4 width for printing and WhatsApp status. Print shows only the menu sheet.</p>
+        <div class="btn-row">
+          <button class="btn accent" id="btnPng" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Download PNG</button>
+          <button class="btn" id="btnPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print menu</button>
+          <button class="btn" id="btnCopyMenu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy WhatsApp menu text</button>
+          <a class="btn" id="btnWaShare" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>Share on WhatsApp</a>
+          <button class="btn" id="btnCopySummary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Copy summary</button>
+          <button class="btn" id="btnCsv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Download CSV</button>
+          <button class="btn" id="btnBackup" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 21h16"/></svg>Download backup JSON</button>
+          <label class="btn" for="restoreFile"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 21h16"/></svg>Restore backup JSON</label>
+          <input class="sr-only" id="restoreFile" type="file" accept="application/json,.json">
+        </div>
+        <p class="hint" id="waHint"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="notes">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Your data stays here.</b> The menu, draft and saved copies live only in this browser (localStorage). Nothing is uploaded, and clearing browser data removes them, so download a backup JSON for anything important.</li>
+      <li><b>PNG and print tips.</b> The PNG is rendered wide enough for A4 printing and stays sharp on WhatsApp. For paper, use Print menu and pick A4 with background graphics on so template colours show.</li>
+      <li><b>Prices are yours to verify.</b> This tool formats what you type; it does not check market prices, tax rules or spelling. Read the sheet once before printing a full run.</li>
+      <li><b>WhatsApp orders.</b> Add a valid WhatsApp number and the sheet gains a QR code that opens a chat with a prefilled order message. Test it with your own phone before sharing.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <p>DTZ Restaurant Menu Maker Studio by <a href="https://darktechzon.site/">Dark Tech Zone</a> — free tools, no signup. Learn. Build. Secure.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="core">
+"use strict";
+var TOOL_URL = "https://darktechzon.site/restaurant-menu-maker-studio/";
+var ALLOWED_TAGS = ["popular", "veg", "spicy"];
+var TEMPLATES = [
+  { id: "classic-bistro", name: "Classic Bistro", paper: "#fffaf0", ink: "#17352a", accent: "#c77414", muted: "#6d7a6e", line: "#ddd0b8", font: "Georgia, 'Times New Roman', serif" },
+  { id: "midnight-dhaba", name: "Midnight Dhaba", paper: "#17201c", ink: "#f2e9d8", accent: "#e8a33d", muted: "#a9b3a4", line: "#3a4a40", font: "Georgia, 'Times New Roman', serif" },
+  { id: "rose-cafe", name: "Rose Cafe", paper: "#fdf3ee", ink: "#4a2430", accent: "#b04a5a", muted: "#8a6a70", line: "#ecd3cc", font: "'Palatino Linotype', Palatino, Georgia, serif" },
+  { id: "sea-salt", name: "Sea Salt", paper: "#f2f7f5", ink: "#123c3a", accent: "#0f766e", muted: "#5f7a76", line: "#cfdfda", font: "Georgia, 'Times New Roman', serif" }
+];
+function templateById(id) {
+  for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i];
+  return TEMPLATES[0];
+}
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function slugify(s) {
+  var out = String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return out || "menu";
+}
+function clampStr(v, max) {
+  var s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+  return s.length > max ? s.slice(0, max).trim() : s;
+}
+function cleanPrice(v) {
+  if (v === null || v === undefined || v === "") return null;
+  var n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, "").replace(/[^0-9.\-]/g, ""));
+  if (!isFinite(n) || n < 0) return null;
+  return Math.round(n * 100) / 100;
+}
+function formatPrice(price, currency) {
+  var n = cleanPrice(price);
+  if (n === null) return "";
+  var cur = clampStr(currency || "Rs", 12) || "Rs";
+  var parts = n.toFixed(2).split(".");
+  var whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  var num = parts[1] === "00" ? whole : whole + "." + parts[1];
+  return cur + " " + num;
+}
+function cleanTags(raw) {
+  var list = Array.isArray(raw) ? raw : String(raw || "").split(",");
+  var out = [];
+  list.forEach(function (t) {
+    var tag = String(t || "").trim().toLowerCase();
+    if (ALLOWED_TAGS.indexOf(tag) !== -1 && out.indexOf(tag) === -1) out.push(tag);
+  });
+  return out;
+}
+function sanitizeMenu(raw) {
+  var r = (raw && typeof raw === "object") ? raw : {};
+  var menu = {
+    name: clampStr(r.name, 80),
+    tagline: clampStr(r.tagline, 120),
+    phone: clampStr(r.phone, 30),
+    whatsapp: clampStr(r.whatsapp, 30),
+    address: clampStr(r.address, 160),
+    hours: clampStr(r.hours, 80),
+    currency: clampStr(r.currency, 12) || "Rs",
+    footerNote: clampStr(r.footerNote, 160),
+    template: templateById(r.template).id,
+    layout: Number(r.layout) === 2 ? 2 : 1,
+    showPrices: r.showPrices !== false,
+    categories: []
+  };
+  var cats = Array.isArray(r.categories) ? r.categories.slice(0, 20) : [];
+  cats.forEach(function (c) {
+    var cat = (c && typeof c === "object") ? c : {};
+    var items = [];
+    (Array.isArray(cat.items) ? cat.items.slice(0, 60) : []).forEach(function (it) {
+      var item = (it && typeof it === "object") ? it : {};
+      items.push({
+        name: clampStr(item.name, 80),
+        desc: clampStr(item.desc, 200),
+        price: cleanPrice(item.price),
+        tags: cleanTags(item.tags)
+      });
+    });
+    menu.categories.push({ name: clampStr(cat.name, 60) || "Menu", items: items });
+  });
+  return menu;
+}
+function parseBulk(text) {
+  var categories = [];
+  var errors = [];
+  var current = null;
+  function ensureCategory(name) {
+    current = { name: name, items: [] };
+    categories.push(current);
+    return current;
+  }
+  String(text == null ? "" : text).split(/\r?\n/).forEach(function (rawLine, idx) {
+    var lineNo = idx + 1;
+    var line = rawLine.trim();
+    if (!line) return;
+    if (line.charAt(0) === "#") {
+      var catName = line.replace(/^#+\s*/, "").trim();
+      if (!catName) { errors.push({ line: lineNo, message: "Category name is missing after #." }); catName = "Menu"; }
+      ensureCategory(catName.slice(0, 60));
+      return;
+    }
+    if (!current) ensureCategory("Menu");
+    var parts = line.split("|").map(function (p) { return p.trim(); });
+    var name = parts[0] || "";
+    if (!name) { errors.push({ line: lineNo, message: "Dish name is missing." }); return; }
+    var price = null;
+    if (parts.length > 1 && parts[1] !== "") {
+      var cleaned = parts[1].replace(/^(rs\.?|pkr)\s*/i, "").replace(/,/g, "");
+      var n = parseFloat(cleaned);
+      if (!isFinite(n) || n < 0 || !/^-?\d+(\.\d+)?$/.test(cleaned)) {
+        errors.push({ line: lineNo, message: "Could not read the price \"" + parts[1] + "\" for " + name + "." });
+      } else {
+        price = Math.round(n * 100) / 100;
+      }
+    }
+    current.items.push({
+      name: name.slice(0, 80),
+      desc: (parts[2] || "").slice(0, 200),
+      price: price,
+      tags: cleanTags(parts[3] || "")
+    });
+  });
+  return { categories: categories, errors: errors };
+}
+function sampleMenu() {
+  return sanitizeMenu({
+    name: "Karachi Biryani House",
+    tagline: "Hot, fresh and full of flavour",
+    phone: "021-34567890",
+    whatsapp: "0300 1234567",
+    address: "Shop 4, Burns Road, Karachi",
+    hours: "Open daily 11 AM to 12 AM",
+    currency: "Rs",
+    footerNote: "Prices include tax. Home delivery available within 5 km.",
+    template: "classic-bistro",
+    layout: 1,
+    showPrices: true,
+    categories: [
+      { name: "Biryani and Rice", items: [
+        { name: "Chicken Biryani", desc: "Sindhi masala, raita and salad", price: 350, tags: ["popular", "spicy"] },
+        { name: "Beef Biryani", desc: "Slow cooked beef with aloo", price: 450, tags: ["popular"] },
+        { name: "Vegetable Pulao", desc: "Seasonal sabzi with zeera rice", price: 250, tags: ["veg"] },
+        { name: "Chicken Pulao", desc: "Yakhni rice with tender chicken piece", price: 320, tags: [] }
+      ]},
+      { name: "Karahi and Handi", items: [
+        { name: "Chicken Karahi (Half)", desc: "Desi ghee, tomato and green chilli", price: 950, tags: ["popular", "spicy"] },
+        { name: "White Karahi (Half)", desc: "Cream, black pepper and ginger", price: 1050, tags: [] },
+        { name: "Daal Mash Fry", desc: "Ghee tarka with fried garlic", price: 280, tags: ["veg"] },
+        { name: "Mix Sabzi", desc: "Fresh seasonal vegetables", price: 260, tags: ["veg"] }
+      ]},
+      { name: "Breads and Sides", items: [
+        { name: "Garlic Naan", desc: "Butter and garlic topping", price: 80, tags: ["veg", "popular"] },
+        { name: "Roghni Naan", desc: "Sesame topped soft naan", price: 70, tags: ["veg"] },
+        { name: "Mint Raita", desc: "Cool mint and zeera raita", price: 60, tags: ["veg"] },
+        { name: "Fresh Salad", desc: "Onion, cucumber, tomato and lemon", price: 100, tags: ["veg"] }
+      ]},
+      { name: "Drinks and Sweet", items: [
+        { name: "Sweet Lassi", desc: "Thick Punjabi style lassi", price: 180, tags: ["popular"] },
+        { name: "Mint Margarita", desc: "Mint, lemon and soda", price: 220, tags: [] },
+        { name: "Kheer", desc: "Chilled rice pudding with pista", price: 200, tags: ["veg"] },
+        { name: "Doodh Patti Chai", desc: "Strong milky tea, karak style", price: 100, tags: [] }
+      ]}
+    ]
+  });
+}
+function validateMenu(menu) {
+  var m = sanitizeMenu(menu);
+  var warnings = [];
+  if (!m.name) warnings.push("Restaurant name is missing.");
+  var seen = {};
+  var dupes = {};
+  m.categories.forEach(function (cat) {
+    if (!cat.items.length) warnings.push("Category \"" + cat.name + "\" has no dishes yet.");
+    cat.items.forEach(function (item) {
+      if (!item.name) warnings.push("A dish in \"" + cat.name + "\" has no name.");
+      if (m.showPrices && item.name && item.price === null) {
+        warnings.push("\"" + item.name + "\" has no price, but prices are shown.");
+      }
+      var key = item.name.toLowerCase();
+      if (key && seen[key] && !dupes[key]) {
+        dupes[key] = true;
+        warnings.push("\"" + item.name + "\" appears more than once on the menu.");
+      }
+      if (key) seen[key] = true;
+    });
+  });
+  if (!m.categories.length) warnings.push("Add at least one category to start the menu.");
+  return warnings;
+}
+function menuStats(menu) {
+  var m = sanitizeMenu(menu);
+  var stats = { categories: m.categories.length, items: 0, priced: 0, popular: 0, minPrice: null, maxPrice: null };
+  m.categories.forEach(function (cat) {
+    cat.items.forEach(function (item) {
+      stats.items++;
+      if (item.tags.indexOf("popular") !== -1) stats.popular++;
+      if (item.price !== null) {
+        stats.priced++;
+        if (stats.minPrice === null || item.price < stats.minPrice) stats.minPrice = item.price;
+        if (stats.maxPrice === null || item.price > stats.maxPrice) stats.maxPrice = item.price;
+      }
+    });
+  });
+  return stats;
+}
+function whatsappNumber(raw) {
+  var digits = String(raw == null ? "" : raw).replace(/[^\d]/g, "");
+  if (!digits) return "";
+  if (digits.indexOf("0092") === 0) digits = digits.slice(2);
+  else if (/^03\d{9}$/.test(digits)) digits = "92" + digits.slice(1);
+  else if (digits.length === 10 && digits.charAt(0) === "3") digits = "92" + digits;
+  return /^923\d{9}$/.test(digits) ? digits : "";
+}
+function whatsappOrderLink(menu) {
+  var m = sanitizeMenu(menu);
+  var num = whatsappNumber(m.whatsapp);
+  if (!num) return "";
+  var who = m.name || "your restaurant";
+  var text = "Assalam o Alaikum! I want to order from " + who + ". Please share today's availability and delivery time.";
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+}
+function tagLabel(tag) {
+  return tag === "popular" ? "Popular" : tag === "veg" ? "Veg" : tag === "spicy" ? "Spicy" : tag;
+}
+function menuText(menu) {
+  var m = sanitizeMenu(menu);
+  var lines = [];
+  lines.push("*" + (m.name || "Our Menu") + "*");
+  if (m.tagline) lines.push(m.tagline);
+  if (m.hours) lines.push(m.hours);
+  m.categories.forEach(function (cat) {
+    if (!cat.items.length) return;
+    lines.push("");
+    lines.push("*" + cat.name + "*");
+    cat.items.forEach(function (item) {
+      if (!item.name) return;
+      var line = "- " + item.name;
+      if (m.showPrices && item.price !== null) line += " — " + formatPrice(item.price, m.currency);
+      if (item.tags.length) line += " (" + item.tags.map(tagLabel).join(", ") + ")";
+      lines.push(line);
+      if (item.desc) lines.push("  " + item.desc);
+    });
+  });
+  lines.push("");
+  if (m.phone) lines.push("Phone: " + m.phone);
+  var num = whatsappNumber(m.whatsapp);
+  if (num) lines.push("WhatsApp orders: +" + num);
+  if (m.address) lines.push(m.address);
+  if (m.footerNote) lines.push(m.footerNote);
+  lines.push("Made free with DTZ Restaurant Menu Maker Studio: " + TOOL_URL);
+  return lines.join("\n");
+}
+function summaryText(menu) {
+  var m = sanitizeMenu(menu);
+  var s = menuStats(m);
+  var lines = [];
+  lines.push((m.name || "Restaurant") + " — menu summary");
+  lines.push(s.categories + " categories, " + s.items + " dishes, " + s.priced + " priced, " + s.popular + " marked Popular.");
+  if (s.minPrice !== null) {
+    lines.push("Price range: " + formatPrice(s.minPrice, m.currency) + " to " + formatPrice(s.maxPrice, m.currency) + ".");
+  }
+  var popular = [];
+  m.categories.forEach(function (cat) {
+    cat.items.forEach(function (item) {
+      if (item.tags.indexOf("popular") !== -1 && item.name) popular.push(item.name);
+    });
+  });
+  if (popular.length) lines.push("Popular dishes: " + popular.join(", ") + ".");
+  if (m.hours) lines.push("Hours: " + m.hours);
+  if (m.address) lines.push("Address: " + m.address);
+  lines.push("Make your own free menu: " + TOOL_URL);
+  return lines.join("\n");
+}
+function csvCell(v) {
+  var s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function csvText(menu) {
+  var m = sanitizeMenu(menu);
+  var rows = [["Category", "Item", "Description", "Price", "Currency", "Tags"].join(",")];
+  m.categories.forEach(function (cat) {
+    cat.items.forEach(function (item) {
+      rows.push([
+        csvCell(cat.name), csvCell(item.name), csvCell(item.desc),
+        item.price === null ? "" : String(item.price),
+        csvCell(m.currency), csvCell(item.tags.map(tagLabel).join("; "))
+      ].join(","));
+    });
+  });
+  return rows.join("\n") + "\n";
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    TOOL_URL: TOOL_URL, TEMPLATES: TEMPLATES, templateById: templateById,
+    escHtml: escHtml, slugify: slugify, formatPrice: formatPrice,
+    sanitizeMenu: sanitizeMenu, parseBulk: parseBulk, sampleMenu: sampleMenu,
+    validateMenu: validateMenu, menuStats: menuStats,
+    whatsappNumber: whatsappNumber, whatsappOrderLink: whatsappOrderLink,
+    menuText: menuText, summaryText: summaryText, csvText: csvText, tagLabel: tagLabel
+  };
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var DRAFT_KEY = "dtz-menu-draft-v1";
+  var SAVED_KEY = "dtz-menu-saved-v1";
+  var state = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) return sanitizeMenu(JSON.parse(raw));
+    } catch (e) { /* storage unavailable */ }
+    return null;
+  }
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(SAVED_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list.slice(0, 10) : [];
+    } catch (e) { return []; }
+  }
+  function storeSaved(list) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 10))); } catch (e) { /* ignore */ }
+  }
+
+  var ICONS = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m1 0l-1 14H8L7 6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+
+  function syncFields() {
+    $("fName").value = state.name;
+    $("fTagline").value = state.tagline;
+    $("fPhone").value = state.phone;
+    $("fWhatsapp").value = state.whatsapp;
+    $("fAddress").value = state.address;
+    $("fHours").value = state.hours;
+    $("fCurrency").value = state.currency;
+    $("fFooter").value = state.footerNote;
+    $("fLayout").value = String(state.layout);
+    $("fShowPrices").checked = state.showPrices;
+  }
+  function renderTemplates() {
+    $("templatePicker").innerHTML = TEMPLATES.map(function (t) {
+      return '<button type="button" class="tpl-btn' + (state.template === t.id ? " active" : "") + '" data-template="' + t.id + '" aria-pressed="' + (state.template === t.id) + '">' +
+        '<span class="tpl-swatch" style="background:' + t.paper + '">' +
+        '<i style="background:' + t.accent + '"></i><i style="background:' + t.ink + '"></i><i style="background:' + t.muted + '"></i></span>' +
+        "<span>" + escHtml(t.name) + "</span></button>";
+    }).join("");
+  }
+  function renderEditor() {
+    if (!state.categories.length) {
+      $("editor").innerHTML = '<p class="empty-note">No categories yet. Add your first category below, load the sample menu, or paste a menu in the bulk box.</p>';
+      return;
+    }
+    $("editor").innerHTML = state.categories.map(function (cat, ci) {
+      var items = cat.items.map(function (item, ii) {
+        var tags = ["popular", "veg", "spicy"].map(function (tag) {
+          return '<label><input type="checkbox" data-tag="' + tag + '" data-ci="' + ci + '" data-ii="' + ii + '"' +
+            (item.tags.indexOf(tag) !== -1 ? " checked" : "") + "> " + tagLabel(tag) + "</label>";
+        }).join("");
+        return '<div class="item-row">' +
+          '<div class="item-grid">' +
+            '<input type="text" data-field="item-name" data-ci="' + ci + '" data-ii="' + ii + '" maxlength="80" placeholder="Dish name" value="' + escHtml(item.name) + '" aria-label="Dish name">' +
+            '<input type="text" inputmode="decimal" data-field="item-price" data-ci="' + ci + '" data-ii="' + ii + '" placeholder="Price" value="' + (item.price === null ? "" : item.price) + '" aria-label="Dish price">' +
+            '<div class="item-tools">' +
+              '<button type="button" class="icon-btn" data-act="item-up" data-ci="' + ci + '" data-ii="' + ii + '" aria-label="Move dish up">' + ICONS.up + "</button>" +
+              '<button type="button" class="icon-btn" data-act="item-down" data-ci="' + ci + '" data-ii="' + ii + '" aria-label="Move dish down">' + ICONS.down + "</button>" +
+              '<button type="button" class="icon-btn danger" data-act="item-del" data-ci="' + ci + '" data-ii="' + ii + '" aria-label="Delete dish">' + ICONS.trash + "</button>" +
+            "</div>" +
+          "</div>" +
+          '<input class="item-desc" type="text" data-field="item-desc" data-ci="' + ci + '" data-ii="' + ii + '" maxlength="200" placeholder="Short description (optional)" value="' + escHtml(item.desc) + '" aria-label="Dish description">' +
+          '<div class="tag-row">' + tags + "</div>" +
+        "</div>";
+      }).join("");
+      return '<div class="cat-block">' +
+        '<div class="cat-head">' +
+          '<input type="text" data-field="cat-name" data-ci="' + ci + '" maxlength="60" placeholder="Category name" value="' + escHtml(cat.name) + '" aria-label="Category name">' +
+          '<button type="button" class="icon-btn" data-act="cat-up" data-ci="' + ci + '" aria-label="Move category up">' + ICONS.up + "</button>" +
+          '<button type="button" class="icon-btn" data-act="cat-down" data-ci="' + ci + '" aria-label="Move category down">' + ICONS.down + "</button>" +
+          '<button type="button" class="icon-btn danger" data-act="cat-del" data-ci="' + ci + '" aria-label="Delete category" title="Delete category">' + ICONS.trash + "</button>" +
+        "</div>" +
+        (cat.items.length ? items : '<p class="empty-note">No dishes in this category yet.</p>') +
+        '<div class="btn-row"><button type="button" class="btn small" data-act="item-add" data-ci="' + ci + '">' + ICONS.plus + "Add dish</button></div>" +
+      "</div>";
+    }).join("");
+  }
+  function qrSvg(link) {
+    if (!link || typeof qrcode === "undefined") return "";
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData(link);
+      qr.make();
+      return qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+    } catch (e) { return ""; }
+  }
+  function renderPreview() {
+    var t = templateById(state.template);
+    var sheet = $("previewSheet");
+    sheet.style.setProperty("--pv-paper", t.paper);
+    sheet.style.setProperty("--pv-ink", t.ink);
+    sheet.style.setProperty("--pv-accent", t.accent);
+    sheet.style.setProperty("--pv-muted", t.muted);
+    sheet.style.setProperty("--pv-line", t.line);
+    sheet.style.setProperty("--pv-font", t.font);
+    var contact = [];
+    if (state.hours) contact.push(escHtml(state.hours));
+    if (state.phone) contact.push("Phone: " + escHtml(state.phone));
+    var num = whatsappNumber(state.whatsapp);
+    if (num) contact.push("WhatsApp: +" + num);
+    if (state.address) contact.push(escHtml(state.address));
+    var cats = state.categories.map(function (cat) {
+      var items = cat.items.filter(function (i) { return i.name; }).map(function (item) {
+        var badges = item.tags.map(function (tag) {
+          return '<span class="badge">' + tagLabel(tag) + "</span>";
+        }).join("");
+        var price = (state.showPrices && item.price !== null)
+          ? '<span class="leader"></span><span class="pr">' + escHtml(formatPrice(item.price, state.currency)) + "</span>" : "";
+        return '<div class="sheet-item"><div class="row"><span class="nm">' + escHtml(item.name) + badges + "</span>" + price + "</div>" +
+          (item.desc ? '<div class="ds">' + escHtml(item.desc) + "</div>" : "") + "</div>";
+      }).join("");
+      return '<div class="sheet-cat"><h3>' + escHtml(cat.name) + "</h3>" +
+        (items || '<div class="ds" style="color:var(--pv-muted);font-family:var(--font-body);font-size:.88rem">Dishes coming soon.</div>') + "</div>";
+    }).join("");
+    var link = whatsappOrderLink(state);
+    var svg = qrSvg(link);
+    var qrHtml = "";
+    if (link && svg) {
+      qrHtml = '<div class="qr-box">' + svg + '</div><div class="qr-cap">Scan to order on WhatsApp</div>';
+    } else if (link) {
+      qrHtml = '<div class="qr-cap">Order on WhatsApp: +' + num + "</div>";
+    }
+    sheet.innerHTML =
+      '<div class="sheet-head"><div class="rule"></div><h2>' + escHtml(state.name || "Your Restaurant") + "</h2>" +
+      (state.tagline ? '<div class="tagline">' + escHtml(state.tagline) + "</div>" : "") +
+      (contact.length ? '<div class="contact">' + contact.join("<br>") + "</div>" : "") + "</div>" +
+      '<div class="sheet-cols' + (state.layout === 2 ? " two" : "") + '">' + cats + "</div>" +
+      '<div class="sheet-foot">' +
+      (state.footerNote ? "<div>" + escHtml(state.footerNote) + "</div>" : "") +
+      (state.address ? "<div>" + escHtml(state.address) + "</div>" : "") +
+      qrHtml + "</div>";
+  }
+  function renderStatsAndWarnings() {
+    var s = menuStats(state);
+    var range = s.minPrice !== null
+      ? " &middot; prices <b>" + escHtml(formatPrice(s.minPrice, state.currency)) + "</b> to <b>" + escHtml(formatPrice(s.maxPrice, state.currency)) + "</b>" : "";
+    $("statsLine").innerHTML = "<b>" + s.categories + "</b> categories &middot; <b>" + s.items + "</b> dishes &middot; <b>" +
+      s.priced + "</b> priced &middot; <b>" + s.popular + "</b> popular" + range;
+    var warnings = validateMenu(state);
+    $("warningsBox").classList.toggle("show", warnings.length > 0);
+    $("warningsList").innerHTML = warnings.map(function (w) { return "<li>" + escHtml(w) + "</li>"; }).join("");
+    var link = whatsappOrderLink(state);
+    $("btnWaShare").href = "https://wa.me/?text=" + encodeURIComponent(menuText(state));
+    $("waHint").textContent = link
+      ? "WhatsApp order link is ready and the QR code is on the sheet. Share sends the full menu text to a chat you pick."
+      : "Add a valid WhatsApp number above to put an order QR code on the sheet. Share still sends the menu text.";
+  }
+  function renderSaved() {
+    var list = loadSaved();
+    if (!list.length) {
+      $("savedList").innerHTML = '<p class="empty-note">No saved menus yet. Save this one to keep a copy in this browser.</p>';
+      return;
+    }
+    $("savedList").innerHTML = list.map(function (entry, i) {
+      var m = sanitizeMenu(entry.menu || {});
+      var s = menuStats(m);
+      var when = entry.savedAt ? new Date(entry.savedAt).toLocaleString() : "";
+      return '<div class="saved-item"><div class="meta"><b>' + escHtml(m.name || "Untitled menu") + "</b><small>" +
+        s.categories + " categories, " + s.items + " dishes" + (when ? " &middot; " + escHtml(when) : "") + "</small></div>" +
+        '<button type="button" class="btn small" data-saved-act="load" data-i="' + i + '">Load</button>' +
+        '<button type="button" class="btn small danger" data-saved-act="del" data-i="' + i + '">Delete</button></div>';
+    }).join("");
+  }
+  function update() {
+    renderPreview();
+    renderStatsAndWarnings();
+    saveDraft();
+  }
+  function renderAll() {
+    syncFields();
+    renderTemplates();
+    renderEditor();
+    renderSaved();
+    update();
+  }
+  function arm(btn, armedLabel) {
+    if (btn.dataset.armed === "1") {
+      btn.dataset.armed = "";
+      btn.classList.remove("armed");
+      if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+      return true;
+    }
+    btn.dataset.armed = "1";
+    btn.dataset.label = btn.innerHTML;
+    btn.classList.add("armed");
+    if (armedLabel) btn.innerHTML = armedLabel;
+    setTimeout(function () {
+      if (btn.dataset.armed === "1") {
+        btn.dataset.armed = "";
+        btn.classList.remove("armed");
+        if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+      }
+    }, 3500);
+    return false;
+  }
+
+  /* Restaurant fields */
+  [["fName", "name"], ["fTagline", "tagline"], ["fPhone", "phone"], ["fWhatsapp", "whatsapp"],
+   ["fAddress", "address"], ["fHours", "hours"], ["fCurrency", "currency"], ["fFooter", "footerNote"]
+  ].forEach(function (pair) {
+    $(pair[0]).addEventListener("input", function () {
+      state[pair[1]] = this.value;
+      if (pair[1] === "currency" && !this.value.trim()) state.currency = "Rs";
+      update();
+    });
+  });
+  $("fLayout").addEventListener("change", function () { state.layout = Number(this.value) === 2 ? 2 : 1; update(); });
+  $("fShowPrices").addEventListener("change", function () { state.showPrices = this.checked; update(); });
+  $("templatePicker").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-template]");
+    if (!btn) return;
+    state.template = btn.dataset.template;
+    renderTemplates();
+    update();
+  });
+
+  /* Editor */
+  $("editor").addEventListener("input", function (e) {
+    var el = e.target;
+    var ci = Number(el.dataset.ci), ii = Number(el.dataset.ii);
+    if (el.dataset.field === "cat-name") state.categories[ci].name = el.value;
+    else if (el.dataset.field === "item-name") state.categories[ci].items[ii].name = el.value;
+    else if (el.dataset.field === "item-desc") state.categories[ci].items[ii].desc = el.value;
+    else if (el.dataset.field === "item-price") {
+      var n = parseFloat(el.value);
+      state.categories[ci].items[ii].price = (el.value.trim() !== "" && isFinite(n) && n >= 0) ? Math.round(n * 100) / 100 : null;
+    } else return;
+    update();
+  });
+  $("editor").addEventListener("change", function (e) {
+    var el = e.target;
+    if (!el.dataset.tag) return;
+    var item = state.categories[Number(el.dataset.ci)].items[Number(el.dataset.ii)];
+    var idx = item.tags.indexOf(el.dataset.tag);
+    if (el.checked && idx === -1) item.tags.push(el.dataset.tag);
+    if (!el.checked && idx !== -1) item.tags.splice(idx, 1);
+    update();
+  });
+  $("editor").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var ci = Number(btn.dataset.ci), ii = Number(btn.dataset.ii);
+    var act = btn.dataset.act;
+    function swap(arr, a, b) { var tmp = arr[a]; arr[a] = arr[b]; arr[b] = tmp; }
+    if (act === "cat-up" && ci > 0) swap(state.categories, ci, ci - 1);
+    else if (act === "cat-down" && ci < state.categories.length - 1) swap(state.categories, ci, ci + 1);
+    else if (act === "cat-del") {
+      if (!arm(btn, "")) { toast("Tap the delete icon again to remove this category and its dishes."); return; }
+      state.categories.splice(ci, 1);
+      toast("Category deleted.");
+    }
+    else if (act === "item-add") {
+      if (state.categories[ci].items.length >= 60) { toast("This category already has 60 dishes, the maximum."); return; }
+      state.categories[ci].items.push({ name: "", desc: "", price: null, tags: [] });
+    }
+    else if (act === "item-up" && ii > 0) swap(state.categories[ci].items, ii, ii - 1);
+    else if (act === "item-down" && ii < state.categories[ci].items.length - 1) swap(state.categories[ci].items, ii, ii + 1);
+    else if (act === "item-del") { state.categories[ci].items.splice(ii, 1); toast("Dish deleted."); }
+    else return;
+    renderEditor();
+    update();
+  });
+  $("btnAddCategory").addEventListener("click", function () {
+    if (state.categories.length >= 20) { toast("20 categories is the maximum for one menu."); return; }
+    state.categories.push({ name: "New Category", items: [] });
+    renderEditor();
+    update();
+  });
+
+  /* Bulk paste */
+  $("btnBulkAdd").addEventListener("click", function () {
+    var text = $("bulkText").value;
+    if (!text.trim()) { toast("Paste some menu lines first."); return; }
+    var parsed = parseBulk(text);
+    var box = $("bulkErrors");
+    if (parsed.errors.length) {
+      box.innerHTML = "<b>Some lines need a look:</b><ul>" + parsed.errors.map(function (err) {
+        return "<li>Line " + err.line + ": " + escHtml(err.message) + "</li>";
+      }).join("") + "</ul>";
+      box.classList.add("show");
+    } else {
+      box.classList.remove("show");
+      box.innerHTML = "";
+    }
+    if (!parsed.categories.length) { toast("No dishes found in that text."); return; }
+    var added = 0;
+    parsed.categories.forEach(function (cat) { added += cat.items.length; });
+    state = sanitizeMenu(Object.assign({}, state, { categories: state.categories.concat(parsed.categories) }));
+    renderEditor();
+    update();
+    toast("Added " + added + " dish" + (added === 1 ? "" : "es") + " in " + parsed.categories.length + " categor" + (parsed.categories.length === 1 ? "y" : "ies") + ".");
+  });
+
+  /* Sample, clear, saved */
+  $("btnSample").addEventListener("click", function () {
+    state = sampleMenu();
+    renderAll();
+    toast("Sample menu loaded. Edit it into your own.");
+  });
+  $("btnClear").addEventListener("click", function () {
+    if (!arm(this, "<span>Tap again to clear</span>")) { toast("Tap Clear all again to start from a blank menu."); return; }
+    state = sanitizeMenu({ template: state.template, currency: state.currency, categories: [{ name: "Main", items: [] }] });
+    renderAll();
+    toast("Blank menu ready.");
+  });
+  $("btnSave").addEventListener("click", function () {
+    var list = loadSaved();
+    list.unshift({ savedAt: Date.now(), menu: sanitizeMenu(state) });
+    storeSaved(list.slice(0, 10));
+    renderSaved();
+    toast("Menu saved in this browser.");
+  });
+  $("btnClearSaved").addEventListener("click", function () {
+    if (!arm(this, "<span>Tap again to clear saved</span>")) { toast("Tap again to delete all saved menus."); return; }
+    storeSaved([]);
+    renderSaved();
+    toast("Saved menus cleared.");
+  });
+  $("savedList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-saved-act]");
+    if (!btn) return;
+    var list = loadSaved();
+    var entry = list[Number(btn.dataset.i)];
+    if (!entry) return;
+    if (btn.dataset.savedAct === "load") {
+      state = sanitizeMenu(entry.menu);
+      renderAll();
+      toast("Saved menu loaded.");
+    } else {
+      list.splice(Number(btn.dataset.i), 1);
+      storeSaved(list);
+      renderSaved();
+      toast("Saved menu deleted.");
+    }
+  });
+
+  /* Export helpers */
+  function download(name, content, type) {
+    var blob = content instanceof Blob ? content : new Blob([content], { type: type || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(doneMsg); }
+      catch (e) { toast("Copy failed here. Select the preview text manually."); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  $("btnCopyMenu").addEventListener("click", function () { copyText(menuText(state), "WhatsApp menu text copied."); });
+  $("btnCopySummary").addEventListener("click", function () { copyText(summaryText(state), "Menu summary copied."); });
+  $("btnCsv").addEventListener("click", function () {
+    download(slugify(state.name) + "-menu.csv", csvText(state), "text/csv;charset=utf-8");
+    toast("CSV downloaded.");
+  });
+  $("btnBackup").addEventListener("click", function () {
+    download(slugify(state.name) + "-menu-backup.json", JSON.stringify(sanitizeMenu(state), null, 2), "application/json");
+    toast("Backup JSON downloaded.");
+  });
+  $("restoreFile").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || ""));
+        var menu = sanitizeMenu(parsed);
+        if (!menu.name && !menu.categories.length) { toast("That file does not look like a menu backup."); return; }
+        state = menu;
+        renderAll();
+        toast("Backup restored.");
+      } catch (e) { toast("Could not read that backup file."); }
+    };
+    reader.onerror = function () { toast("Could not read that backup file."); };
+    reader.readAsText(file);
+  });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+
+  /* PNG render: measure first, then draw, so nothing is cut off */
+  function wrapLines(ctx, text, maxW) {
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    var lines = [], line = words[0];
+    for (var i = 1; i < words.length; i++) {
+      var test = line + " " + words[i];
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    lines.push(line);
+    return lines;
+  }
+  function renderPng() {
+    var t = templateById(state.template);
+    var W = 1240, M = 92, gap = 64;
+    var cols = state.layout === 2 ? 2 : 1;
+    var colW = cols === 2 ? (W - M * 2 - gap) / 2 : W - M * 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = 400;
+    var ctx = canvas.getContext("2d");
+    var serif = t.font;
+    var sans = "-apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+    var link = whatsappOrderLink(state);
+    var hasQr = !!(link && typeof qrcode !== "undefined");
+
+    function catHeight(cat) {
+      var h = 62;
+      var items = cat.items.filter(function (i) { return i.name; });
+      if (!items.length) return h + 44;
+      items.forEach(function (item) {
+        var price = (state.showPrices && item.price !== null) ? formatPrice(item.price, state.currency) : "";
+        ctx.font = "700 34px " + sans;
+        var priceW = price ? ctx.measureText(price).width + 30 : 0;
+        ctx.font = "700 36px " + serif;
+        h += wrapLines(ctx, item.name, colW - priceW).length * 44;
+        if (item.tags.length) h += 34;
+        if (item.desc) {
+          ctx.font = "400 29px " + sans;
+          h += wrapLines(ctx, item.desc, colW - 10).length * 38;
+        }
+        h += 22;
+      });
+      return h + 26;
+    }
+    function columns() {
+      if (cols === 1) return [state.categories];
+      var left = [], right = [], lh = 0, rh = 0;
+      state.categories.forEach(function (cat) {
+        var h = catHeight(cat);
+        if (lh <= rh) { left.push(cat); lh += h; } else { right.push(cat); rh += h; }
+      });
+      return [left, right];
+    }
+    function layout(draw) {
+      var y = 84;
+      ctx.textAlign = "center";
+      if (draw) { ctx.fillStyle = t.accent; ctx.fillRect(W / 2 - 46, y, 92, 5); }
+      y += 44;
+      ctx.font = "700 68px " + serif;
+      wrapLines(ctx, state.name || "Your Restaurant", W - M * 2).forEach(function (line) {
+        if (draw) { ctx.fillStyle = t.ink; ctx.fillText(line, W / 2, y + 58); }
+        y += 78;
+      });
+      if (state.tagline) {
+        ctx.font = "italic 400 36px " + serif;
+        wrapLines(ctx, state.tagline, W - M * 2).forEach(function (line) {
+          if (draw) { ctx.fillStyle = t.muted; ctx.fillText(line, W / 2, y + 36); }
+          y += 48;
+        });
+      }
+      var contact = [];
+      if (state.hours) contact.push(state.hours);
+      if (state.phone) contact.push("Phone: " + state.phone);
+      var num = whatsappNumber(state.whatsapp);
+      if (num) contact.push("WhatsApp: +" + num);
+      if (state.address) contact.push(state.address);
+      ctx.font = "400 30px " + sans;
+      contact.forEach(function (line) {
+        wrapLines(ctx, line, W - M * 2).forEach(function (l) {
+          if (draw) { ctx.fillStyle = t.muted; ctx.fillText(l, W / 2, y + 34); }
+          y += 42;
+        });
+      });
+      y += 26;
+      if (draw) { ctx.fillStyle = t.accent; ctx.fillRect(M, y, W - M * 2, 4); }
+      y += 54;
+      var colsData = columns();
+      var colHeights = colsData.map(function (list) {
+        return list.reduce(function (sum, cat) { return sum + catHeight(cat); }, 0);
+      });
+      if (draw) {
+        colsData.forEach(function (list, ci) {
+          var x = M + ci * (colW + gap);
+          var cy = y;
+          list.forEach(function (cat) {
+            ctx.textAlign = "left";
+            ctx.font = "700 42px " + serif;
+            ctx.fillStyle = t.accent;
+            ctx.fillText(cat.name, x, cy + 40);
+            ctx.fillStyle = t.line;
+            ctx.fillRect(x, cy + 54, colW, 2);
+            cy += 62;
+            var items = cat.items.filter(function (i) { return i.name; });
+            if (!items.length) {
+              ctx.font = "400 29px " + sans;
+              ctx.fillStyle = t.muted;
+              ctx.fillText("Dishes coming soon.", x, cy + 32);
+              cy += 44;
+            }
+            items.forEach(function (item) {
+              var price = (state.showPrices && item.price !== null) ? formatPrice(item.price, state.currency) : "";
+              ctx.font = "700 34px " + sans;
+              var priceW = price ? ctx.measureText(price).width + 30 : 0;
+              ctx.font = "700 36px " + serif;
+              var nameLines = wrapLines(ctx, item.name, colW - priceW);
+              nameLines.forEach(function (line, li) {
+                ctx.fillStyle = t.ink;
+                ctx.fillText(line, x, cy + 36 + li * 44);
+                if (li === 0 && price) {
+                  var nameW = ctx.measureText(line).width;
+                  ctx.fillStyle = t.line;
+                  for (var dx = x + nameW + 16; dx < x + colW - priceW + 8; dx += 16) {
+                    ctx.fillRect(dx, cy + 30, 4, 4);
+                  }
+                  ctx.font = "700 34px " + sans;
+                  ctx.fillStyle = t.accent;
+                  ctx.textAlign = "right";
+                  ctx.fillText(price, x + colW, cy + 36);
+                  ctx.textAlign = "left";
+                  ctx.font = "700 36px " + serif;
+                }
+              });
+              cy += nameLines.length * 44;
+              if (item.tags.length) {
+                ctx.font = "700 24px " + sans;
+                ctx.fillStyle = t.accent;
+                ctx.fillText(item.tags.map(tagLabel).join("  ·  ").toUpperCase(), x, cy + 24);
+                cy += 34;
+              }
+              if (item.desc) {
+                ctx.font = "400 29px " + sans;
+                ctx.fillStyle = t.muted;
+                wrapLines(ctx, item.desc, colW - 10).forEach(function (line) {
+                  ctx.fillText(line, x, cy + 30);
+                  cy += 38;
+                });
+              }
+              cy += 22;
+            });
+            cy += 26;
+          });
+        });
+      }
+      y += Math.max.apply(null, colHeights.concat([0]));
+      if (draw) { ctx.fillStyle = t.accent; ctx.fillRect(M, y, W - M * 2, 4); }
+      y += 48;
+      ctx.textAlign = "center";
+      ctx.font = "400 30px " + sans;
+      [state.footerNote, state.address].filter(Boolean).forEach(function (line) {
+        wrapLines(ctx, line, W - M * 2).forEach(function (l) {
+          if (draw) { ctx.fillStyle = t.muted; ctx.fillText(l, W / 2, y + 30); }
+          y += 42;
+        });
+      });
+      if (hasQr) {
+        var qrSize = 200;
+        if (draw) {
+          try {
+            var qr = qrcode(0, "M");
+            qr.addData(link);
+            qr.make();
+            var count = qr.getModuleCount();
+            var cell = qrSize / count;
+            var qx = W / 2 - qrSize / 2, qy = y + 16;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(qx - 14, qy - 14, qrSize + 28, qrSize + 28);
+            ctx.fillStyle = "#111111";
+            for (var r = 0; r < count; r++) {
+              for (var c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
+              }
+            }
+          } catch (e) { /* QR is optional */ }
+        }
+        y += 16 + qrSize + 28;
+        if (draw) {
+          ctx.font = "400 28px " + sans;
+          ctx.fillStyle = t.muted;
+          ctx.fillText("Scan to order on WhatsApp", W / 2, y + 28);
+        }
+        y += 44;
+      }
+      return y + 70;
+    }
+    var height = Math.ceil(layout(false));
+    canvas.height = height;
+    ctx.fillStyle = t.paper;
+    ctx.fillRect(0, 0, W, height);
+    ctx.strokeStyle = t.line;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(26, 26, W - 52, height - 52);
+    layout(true);
+    return canvas;
+  }
+  $("btnPng").addEventListener("click", function () {
+    try {
+      var canvas = renderPng();
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast("PNG export failed in this browser. Try Print instead."); return; }
+        download(slugify(state.name) + "-menu.png", blob);
+        toast("Menu PNG downloaded.");
+      }, "image/png");
+    } catch (e) {
+      toast("PNG export failed in this browser. Try Print instead.");
+    }
+  });
+
+  state = loadDraft() || sampleMenu();
+  renderAll();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+</body>
+</html>
