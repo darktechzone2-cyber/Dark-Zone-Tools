@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Tag Maker Online Free - Printable Shop Price Tags | Dark Tech Zone</title>
+<meta name="description" content="Make printable price tags for your shop free in your browser. Add products in bulk, show sale discounts, download an A4 sheet of tags or print. No signup, nothing uploaded.">
+<meta name="keywords" content="price tag maker, printable price tags, shop price labels, sale tags maker, price label maker online free">
+<link rel="canonical" href="https://darktechzon.site/price-tag-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Price Tag Maker Studio - Free Printable Shop Price Tags">
+<meta property="og:description" content="Bulk products in, a full A4 sheet of sale price tags out. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/price-tag-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Price Tag Maker Studio","url":"https://darktechzon.site/price-tag-maker-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free printable price tag maker for shops. Bulk add products, sale discounts, A4 tag sheet download and print, no signup."}</script>
+<style>
+/* Hallmark · genre: editorial · theme: shop-counter ticket · stamp: tokens-only, no gradients, sentence-case labels · waive: splash block is shared DTZ snippet (own colours), canvas tag colours are product output */
+:root{
+--paper:#f7f3ea;--card:#fffdf7;--ink:#221d14;--muted:#6f6450;--line:#e3d9c4;
+--accent:#b3231b;--accent-ink:#ffffff;--gold:#c98a12;--green:#1d7a3a;--blue:#1756a9;--dark:#2b2620;
+--tag-red:#b3231b;--tag-green:#1d7a3a;--tag-blue:#1756a9;--tag-gold:#a86e08;
+--radius:14px;--radius-s:9px;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--shadow:0 10px 28px rgba(60,45,15,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+header.top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+header.top .brand{font-weight:800;letter-spacing:.04em}
+header.top .brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:.14em;font-size:11px}
+h1{font-family:var(--font-display);font-size:clamp(30px,5vw,46px);line-height:1.12;margin:14px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);max-width:680px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 4px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin-top:12px}
+.check input{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 15px;border-radius:var(--radius-s);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.btn.small{padding:6px 10px;font-size:13px}
+.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.swatches{display:flex;gap:9px;margin-top:6px}
+.swatch{width:44px;height:34px;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.sw-red{background:var(--tag-red)}.sw-green{background:var(--tag-green)}.sw-blue{background:var(--tag-blue)}.sw-gold{background:var(--tag-gold)}
+.prod{border:1px solid var(--line);border-radius:var(--radius-s);padding:12px;margin-bottom:10px;background:var(--paper)}
+.prod .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.prod .del{color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.warn{background:#fdf3e0;border:1px solid var(--gold);border-radius:var(--radius-s);padding:10px 12px;font-size:14px;margin-bottom:12px}
+.sheet{display:grid;gap:12px}
+.sheet.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sheet.medium{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.sheet.large{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.tag{position:relative;border:2px dashed var(--line);border-radius:12px;padding:16px 14px 14px;text-align:center;background:var(--card);overflow:hidden}
+.tag .shop{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.tag .name{font-weight:800;font-size:18px;line-height:1.25;margin:5px 0 2px;overflow-wrap:break-word}
+.tag .unit{color:var(--muted);font-size:13px}
+.tag .old{color:var(--muted);text-decoration:line-through;font-size:15px;margin-top:8px}
+.tag .price{font-family:var(--font-display);font-weight:900;font-size:40px;line-height:1.05;color:var(--accent)}
+.tag .save{font-size:13px;font-weight:700;color:var(--green)}
+.tag .badge{position:absolute;top:10px;right:-34px;transform:rotate(38deg);background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:900;padding:4px 40px}
+.tag .note{font-size:12px;color:var(--muted);margin-top:6px}
+.tag[data-theme=green] .price{color:var(--tag-green)}.tag[data-theme=green] .badge{background:var(--tag-green)}
+.tag[data-theme=blue] .price{color:var(--tag-blue)}.tag[data-theme=blue] .badge{background:var(--tag-blue)}
+.tag[data-theme=gold] .price{color:var(--tag-gold)}.tag[data-theme=gold] .badge{background:var(--tag-gold)}
+.empty{color:var(--muted);text-align:center;padding:34px 10px}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{
+body{background:#fff}.noprint{display:none!important}.wrap{max-width:none;padding:0}
+.panel{box-shadow:none;border:none;padding:0}
+.sheet.small{grid-template-columns:repeat(4,1fr)}.sheet.medium{grid-template-columns:repeat(3,1fr)}.sheet.large{grid-template-columns:repeat(2,1fr)}
+.tag{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top noprint">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">DARK TECH ZONE<small>LEARN. BUILD. SECURE.</small></div>
+</header>
+<div class="noprint">
+<h1>Price Tag Maker Studio</h1>
+<p class="lede">Make printable price tags for your shop, free in your browser. Paste your product list, see sale discounts worked out for you, then download a full A4 sheet of tags or print it. No signup, and nothing is uploaded.</p>
+</div>
+<div class="grid">
+<div class="noprint">
+<section class="panel" aria-labelledby="shopH">
+<h2 id="shopH">Your shop and tag style</h2>
+<p class="hint">These settings apply to every tag on the sheet.</p>
+<label for="shopName">Shop name</label>
+<input type="text" id="shopName" maxlength="60" placeholder="e.g. Ahmed General Store">
+<div class="row">
+<div><label for="currency">Currency</label>
+<select id="currency"><option value="Rs">Rs (PKR)</option><option value="$">$ (USD)</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select></div>
+<div><label for="tagSize">Tag size</label>
+<select id="tagSize"><option value="small">Small - 24 per A4 sheet</option><option value="medium" selected>Medium - 12 per A4 sheet</option><option value="large">Large - 6 per A4 sheet</option></select></div>
+</div>
+<label>Tag colour</label>
+<div class="swatches" id="swatches">
+<button type="button" class="swatch sw-red" data-theme="red" aria-pressed="true" aria-label="Red tags"></button>
+<button type="button" class="swatch sw-green" data-theme="green" aria-pressed="false" aria-label="Green tags"></button>
+<button type="button" class="swatch sw-blue" data-theme="blue" aria-pressed="false" aria-label="Blue tags"></button>
+<button type="button" class="swatch sw-gold" data-theme="gold" aria-pressed="false" aria-label="Gold tags"></button>
+</div>
+<label class="check"><input type="checkbox" id="showShop" checked> Show shop name on tags</label>
+<label class="check"><input type="checkbox" id="showBadge" checked> Show discount badge (for example -20%)</label>
+<label class="check"><input type="checkbox" id="showSave" checked> Show "You save" line</label>
+</section>
+
+<section class="panel" aria-labelledby="bulkH">
+<h2 id="bulkH">Add many products at once</h2>
+<p class="hint">One product per line: <strong>Name | price | old price | unit</strong>. Old price and unit are optional. Example: Sugar 1kg | 145 | 170 | per kg</p>
+<textarea id="bulkText" placeholder="Sugar 1kg | 145 | 170 | per kg&#10;Cooking Oil 1L | 520&#10;Basmati Rice 5kg | 1450 | 1600 | per bag"></textarea>
+<div class="btnrow">
+<button type="button" class="btn primary" id="bulkAddBtn">Add these products</button>
+<button type="button" class="btn" id="sampleBtn">Load sample shop</button>
+</div>
+<p class="hint" id="bulkMsg" role="status"></p>
+</section>
+
+<section class="panel" aria-labelledby="prodH">
+<h2 id="prodH">Products</h2>
+<p class="hint">Edit any product below. Copies repeats the same tag on the sheet, handy for shelf edges.</p>
+<div id="productList"></div>
+<div class="btnrow">
+<button type="button" class="btn" id="addBtn">Add one product</button>
+<button type="button" class="btn" id="clearBtn">Remove all</button>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="saveH">
+<h2 id="saveH">Saved tag sets</h2>
+<p class="hint">Saved only in this browser, up to 10 sets. Your current work also autosaves as a draft.</p>
+<div class="row">
+<input type="text" id="setName" maxlength="50" placeholder="Set name, e.g. Ramzan sale">
+<button type="button" class="btn" id="saveSetBtn">Save set</button>
+</div>
+<ul class="recent" id="setList"></ul>
+<div class="btnrow">
+<button type="button" class="btn small" id="backupBtn">Download backup</button>
+<button type="button" class="btn small" id="restoreBtn">Restore backup</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</div>
+</section>
+</div>
+
+<div>
+<section class="panel" aria-labelledby="sheetH">
+<h2 id="sheetH" class="noprint">Your tag sheet</h2>
+<p class="hint noprint" id="sheetHint">Tags update as you type. Cut along the dashed lines after printing.</p>
+<div class="stats noprint" id="stats"></div>
+<div class="warn noprint" id="warnings" hidden></div>
+<div class="sheet medium" id="sheet"></div>
+<div class="btnrow noprint">
+<button type="button" class="btn primary" id="pngBtn">Download A4 sheet PNG</button>
+<button type="button" class="btn dark" id="printBtn">Print tags</button>
+<button type="button" class="btn" id="copyBtn">Copy price list</button>
+<a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button type="button" class="btn" id="csvBtn">Download CSV</button>
+</div>
+<p class="hint noprint" style="margin-top:12px">Honest notes: prices are exactly what you type, this tool cannot check market rates. The PNG is one A4 page at 300 dpi; if you have more tags than fit, extra pages download one after another. For best results print at 100% scale, not "fit to page".</p>
+</section>
+</div>
+</div>
+<footer class="noprint">
+<p>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a>. More for shops: <a href="https://darktechzon.site/restaurant-menu-maker-studio/">Restaurant Menu Maker</a>, <a href="https://darktechzon.site/digital-khata-studio/">Digital Khata</a>, <a href="https://darktechzon.site/business-card-maker-studio/">Business Card Maker</a>, <a href="https://darktechzon.site/barcode-label-studio/">Barcode Label Studio</a>.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="core">
+"use strict";
+var DTZCore = (function(){
+var MAX_PRODUCTS = 60, MAX_SETS = 10;
+var SIZES = {small:{cols:4,rows:6,label:"Small"},medium:{cols:3,rows:4,label:"Medium"},large:{cols:2,rows:3,label:"Large"}};
+var THEMES = ["red","green","blue","gold"];
+function cleanText(v,max){ return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||80); }
+function parsePrice(v){
+  if(typeof v==="number") return isFinite(v)&&v>0?Math.round(v*100)/100:null;
+  var s=String(v==null?"":v).replace(/rs\.?/gi,"").replace(/,/g,"").trim();
+  if(!s) return null;
+  if(!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  var n=parseFloat(s); return n>0?n:null;
+}
+function fmtPrice(n,currency){
+  if(n==null||!isFinite(n)) return "";
+  var s = (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});
+  return (currency||"Rs")+" "+s;
+}
+function discountPct(price,oldPrice){
+  if(!price||!oldPrice||oldPrice<=price) return 0;
+  return Math.round((oldPrice-price)/oldPrice*100);
+}
+function sanitizeProduct(p){
+  p=p||{};
+  var copies=parseInt(p.copies,10); if(!isFinite(copies)||copies<1) copies=1; if(copies>24) copies=24;
+  return {name:cleanText(p.name,60),price:parsePrice(p.price),oldPrice:parsePrice(p.oldPrice),
+    unit:cleanText(p.unit,24),note:cleanText(p.note,40),copies:copies};
+}
+function sanitizeState(s){
+  s=s||{};
+  var products=(Array.isArray(s.products)?s.products:[]).slice(0,MAX_PRODUCTS).map(sanitizeProduct);
+  return {shopName:cleanText(s.shopName,60),
+    currency:["Rs","$","AED","SAR","£","€"].indexOf(s.currency)>=0?s.currency:"Rs",
+    size:SIZES[s.size]?s.size:"medium",
+    theme:THEMES.indexOf(s.theme)>=0?s.theme:"red",
+    showShop:s.showShop!==false,showBadge:s.showBadge!==false,showSave:s.showSave!==false,
+    products:products};
+}
+function parseBulk(text){
+  var products=[],errors=[];
+  String(text||"").split(/\r?\n/).forEach(function(line,i){
+    var t=line.trim(); if(!t) return;
+    var parts=t.split("|").map(function(x){return x.trim();});
+    var name=cleanText(parts[0],60);
+    if(!name){ errors.push("Line "+(i+1)+": product name is missing."); return; }
+    var price=parsePrice(parts[1]);
+    if(price==null){ errors.push("Line "+(i+1)+" ("+name+"): price is missing or not a number."); return; }
+    var oldPrice=null;
+    if(parts[2]){ oldPrice=parsePrice(parts[2]); if(oldPrice==null){ errors.push("Line "+(i+1)+" ("+name+"): old price is not a number, ignored."); } }
+    products.push(sanitizeProduct({name:name,price:price,oldPrice:oldPrice,unit:parts[3]||"",note:parts[4]||""}));
+  });
+  return {products:products,errors:errors};
+}
+function expandTags(products){
+  var tags=[];
+  (products||[]).forEach(function(p){ for(var i=0;i<(p.copies||1);i++) tags.push(p); });
+  return tags;
+}
+function stats(state){
+  var tags=expandTags(state.products);
+  var perPage=SIZES[state.size].cols*SIZES[state.size].rows;
+  var onSale=state.products.filter(function(p){return discountPct(p.price,p.oldPrice)>0;}).length;
+  var priced=state.products.filter(function(p){return p.price!=null;}).length;
+  return {products:state.products.length,tags:tags.length,onSale:onSale,priced:priced,
+    pages:Math.max(1,Math.ceil(tags.length/perPage)),perPage:perPage};
+}
+function validate(state){
+  var w=[],seen={};
+  state.products.forEach(function(p){
+    if(!p.name) w.push("A product has no name.");
+    if(p.name&&p.price==null) w.push(p.name+" has no price, its tag will show blank.");
+    if(p.oldPrice!=null&&p.price!=null&&p.oldPrice<=p.price) w.push(p.name+": old price is not higher than price, so no discount shows.");
+    var k=p.name.toLowerCase();
+    if(k&&seen[k]) w.push("Duplicate product name: "+p.name+".");
+    if(k) seen[k]=true;
+  });
+  return w;
+}
+function priceListText(state){
+  var lines=[];
+  if(state.shopName) lines.push(state.shopName);
+  lines.push("Price list");
+  state.products.forEach(function(p){
+    if(!p.name) return;
+    var line=p.name+" - "+fmtPrice(p.price,state.currency);
+    if(p.unit) line+=" "+p.unit;
+    var d=discountPct(p.price,p.oldPrice);
+    if(d>0) line+=" (was "+fmtPrice(p.oldPrice,state.currency)+", "+d+"% off)";
+    lines.push(line);
+  });
+  lines.push("Made free with Dark Tech Zone Price Tag Maker");
+  return lines.join("\n");
+}
+function csvText(state){
+  function esc(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+  var rows=[["Product","Price","Old price","Discount %","Unit","Note","Copies"].join(",")];
+  state.products.forEach(function(p){
+    rows.push([esc(p.name),p.price==null?"":p.price,p.oldPrice==null?"":p.oldPrice,
+      discountPct(p.price,p.oldPrice)||"",esc(p.unit),esc(p.note),p.copies].join(","));
+  });
+  return rows.join("\n");
+}
+function sampleState(){
+  return sanitizeState({shopName:"Ahmed General Store",currency:"Rs",size:"medium",theme:"red",
+    showShop:true,showBadge:true,showSave:true,products:[
+    {name:"Sugar 1kg",price:145,oldPrice:170,unit:"per kg",note:"",copies:2},
+    {name:"Cooking Oil 1L",price:520,oldPrice:590,unit:"per bottle",note:"",copies:1},
+    {name:"Basmati Rice 5kg",price:1450,oldPrice:1600,unit:"per bag",note:"Best seller",copies:1},
+    {name:"Tea 190g",price:430,oldPrice:null,unit:"per pack",note:"",copies:1},
+    {name:"Milk 1L",price:210,oldPrice:230,unit:"per litre",note:"Fresh daily",copies:2},
+    {name:"Eggs (12)",price:340,oldPrice:null,unit:"per dozen",note:"",copies:1}]});
+}
+function sanitizeSets(raw){
+  if(!Array.isArray(raw)) return [];
+  return raw.slice(0,MAX_SETS).map(function(s){
+    return {name:cleanText(s&&s.name,50)||"Untitled set",savedAt:cleanText(s&&s.savedAt,30),state:sanitizeState(s&&s.state)};
+  });
+}
+return {MAX_PRODUCTS:MAX_PRODUCTS,MAX_SETS:MAX_SETS,SIZES:SIZES,THEMES:THEMES,cleanText:cleanText,
+  parsePrice:parsePrice,fmtPrice:fmtPrice,discountPct:discountPct,sanitizeProduct:sanitizeProduct,
+  sanitizeState:sanitizeState,parseBulk:parseBulk,expandTags:expandTags,stats:stats,validate:validate,
+  priceListText:priceListText,csvText:csvText,sampleState:sampleState,sanitizeSets:sanitizeSets};
+})();
+if(typeof module!=="undefined"&&module.exports) module.exports=DTZCore;
+</script>
+<script>
+(function(){
+"use strict";
+var C=window.DTZCore;
+var $=function(id){return document.getElementById(id);};
+var DRAFT_KEY="dtz-price-tags-draft", SETS_KEY="dtz-price-tags-sets";
+var state;
+try{ var saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null"); state=saved?C.sanitizeState(saved):C.sampleState(); }
+catch(e){ state=C.sampleState(); }
+if(!state.products.length) state.products=[C.sanitizeProduct({name:"",price:null})];
+var clearArmed=false;
+
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(state)); }catch(e){} }
+
+function syncControls(){
+  $("shopName").value=state.shopName; $("currency").value=state.currency; $("tagSize").value=state.size;
+  $("showShop").checked=state.showShop; $("showBadge").checked=state.showBadge; $("showSave").checked=state.showSave;
+  Array.prototype.forEach.call(document.querySelectorAll(".swatch"),function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-theme")===state.theme?"true":"false"); });
+}
+function renderProducts(){
+  var host=$("productList"); host.innerHTML="";
+  state.products.forEach(function(p,idx){
+    var d=document.createElement("div"); d.className="prod";
+    d.innerHTML=
+    '<div class="prow"><strong>Product '+(idx+1)+'</strong>'+
+    '<button type="button" class="btn small del" data-act="del">Remove</button></div>'+
+    '<label>Product name</label><input type="text" data-f="name" maxlength="60" value="'+esc(p.name)+'" placeholder="e.g. Sugar 1kg">'+
+    '<div class="row3"><div><label>Price</label><input type="text" inputmode="decimal" data-f="price" value="'+(p.price==null?"":p.price)+'" placeholder="145"></div>'+
+    '<div><label>Old price</label><input type="text" inputmode="decimal" data-f="oldPrice" value="'+(p.oldPrice==null?"":p.oldPrice)+'" placeholder="170"></div>'+
+    '<div><label>Copies</label><input type="number" min="1" max="24" data-f="copies" value="'+p.copies+'"></div></div>'+
+    '<div class="row"><div><label>Unit</label><input type="text" data-f="unit" maxlength="24" value="'+esc(p.unit)+'" placeholder="per kg"></div>'+
+    '<div><label>Note on tag</label><input type="text" data-f="note" maxlength="40" value="'+esc(p.note)+'" placeholder="Fresh daily"></div></div>';
+    Array.prototype.forEach.call(d.querySelectorAll("input[data-f]"),function(inp){
+      inp.addEventListener("input",function(){
+        var f=inp.getAttribute("data-f");
+        if(f==="price"||f==="oldPrice") state.products[idx][f]=C.parsePrice(inp.value);
+        else if(f==="copies"){ var n=parseInt(inp.value,10); state.products[idx].copies=isFinite(n)?Math.min(24,Math.max(1,n)):1; }
+        else state.products[idx][f]=inp.value;
+        renderSheet(); saveDraft();
+      });
+    });
+    d.querySelector('[data-act="del"]').addEventListener("click",function(){
+      state.products.splice(idx,1);
+      if(!state.products.length) state.products=[C.sanitizeProduct({})];
+      renderProducts(); renderSheet(); saveDraft(); toast("Product removed.");
+    });
+    host.appendChild(d);
+  });
+}
+function tagHTML(p){
+  var d=C.discountPct(p.price,p.oldPrice);
+  var h='<div class="tag" data-theme="'+state.theme+'">';
+  if(d>0&&state.showBadge) h+='<div class="badge">-'+d+'%</div>';
+  if(state.showShop&&state.shopName) h+='<div class="shop">'+esc(state.shopName)+'</div>';
+  h+='<div class="name">'+esc(p.name||"Product name")+'</div>';
+  if(p.unit) h+='<div class="unit">'+esc(p.unit)+'</div>';
+  if(d>0) h+='<div class="old">'+esc(C.fmtPrice(p.oldPrice,state.currency))+'</div>';
+  h+='<div class="price">'+esc(p.price==null?"-":C.fmtPrice(p.price,state.currency))+'</div>';
+  if(d>0&&state.showSave) h+='<div class="save">You save '+esc(C.fmtPrice(p.oldPrice-p.price,state.currency))+'</div>';
+  if(p.note) h+='<div class="note">'+esc(p.note)+'</div>';
+  return h+"</div>";
+}
+function renderSheet(){
+  var sheet=$("sheet"); sheet.className="sheet "+state.size;
+  var tags=C.expandTags(state.products);
+  sheet.innerHTML=tags.length?tags.map(tagHTML).join(""):'<div class="empty">Add a product to see your tags here.</div>';
+  var st=C.stats(state);
+  $("stats").innerHTML='<span class="stat">'+st.products+' products</span><span class="stat">'+st.tags+' tags</span>'+
+    '<span class="stat">'+st.onSale+' on sale</span><span class="stat">'+st.pages+' A4 page'+(st.pages>1?"s":"")+' ('+st.perPage+' per page)</span>';
+  var w=C.validate(state), box=$("warnings");
+  if(w.length){ box.hidden=false; box.innerHTML="<strong>Check these:</strong><br>"+w.map(esc).join("<br>"); }
+  else box.hidden=true;
+  $("waBtn").href="https://wa.me/?text="+encodeURIComponent(C.priceListText(state));
+}
+function renderAll(){ syncControls(); renderProducts(); renderSheet(); }
+
+$("shopName").addEventListener("input",function(){ state.shopName=this.value; renderSheet(); saveDraft(); });
+$("currency").addEventListener("change",function(){ state.currency=this.value; renderSheet(); saveDraft(); });
+$("tagSize").addEventListener("change",function(){ state.size=this.value; renderSheet(); saveDraft(); });
+[["showShop","showShop"],["showBadge","showBadge"],["showSave","showSave"]].forEach(function(pair){
+  $(pair[0]).addEventListener("change",function(){ state[pair[1]]=this.checked; renderSheet(); saveDraft(); });
+});
+$("swatches").addEventListener("click",function(e){
+  var b=e.target.closest(".swatch"); if(!b) return;
+  state.theme=b.getAttribute("data-theme"); syncControls(); renderSheet(); saveDraft();
+});
+$("bulkAddBtn").addEventListener("click",function(){
+  var r=C.parseBulk($("bulkText").value);
+  if(!r.products.length){ $("bulkMsg").textContent=r.errors.join(" ")||"Paste at least one product line first."; return; }
+  var room=C.MAX_PRODUCTS-state.products.filter(function(p){return p.name;}).length;
+  var add=r.products.slice(0,Math.max(0,room));
+  state.products=state.products.filter(function(p){return p.name||p.price!=null;}).concat(add);
+  if(!state.products.length) state.products=add;
+  $("bulkText").value="";
+  $("bulkMsg").textContent="Added "+add.length+" product"+(add.length===1?"":"s")+"."+
+    (r.products.length>add.length?" Some were skipped, the limit is "+C.MAX_PRODUCTS+" products.":"")+
+    (r.errors.length?" "+r.errors.join(" "):"");
+  renderProducts(); renderSheet(); saveDraft(); toast(add.length+" products added.");
+});
+$("sampleBtn").addEventListener("click",function(){
+  state=C.sampleState(); renderAll(); saveDraft(); toast("Sample shop loaded. Edit it into your own.");
+});
+$("addBtn").addEventListener("click",function(){
+  if(state.products.length>=C.MAX_PRODUCTS){ toast("Limit is "+C.MAX_PRODUCTS+" products."); return; }
+  state.products.push(C.sanitizeProduct({})); renderProducts(); renderSheet(); saveDraft();
+});
+$("clearBtn").addEventListener("click",function(){
+  if(!clearArmed){ clearArmed=true; this.textContent="Tap again to remove all";
+    var btn=this; setTimeout(function(){clearArmed=false;btn.textContent="Remove all";},3000); return; }
+  clearArmed=false; this.textContent="Remove all";
+  state.products=[C.sanitizeProduct({})]; renderProducts(); renderSheet(); saveDraft(); toast("All products removed.");
+});
+
+function download(name,blob){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+var THEME_HEX={red:"#b3231b",green:"#1d7a3a",blue:"#1756a9",gold:"#a86e08"};
+function drawTag(ctx,p,x,y,w,h){
+  var col=THEME_HEX[state.theme], d=C.discountPct(p.price,p.oldPrice);
+  ctx.save();
+  ctx.fillStyle="#fffdf7"; ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle="#cbbf9f"; ctx.lineWidth=3; ctx.setLineDash([14,10]);
+  ctx.strokeRect(x+8,y+8,w-16,h-16); ctx.setLineDash([]);
+  ctx.textAlign="center"; var cx=x+w/2, cy=y+h*0.16;
+  if(d>0&&state.showBadge){
+    ctx.fillStyle=col; var bw=w*0.34,bh=h*0.13;
+    ctx.beginPath(); ctx.roundRect(x+w-bw-18,y+18,bw,bh,14); ctx.fill();
+    ctx.fillStyle="#ffffff"; ctx.font="900 "+Math.round(bh*0.58)+"px Arial";
+    ctx.fillText("-"+d+"%",x+w-bw/2-18,y+18+bh*0.72);
+  }
+  if(state.showShop&&state.shopName){
+    ctx.fillStyle="#6f6450"; ctx.font="700 "+Math.round(w*0.045)+"px Arial";
+    ctx.fillText(state.shopName.toUpperCase(),cx,cy); cy+=h*0.09;
+  }
+  ctx.fillStyle="#221d14";
+  var name=p.name||"Product name", fs=Math.round(w*0.085);
+  ctx.font="800 "+fs+"px Arial";
+  while(ctx.measureText(name).width>w-70&&fs>22){ fs-=4; ctx.font="800 "+fs+"px Arial"; }
+  ctx.fillText(name,cx,cy+h*0.05); cy+=h*0.13;
+  if(p.unit){ ctx.fillStyle="#6f6450"; ctx.font="400 "+Math.round(w*0.05)+"px Arial";
+    ctx.fillText(p.unit,cx,cy); cy+=h*0.08; }
+  if(d>0){ ctx.fillStyle="#6f6450"; ctx.font="400 "+Math.round(w*0.062)+"px Arial";
+    var old=C.fmtPrice(p.oldPrice,state.currency);
+    ctx.fillText(old,cx,cy+h*0.04);
+    var tw=ctx.measureText(old).width;
+    ctx.strokeStyle="#6f6450"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-tw/2,cy+h*0.015); ctx.lineTo(cx+tw/2,cy+h*0.015); ctx.stroke();
+    cy+=h*0.11;
+  }
+  ctx.fillStyle=col;
+  var price=p.price==null?"-":C.fmtPrice(p.price,state.currency);
+  var pf=Math.round(w*0.17); ctx.font="900 "+pf+"px Georgia, serif";
+  while(ctx.measureText(price).width>w-60&&pf>30){ pf-=6; ctx.font="900 "+pf+"px Georgia, serif"; }
+  ctx.fillText(price,cx,cy+h*0.14); cy+=h*0.2;
+  if(d>0&&state.showSave){ ctx.fillStyle="#1d7a3a"; ctx.font="700 "+Math.round(w*0.052)+"px Arial";
+    ctx.fillText("You save "+C.fmtPrice(p.oldPrice-p.price,state.currency),cx,cy); cy+=h*0.08; }
+  if(p.note){ ctx.fillStyle="#6f6450"; ctx.font="400 "+Math.round(w*0.048)+"px Arial";
+    ctx.fillText(p.note,cx,cy); }
+  ctx.restore();
+}
+$("pngBtn").addEventListener("click",function(){
+  var tags=C.expandTags(state.products).filter(function(p){return p.name;});
+  if(!tags.length){ toast("Add at least one named product first."); return; }
+  var size=C.SIZES[state.size], perPage=size.cols*size.rows;
+  var pages=Math.ceil(tags.length/perPage);
+  for(var pg=0;pg<pages;pg++){
+    var canvas=document.createElement("canvas"); canvas.width=2480; canvas.height=3508;
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,2480,3508);
+    var margin=90, gap=36;
+    var tw=(2480-margin*2-gap*(size.cols-1))/size.cols;
+    var th=(3508-margin*2-gap*(size.rows-1))/size.rows;
+    tags.slice(pg*perPage,(pg+1)*perPage).forEach(function(p,i){
+      var col=i%size.cols,row=Math.floor(i/size.cols);
+      drawTag(ctx,p,margin+col*(tw+gap),margin+row*(th+gap),tw,th);
+    });
+    (function(pageNo){
+      canvas.toBlob(function(blob){
+        download("price-tags-a4"+(pages>1?"-page-"+pageNo:"")+".png",blob);
+      },"image/png");
+    })(pg+1);
+  }
+  toast(pages>1?pages+" A4 pages downloading.":"A4 tag sheet downloading.");
+});
+$("printBtn").addEventListener("click",function(){ window.print(); });
+$("copyBtn").addEventListener("click",function(){
+  var text=C.priceListText(state);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Price list copied.");},
+      function(){toast("Copy failed, use WhatsApp share instead.");});
+  } else toast("Copy is not available in this browser.");
+});
+$("csvBtn").addEventListener("click",function(){
+  download("price-tags.csv",new Blob([C.csvText(state)],{type:"text/csv"}));
+  toast("CSV downloaded.");
+});
+function loadSets(){ try{ return C.sanitizeSets(JSON.parse(localStorage.getItem(SETS_KEY)||"[]")); }catch(e){ return []; } }
+function renderSets(){
+  var sets=loadSets(), host=$("setList"); host.innerHTML="";
+  if(!sets.length){ host.innerHTML='<li>No saved sets yet.</li>'; return; }
+  sets.forEach(function(s,idx){
+    var li=document.createElement("li");
+    li.innerHTML='<span><strong>'+esc(s.name)+'</strong><br>'+s.state.products.length+' products</span>';
+    var load=document.createElement("button"); load.type="button"; load.className="btn small"; load.textContent="Load";
+    load.addEventListener("click",function(){ state=C.sanitizeState(s.state); renderAll(); saveDraft(); toast("Loaded "+s.name+"."); });
+    var del=document.createElement("button"); del.type="button"; del.className="btn small del"; del.textContent="Delete";
+    del.addEventListener("click",function(){
+      if(del.dataset.armed){ var cur=loadSets(); cur.splice(idx,1);
+        try{localStorage.setItem(SETS_KEY,JSON.stringify(cur));}catch(e){}
+        renderSets(); toast("Set deleted.");
+      } else { del.dataset.armed="1"; del.textContent="Sure?";
+        setTimeout(function(){del.dataset.armed="";del.textContent="Delete";},3000); }
+    });
+    var span=document.createElement("span"); span.appendChild(load); span.appendChild(document.createTextNode(" ")); span.appendChild(del);
+    li.appendChild(span); host.appendChild(li);
+  });
+}
+$("saveSetBtn").addEventListener("click",function(){
+  var name=C.cleanText($("setName").value,50)||state.shopName||"My price tags";
+  var sets=loadSets();
+  sets.unshift({name:name,savedAt:new Date().toISOString(),state:C.sanitizeState(state)});
+  sets=sets.slice(0,C.MAX_SETS);
+  try{ localStorage.setItem(SETS_KEY,JSON.stringify(sets)); }catch(e){ toast("Browser storage is full."); return; }
+  $("setName").value=""; renderSets(); toast("Saved set: "+name);
+});
+$("backupBtn").addEventListener("click",function(){
+  download("price-tags-backup.json",new Blob([JSON.stringify(
+    {app:"dtz-price-tag-maker",version:1,state:C.sanitizeState(state),sets:loadSets()},null,2)],
+    {type:"application/json"}));
+  toast("Backup downloaded. Keep it safe.");
+});
+$("restoreBtn").addEventListener("click",function(){ $("restoreFile").click(); });
+$("restoreFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f) return;
+  f.text().then(function(t){
+    var data=JSON.parse(t);
+    if(!data||data.app!=="dtz-price-tag-maker") throw new Error("bad file");
+    state=C.sanitizeState(data.state);
+    try{ localStorage.setItem(SETS_KEY,JSON.stringify(C.sanitizeSets(data.sets))); }catch(e){}
+    renderAll(); renderSets(); saveDraft(); toast("Backup restored.");
+  }).catch(function(){ toast("That file is not a price tag backup."); });
+});
+renderAll(); renderSets();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
