@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Checker Online Free - Check English Grammar, Spelling and Punctuation | Dark Tech Zone</title>
+<meta name="description" content="Check English grammar, spelling and punctuation free in your browser before you send an email, application or assignment. One-click fixes, readability score, nothing uploaded, no signup.">
+<meta name="keywords" content="grammar checker, english grammar check online free, spelling checker, punctuation checker, proofreader online, grammar check for email">
+<link rel="canonical" href="https://darktechzon.site/grammar-checker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grammar Checker Studio - Free English Grammar, Spelling and Punctuation Check">
+<meta property="og:description" content="Paste your email, application or assignment and fix grammar, spelling and punctuation mistakes with one click. Free, no signup, your text never leaves your browser.">
+<meta property="og:url" content="https://darktechzon.site/grammar-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Grammar Checker Studio","url":"https://darktechzon.site/grammar-checker-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free in-browser English grammar, spelling and punctuation checker with one-click fixes and readability score, no signup."}</script>
+<style>
+/* Hallmark · genre: editorial · theme: red-pencil proof desk · stamp: tokens-only, no gradients, sentence-case labels · waive: splash block is shared DTZ snippet (own colours) */
+:root{
+--paper:#f4efe4;--card:#fdfbf5;--ink:#262019;--muted:#6d6353;--line:#ddd2ba;
+--accent:#a62b1f;--accent-ink:#ffffff;--green:#1e6b3a;--amber:#9a6a08;--blue:#1d4e89;
+--mark-grammar:#f6d7d2;--mark-spelling:#f3e2ae;--mark-punctuation:#d7e5f2;--mark-style:#e2ecd4;
+--radius:14px;--radius-s:9px;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-serif:Georgia,"Times New Roman",serif;
+--shadow:0 10px 28px rgba(60,45,20,.13);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+header.top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+header.top .brand{font-weight:800;letter-spacing:.04em}
+header.top .brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding:18px 0 6px}
+.hero h1{font-family:var(--font-serif);font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 8px;overflow-wrap:break-word}
+.hero p{max-width:68ch;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.panel h2{font-family:var(--font-serif);font-size:21px;margin:0 0 6px}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+textarea{width:100%;min-height:300px;padding:13px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);color:var(--ink);font-family:var(--font-serif);font-size:17px;line-height:1.65;resize:vertical}
+select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);color:var(--ink);font-family:var(--font);font-size:15px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-s);padding:10px 15px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.green{background:var(--green);border-color:var(--green);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.chip:hover{border-color:var(--accent)}
+.checkline{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-top:12px}
+.checkline input{width:18px;height:18px}
+.verdict{font-family:var(--font-serif);font-size:19px;margin:14px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:var(--radius-s);padding:9px 11px;background:var(--paper)}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.preview{border:1px solid var(--line);border-radius:var(--radius-s);background:var(--paper);padding:13px;font-family:var(--font-serif);font-size:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+mark{border-radius:3px;padding:0 2px;color:inherit}
+mark.grammar{background:var(--mark-grammar)}mark.spelling{background:var(--mark-spelling)}
+mark.punctuation{background:var(--mark-punctuation)}mark.style{background:var(--mark-style)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.findings{display:flex;flex-direction:column;gap:9px;max-height:560px;overflow:auto;padding-right:2px}
+.finding{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:var(--radius-s);padding:10px 12px;background:var(--card)}
+.finding.grammar{border-left-color:var(--accent)}.finding.spelling{border-left-color:var(--amber)}
+.finding.punctuation{border-left-color:var(--blue)}.finding.style{border-left-color:var(--green)}
+.finding .cat{font-size:12px;font-weight:800;color:var(--muted)}
+.finding .ex{font-family:var(--font-serif);font-weight:700;margin:2px 0}
+.finding .msg{font-size:14px;color:var(--muted)}
+.finding .fixbtn{margin-top:7px;border:1px solid var(--green);color:var(--green);background:var(--card);border-radius:var(--radius-s);padding:6px 11px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:14px}
+.finding .fixbtn:hover{background:var(--green);color:var(--accent-ink)}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius-s);padding:16px;text-align:center}
+.section{margin-top:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.cols .panel{box-shadow:none}
+.cols h3{margin:0 0 6px;font-size:16px}
+.cols p,.cols li{color:var(--muted);font-size:14px}
+.cols ul{margin:6px 0;padding-left:18px}
+.recent{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.recent button{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-s);padding:9px 12px;cursor:pointer;font-family:var(--font);color:var(--ink);font-size:14px}
+.recent button:hover{border-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+footer{margin-top:30px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">DARK TECH ZONE<small>Learn. Build. Secure.</small></div>
+</header>
+<section class="hero">
+<h1>Check your English before you send it.</h1>
+<p>Paste an email, job application or assignment. Grammar, spelling and punctuation mistakes are marked in your browser, each with a one-click fix. Free, no signup, and your text is never uploaded.</p>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h2>Your text</h2>
+<p class="sub">Type or paste below, or load a sample with real mistakes to see how it works.</p>
+<div class="chiprow">
+<button class="chip" id="sampleEmailBtn" type="button">Sample: client email</button>
+<button class="chip" id="sampleJobBtn" type="button">Sample: job application</button>
+<button class="chip" id="sampleAssignBtn" type="button">Sample: assignment</button>
+</div>
+<label for="inputText">English text to check</label>
+<textarea id="inputText" placeholder="Paste your email, application or assignment here..."></textarea>
+<label for="mode">Checking level</label>
+<select id="mode">
+<option value="full">Full check: grammar, spelling, punctuation and style</option>
+<option value="essential">Essential: grammar, spelling and punctuation only</option>
+</select>
+<label class="checkline"><input type="checkbox" id="autoCheck" checked> Check automatically while I type</label>
+<div class="row">
+<button class="btn primary" id="checkBtn" type="button">Check now</button>
+<button class="btn green" id="fixAllBtn" type="button">Fix all safe mistakes</button>
+<button class="btn" id="undoBtn" type="button">Undo fix</button>
+</div>
+<div class="row">
+<button class="btn" id="copyBtn" type="button">Copy corrected text</button>
+<button class="btn" id="downloadBtn" type="button">Download .txt</button>
+<button class="btn" id="waBtn" type="button">Share on WhatsApp</button>
+<button class="btn" id="clearBtn" type="button">Clear</button>
+</div>
+<p class="verdict" id="verdict">Paste some text and press Check now.</p>
+<div class="stats" id="stats"></div>
+<p class="note">This is a rule-based checker, not AI. It catches common grammar, spelling and punctuation mistakes, including ones Pakistani writers make often, but it will not catch everything. Always read your final text once yourself.</p>
+</section>
+
+<section class="panel">
+<h2>Mistakes and fixes</h2>
+<p class="sub" id="findingsSub">Nothing checked yet.</p>
+<div class="preview" id="preview">Your highlighted text will appear here.</div>
+<div class="legend">
+<span><i style="background:var(--mark-grammar)"></i>Grammar</span>
+<span><i style="background:var(--mark-spelling)"></i>Spelling</span>
+<span><i style="background:var(--mark-punctuation)"></i>Punctuation</span>
+<span><i style="background:var(--mark-style)"></i>Style</span>
+</div>
+<div class="findings" id="findings" style="margin-top:14px"></div>
+</section>
+</div>
+
+<section class="panel section">
+<h2>What it catches</h2>
+<div class="cols">
+<div class="panel"><h3>Grammar</h3><ul>
+<li>He go, they is, I are and other subject-verb mistakes</li>
+<li>Its and it is, your and you are, their and there</li>
+<li>Did went, should of, more better, a hour, an university</li>
+<li>Discuss about, return back, today morning, myself Ahmed</li>
+</ul></div>
+<div class="panel"><h3>Spelling and punctuation</h3><ul>
+<li>Recieve, seperate, adress, tommorow and 150 more common slips</li>
+<li>Dont, cant and other missing apostrophes</li>
+<li>Doubled words, double spaces, space before a comma</li>
+<li>Missing capital letters and missing full stop at the end</li>
+</ul></div>
+<div class="panel"><h3>Style and readability</h3><ul>
+<li>Very long sentences that are hard to follow</li>
+<li>Passive voice and wordy phrases like in order to</li>
+<li>Reading ease score and school grade level</li>
+<li>Word count, sentence count and reading time</li>
+</ul></div>
+</div>
+</section>
+
+<section class="panel section">
+<h2>Recent checks</h2>
+<p class="sub">Saved only in this browser on this device. Nothing is uploaded.</p>
+<div class="recent" id="recentList"></div>
+<div class="row"><button class="btn" id="clearRecentBtn" type="button">Clear recent checks</button></div>
+</section>
+
+<footer>
+<p>DTZ Grammar Checker Studio by <a href="https://darktechzon.site/">Dark Tech Zone</a>. Free English grammar, spelling and punctuation checker. Your text stays in your browser.</p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<script id="core">
+(function(){
+'use strict';
+var SAMPLES={
+email:"Dear Sir,\n\nMyself Ahmed and i am writing to discuss about your new website. Your going to love the design because its very modern and more better then the old one. We will recieve the payment tommorow and then we can start the work.\n\nHe go to the office daily and he don't miss any meeting. Their is only one problem: the photos is not ready yet. Please advice me what to do, and kindly return back the signed form untill Friday.\n\nThank you for your time",
+job:"Respected Manager,\n\nI am apply for the sales job in your company. I have three year experience and I can to handle customers very well. Me and my friend worked together in a shop where we was responsible for daily sales.\n\nI am a honest and hardworking person. I did went to many interviews but nobody gave me a chance. Theirfore I request you to give me one opportunity. I will proof my self in one month.\n\nYours sincerely,\nBilal",
+assignment:"Photosynthesis is the process by which plants make there own food. It is a very unique process and it happen in the leaves of the plant. The plant uses sunlight, water and air to make food. This process was discovered by scientists many years ago and it is very important for all living things on earth because it produce oxygen which we breath every day and without this oxygen no human or animal can survive on this planet for a long time."
+};
+var SPELL={recieve:'receive',recieved:'received',seperate:'separate',adress:'address',occured:'occurred',untill:'until',wich:'which',thier:'their',freind:'friend',goverment:'government',enviroment:'environment',definately:'definitely',neccessary:'necessary',accomodate:'accommodate',embarass:'embarrass',existance:'existence',independant:'independent',knowlege:'knowledge',libary:'library',maintanance:'maintenance',noticable:'noticeable',posession:'possession',preferance:'preference',publically:'publicly',refering:'referring',rember:'remember',requirment:'requirement',rythm:'rhythm',succesful:'successful',tendancy:'tendency',tommorow:'tomorrow',truely:'truly',wierd:'weird',writen:'written',langauge:'language',grammer:'grammar',experiance:'experience',managment:'management',developement:'development',improvment:'improvement',availible:'available',basicly:'basically',begining:'beginning',beleive:'believe',calender:'calendar',changable:'changeable',collegue:'colleague',comming:'coming',completly:'completely',concious:'conscious',disapear:'disappear',dissapoint:'disappoint',equipement:'equipment',finaly:'finally',foriegn:'foreign',fourty:'forty',happyness:'happiness',happend:'happened',immediatly:'immediately',interupt:'interrupt',millenium:'millennium',mispell:'misspell',occassion:'occasion',peice:'piece',pronounciation:'pronunciation',reccomend:'recommend',refered:'referred',relevent:'relevant',religous:'religious',repitition:'repetition',secratary:'secretary',sieze:'seize',similiar:'similar',speach:'speech',succes:'success',suprise:'surprise',threshhold:'threshold',tounge:'tongue',transfered:'transferred',vehical:'vehicle',writting:'writing',yeild:'yield',aggresive:'aggressive',apparantly:'apparently',arguement:'argument',beatiful:'beautiful',theirfore:'therefore',therefor:'therefore',alot:'a lot',aswell:'as well',inspite:'in spite',eachother:'each other',cant:"can't",dont:"don't",wont:"won't",isnt:"isn't",didnt:"didn't",doesnt:"doesn't",havent:"haven't",couldnt:"couldn't",shouldnt:"shouldn't",wouldnt:"wouldn't",thats:"that's",whats:"what's",im:"I'm",ive:"I've",youre:"you're",theyre:"they're",weve:"we've",gonna:'going to',wanna:'want to',kinda:'kind of',dunno:"don't know",plz:'please',pls:'please',thnx:'thanks',bcoz:'because',becoz:'because',wid:'with',frm:'from',abt:'about',ppl:'people',msg:'message',pic:'picture',pics:'pictures',bro:'brother',sis:'sister',gud:'good',nyc:'nice',awsm:'awesome',vry:'very',hw:'how',wat:'what',dis:'this',dat:'that',da:'the',u:'you',ur:'your',r:'are',y:'why',k:'okay',tmrw:'tomorrow',fyn:'fine',sry:'sorry',welcom:'welcome',wellcome:'welcome',congrats:'congratulations',congratulation:'congratulations',inshallah:'InshaAllah',mashallah:'MashaAllah',alhamdulillah:'Alhamdulillah',jazakallah:'JazakAllah',assalamualaikum:'Assalamu alaikum',walaikumassalam:'Wa alaikum assalam'};
+var THIRD={go:'goes',do:'does',have:'has',say:'says',make:'makes',take:'takes',come:'comes',give:'gives',get:'gets',see:'sees',know:'knows',think:'thinks',want:'wants',need:'needs',work:'works',play:'plays',live:'lives',like:'likes',love:'loves',speak:'speaks',write:'writes',send:'sends',bring:'brings',buy:'buys',teach:'teaches',study:'studies',try:'tries',watch:'watches',wash:'washes',fix:'fixes',pass:'passes',miss:'misses',catch:'catches',fly:'flies',cry:'cries',carry:'carries',worry:'worries',start:'starts',finish:'finishes',help:'helps',call:'calls',ask:'asks',answer:'answers',look:'looks',use:'uses',find:'finds',tell:'tells',become:'becomes',leave:'leaves',feel:'feels',mean:'means',keep:'keeps',begin:'begins',show:'shows',hear:'hears',run:'runs',move:'moves',believe:'believes',hold:'holds',happen:'happens',provide:'provides',sit:'sits',stand:'stands',lose:'loses',pay:'pays',meet:'meets',continue:'continues',learn:'learns',change:'changes',lead:'leads',understand:'understands',follow:'follows',stop:'stops',create:'creates',allow:'allows',add:'adds',spend:'spends',grow:'grows',open:'opens',walk:'walks',win:'wins',offer:'offers',remember:'remembers',consider:'considers',appear:'appears',wait:'waits',serve:'serves',die:'dies',build:'builds',stay:'stays',fall:'falls',reach:'reaches',remain:'remains',produce:'produces',use:'uses',apply:'applies',handle:'handles'};
+var PAST={went:'go',came:'come',saw:'see',took:'take',gave:'give',got:'get',made:'make',said:'say',told:'tell',bought:'buy',brought:'bring',taught:'teach',thought:'think',wrote:'write',spoke:'speak',sent:'send',paid:'pay',met:'meet',left:'leave',felt:'feel',found:'find',knew:'know',began:'begin',ran:'run',sat:'sit',stood:'stand',lost:'lose',won:'win',ate:'eat',drank:'drink',drove:'drive',flew:'fly',forgot:'forget',chose:'choose',broke:'break',wore:'wear',grew:'grow',threw:'throw',caught:'catch',sold:'sell',built:'build',spent:'spent',kept:'keep',slept:'sleep',did:'do',had:'have',was:'be',were:'be',applied:'apply',handled:'handle'};
+PAST.spent='spend';
+var PARTICIPLE='made done seen taken given written spoken broken chosen driven forgotten grown thrown worn built sent paid sold told taught thought brought bought caught kept left met read said sat stood understood won lost found heard held led meant run set shut spent slept felt become come gone known shown drawn eaten fallen hidden beaten bitten blown frozen stolen woken torn sworn shaken discovered invented created designed used called named completed finished opened closed developed produced provided required allowed included based'.split(' ');
+function capLike(orig,rep){if(!rep)return rep;if(orig&&orig[0]===orig[0].toUpperCase()&&orig[0]!==orig[0].toLowerCase())return rep[0].toUpperCase()+rep.slice(1);return rep;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function wordsOf(text){return (String(text||'').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]);}
+function sentencesOf(text){var out=[],re=/[^.!?\n]+[.!?]+["')\]]*\s*|[^.!?\n]+$/g,m;while((m=re.exec(text))){if(m[0].trim())out.push({text:m[0],start:m.index,end:m.index+m[0].length});if(m.index===re.lastIndex)re.lastIndex++;}return out;}
+function syllables(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]e|ed|es)$/,'').replace(/^y/,'');var m=w.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1);}
+function stats(text){text=String(text||'');var w=wordsOf(text),s=sentencesOf(text),syl=w.reduce(function(a,x){return a+syllables(x);},0);
+var avg=s.length?w.length/s.length:0;var flesch=w.length&&s.length?206.835-1.015*avg-84.6*(syl/w.length):0;
+var grade=w.length&&s.length?0.39*avg+11.8*(syl/w.length)-15.59:0;
+var longest=s.reduce(function(a,x){return Math.max(a,wordsOf(x.text).length);},0);
+return{words:w.length,sentences:s.length,chars:text.length,avgSentence:Math.round(avg*10)/10,
+readingMinutes:Math.max(0,Math.round(w.length/200*10)/10),flesch:Math.round(flesch),
+grade:Math.max(0,Math.round(grade*10)/10),longestSentence:longest};}
+function readingLabel(f){if(f>=80)return'very easy to read';if(f>=65)return'easy to read';if(f>=50)return'fairly easy to read';if(f>=35)return'somewhat hard to read';return'hard to read';}
+function checkText(text,opts){text=String(text||'');opts=opts||{};var style=opts.style!==false;var F=[];
+function add(start,end,cat,rule,msg,fix){if(start<0||end<start||start>text.length)return;F.push({start:start,end:Math.min(end,text.length),category:cat,rule:rule,message:msg,fix:(fix===undefined?null:fix),excerpt:text.slice(start,Math.min(end,text.length))});}
+function scan(re,cat,rule,msg,fixFn){var m;re.lastIndex=0;while((m=re.exec(text))){var fix=fixFn?fixFn(m):null;if(fix!==false)add(m.index,m.index+m[0].length,cat,rule,typeof msg==='function'?msg(m):msg,fix);if(m.index===re.lastIndex)re.lastIndex++;}}
+/* phrase rules: [regex, replacement-with-$1, category, message] */
+var PHRASES=[
+[/\bmore better then\b/gi,'better than','grammar','Say better than.'],
+[/\bthere own\b/gi,'their own','grammar','Use their to show belonging.'],
+[/\b(we|I|they|you) breath\b/gi,'$1 breathe','grammar','Breathe is the verb, breath is the noun.'],
+[/\bto breath\b/gi,'to breathe','grammar','Breathe is the verb, breath is the noun.'],
+[/\bdiscuss about\b/gi,'discuss','grammar','Discuss already means talk about, so about is not needed.'],
+[/\breturn back\b/gi,'return','grammar','Return already means go back, so back is not needed.'],
+[/\brepeat again\b/gi,'repeat','grammar','Repeat already means do again.'],
+[/\btoday morning\b/gi,'this morning','grammar','Say this morning, not today morning.'],
+[/\byesterday night\b/gi,'last night','grammar','Say last night, not yesterday night.'],
+[/\btoday night\b/gi,'tonight','grammar','Say tonight, not today night.'],
+[/\bcousin (brother|sister)\b/gi,'cousin','style','In standard English, cousin alone is enough.'],
+[/\bI am agree\b/gi,'I agree','grammar','Agree is a verb here, so I agree is correct.'],
+[/\bcope up with\b/gi,'cope with','grammar','Say cope with, not cope up with.'],
+[/\bprefer (\w+) than\b/gi,'prefer $1 to','grammar','Use prefer ... to, not prefer ... than.'],
+[/\bmarried with\b/gi,'married to','grammar','Say married to a person.'],
+[/\bangry on\b/gi,'angry with','grammar','Say angry with a person.'],
+[/\breach at\b/gi,'reach','grammar','Reach does not need at before a place.'],
+[/\barrive to\b/gi,'arrive at','grammar','Say arrive at a place, or arrive in a city.'],
+[/\blisten me\b/gi,'listen to me','grammar','Listen needs to before the person.'],
+[/\bexplain me\b/gi,'explain to me','grammar','Say explain to me.'],
+[/\btell to me\b/gi,'tell me','grammar','Tell does not need to before me.'],
+[/\bshould of\b/gi,'should have','grammar','Say should have, not should of.'],
+[/\bcould of\b/gi,'could have','grammar','Say could have, not could of.'],
+[/\bwould of\b/gi,'would have','grammar','Say would have, not would of.'],
+[/\bmust of\b/gi,'must have','grammar','Say must have, not must of.'],
+[/\bbetween you and I\b/gi,'between you and me','grammar','After between, use me, not I.'],
+[/\bmore (better|worse|faster|slower|bigger|smaller|easier|harder|happier|stronger|weaker|cheaper|richer|poorer|older|younger|longer|shorter|higher|lower|greater)\b/gi,'$1','grammar','Do not use more with a comparative word like better.'],
+[/\bmost (best|worst|fastest|slowest|biggest|smallest|easiest|hardest|happiest|strongest|weakest|cheapest|richest|oldest|youngest|longest|shortest|highest|lowest|greatest)\b/gi,'$1','grammar','Do not use most with a superlative word like best.'],
+[/\bvery (unique|perfect|complete|dead|impossible|certain)\b/gi,'$1','grammar','Words like unique cannot be very.'],
+[/\bplease advice me\b/gi,'please advise me','grammar','Advise is the verb, advice is the noun.'],
+[/\bmy advise\b/gi,'my advice','grammar','Advice is the noun here.'],
+[/\bwill effect\b/gi,'will affect','grammar','Affect is the verb, effect is usually the noun.'],
+[/\ban affect\b/gi,'an effect','grammar','Effect is the noun here.'],
+[/\b(better|worse|more|less|faster|slower|bigger|smaller|higher|lower|greater|rather) then\b/gi,'$1 than','grammar','Use than for comparisons, then for time.'],
+[/\btheir (is|are|was|were)\b/gi,'there $1','grammar','Use there to say something exists.'],
+[/\btheir (going|coming|doing)\b/gi,"they're $1",'grammar',"Use they're for they are."],
+[/\bthere (book|name|house|car|phone|job|work|friend|family|school|office)\b/gi,'their $1','grammar','Use their to show belonging.'],
+[/\bthey're (book|name|house|car|phone|job|work|friend|family|school|office)\b/gi,'their $1','grammar','Use their to show belonging.'],
+[/\byour (welcome|going|coming|doing|very|so|not|right|wrong|happy|sure|ready|late|early)\b/gi,"you're $1",'grammar',"Use you're for you are."],
+[/\byou're (book|name|phone|house|car|job|work|friend|family|school|office)\b/gi,'your $1','grammar','Use your to show belonging.'],
+[/\bits (a|an|the|very|not|going|time to)\b/gi,"it's $1",'grammar',"Use it's for it is."],
+[/\bit's (own|name|price|color|colour|size|weight|height|length|value|quality|purpose)\b/gi,'its $1','grammar','Use its to show belonging.'],
+[/\b(can|could|will|would|shall|should|may|might|must) to (\w+)\b/gi,'$1 $2','grammar','After can, will, should and must, use the verb directly without to.'],
+[/\bI am having (a|an|the) (car|shop|house|bike|phone|laptop|job)\b/gi,'I have $1 $2','grammar','For things you own, say I have, not I am having.'],
+[/\bthree year experience\b/gi,'three years of experience','grammar','Say three years of experience.'],
+[/\b(\d+) year experience\b/gi,'$1 years of experience','grammar','Say years of experience.'],
+[/\bI am apply\b/gi,'I am applying','grammar','After I am, use the -ing form, or say I apply.'],
+[/\bproof my self\b/gi,'prove myself','grammar','Prove is the verb, and myself is one word.'],
+[/\bmy self\b/gi,'myself','spelling','Myself is one word.'],
+[/\byour self\b/gi,'yourself','spelling','Yourself is one word.'],
+[/\bin order to\b/gi,'to','style','Shorter and clearer: just to.'],
+[/\bdue to the fact that\b/gi,'because','style','Shorter and clearer: because.'],
+[/\bin the event that\b/gi,'if','style','Shorter and clearer: if.'],
+[/\bat this point in time\b/gi,'now','style','Shorter and clearer: now.'],
+[/\bhas the ability to\b/gi,'can','style','Shorter and clearer: can.'],
+[/\bhave the ability to\b/gi,'can','style','Shorter and clearer: can.'],
+[/\ba large number of\b/gi,'many','style','Shorter and clearer: many.'],
+[/\bin spite of the fact that\b/gi,'although','style','Shorter and clearer: although.'],
+[/\bwith regard to\b/gi,'about','style','Shorter and clearer: about.'],
+[/\bfor the purpose of\b/gi,'for','style','Shorter and clearer: for.'],
+[/\bin the near future\b/gi,'soon','style','Shorter and clearer: soon.'],
+[/\bon a daily basis\b/gi,'daily','style','Shorter and clearer: daily.'],
+[/\bmake a decision\b/gi,'decide','style','Shorter and clearer: decide.'],
+[/\btake into consideration\b/gi,'consider','style','Shorter and clearer: consider.'],
+[/\beach and every\b/gi,'each','style','Each already covers every.'],
+[/\bfirst and foremost\b/gi,'first','style','First is enough.'],
+[/\bfree gift\b/gi,'gift','style','A gift is already free.'],
+[/\bpast history\b/gi,'history','style','History is already in the past.'],
+[/\bvarious different\b/gi,'various','style','Various already means different kinds.'],
+[/\bjoin together\b/gi,'join','style','Join already means together.'],
+[/\bend result\b/gi,'result','style','Result is enough.']
+];
+PHRASES.forEach(function(p){if(p[2]==='style'&&!style)return;scan(p[0],p[2],'phrase',p[3],function(m){var rep=p[1];for(var i=1;i<m.length;i++)rep=rep.replace('$'+i,m[i]||'');return capLike(m[0],rep);});});
+/* myself Ahmed at start */
+scan(/(^|\n)\s*myself ([A-Za-z]+)/gi,'grammar','myself-name','Introduce yourself with I am, not myself.',function(m){return m[0].replace(/myself ([A-Za-z]+)/i,function(_,n){return 'I am '+n[0].toUpperCase()+n.slice(1);});});
+scan(/(^|[.!?]\s+)me and my (\w+)/gi,'grammar','me-and-my','Put the other person first and use I.',function(m){return m[1]+'My '+m[2]+' and I';});
+/* subject-verb */
+scan(/\b(he|she|it) ([a-z]+)\b/gi,'grammar','subject-verb',function(m){return 'With '+m[1].toLowerCase()+', the verb usually ends in s: '+m[1].toLowerCase()+' '+THIRD[m[2].toLowerCase()]+'.';},function(m){var v=THIRD[m[2].toLowerCase()];if(!v||m[2].toLowerCase()===v)return false;return capLike(m[0],m[1]+' '+v);});
+scan(/\b(they|we|you) (is|was|has|does)\b/gi,'grammar','subject-verb','With they, we or you, use are, were, have or do.',function(m){var map={is:'are',was:'were',has:'have',does:'do'};return capLike(m[0],m[1]+' '+map[m[2].toLowerCase()]);});
+scan(/\b(they|we|you) doesn't\b/gi,'grammar','subject-verb',"With they, we or you, use don't.",function(m){return capLike(m[0],m[1]+" don't");});
+scan(/\bI (is|are|has|does)\b/g,'grammar','subject-verb','With I, use am, have or do.',function(m){var map={is:'am',are:'am',has:'have',does:'do'};return 'I '+map[m[1].toLowerCase()];});
+scan(/\bI doesn't\b/g,'grammar','subject-verb',"With I, use don't.",function(){return "I don't";});
+scan(/\b(he|she|it) don't\b/gi,'grammar','subject-verb',"With he, she or it, use doesn't.",function(m){return capLike(m[0],m[1]+" doesn't");});
+scan(/\b(he|she|it) (are|have)\b/gi,'grammar','subject-verb','With he, she or it, use is or has.',function(m){var map={are:'is',have:'has'};return capLike(m[0],m[1]+' '+map[m[2].toLowerCase()]);});
+scan(/\b(the photos|the people|the students|the children|the men|the women) (is|was|has)\b/gi,'grammar','subject-verb','This subject is plural, so use are, were or have.',function(m){var map={is:'are',was:'were',has:'have'};return capLike(m[0],m[1]+' '+map[m[2].toLowerCase()]);});
+/* did + past */
+scan(/\bdid (\w+)\b/gi,'grammar','did-past',function(m){return 'After did, use the base verb: did '+PAST[m[1].toLowerCase()]+'.';},function(m){var v=PAST[m[1].toLowerCase()];if(!v)return false;return capLike(m[0],'did '+v);});
+/* a / an */
+var AN_WORDS=/^(hour|honest|honour|honor|heir)/i, A_WORDS=/^(university|united|unique|unit|user|useful|european|one|once|eulogy)/i;
+scan(/\ba ([A-Za-z]+)/g,'grammar','a-an','Use an before a vowel sound.',function(m){var w=m[1];if(AN_WORDS.test(w)||(/^[aeiou]/i.test(w)&&!A_WORDS.test(w)))return capLike(m[0],'an '+w);return false;});
+scan(/\ban ([A-Za-z]+)/g,'grammar','a-an','Use a before a consonant sound.',function(m){var w=m[1];if(A_WORDS.test(w)||(!/^[aeiou]/i.test(w)&&!AN_WORDS.test(w)))return capLike(m[0],'a '+w);return false;});
+/* doubled words */
+scan(/\b(\w+)(\s+)\1\b/gi,'grammar','doubled-word',function(m){return 'The word '+m[1]+' is written twice.';},function(m){return m[1];});
+/* spelling dictionary + chat shorthand */
+scan(/\b[A-Za-z][A-Za-z']*\b/g,'spelling','spelling',function(m){return 'Spelling: '+m[0]+' should be '+capLike(m[0],SPELL[m[0].toLowerCase()])+'.';},function(m){var rep=SPELL[m[0].toLowerCase()];if(!rep)return false;if(m[0].toLowerCase()==='ill'&&!/^(ill|i'll)$/i.test(m[0]))return false;return capLike(m[0],rep);});
+/* standalone i */
+scan(/(^|\s)i(\s|[,.!?;:])/g,'grammar','standalone-i','The word I is always capital.',function(m){return m[0].replace(/(^|\s)i/,'$1I');});
+scan(/\bi'(m|ve|ll|d)\b/g,'grammar','standalone-i','The word I is always capital.',function(m){return "I'"+m[1];});
+/* punctuation */
+scan(/ {2,}/g,'punctuation','double-space','Use one space between words.',function(){return ' ';});
+scan(/\s+([,.!?;:])/g,'punctuation','space-before','No space before punctuation.',function(m){return m[1];});
+scan(/([a-z])([.!?])([A-Z])/g,'punctuation','missing-space','Add a space after the full stop.',function(m){return m[1]+m[2]+' '+m[3];});
+scan(/([a-z]),([a-z])/g,'punctuation','missing-space','Add a space after the comma.',function(m){return m[1]+', '+m[2];});
+scan(/,,+/g,'punctuation','double-punct','Use one comma.',function(){return ',';});
+scan(/\.\.+/g,'punctuation','double-punct','Use one full stop, or three dots for an ellipsis.',function(m){return m[0].length===3?false:'.';});
+scan(/!!+/g,'punctuation','double-punct','One exclamation mark is enough.',function(){return '!';});
+scan(/\?\?+/g,'punctuation','double-punct','One question mark is enough.',function(){return '?';});
+/* sentence capitalisation */
+var ABBR=/\b(e\.g|i\.e|etc|mr|mrs|ms|dr|st|vs|rs|no)$/i;
+scan(/(^|[.!?]\s+|\n\s*)([a-z])/g,'punctuation','capital','Start the sentence with a capital letter.',function(m){
+var before=text.slice(0,m.index);if(ABBR.test(before.replace(/\.\s*$/,'')))return false;
+return m[0].slice(0,-1)+m[2].toUpperCase();});
+/* missing final full stop */
+var trimmed=text.replace(/\s+$/,'');
+var lastLine=trimmed.split('\n').pop();
+if(trimmed.length>25&&/[A-Za-z0-9]$/.test(trimmed)&&wordsOf(trimmed).length>=5&&wordsOf(lastLine).length>3){
+add(trimmed.length,trimmed.length,'punctuation','final-stop','End the last sentence with a full stop.','.');}
+/* unmatched brackets and quotes */
+if((text.match(/"/g)||[]).length%2===1)add(0,0,'punctuation','unmatched-quote','There is an opening quote without a closing quote.',null);
+if((text.match(/\(/g)||[]).length!==(text.match(/\)/g)||[]).length)add(0,0,'punctuation','unmatched-bracket','The round brackets do not match. Check for a missing closing bracket.',null);
+if(style){
+/* long sentences, passive, repeated starts */
+var sents=sentencesOf(text);
+sents.forEach(function(s){var n=wordsOf(s.text).length;
+if(n>28)add(s.start,s.end,'style','long-sentence','This sentence has '+n+' words. Split it into two shorter sentences.',null);});
+for(var i=2;i<sents.length;i++){var a=wordsOf(sents[i].text)[0],b=wordsOf(sents[i-1].text)[0],c=wordsOf(sents[i-2].text)[0];
+if(a&&b&&c&&a.toLowerCase()===b.toLowerCase()&&b.toLowerCase()===c.toLowerCase())
+add(sents[i].start,sents[i].end,'style','repeated-start','Three sentences in a row start with '+a+'. Vary the start.',null);}
+scan(new RegExp('\\b(am|is|are|was|were|be|been|being) ('+PARTICIPLE.join('|')+')\\b','gi'),'style','passive','Passive voice. If you can, say who did the action.',function(){return null;});
+scan(/\bwhat is your good name\b/gi,'style','good-name','In standard English, just ask: What is your name?',function(){return null;});
+scan(/\bdo the needful\b/gi,'style','needful','Outside South Asia this phrase is unclear. Say what action is needed.',function(){return null;});
+scan(/\bout of station\b/gi,'style','out-of-station','Outside South Asia, say out of town.',function(){return null;});
+scan(/\bcomprise of\b/gi,'style','comprise-of','Say comprises, or is made up of, not comprise of.',function(){return null;});
+var caps=text.match(/\b[A-Z]{4,}\b/g);
+if(caps&&caps.length>=4)add(0,0,'style','shouting','Many words are in ALL CAPS, which reads like shouting.',null);
+}
+/* sort and drop overlaps, specific rules first by length */
+F.sort(function(a,b){return a.start-b.start||(b.end-b.start)-(a.end-a.start);});
+var out=[],lastEnd=-1;
+F.forEach(function(f){if(f.category==='style'){out.push(f);return;}if(f.start>=lastEnd||f.start===f.end){out.push(f);if(f.end>lastEnd)lastEnd=f.end;}});
+return out;}
+function applyFix(text,f){if(!f||f.fix===null||f.fix===undefined)return text;return text.slice(0,f.start)+f.fix+text.slice(f.end);}
+function applyAllSafe(text,findings){var list=(findings||[]).filter(function(f){return f.fix!==null&&f.fix!==undefined&&f.category!=='style';})
+.sort(function(a,b){return b.start-a.start;});var out=text;list.forEach(function(f){out=applyFix(out,f);});return out;}
+function score(findings,wordCount){var n=(findings||[]).length;var per=wordCount?Math.round(n/wordCount*1000)/10:0;
+var label;if(!wordCount)label='Paste some text and press Check now.';
+else if(n===0)label='No mistakes found. Still read it once yourself before sending.';
+else if(per<=2)label='Good writing. Only '+n+' small thing'+(n===1?'':'s')+' to fix.';
+else if(per<=6)label=n+' mistakes found. Fix them below, then read it once yourself.';
+else label=n+' mistakes found. Fix all safe mistakes first, then check again.';
+return{count:n,per100:per,label:label};}
+function countsByCategory(findings){var c={grammar:0,spelling:0,punctuation:0,style:0};(findings||[]).forEach(function(f){if(c[f.category]!==undefined)c[f.category]++;});return c;}
+function sanitizeSettings(s){s=s||{};return{mode:s.mode==='essential'?'essential':'full',autoCheck:s.autoCheck!==false};}
+function sanitizeRecent(list){if(!Array.isArray(list))return[];return list.filter(function(r){return r&&typeof r.text==='string'&&r.text.trim();})
+.slice(0,10).map(function(r){return{label:String(r.label||r.text.trim().slice(0,60)).slice(0,80),text:String(r.text).slice(0,4000),
+issues:Math.max(0,parseInt(r.issues,10)||0),when:String(r.when||'').slice(0,30)};});}
+function summaryText(text,findings){var st=stats(text),sc=score(findings,st.words),c=countsByCategory(findings);
+return 'Grammar check: '+sc.count+' mistakes in '+st.words+' words (grammar '+c.grammar+', spelling '+c.spelling+
+', punctuation '+c.punctuation+', style '+c.style+'). Reading ease '+st.flesch+' ('+readingLabel(st.flesch)+
+'). Checked free at darktechzon.site/grammar-checker-studio/';}
+var api={SAMPLES:SAMPLES,SPELL:SPELL,checkText:checkText,applyFix:applyFix,applyAllSafe:applyAllSafe,
+stats:stats,score:score,countsByCategory:countsByCategory,sanitizeSettings:sanitizeSettings,
+sanitizeRecent:sanitizeRecent,summaryText:summaryText,readingLabel:readingLabel,esc:esc,wordsOf:wordsOf,sentencesOf:sentencesOf};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZGrammar=api;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var C=window.DTZGrammar;
+var $=function(id){return document.getElementById(id);};
+var input=$('inputText'),modeEl=$('mode'),autoEl=$('autoCheck');
+var findings=[],undoStack=[],recent=[],clearArmed=false,timer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function loadSettings(){try{var s=C.sanitizeSettings(JSON.parse(localStorage.getItem('dtz-grammar-settings')||'{}'));
+modeEl.value=s.mode;autoEl.checked=s.autoCheck;}catch(e){}}
+function saveSettings(){try{localStorage.setItem('dtz-grammar-settings',JSON.stringify({mode:modeEl.value,autoCheck:autoEl.checked}));}catch(e){}}
+function loadRecent(){try{recent=C.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-grammar-recent')||'[]'));}catch(e){recent=[];}renderRecent();}
+function saveRecent(){try{localStorage.setItem('dtz-grammar-recent',JSON.stringify(recent));}catch(e){}}
+function renderRecent(){var box=$('recentList');box.innerHTML='';
+if(!recent.length){box.innerHTML='<div class="empty">No recent checks yet.</div>';return;}
+recent.forEach(function(r,i){var b=document.createElement('button');b.type='button';
+b.textContent=r.label+'  ('+r.issues+' mistakes'+(r.when?', '+r.when:'')+')';
+b.addEventListener('click',function(){input.value=r.text;runCheck(false);toast('Recent check loaded');});
+box.appendChild(b);});}
+function highlight(text,list){var out='',pos=0;
+list.forEach(function(f){if(f.start<pos||f.start===f.end)return;
+out+=C.esc(text.slice(pos,f.start))+'<mark class="'+f.category+'" title="'+C.esc(f.message)+'">'+C.esc(text.slice(f.start,f.end))+'</mark>';pos=f.end;});
+out+=C.esc(text.slice(pos));return out||C.esc(text);}
+function render(){var text=input.value;var st=C.stats(text);var sc=C.score(findings,st.words);var c=C.countsByCategory(findings);
+$('verdict').textContent=sc.label;
+$('stats').innerHTML=
+[['Words',st.words],['Sentences',st.sentences],['Mistakes',sc.count],
+['Grammar',c.grammar],['Spelling',c.spelling],['Punctuation',c.punctuation],['Style',c.style],
+['Reading ease',st.words?st.flesch:'-'],['Grade level',st.words?st.grade:'-'],
+['Avg sentence',st.words?st.avgSentence+' words':'-'],['Reading time',st.words?st.readingMinutes+' min':'-']]
+.map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+$('preview').innerHTML=text.trim()?highlight(text,findings):'Your highlighted text will appear here.';
+$('findingsSub').textContent=st.words?(sc.count?sc.count+' mistake'+(sc.count===1?'':'s')+' in '+st.words+' words. Tap a green fix to correct one, or fix all safe mistakes at once.':'No mistakes found in '+st.words+' words. Reading ease: '+C.readingLabel(st.flesch)+'.'):'Nothing checked yet.';
+var box=$('findings');box.innerHTML='';
+if(!findings.length){box.innerHTML='<div class="empty">'+(st.words?'No mistakes found. Read it once yourself, then send with confidence.':'Mistakes will appear here after you check.')+'</div>';}
+findings.forEach(function(f,i){var d=document.createElement('div');d.className='finding '+f.category;
+var ex=f.excerpt?('"'+f.excerpt.replace(/\s+/g,' ').slice(0,80)+'"'):'Whole text';
+d.innerHTML='<div class="cat">'+f.category+'</div><div class="ex">'+C.esc(ex)+'</div><div class="msg">'+C.esc(f.message)+'</div>';
+if(f.fix!==null&&f.fix!==undefined){var b=document.createElement('button');b.type='button';b.className='fixbtn';
+b.textContent=f.fix===''? 'Remove it' : 'Fix: '+f.fix.replace(/\s+/g,' ').slice(0,60);
+b.addEventListener('click',function(){undoStack.push(input.value);input.value=C.applyFix(input.value,findings[i]);runCheck(false);toast('Fixed. '+findings.length+' mistakes left');});
+d.appendChild(b);}
+box.appendChild(d);});
+$('fixAllBtn').disabled=!findings.some(function(f){return f.fix!==null&&f.fix!==undefined&&f.category!=='style';});
+$('undoBtn').disabled=!undoStack.length;}
+function runCheck(save){findings=C.checkText(input.value,{style:modeEl.value==='full'});render();
+if(save&&input.value.trim()){var label=input.value.trim().replace(/\s+/g,' ').slice(0,60);
+recent=C.sanitizeRecent([{label:label,text:input.value,issues:findings.length,
+when:new Date().toLocaleDateString('en-GB')}].concat(recent.filter(function(r){return r.text!==input.value;})));
+saveRecent();renderRecent();}}
+function loadSample(key){undoStack.push(input.value);input.value=C.SAMPLES[key];runCheck(false);
+toast('Sample loaded: '+findings.length+' mistakes found');}
+$('sampleEmailBtn').addEventListener('click',function(){loadSample('email');});
+$('sampleJobBtn').addEventListener('click',function(){loadSample('job');});
+$('sampleAssignBtn').addEventListener('click',function(){loadSample('assignment');});
+$('checkBtn').addEventListener('click',function(){runCheck(true);toast(findings.length?findings.length+' mistakes found':'No mistakes found');});
+$('fixAllBtn').addEventListener('click',function(){undoStack.push(input.value);
+input.value=C.applyAllSafe(input.value,findings);runCheck(false);
+toast('Safe mistakes fixed. '+findings.length+' left to review');});
+$('undoBtn').addEventListener('click',function(){if(!undoStack.length)return;input.value=undoStack.pop();runCheck(false);toast('Undone');});
+$('copyBtn').addEventListener('click',function(){var t=input.value;if(!t.trim()){toast('Nothing to copy yet');return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Corrected text copied');},function(){toast('Copy failed, select the text manually');});}
+else{input.select();document.execCommand('copy');toast('Corrected text copied');}});
+$('downloadBtn').addEventListener('click',function(){if(!input.value.trim()){toast('Nothing to download yet');return;}
+var blob=new Blob([input.value],{type:'text/plain'});var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='dtz-corrected-text.txt';document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast('Downloaded dtz-corrected-text.txt');});
+$('waBtn').addEventListener('click',function(){var msg=C.summaryText(input.value,findings);
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+$('clearBtn').addEventListener('click',function(){undoStack.push(input.value);input.value='';runCheck(false);input.focus();});
+$('clearRecentBtn').addEventListener('click',function(){if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear all recent checks';
+setTimeout(function(){clearArmed=false;$('clearRecentBtn').textContent='Clear recent checks';},3000);return;}
+recent=[];saveRecent();renderRecent();clearArmed=false;this.textContent='Clear recent checks';toast('Recent checks cleared');});
+input.addEventListener('input',function(){if(!autoEl.checked)return;clearTimeout(timer);
+timer=setTimeout(function(){runCheck(false);},450);});
+modeEl.addEventListener('change',function(){saveSettings();runCheck(false);});
+autoEl.addEventListener('change',saveSettings);
+loadSettings();loadRecent();runCheck(false);
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
