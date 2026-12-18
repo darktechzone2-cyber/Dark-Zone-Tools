@@ -71,7 +71,7 @@ textarea{min-height:96px;resize:vertical}
 .sheet.medium{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
 .sheet.large{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .tag{position:relative;border:2px dashed var(--line);border-radius:12px;padding:16px 14px 14px;text-align:center;background:var(--card);overflow:hidden}
-.tag .shop{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.tag .shop{max-width:72%;margin:0 auto;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .tag .name{font-weight:800;font-size:18px;line-height:1.25;margin:5px 0 2px;overflow-wrap:break-word}
 .tag .unit{color:var(--muted);font-size:13px}
 .tag .old{color:var(--muted);text-decoration:line-through;font-size:15px;margin-top:8px}
@@ -421,7 +421,7 @@ $("bulkAddBtn").addEventListener("click",function(){
   $("bulkMsg").textContent="Added "+add.length+" product"+(add.length===1?"":"s")+"."+
     (r.products.length>add.length?" Some were skipped, the limit is "+C.MAX_PRODUCTS+" products.":"")+
     (r.errors.length?" "+r.errors.join(" "):"");
-  renderProducts(); renderSheet(); saveDraft(); toast(add.length+" products added.");
+  renderProducts(); renderSheet(); saveDraft(); toast(add.length+(add.length===1?" product":" products")+" added.");
 });
 $("sampleBtn").addEventListener("click",function(){
   state=C.sampleState(); renderAll(); saveDraft(); toast("Sample shop loaded. Edit it into your own.");
