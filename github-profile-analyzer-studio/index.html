@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free GitHub Profile Analyzer: Stats, Languages &amp; Top Repos | Dark Tech Zone</title>
+<meta name="description" content="Analyze any public GitHub profile free: total stars, followers, language breakdown, top repositories and recent activity. Download a PNG report card and CSV of all repos. No signup, no API key.">
+<meta name="keywords" content="github profile analyzer, github stats, github profile stats, github language breakdown, github top repositories, github report card">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.darktechzon.site/github-profile-analyzer-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free GitHub Profile Analyzer | Dark Tech Zone">
+<meta property="og:description" content="Stars, followers, languages, top repos and recent activity for any public GitHub profile — plus a downloadable PNG report card and repo CSV. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/github-profile-analyzer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ GitHub Profile Analyzer Studio","url":"https://www.darktechzon.site/github-profile-analyzer-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GitHub profile analyzer: total stars, followers, language breakdown, top repositories, recent activity, PNG report card and CSV export."}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#2a3342;--text:#e6edf3;--muted:#9aa7b4;--cyan:#00e5ff;--pink:#ff2e88;--purple:#9d4dff;--green:#3fb950;--amber:#d29922}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.55;padding:20px 14px 48px}
+.wrap{max-width:980px;margin:0 auto}
+header{text-align:center;padding:18px 0 8px}
+header img{width:74px;height:74px;border-radius:50%;border:2px solid var(--cyan)}
+h1{font-size:clamp(24px,4.5vw,36px);margin:12px 0 6px}
+h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:680px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:20px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:13px 15px;font-size:16px}
+.searchrow input:focus{outline:2px solid var(--cyan);border-color:transparent}
+button{background:linear-gradient(135deg,#0077ff,var(--purple));color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:var(--panel2);border:1px solid var(--border);color:var(--text);font-weight:500;padding:10px 16px}
+.samples{margin-top:12px;color:var(--muted);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.samples button{padding:6px 14px;font-size:13px;border-radius:999px}
+#status{margin-top:14px;font-size:14px;color:var(--muted);min-height:20px}
+#status.error{color:#ff7b72}
+.profile{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.profile img{width:104px;height:104px;border-radius:50%;border:3px solid var(--cyan)}
+.profile h2{font-size:26px}
+.profile .login{color:var(--cyan);font-size:16px}
+.profile .bio{color:var(--muted);max-width:620px;margin-top:4px}
+.profile .meta{color:var(--muted);font-size:13px;margin-top:6px}
+.profile a{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:24px;font-weight:700}
+.stat .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+h3{font-size:18px;margin-bottom:12px}
+.langrow{display:grid;grid-template-columns:130px 1fr 86px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.langbar{background:var(--bg);border-radius:999px;height:12px;overflow:hidden}
+.langbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.langrow .pct{color:var(--muted);text-align:right}
+.repo{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--panel2)}
+.repo a{color:var(--cyan);font-weight:600;text-decoration:none;font-size:16px}
+.repo p{color:var(--muted);font-size:14px;margin:4px 0}
+.repo .rmeta{font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan);margin-right:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hidden{display:none}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+section.info h2{font-size:20px;margin:26px 0 8px}
+section.info p,section.info li{color:var(--muted)}
+section.info ul{padding-left:20px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+footer a{color:var(--cyan)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--cyan);color:var(--text);padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+#toast.show{opacity:1}
+@media(max-width:560px){.langrow{grid-template-columns:96px 1fr 70px}.profile{justify-content:center;text-align:center}.profile .bio{margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>GitHub Profile <span class="grad">Analyzer Studio</span></h1>
+<p class="sub">Enter any public GitHub username to see total stars, followers, language breakdown, top repositories and recent activity — then download a PNG report card and a CSV of every repo. Free, no signup, no API key.</p>
+</header>
+
+<div class="panel">
+<div class="searchrow">
+<input id="username" type="text" placeholder="GitHub username or profile URL — e.g. torvalds" autocomplete="off" spellcheck="false">
+<button id="analyzeBtn" type="button">Analyze Profile</button>
+</div>
+<div class="samples"><span>Try:</span>
+<button type="button" class="ghost sample" data-user="torvalds">torvalds</button>
+<button type="button" class="ghost sample" data-user="sindresorhus">sindresorhus</button>
+<button type="button" class="ghost sample" data-user="octocat">octocat</button>
+<span id="recentWrap"></span>
+</div>
+<div id="status" role="status"></div>
+</div>
+
+<div id="results" class="hidden">
+<div class="panel">
+<div class="profile">
+<img id="avatar" alt="GitHub avatar">
+<div>
+<h2 id="pName"></h2>
+<div class="login" id="pLogin"></div>
+<p class="bio" id="pBio"></p>
+<div class="meta" id="pMeta"></div>
+</div>
+</div>
+<div class="stats" id="statsGrid"></div>
+<div class="actions">
+<button type="button" id="pngBtn">Download Report Card (PNG)</button>
+<button type="button" class="ghost" id="csvBtn">Download Repos (CSV)</button>
+<button type="button" class="ghost" id="copyBtn">Copy Summary</button>
+<button type="button" class="ghost" id="openBtn">Open on GitHub</button>
+</div>
+<p class="note" id="repoNote"></p>
+</div>
+
+<div class="panel">
+<h3>Language Breakdown</h3>
+<div id="langList"></div>
+<p class="note">Share of the profile's own (non-fork) public repositories by primary language.</p>
+</div>
+
+<div class="panel">
+<h3>Top Repositories by Stars</h3>
+<div id="topRepos"></div>
+</div>
+
+<div class="panel">
+<h3>Recently Updated</h3>
+<div id="recentRepos"></div>
+</div>
+</div>
+
+<section class="info">
+<h2>How this GitHub profile analyzer works</h2>
+<p>The tool reads public data from the official GitHub API directly in your browser — nothing is uploaded to Dark Tech Zone and no account or token is needed. It loads the profile plus up to 300 public repositories, then totals the stars and forks across them, ranks repositories, and builds the language breakdown from each repo's primary language.</p>
+<h2>What you can do with the report</h2>
+<ul>
+<li>Download a 1200×630 PNG report card to share on WhatsApp, Telegram, X or LinkedIn.</li>
+<li>Export every analyzed repository to CSV for your own spreadsheet or portfolio review.</li>
+<li>Copy a plain-text summary for a CV, README or client proposal.</li>
+<li>Check any developer's public work before hiring, collaborating or following.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<p><strong>Is it really free?</strong> Yes. It uses GitHub's public API from your browser, so there is no signup, no API key and no watermark.</p>
+<p><strong>Why do star totals sometimes differ from GitHub?</strong> Totals are summed from the repositories loaded (up to 300). Profiles with more public repos than that are noted on the report, and private repositories are never visible to this tool.</p>
+<p><strong>What if I see a rate-limit message?</strong> GitHub allows about 60 public API requests per hour per connection. Wait for the reset time shown and try again.</p>
+<p><strong>Can I analyze an organization?</strong> Yes — organization logins work the same way as user logins.</p>
+</section>
+
+<footer>Dark Tech Zone — Learn. Build. Secure. · <a href="https://www.darktechzon.site/">All free tools</a></footer>
+</div>
+<div id="toast"></div>
+<canvas id="cardCanvas" width="1200" height="630" class="hidden"></canvas>
+
+<script>
+'use strict';
+function parseUsername(raw){
+  if(!raw) return '';
+  var s=String(raw).trim();
+  s=s.replace(/^https?:\/\/(www\.)?github\.com\//i,'');
+  s=s.replace(/^@/,'');
+  s=s.split(/[/?#\s]/)[0];
+  return s;
+}
+function isValidUsername(u){return /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/.test(u);}
+function fmt(n){return Number(n||0).toLocaleString('en-US');}
+function summarizeRepos(repos){
+  var stars=0,forks=0,own=0,forkCount=0,langs={};
+  repos.forEach(function(r){
+    stars+=r.stargazers_count||0;
+    forks+=r.forks_count||0;
+    if(r.fork){forkCount++;}else{
+      own++;
+      if(r.language) langs[r.language]=(langs[r.language]||0)+1;
+    }
+  });
+  var langArr=Object.keys(langs).map(function(k){return{name:k,count:langs[k]};})
+    .sort(function(a,b){return b.count-a.count;});
+  var top=repos.slice().sort(function(a,b){return (b.stargazers_count||0)-(a.stargazers_count||0);}).slice(0,8);
+  var recent=repos.slice().sort(function(a,b){return new Date(b.pushed_at)-new Date(a.pushed_at);}).slice(0,6);
+  return{stars:stars,forks:forks,own:own,forkCount:forkCount,languages:langArr,top:top,recent:recent};
+}
+function accountAgeYears(createdAt,now){
+  var c=new Date(createdAt),n=now||new Date();
+  var y=n.getFullYear()-c.getFullYear();
+  if(n.getMonth()<c.getMonth()||(n.getMonth()===c.getMonth()&&n.getDate()<c.getDate())) y--;
+  return Math.max(0,y);
+}
+function csvEscape(v){
+  var s=String(v==null?'':v);
+  if(/[",\n]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function reposToCsv(repos){
+  var head='name,description,language,stars,forks,fork,created_at,pushed_at,url';
+  var lines=repos.map(function(r){
+    return [r.name,r.description||'',r.language||'',r.stargazers_count||0,r.forks_count||0,r.fork?'yes':'no',r.created_at,r.pushed_at,r.html_url].map(csvEscape).join(',');
+  });
+  return head+'\n'+lines.join('\n');
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function timeAgo(iso,now){
+  var s=Math.floor(((now||new Date())-new Date(iso))/1000);
+  if(s<3600) return Math.max(1,Math.floor(s/60))+' min ago';
+  if(s<86400) return Math.floor(s/3600)+' hours ago';
+  if(s<86400*30) return Math.floor(s/86400)+' days ago';
+  if(s<86400*365) return Math.floor(s/(86400*30))+' months ago';
+  return Math.floor(s/(86400*365))+' years ago';
+}
+
+var state={user:null,repos:[],summary:null};
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function setStatus(msg,isError){var s=$('status');s.textContent=msg||'';s.className=isError?'error':'';}
+
+function repoHtml(r){
+  return '<div class="repo"><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>'
+    +(r.fork?' <span class="note">(fork)</span>':'')
+    +(r.description?'<p>'+esc(r.description)+'</p>':'')
+    +'<div class="rmeta">'
+    +(r.language?'<span><span class="dot"></span>'+esc(r.language)+'</span>':'')
+    +'<span>Stars: '+fmt(r.stargazers_count)+'</span>'
+    +'<span>Forks: '+fmt(r.forks_count)+'</span>'
+    +'<span>Updated '+timeAgo(r.pushed_at)+'</span>'
+    +'</div></div>';
+}
+
+function render(user,repos){
+  var sum=summarizeRepos(repos);
+  state.user=user;state.repos=repos;state.summary=sum;
+  $('avatar').src=user.avatar_url;
+  $('pName').textContent=user.name||user.login;
+  $('pLogin').textContent='@'+user.login+(user.type==='Organization'?' · Organization':'');
+  $('pBio').textContent=user.bio||'';
+  var meta=[];
+  if(user.location) meta.push(user.location);
+  if(user.company) meta.push(user.company);
+  meta.push('Joined '+new Date(user.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' ('+accountAgeYears(user.created_at)+' yrs)');
+  $('pMeta').textContent=meta.join(' · ');
+  var stats=[
+    [fmt(sum.stars),'Total Stars'],[fmt(user.followers),'Followers'],[fmt(user.following),'Following'],
+    [fmt(user.public_repos),'Public Repos'],[fmt(sum.forks),'Forks Received'],[fmt(user.public_gists),'Public Gists'],
+    [fmt(sum.own),'Own Repos'],[sum.languages.length?sum.languages[0].name:'—','Top Language']
+  ];
+  $('statsGrid').innerHTML=stats.map(function(s){
+    return '<div class="stat"><div class="num">'+esc(s[0])+'</div><div class="lbl">'+esc(s[1])+'</div></div>';
+  }).join('');
+  var totalLang=sum.languages.reduce(function(a,l){return a+l.count;},0)||1;
+  $('langList').innerHTML=sum.languages.length?sum.languages.slice(0,10).map(function(l){
+    var pct=Math.round(l.count/totalLang*100);
+    return '<div class="langrow"><span>'+esc(l.name)+'</span><div class="langbar"><i style="width:'+pct+'%"></i></div><span class="pct">'+l.count+' repos · '+pct+'%</span></div>';
+  }).join(''):'<p class="note">No language data on this profile yet.</p>';
+  $('topRepos').innerHTML=sum.top.length?sum.top.map(repoHtml).join(''):'<p class="note">No public repositories.</p>';
+  $('recentRepos').innerHTML=sum.recent.length?sum.recent.map(repoHtml).join(''):'<p class="note">No public repositories.</p>';
+  $('repoNote').textContent='Analyzed '+repos.length+' public repositories'
+    +(user.public_repos>repos.length?' (profile has '+fmt(user.public_repos)+' — totals cover the '+repos.length+' most recently updated).':'.')
+    +' Data: official GitHub public API, fetched live in your browser.';
+  $('results').classList.remove('hidden');
+}
+
+function summaryText(){
+  var u=state.user,s=state.summary;
+  if(!u) return '';
+  return (u.name||u.login)+' (@'+u.login+') on GitHub\n'
+    +'Total stars: '+fmt(s.stars)+' · Followers: '+fmt(u.followers)+' · Public repos: '+fmt(u.public_repos)+'\n'
+    +'Top language: '+(s.languages.length?s.languages[0].name:'—')
+    +(s.top.length&&s.top[0].stargazers_count?' · Most starred: '+s.top[0].name+' ('+fmt(s.top[0].stargazers_count)+' stars)':'')
+    +'\nProfile: '+u.html_url
+    +'\nAnalyzed free with Dark Tech Zone: https://www.darktechzon.site/github-profile-analyzer-studio/';
+}
+
+function downloadBlob(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+
+function drawCard(){
+  var u=state.user,s=state.summary;
+  var c=$('cardCanvas'),x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,1200,630);
+  g.addColorStop(0,'#0d1117');g.addColorStop(1,'#1a1033');
+  x.fillStyle=g;x.fillRect(0,0,1200,630);
+  x.fillStyle='#00e5ff';x.fillRect(0,0,1200,8);
+  x.fillStyle='#e6edf3';x.font='bold 54px Segoe UI, Arial';
+  x.fillText(u.name||u.login,70,140,760);
+  x.fillStyle='#00e5ff';x.font='32px Segoe UI, Arial';
+  x.fillText('@'+u.login,70,190);
+  if(u.bio){x.fillStyle='#9aa7b4';x.font='26px Segoe UI, Arial';x.fillText(u.bio.slice(0,72),70,238,760);}
+  var rows=[
+    ['Total Stars',fmt(s.stars)],['Followers',fmt(u.followers)],
+    ['Public Repos',fmt(u.public_repos)],['Top Language',s.languages.length?s.languages[0].name:'—']
+  ];
+  rows.forEach(function(r,i){
+    var bx=70+(i%2)*430,by=300+Math.floor(i/2)*130;
+    x.fillStyle='rgba(255,255,255,0.06)';
+    x.beginPath();x.roundRect(bx,by,400,104,16);x.fill();
+    x.fillStyle='#e6edf3';x.font='bold 42px Segoe UI, Arial';x.fillText(r[1],bx+26,by+52,350);
+    x.fillStyle='#9aa7b4';x.font='22px Segoe UI, Arial';x.fillText(r[0].toUpperCase(),bx+26,by+86);
+  });
+  x.fillStyle='#9aa7b4';x.font='24px Segoe UI, Arial';
+  x.fillText('Dark Tech Zone · darktechzon.site',70,592);
+  var finish=function(){
+    c.toBlob(function(b){downloadBlob(b,'github-'+u.login+'-report-card.png');toast('Report card downloaded');},'image/png');
+  };
+  var img=new Image();img.crossOrigin='anonymous';
+  img.onload=function(){
+    x.save();x.beginPath();x.arc(1010,170,105,0,Math.PI*2);x.clip();
+    x.drawImage(img,905,65,210,210);x.restore();
+    x.strokeStyle='#00e5ff';x.lineWidth=5;x.beginPath();x.arc(1010,170,105,0,Math.PI*2);x.stroke();
+    finish();
+  };
+  img.onerror=finish;
+  img.src=u.avatar_url;
+}
+
+function saveRecent(login){
+  try{
+    var list=JSON.parse(localStorage.getItem('dtz-gh-recent')||'[]').filter(function(v){return v!==login;});
+    list.unshift(login);list=list.slice(0,4);
+    localStorage.setItem('dtz-gh-recent',JSON.stringify(list));
+    renderRecent();
+  }catch(e){}
+}
+function renderRecent(){
+  try{
+    var list=JSON.parse(localStorage.getItem('dtz-gh-recent')||'[]');
+    $('recentWrap').innerHTML=list.length?' Recent: '+list.map(function(v){
+      return '<button type="button" class="ghost sample" data-user="'+esc(v)+'">'+esc(v)+'</button>';
+    }).join(' '):'';
+    bindSamples();
+  }catch(e){}
+}
+
+function analyze(raw){
+  var username=parseUsername(raw);
+  if(!isValidUsername(username)){setStatus('Please enter a valid GitHub username (letters, numbers and single hyphens).',true);return;}
+  var btn=$('analyzeBtn');btn.disabled=true;btn.textContent='Analyzing…';
+  setStatus('Fetching @'+username+' from the GitHub API…');
+  var headers={'Accept':'application/vnd.github+json'};
+  fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:headers})
+    .then(function(r){
+      if(r.status===404) throw new Error('No GitHub profile found for "'+username+'". Check the spelling and try again.');
+      if(r.status===403||r.status===429){
+        var reset=r.headers.get('x-ratelimit-reset');
+        throw new Error('GitHub public API rate limit reached for this connection.'+(reset?' Try again after '+new Date(reset*1000).toLocaleTimeString()+'.':' Please wait a few minutes.'));
+      }
+      if(!r.ok) throw new Error('GitHub API returned an error ('+r.status+'). Please try again.');
+      return r.json();
+    })
+    .then(function(user){
+      var repos=[],page=1;
+      function next(){
+        return fetch('https://api.github.com/users/'+encodeURIComponent(username)+'/repos?per_page=100&sort=updated&page='+page,{headers:headers})
+          .then(function(r){if(!r.ok) throw new Error('Could not load repositories ('+r.status+').');return r.json();})
+          .then(function(batch){
+            repos=repos.concat(batch);
+            if(batch.length===100&&page<3){page++;return next();}
+            return{user:user,repos:repos};
+          });
+      }
+      return next();
+    })
+    .then(function(d){
+      render(d.user,d.repos);
+      saveRecent(d.user.login);
+      setStatus('Done — @'+d.user.login+' analyzed from live GitHub data.');
+      $('results').scrollIntoView({behavior:'smooth',block:'start'});
+    })
+    .catch(function(e){setStatus(e.message||'Something went wrong. Check your connection and try again.',true);})
+    .then(function(){btn.disabled=false;btn.textContent='Analyze Profile';});
+}
+
+function bindSamples(){
+  Array.prototype.forEach.call(document.querySelectorAll('.sample'),function(b){
+    b.onclick=function(){$('username').value=b.getAttribute('data-user');analyze(b.getAttribute('data-user'));};
+  });
+}
+if(typeof document!=='undefined'&&document.getElementById('analyzeBtn')){
+  $('analyzeBtn').addEventListener('click',function(){analyze($('username').value);});
+  $('username').addEventListener('keydown',function(e){if(e.key==='Enter')analyze($('username').value);});
+  $('pngBtn').addEventListener('click',drawCard);
+  $('csvBtn').addEventListener('click',function(){
+    downloadBlob(new Blob([reposToCsv(state.repos)],{type:'text/csv'}),'github-'+state.user.login+'-repos.csv');
+    toast('Repos CSV downloaded');
+  });
+  $('copyBtn').addEventListener('click',function(){
+    var t=summaryText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){toast('Summary copied');},function(){toast('Copy failed — select the text manually');});
+    }else toast('Clipboard not available in this browser');
+  });
+  $('openBtn').addEventListener('click',function(){window.open(state.user.html_url,'_blank','noopener');});
+  bindSamples();renderRecent();
+  var q=new URLSearchParams(location.search).get('user');
+  if(q){$('username').value=q;analyze(q);}
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
