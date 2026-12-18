@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock Data Generator Online Free - Fake Customers, Students, Orders CSV JSON SQL | Dark Tech Zone</title>
+<meta name="description" content="Generate realistic fake test data free in your browser: Pakistani or international customers, students, products, orders and employees. Seeded and repeatable, export CSV, JSON or SQL. No signup, nothing uploaded.">
+<meta name="keywords" content="mock data generator, fake data generator, test data generator, dummy data csv json sql, fake customers generator, student data generator">
+<link rel="canonical" href="https://darktechzon.site/mock-data-generator-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mock Data Generator Studio - Free Fake Test Data in CSV, JSON and SQL">
+<meta property="og:description" content="Seeded fake customers, students, products, orders and employees for testing your app, shop or school system. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/mock-data-generator-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Mock Data Generator Studio","url":"https://darktechzon.site/mock-data-generator-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free seeded mock data generator for customers, students, products, orders and employees with CSV, JSON and SQL export, no signup."}</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: data-lab bench · stamp: tokens-only, no gradients, sentence-case labels · waive: splash block is shared DTZ snippet (own colours) */
+:root{
+--paper:#eef1ea;--card:#fbfcfa;--ink:#182018;--muted:#5b665b;--line:#d5dccf;
+--accent:#146c2e;--accent-ink:#ffffff;--lime:#7fb069;--amber:#a86e08;--red:#b3231b;--dark:#1d2a1e;
+--radius:14px;--radius-s:9px;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--shadow:0 10px 28px rgba(24,40,24,.12);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+header.top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+header.top .brand{font-weight:800;letter-spacing:.04em}
+header.top .brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding:18px 0 6px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 8px;overflow-wrap:break-word}
+.hero p{max-width:68ch;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.panel h2{font-size:19px;margin:0 0 12px}
+.panel h3{font-size:15px;margin:18px 0 8px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);color:var(--ink);font:inherit}
+input[type=range]{padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:var(--radius-s);padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.secondary{background:var(--card);color:var(--accent)}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.presets .btn{flex:1 1 30%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;background:var(--paper)}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.tablewrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:var(--radius-s)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-family:var(--font-mono)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--dark);color:var(--accent-ink);font-family:var(--font)}
+tbody tr:nth-child(even){background:var(--paper)}
+.note{color:var(--muted);font-size:14px}
+.warn{border-left:4px solid var(--amber);padding:8px 12px;background:var(--paper);border-radius:0 var(--radius-s) var(--radius-s) 0;font-size:14px}
+.verdict{font-size:17px;font-weight:700;margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.recent{list-style:none;margin:8px 0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:var(--accent-ink);padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">DARK TECH ZONE<small>Learn. Build. Secure.</small></div>
+</header>
+<section class="hero">
+<h1>Mock Data Generator Studio</h1>
+<p>Realistic fake customers, students, products, orders and employees for testing your app, shop or school system. Same seed, same data every time. Export CSV, JSON or SQL. Free, no signup, nothing uploaded.</p>
+</section>
+<div class="grid">
+<section class="panel" aria-label="Generator settings">
+<h2>Generate test data</h2>
+<div class="presets">
+<button class="btn secondary small" id="presetShopBtn" type="button">Shop: 50 customers</button>
+<button class="btn secondary small" id="presetSchoolBtn" type="button">School: 100 students</button>
+<button class="btn secondary small" id="presetOrdersBtn" type="button">Store: 200 orders</button>
+</div>
+<label for="dataType">Dataset</label>
+<select id="dataType">
+<option value="customers">Customers</option>
+<option value="students">Students</option>
+<option value="products">Products</option>
+<option value="orders">Orders</option>
+<option value="employees">Employees</option>
+</select>
+<label for="locale">Names and places</label>
+<select id="locale">
+<option value="pk">Pakistan (names, cities, Rs prices, JazzCash / Easypaisa)</option>
+<option value="intl">International</option>
+</select>
+<label for="countRange">How many rows: <span id="countLabel">50</span></label>
+<input id="countRange" type="range" min="5" max="1000" step="5" value="50">
+<div class="row">
+<div><label for="countNum">Rows (5 to 1000)</label><input id="countNum" type="number" min="5" max="1000" value="50"></div>
+<div><label for="seed">Seed (same seed = same data)</label><input id="seed" type="text" value="darktechzone" maxlength="40"></div>
+</div>
+<div class="actions">
+<button class="btn" id="generateBtn" type="button">Generate data</button>
+<button class="btn secondary" id="randomSeedBtn" type="button">New random seed</button>
+</div>
+<h3>Export</h3>
+<label for="format">File format</label>
+<select id="format">
+<option value="csv">CSV (Excel / Google Sheets)</option>
+<option value="json">JSON (apps and APIs)</option>
+<option value="sql">SQL INSERT (MySQL / SQLite / Postgres)</option>
+</select>
+<label for="tableName">SQL table name</label>
+<input id="tableName" type="text" value="customers" maxlength="40">
+<div class="actions">
+<button class="btn" id="downloadBtn" type="button">Download file</button>
+<button class="btn secondary" id="copyBtn" type="button">Copy data</button>
+<button class="btn secondary" id="waBtn" type="button">Share on WhatsApp</button>
+</div>
+<h3>Recent generations</h3>
+<ul class="recent" id="recentList"></ul>
+<button class="btn secondary small" id="clearRecentBtn" type="button">Clear recent</button>
+</section>
+<section class="panel" aria-label="Preview">
+<h2>Preview</h2>
+<p class="verdict" id="verdict">Press Generate data.</p>
+<div class="stats" id="stats"></div>
+<div class="tablewrap"><table id="previewTable"><thead></thead><tbody></tbody></table></div>
+<p class="note" id="previewNote"></p>
+<p class="warn">This is clearly fake test data: emails end in example.com and phone numbers use 000 test blocks. Never use these rows as real contacts, and never mix them into a live customer list. No CNIC numbers or passwords are generated, on purpose.</p>
+<h3>How to use it</h3>
+<p class="note">Pick a dataset, set the rows and seed, generate, then download. CSV opens in Excel and imports into most admin panels. JSON suits apps and APIs. SQL gives ready INSERT statements for your database. Share the seed with your team and everyone generates the exact same rows.</p>
+</section>
+</div>
+<footer>Dark Tech Zone free tools. Data is generated on your device only. <a href="https://darktechzon.site/">All free tools</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script id="core">
+var DTZCore=(function(){
+"use strict";
+var TYPES=["customers","students","products","orders","employees"];
+function hashSeed(str){var h=2166136261;str=String(str||"dtz");for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var a=hashSeed(seed);return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pick(r,arr){return arr[Math.floor(r()*arr.length)];}
+function int(r,min,max){return min+Math.floor(r()*(max-min+1));}
+function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n;}
+function dateIn(r,y1,y2){var y=int(r,y1,y2),m=int(r,1,12),d=int(r,1,28);return y+"-"+pad(m,2)+"-"+pad(d,2);}
+var PK_M=["Ahmed","Ali","Hassan","Usman","Bilal","Hamza","Omar","Yusuf","Ibrahim","Talha","Shahid","Imran","Adnan","Faisal","Kamran","Naveed","Rashid","Salman","Tariq","Waqas","Zeeshan","Arslan","Danish","Faizan","Haris","Junaid","Kashif","Mohsin","Noman","Saad"];
+var PK_F=["Fatima","Ayesha","Maryam","Zainab","Hira","Iqra","Mahnoor","Noor","Amna","Areeba","Bushra","Eman","Hafsa","Kiran","Laiba","Maham","Nimra","Rabia","Sana","Shazia","Sidra","Tayyaba","Urooj","Warda","Yumna","Zara","Anaya","Dua","Hania","Inaya"];
+var PK_L=["Khan","Ahmed","Ali","Malik","Chaudhry","Sheikh","Butt","Qureshi","Raza","Shah","Iqbal","Hussain","Aslam","Akhtar","Farooq","Gillani","Hashmi","Javed","Mahmood","Nasir","Rafique","Saeed","Saleem","Siddiqui","Tariq","Usman","Waheed","Yousaf","Zafar","Anwar"];
+var PK_CITY=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Gujranwala","Sialkot","Bahawalpur","Sargodha","Sukkur","Larkana","Mardan","Abbottabad","Rahim Yar Khan","Kasur","Okara"];
+var PK_AREA=["Main Bazaar","Model Town","Gulberg","Satellite Town","Cantt","Old City","Garden Town","Johar Town","Clifton","North Nazimabad","People's Colony","Civil Lines","University Road","Station Road","Kotwali Road"];
+var IN_M=["James","Liam","Noah","Oliver","Elijah","Lucas","Mason","Logan","Ethan","Jack","Henry","Leo","Owen","Caleb","Ryan","Adam","Luke","Nathan","Aaron","Adam"];
+var IN_F=["Emma","Olivia","Ava","Sophia","Isabella","Mia","Evelyn","Harper","Ella","Grace","Chloe","Lily","Zoe","Nora","Ruby","Ivy","Hazel","Violet","Aurora","Maya"];
+var IN_L=["Smith","Johnson","Brown","Taylor","Miller","Davis","Garcia","Wilson","Moore","Anderson","Thomas","Jackson","White","Harris","Martin","Clark","Lewis","Walker","Hall","Young"];
+var IN_CITY=["New York","London","Toronto","Sydney","Dubai","Berlin","Chicago","Austin","Seattle","Denver","Miami","Boston","Dallas","Portland","Atlanta"];
+var IN_AREA=["Main Street","Oak Avenue","River Road","Hillcrest Drive","Maple Street","Cedar Lane","Park Avenue","Lake View","High Street","Station Road"];
+var PRODUCTS=[["Wireless Earbuds","Electronics",2499,4999],["Bluetooth Speaker","Electronics",3499,6999],["Smart Watch","Electronics",4999,9999],["USB Fast Charger","Electronics",899,1799],["Cotton T-Shirt","Clothing",1299,2599],["Denim Jeans","Clothing",2799,4599],["Running Shoes","Footwear",3999,7499],["Leather Wallet","Accessories",1499,2999],["Backpack","Accessories",2299,4299],["Steel Water Bottle","Home",999,1899],["Non-Stick Frying Pan","Kitchen",1899,3499],["Electric Kettle","Kitchen",2899,5299],["Basmati Rice 5kg","Grocery",2199,2699],["Cooking Oil 5L","Grocery",2599,3199],["Organic Honey 500g","Grocery",1199,1699],["Green Tea 250g","Grocery",649,949],["Notebook Pack of 6","Stationery",549,899],["Gel Pens Pack of 12","Stationery",399,699],["Desk Lamp","Home",1699,3199],["Office Chair","Furniture",12999,21999],["Study Table","Furniture",8999,14999],["Face Wash 150ml","Beauty",749,1199],["Hair Oil 200ml","Beauty",599,999],["Sunscreen SPF 50","Beauty",1099,1799],["Cricket Bat","Sports",3499,5999],["Football Size 5","Sports",1799,2999],["Yoga Mat","Sports",1499,2799],["Phone Case","Electronics",499,999],["Power Bank 10000mAh","Electronics",2999,5499],["LED Bulb Pack of 4","Home",799,1399]];
+var ROLES=[["Sales Executive","Sales"],["Cashier","Sales"],["Store Manager","Operations"],["Accountant","Finance"],["Teacher","Education"],["Office Assistant","Admin"],["Delivery Rider","Logistics"],["Warehouse Helper","Logistics"],["Customer Support","Support"],["Data Entry Operator","Admin"],["Graphic Designer","Marketing"],["Web Developer","IT"],["HR Officer","Human Resources"],["Security Guard","Operations"],["Receptionist","Admin"]];
+function person(r,locale){var female=r()<0.5;var first=female?pick(r,locale==="pk"?PK_F:IN_F):pick(r,locale==="pk"?PK_M:IN_M);var last=pick(r,locale==="pk"?PK_L:IN_L);return{first:first,last:last,name:first+" "+last};}
+function emailFor(p,i){return (p.first+"."+p.last+i).toLowerCase().replace(/[^a-z0-9.]/g,"")+"@example.com";}
+function phoneFor(locale,i){if(locale==="pk")return "0300-000-"+pad(1000+i,4);return "+1-555-01"+pad(i%100,2);}
+function cityFor(r,locale){return pick(r,locale==="pk"?PK_CITY:IN_CITY);}
+function addressFor(r,locale){return int(r,1,240)+" "+pick(r,locale==="pk"?PK_AREA:IN_AREA);}
+function gradeFor(m){if(m>=90)return"A+";if(m>=80)return"A";if(m>=70)return"B";if(m>=60)return"C";if(m>=50)return"D";return"F";}
+function clampCount(n){n=Math.round(Number(n)||50);return Math.max(5,Math.min(1000,n));}
+function sanitizeSettings(s){s=s||{};return{type:TYPES.indexOf(s.type)>=0?s.type:"customers",locale:s.locale==="intl"?"intl":"pk",count:clampCount(s.count),seed:String(s.seed||"darktechzone").slice(0,40)||"darktechzone",format:["csv","json","sql"].indexOf(s.format)>=0?s.format:"csv",table:String(s.table||"customers").replace(/[^a-zA-Z0-9_]/g,"").slice(0,40)||"customers"};}
+function generate(settings){
+ var s=sanitizeSettings(settings);var r=rng(s.type+"|"+s.locale+"|"+s.seed);var rows=[];var i,p,prod;
+ for(i=0;i<s.count;i++){
+  if(s.type==="customers"){p=person(r,s.locale);var orders=int(r,0,40);rows.push({id:i+1,full_name:p.name,email:emailFor(p,i+1),phone:phoneFor(s.locale,i),city:cityFor(r,s.locale),address:addressFor(r,s.locale),joined_date:dateIn(r,2023,2026),status:pick(r,["active","active","active","inactive","vip"]),total_orders:orders,total_spent:orders*int(r,400,4500)});}
+  else if(s.type==="students"){p=person(r,s.locale);var g=person(r,s.locale);var marks=int(r,35,99);rows.push({id:i+1,roll_no:"STU-"+pad(i+1,4),full_name:p.name,class_name:(s.locale==="pk"?"Class ":"Grade ")+int(r,1,10),section:pick(r,["A","B","C","D"]),guardian_name:g.name,guardian_phone:phoneFor(s.locale,i),city:cityFor(r,s.locale),admission_date:dateIn(r,2022,2026),attendance_percent:int(r,62,100),marks_percent:marks,grade:gradeFor(marks)});}
+  else if(s.type==="products"){prod=PRODUCTS[i%PRODUCTS.length];var cycle=Math.floor(i/PRODUCTS.length);var price=Math.round(prod[2]*(0.9+r()*0.25)/10)*10-1;var stock=int(r,0,240);rows.push({id:i+1,sku:"DTZ-"+pad(1001+i,4),name:prod[0]+(cycle?" ("+(cycle+1)+")":""),category:prod[1],price:price,compare_at_price:Math.round(prod[3]*(0.95+r()*0.15)/10)*10-1,stock:stock,status:stock===0?"out_of_stock":(stock<15?"low_stock":"in_stock"),rating:Math.round((3.6+r()*1.4)*10)/10});}
+  else if(s.type==="orders"){p=person(r,s.locale);prod=pick(r,PRODUCTS);var qty=int(r,1,4);var unit=Math.round(prod[2]*(0.92+r()*0.16)/10)*10-1;var delivery=s.locale==="pk"?pick(r,[0,200,250,300]):pick(r,[0,5,8,12]);rows.push({id:i+1,order_id:"ORD-"+(1001+i),customer_name:p.name,customer_email:emailFor(p,i+1),product:prod[0],quantity:qty,unit_price:unit,delivery_fee:delivery,total:qty*unit+delivery,payment_method:s.locale==="pk"?pick(r,["Cash on Delivery","JazzCash","Easypaisa","Card"]):pick(r,["Card","PayPal","Cash on Delivery"]),status:pick(r,["pending","confirmed","shipped","delivered","delivered","cancelled"]),order_date:dateIn(r,2025,2026),city:cityFor(r,s.locale)});}
+  else{p=person(r,s.locale);var role=pick(r,ROLES);rows.push({id:i+1,employee_id:"EMP-"+pad(i+1,4),full_name:p.name,role:role[0],department:role[1],email:emailFor(p,i+1),phone:phoneFor(s.locale,i),city:cityFor(r,s.locale),salary:s.locale==="pk"?int(r,35,180)*1000:int(r,2800,9500),joining_date:dateIn(r,2020,2026),status:pick(r,["active","active","active","on_leave","left"])});}
+ }
+ return rows;
+}
+function columns(rows){return rows.length?Object.keys(rows[0]):[];}
+function csvCell(v){v=v===null||v===undefined?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toCSV(rows){var cols=columns(rows);var lines=[cols.join(",")];rows.forEach(function(row){lines.push(cols.map(function(c){return csvCell(row[c]);}).join(","));});return lines.join("\n")+"\n";}
+function toJSON(rows){return JSON.stringify(rows,null,2)+"\n";}
+function sqlValue(v){if(v===null||v===undefined)return"NULL";if(typeof v==="number")return String(v);return"'"+String(v).replace(/'/g,"''")+"'";}
+function toSQL(rows,table){table=String(table||"mock_data").replace(/[^a-zA-Z0-9_]/g,"")||"mock_data";var cols=columns(rows);var out="-- Generated by DTZ Mock Data Generator Studio (fake test data)\n";rows.forEach(function(row){out+="INSERT INTO "+table+" ("+cols.join(", ")+") VALUES ("+cols.map(function(c){return sqlValue(row[c]);}).join(", ")+");\n";});return out;}
+function exportText(rows,settings){var s=sanitizeSettings(settings);if(s.format==="json")return toJSON(rows);if(s.format==="sql")return toSQL(rows,s.table);return toCSV(rows);}
+function fileName(settings){var s=sanitizeSettings(settings);return "dtz-"+s.type+"-"+s.count+"-seed-"+s.seed.replace(/[^a-zA-Z0-9_-]/g,"")+"."+s.format;}
+function stats(rows,type){var emails={};var sum=0;var statuses={};rows.forEach(function(row){var e=row.email||row.customer_email;if(e)emails[e]=1;if(typeof row.total==="number")sum+=row.total;if(typeof row.total_spent==="number")sum+=row.total_spent;if(typeof row.salary==="number")sum+=row.salary;if(row.status)statuses[row.status]=(statuses[row.status]||0)+1;});
+ return{rows:rows.length,columns:columns(rows).length,uniqueEmails:Object.keys(emails).length,moneyTotal:sum,statuses:statuses};}
+function summaryText(settings,rows){var s=sanitizeSettings(settings);var st=stats(rows,s.type);return "DTZ Mock Data Generator: "+st.rows+" fake "+s.type+" rows ("+(s.locale==="pk"?"Pakistan":"International")+", seed \""+s.seed+"\") exported as "+s.format.toUpperCase()+". Same seed makes the same data. Try it free: https://darktechzon.site/mock-data-generator-studio/";}
+function sanitizeRecent(list){if(!Array.isArray(list))return[];return list.slice(0,10).map(function(x){x=x||{};return{label:String(x.label||"").slice(0,80),settings:sanitizeSettings(x.settings)};}).filter(function(x){return x.label;});}
+return{TYPES:TYPES,hashSeed:hashSeed,rng:rng,gradeFor:gradeFor,clampCount:clampCount,sanitizeSettings:sanitizeSettings,generate:generate,columns:columns,toCSV:toCSV,toJSON:toJSON,toSQL:toSQL,exportText:exportText,fileName:fileName,stats:stats,summaryText:summaryText,sanitizeRecent:sanitizeRecent};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=DTZCore;
+</script>
+<script>
+(function(){
+"use strict";
+var C=window.DTZCore;
+function $(id){return document.getElementById(id);}
+var rows=[];
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.className="show";clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className="";},2600);}
+function settings(){return C.sanitizeSettings({type:$("dataType").value,locale:$("locale").value,count:$("countNum").value,seed:$("seed").value,format:$("format").value,table:$("tableName").value});}
+function applySettings(s){s=C.sanitizeSettings(s);$("dataType").value=s.type;$("locale").value=s.locale;$("countNum").value=s.count;$("countRange").value=s.count;$("countLabel").textContent=s.count;$("seed").value=s.seed;$("format").value=s.format;$("tableName").value=s.table;}
+function esc(v){return String(v===null||v===undefined?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function money(n,locale){return (locale==="pk"?"Rs ":"$")+Number(n).toLocaleString("en-US");}
+function render(){
+ var s=settings();var st=C.stats(rows,s.type);
+ $("verdict").textContent=rows.length?st.rows+" fake "+s.type+" rows ready ("+(s.locale==="pk"?"Pakistan":"International")+", seed \""+s.seed+"\").":"Press Generate data.";
+ var statusText=Object.keys(st.statuses).map(function(k){return k.replace(/_/g," ")+" "+st.statuses[k];}).join(", ");
+ $("stats").innerHTML=
+  '<div class="stat"><b>'+st.rows+'</b><span>rows generated</span></div>'+
+  '<div class="stat"><b>'+st.columns+'</b><span>columns</span></div>'+
+  '<div class="stat"><b>'+(st.uniqueEmails||"-")+'</b><span>unique example emails</span></div>'+
+  '<div class="stat"><b>'+(st.moneyTotal?esc(money(st.moneyTotal,s.locale)):"-")+'</b><span>'+(s.type==="orders"?"orders total":s.type==="employees"?"monthly salaries total":"customer spend total")+'</span></div>';
+ var cols=C.columns(rows);
+ $("previewTable").querySelector("thead").innerHTML="<tr>"+cols.map(function(c){return"<th>"+esc(c)+"</th>";}).join("")+"</tr>";
+ $("previewTable").querySelector("tbody").innerHTML=rows.slice(0,25).map(function(row){return"<tr>"+cols.map(function(c){return"<td>"+esc(row[c])+"</td>";}).join("")+"</tr>";}).join("");
+ $("previewNote").textContent=rows.length?("Showing first "+Math.min(25,rows.length)+" of "+rows.length+" rows. The download contains all rows."+(statusText?" Statuses: "+statusText+".":"")):"";
+}
+function saveSettings(){try{localStorage.setItem("dtz-mock-settings",JSON.stringify(settings()));}catch(e){}}
+function loadRecent(){try{return C.sanitizeRecent(JSON.parse(localStorage.getItem("dtz-mock-recent")||"[]"));}catch(e){return[];}}
+function renderRecent(){
+ var list=loadRecent();
+ $("recentList").innerHTML=list.length?list.map(function(x,i){return'<li><span>'+esc(x.label)+'</span><button class="btn secondary small" type="button" data-recent="'+i+'">Load</button></li>';}).join(""):'<li><span class="note">Nothing yet. Generate once and it will appear here.</span></li>';
+ Array.prototype.forEach.call(document.querySelectorAll("[data-recent]"),function(btn){btn.addEventListener("click",function(){var item=loadRecent()[Number(btn.getAttribute("data-recent"))];if(item){applySettings(item.settings);generate(false);toast("Loaded: "+item.label);}});});
+}
+function generate(record){
+ var s=settings();applySettings(s);rows=C.generate(s);render();saveSettings();
+ if(record!==false){
+  var label=s.count+" "+s.type+" ("+(s.locale==="pk"?"Pakistan":"International")+", seed "+s.seed+")";
+  var list=loadRecent().filter(function(x){return x.label!==label;});
+  list.unshift({label:label,settings:s});list=C.sanitizeRecent(list);
+  try{localStorage.setItem("dtz-mock-recent",JSON.stringify(list));}catch(e){}
+  renderRecent();
+ }
+}
+function download(){
+ if(!rows.length)generate(false);
+ var s=settings();var text=C.exportText(rows,s);
+ var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=C.fileName(s);
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+ toast("Downloaded "+C.fileName(s));
+}
+function copyData(){
+ if(!rows.length)generate(false);
+ var text=C.exportText(rows,settings());
+ function done(){toast("Data copied. Paste it into your app, sheet or database.");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed. Use Download instead.");}ta.remove();}
+}
+$("generateBtn").addEventListener("click",function(){generate(true);toast("Generated "+rows.length+" rows.");});
+$("randomSeedBtn").addEventListener("click",function(){$("seed").value="seed-"+Math.floor(Math.random()*900000+100000);generate(true);});
+$("downloadBtn").addEventListener("click",download);
+$("copyBtn").addEventListener("click",copyData);
+$("waBtn").addEventListener("click",function(){if(!rows.length)generate(false);window.open("https://wa.me/?text="+encodeURIComponent(C.summaryText(settings(),rows)),"_blank","noopener");});
+$("presetShopBtn").addEventListener("click",function(){applySettings({type:"customers",locale:"pk",count:50,seed:$("seed").value,format:$("format").value,table:"customers"});generate(true);});
+$("presetSchoolBtn").addEventListener("click",function(){applySettings({type:"students",locale:"pk",count:100,seed:$("seed").value,format:$("format").value,table:"students"});generate(true);});
+$("presetOrdersBtn").addEventListener("click",function(){applySettings({type:"orders",locale:"pk",count:200,seed:$("seed").value,format:$("format").value,table:"orders"});generate(true);});
+$("countRange").addEventListener("input",function(){$("countNum").value=this.value;$("countLabel").textContent=this.value;});
+$("countNum").addEventListener("input",function(){var v=C.clampCount(this.value);$("countRange").value=v;$("countLabel").textContent=v;});
+$("dataType").addEventListener("change",function(){$("tableName").value=this.value;generate(false);});
+["locale","seed","format","tableName"].forEach(function(id){$(id).addEventListener("change",function(){saveSettings();});});
+$("clearRecentBtn").addEventListener("click",function(){
+ if(this.getAttribute("data-arm")==="1"){try{localStorage.removeItem("dtz-mock-recent");}catch(e){}this.removeAttribute("data-arm");this.textContent="Clear recent";renderRecent();toast("Recent generations cleared.");}
+ else{this.setAttribute("data-arm","1");this.textContent="Tap again to clear";setTimeout(function(){var b=$("clearRecentBtn");b.removeAttribute("data-arm");b.textContent="Clear recent";},3000);}
+});
+try{var saved=JSON.parse(localStorage.getItem("dtz-mock-settings")||"null");if(saved)applySettings(saved);}catch(e){}
+renderRecent();
+generate(false);
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
