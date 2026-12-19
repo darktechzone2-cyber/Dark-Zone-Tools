@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Inventory Stock Manager Online - Low Stock Alerts | Dark Tech Zone</title>
+<meta name="description" content="Free inventory and stock manager for small shops. Track products, stock in and out, low stock and expiry alerts, supplier order list on WhatsApp. No signup, works in your browser.">
+<meta name="keywords" content="inventory manager, stock manager, inventory software free, low stock alert, shop stock app, stock register online, expiry tracker">
+<link rel="canonical" href="https://darktechzon.site/inventory-stock-manager-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Inventory Stock Manager Studio - Free Shop Stock Tracker">
+<meta property="og:description" content="Track shop stock, low-stock and expiry alerts, and send your supplier a WhatsApp order list. Free, no signup, data stays in your browser.">
+<meta property="og:url" content="https://darktechzon.site/inventory-stock-manager-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Inventory Stock Manager Studio","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"url":"https://darktechzon.site/inventory-stock-manager-studio/"}</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom warehouse-ledger · tone: utilitarian · audience: small shop owners
+   critique: signature is the alert strip (out/low/expiring) above the stock shelf; waive spacing REFLEX (dense register tool) */
+:root{
+--paper:#f4f1e8;--card:#fffdf6;--ink:#1d2419;--muted:#5d6757;--line:#d8d2bf;
+--green:#2e6b34;--green-dark:#1e4d24;--amber:#b45309;--red:#b3261e;--red-bg:#fdecea;--amber-bg:#fdf3e0;--green-bg:#e7f2e4;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--radius:14px;--shadow:0 2px 10px rgba(29,36,25,.08);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+header.top{display:flex;gap:14px;align-items:center;padding:14px 0 6px}
+header.top img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(26px,4.5vw,40px);line-height:1.12;margin:0;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:72ch;margin:8px 0 0;font-size:17px}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:20px 0}
+.alert{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--card);box-shadow:var(--shadow)}
+.alert b{font-size:30px;display:block;line-height:1.1}
+.alert span{color:var(--muted);font-size:14px}
+.alert.bad{background:var(--red-bg);border-color:var(--red)}
+.alert.warn{background:var(--amber-bg);border-color:var(--amber)}
+.alert.good{background:var(--green-bg);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:20px}
+.card p.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:96px;font-family:var(--mono);font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+button{font:inherit;font-weight:600;border:1px solid var(--green);background:var(--green);color:var(--card);border-radius:10px;padding:10px 16px;cursor:pointer;margin:6px 6px 0 0}
+button:hover{background:var(--green-dark)}
+button:active{transform:translateY(1px)}
+button.ghost{background:transparent;color:var(--green-dark)}
+button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+button.small{padding:5px 10px;font-size:13px;margin:2px 4px 2px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:640px){.toolbar{grid-template-columns:minmax(0,1fr)}}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--paper)}
+.item.low{border-left:6px solid var(--amber)}
+.item.out{border-left:6px solid var(--red)}
+.item.ok{border-left:6px solid var(--green)}
+.item h3{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qty{font-family:var(--mono);font-size:20px}
+.meta{color:var(--muted);font-size:14px;margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:6px}
+.tag.bad{background:var(--red-bg);color:var(--red)}
+.tag.warn{background:var(--amber-bg);color:var(--amber)}
+.tag.good{background:var(--green-bg);color:var(--green-dark)}
+.stockbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.stockbtns input{width:76px;padding:7px}
+.log{font-size:14px;color:var(--muted);max-height:260px;overflow:auto}
+.log div{padding:6px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{font-size:22px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s ease;z-index:60;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{button,.toolbar,#toast,header.top img{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>Inventory Stock Manager</h1>
+<p class="lede">Your shop stock register in the browser. See what is finished, what is running low and what expires soon, then send your supplier one WhatsApp order list. Free, no signup, nothing is uploaded.</p>
+</div>
+</header>
+
+<section class="alerts" aria-label="Stock alerts">
+<div class="alert bad"><b id="aOut">0</b><span>Out of stock</span></div>
+<div class="alert warn"><b id="aLow">0</b><span>Low stock, order soon</span></div>
+<div class="alert warn"><b id="aExp">0</b><span>Expiring in 30 days</span></div>
+<div class="alert good"><b id="aValue">Rs 0</b><span>Stock value at cost</span></div>
+</section>
+
+<div class="grid">
+<div>
+<section class="card">
+<h2 id="formTitle">Add a product</h2>
+<p class="hint">Name and quantity are enough. Cost, price and expiry make the alerts smarter.</p>
+<label for="fName">Product name</label><input id="fName" placeholder="e.g. Sugar 1kg">
+<div class="row">
+<div><label for="fQty">Quantity in stock</label><input id="fQty" type="number" min="0" step="any" value="0"></div>
+<div><label for="fUnit">Unit</label><select id="fUnit"><option>pcs</option><option>kg</option><option>litre</option><option>pack</option><option>box</option><option>dozen</option><option>bottle</option><option>carton</option></select></div>
+</div>
+<div class="row">
+<div><label for="fCost">Cost price (each)</label><input id="fCost" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="fPrice">Sale price (each)</label><input id="fPrice" type="number" min="0" step="any" placeholder="0"></div>
+</div>
+<div class="row">
+<div><label for="fReorder">Warn me at or below</label><input id="fReorder" type="number" min="0" step="any" value="5"></div>
+<div><label for="fExpiry">Expiry date (optional)</label><input id="fExpiry" type="date"></div>
+</div>
+<div class="row">
+<div><label for="fSku">SKU / barcode (optional)</label><input id="fSku" placeholder="e.g. SUG-001"></div>
+<div><label for="fSupplier">Supplier (optional)</label><input id="fSupplier" placeholder="e.g. Ahmed Traders"></div>
+</div>
+<button id="btnSave" type="button">Add product</button>
+<button id="btnCancelEdit" type="button" class="ghost" hidden>Cancel edit</button>
+<button id="btnSample" type="button" class="ghost">Load sample shop</button>
+</section>
+
+<section class="card">
+<h2>Add many at once</h2>
+<p class="hint">One product per line: Name | qty | unit | cost | price | reorder level. Only the name is required.</p>
+<textarea id="bulk" placeholder="Atta 10kg | 14 | pack | 1180 | 1350 | 4&#10;Cooking Oil 1L | 3 | bottle | 520 | 590 | 6&#10;Tea 190g | 22 | pack"></textarea>
+<button id="btnBulk" type="button">Add all lines</button>
+<p class="hint" id="bulkMsg" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Shop settings and backup</h2>
+<div class="row">
+<div><label for="shopName">Shop name</label><input id="shopName" placeholder="e.g. Ahmed General Store"></div>
+<div><label for="currency">Currency</label><input id="currency" value="Rs"></div>
+</div>
+<p class="hint">Your stock is saved only in this browser. Download a backup before changing phones or clearing browser data.</p>
+<button id="btnBackup" type="button" class="ghost">Download backup</button>
+<button id="btnRestoreBtn" type="button" class="ghost">Restore backup</button>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+<button id="btnClear" type="button" class="danger">Clear all stock</button>
+</section>
+</div>
+
+<div>
+<section class="card">
+<h2>Your stock shelf</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search name, SKU or supplier" aria-label="Search stock">
+<select id="filter" aria-label="Filter stock"><option value="all">All products</option><option value="out">Out of stock</option><option value="low">Low stock</option><option value="expiring">Expiring soon</option><option value="ok">Healthy</option></select>
+<select id="sort" aria-label="Sort stock"><option value="urgent">Most urgent first</option><option value="name">Name A to Z</option><option value="qtyAsc">Quantity low to high</option><option value="valueDesc">Value high to low</option></select>
+</div>
+<p class="hint" id="verdict" role="status"></p>
+<div id="list"></div>
+</section>
+
+<section class="card">
+<h2>Order and share</h2>
+<p class="hint">The order list collects everything out of stock or low, with a suggested order quantity that brings it back above your warning level.</p>
+<button id="btnOrderCopy" type="button">Copy supplier order list</button>
+<button id="btnOrderWa" type="button" class="ghost">Send on WhatsApp</button>
+<button id="btnCsv" type="button" class="ghost">Download CSV</button>
+<button id="btnPrint" type="button" class="ghost">Print stock list</button>
+<div class="stats" style="margin-top:14px">
+<div class="stat"><b id="sProducts">0</b><span>Products</span></div>
+<div class="stat"><b id="sUnits">0</b><span>Total units</span></div>
+<div class="stat"><b id="sSaleValue">Rs 0</b><span>Value at sale price</span></div>
+<div class="stat"><b id="sMargin">Rs 0</b><span>Expected margin</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Stock movement log</h2>
+<p class="hint">Every stock in and stock out you record, newest first. Kept in this browser.</p>
+<div class="log" id="log"></div>
+</section>
+</div>
+</div>
+
+<details class="card">
+<summary>How this stock manager works, and its honest limits</summary>
+<p>Quantities change only when you tap Stock in or Stock out, or edit a product. There is no barcode scanner and no automatic sale deduction, so count your shelf once, enter it here, and record big movements as they happen. Expiry alerts use the date you enter. Because data lives in this browser only, the same shop on two phones will not sync; use Download backup to move it. For customer udhaar, use the DTZ Digital Khata Studio; for shelf price tags, use the DTZ Price Tag Maker Studio.</p>
+</details>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools at <a href="https://darktechzon.site/">darktechzon.site</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* DTZ Inventory Stock Manager Studio - pure logic (tested in Node) */
+function num(v){var n=parseFloat(String(v==null?"":v).replace(/,/g,""));return isFinite(n)?n:0;}
+function clampQty(v){var n=num(v);return n<0?0:Math.round(n*1000)/1000;}
+function cleanStr(v,max){return String(v==null?"":v).trim().slice(0,max||80);}
+function makeId(seed){return "p"+Math.abs(Math.floor((seed||Date.now())*2654435761)%1000000000).toString(36)+Math.floor(Math.random()*1e6).toString(36);}
+function sanitizeProduct(p){
+  if(!p||typeof p!=="object")return null;
+  var name=cleanStr(p.name,90); if(!name)return null;
+  var expiry=cleanStr(p.expiry,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(expiry))expiry="";
+  return {id:cleanStr(p.id,40)||makeId(),name:name,qty:clampQty(p.qty),unit:cleanStr(p.unit,16)||"pcs",
+    cost:Math.max(0,num(p.cost)),price:Math.max(0,num(p.price)),reorder:clampQty(p.reorder==null?5:p.reorder),
+    expiry:expiry,sku:cleanStr(p.sku,40),supplier:cleanStr(p.supplier,60)};
+}
+function sanitizeState(s){
+  var out={shopName:"",currency:"Rs",products:[],log:[]};
+  if(!s||typeof s!=="object")return out;
+  out.shopName=cleanStr(s.shopName,80); out.currency=cleanStr(s.currency,8)||"Rs";
+  if(Array.isArray(s.products))out.products=s.products.map(sanitizeProduct).filter(Boolean).slice(0,2000);
+  if(Array.isArray(s.log))out.log=s.log.filter(function(e){return e&&typeof e==="object";}).map(function(e){
+    return {at:cleanStr(e.at,30),name:cleanStr(e.name,90),delta:num(e.delta),qtyAfter:clampQty(e.qtyAfter),note:cleanStr(e.note,60)};
+  }).slice(0,300);
+  return out;
+}
+function daysUntil(dateStr,todayStr){
+  if(!dateStr)return null;
+  var a=Date.parse(dateStr+"T00:00:00Z"),b=Date.parse((todayStr||new Date().toISOString().slice(0,10))+"T00:00:00Z");
+  if(!isFinite(a)||!isFinite(b))return null;
+  return Math.round((a-b)/86400000);
+}
+function statusOf(p,todayStr){
+  var d=daysUntil(p.expiry,todayStr);
+  if(p.qty<=0)return "out";
+  if(d!==null&&d<0)return "expired";
+  if(p.qty<=p.reorder)return "low";
+  if(d!==null&&d<=30)return "expiring";
+  return "ok";
+}
+function stats(products,todayStr){
+  var s={products:products.length,units:0,out:0,low:0,expiring:0,expired:0,costValue:0,saleValue:0,margin:0};
+  products.forEach(function(p){
+    s.units+=p.qty; s.costValue+=p.qty*p.cost; s.saleValue+=p.qty*p.price;
+    var st=statusOf(p,todayStr);
+    if(st==="out")s.out++; else if(st==="low")s.low++; else if(st==="expiring")s.expiring++; else if(st==="expired")s.expired++;
+    var d=daysUntil(p.expiry,todayStr); if(st!=="expiring"&&st!=="expired"&&d!==null&&d>=0&&d<=30)s.expiring++;
+  });
+  s.units=Math.round(s.units*1000)/1000;
+  s.margin=s.saleValue-s.costValue;
+  return s;
+}
+function suggestedOrder(p){ /* bring stock to double the warning level, at least reorder+1 */
+  if(p.qty>p.reorder)return 0;
+  var target=Math.max(p.reorder*2,p.reorder+1,1);
+  return Math.ceil(target-p.qty);
+}
+function orderList(products){
+  return products.filter(function(p){return suggestedOrder(p)>0;})
+    .sort(function(a,b){return a.qty-b.qty||a.name.localeCompare(b.name);})
+    .map(function(p){return {name:p.name,unit:p.unit,qty:p.qty,order:suggestedOrder(p),supplier:p.supplier};});
+}
+function orderText(state){
+  var items=orderList(state.products);
+  var head=(state.shopName?state.shopName+" - ":"")+"Stock order list ("+new Date().toISOString().slice(0,10)+")";
+  if(!items.length)return head+"\nNothing to order. All stock is above its warning level.";
+  var lines=items.map(function(i,idx){return (idx+1)+". "+i.name+" - order "+i.order+" "+i.unit+" (in stock: "+i.qty+" "+i.unit+")"+(i.supplier?" - "+i.supplier:"");});
+  return head+"\n"+lines.join("\n")+"\nPlease confirm price and delivery time. Thank you.";
+}
+function parseBulk(text){
+  var products=[],errors=[];
+  String(text||"").split(/\r?\n/).forEach(function(line,idx){
+    var t=line.trim(); if(!t)return;
+    var parts=t.split("|").map(function(x){return x.trim();});
+    if(!parts[0]){errors.push("Line "+(idx+1)+": missing product name");return;}
+    if(parts.length>1&&parts[1]!==""&&isNaN(parseFloat(parts[1]))){errors.push("Line "+(idx+1)+": quantity is not a number");return;}
+    var p=sanitizeProduct({name:parts[0],qty:parts[1]||0,unit:parts[2]||"pcs",cost:parts[3]||0,price:parts[4]||0,reorder:parts[5]==null||parts[5]===""?5:parts[5]});
+    if(p)products.push(p); else errors.push("Line "+(idx+1)+": could not read");
+  });
+  return {products:products,errors:errors};
+}
+function applyMovement(product,delta){
+  var before=product.qty;
+  product.qty=clampQty(product.qty+num(delta));
+  return {before:before,after:product.qty,applied:Math.round((product.qty-before)*1000)/1000};
+}
+function csvEscape(v){var s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function toCsv(state,todayStr){
+  var rows=[["Name","SKU","Qty","Unit","Cost","Sale price","Reorder at","Expiry","Status","Supplier","Stock value at cost"]];
+  state.products.forEach(function(p){rows.push([p.name,p.sku,p.qty,p.unit,p.cost,p.price,p.reorder,p.expiry,statusOf(p,todayStr),p.supplier,Math.round(p.qty*p.cost)]);});
+  return rows.map(function(r){return r.map(csvEscape).join(",");}).join("\n");
+}
+function fmtMoney(cur,v){return cur+" "+Math.round(v).toLocaleString("en-US");}
+function verdict(state,todayStr){
+  var s=stats(state.products,todayStr);
+  if(!s.products)return "No products yet. Add your first product, paste a list, or load the sample shop.";
+  var bits=[];
+  if(s.out)bits.push(s.out+" out of stock");
+  if(s.low)bits.push(s.low+" low");
+  if(s.expired)bits.push(s.expired+" expired");
+  if(s.expiring)bits.push(s.expiring+" expiring within 30 days");
+  if(!bits.length)return "All "+s.products+" products are healthy. Nothing needs ordering today.";
+  return "Needs attention: "+bits.join(", ")+". Copy the supplier order list below.";
+}
+function sampleState(todayStr){
+  var base=todayStr?Date.parse(todayStr+"T00:00:00Z"):Date.now();
+  function d(days){return new Date(base+days*86400000).toISOString().slice(0,10);}
+  return sanitizeState({shopName:"Ahmed General Store",currency:"Rs",products:[
+    {name:"Sugar 1kg",qty:0,unit:"pack",cost:145,price:165,reorder:10,supplier:"Ahmed Traders",sku:"SUG-001"},
+    {name:"Atta 10kg",qty:14,unit:"pack",cost:1180,price:1350,reorder:4,supplier:"Ahmed Traders"},
+    {name:"Cooking Oil 1L",qty:3,unit:"bottle",cost:520,price:590,reorder:6,expiry:d(18),supplier:"City Wholesale"},
+    {name:"Tea 190g",qty:22,unit:"pack",cost:410,price:470,reorder:8},
+    {name:"Milk 1L",qty:9,unit:"litre",cost:210,price:240,reorder:12,expiry:d(4)},
+    {name:"Rice Basmati 5kg",qty:7,unit:"pack",cost:1650,price:1850,reorder:3},
+    {name:"Soap Bar",qty:48,unit:"pcs",cost:85,price:110,reorder:20},
+    {name:"Expired Biscuits (sample)",qty:5,unit:"pack",cost:60,price:80,reorder:2,expiry:d(-6)}
+  ],log:[]});
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={num:num,clampQty:clampQty,sanitizeProduct:sanitizeProduct,sanitizeState:sanitizeState,daysUntil:daysUntil,statusOf:statusOf,stats:stats,suggestedOrder:suggestedOrder,orderList:orderList,orderText:orderText,parseBulk:parseBulk,applyMovement:applyMovement,toCsv:toCsv,fmtMoney:fmtMoney,verdict:verdict,sampleState:sampleState};}
+</script>
+<script>
+"use strict";
+var KEY="dtz-inventory-stock-v1";
+var state=sanitizeState(null), editId=null, clearArmed=false;
+try{var raw=localStorage.getItem(KEY); if(raw)state=sanitizeState(JSON.parse(raw));}catch(e){}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function today(){return new Date().toISOString().slice(0,10);}
+function tagFor(p){
+  var st=statusOf(p,today()),d=daysUntil(p.expiry,today()),tags="";
+  if(st==="out")tags+='<span class="tag bad">Out of stock</span>';
+  else if(st==="low")tags+='<span class="tag warn">Low stock</span>';
+  else if(st==="expired")tags+='<span class="tag bad">Expired</span>';
+  else tags+='<span class="tag good">In stock</span>';
+  if(d!==null&&d>=0&&d<=30)tags+='<span class="tag warn">Expires in '+d+' day'+(d===1?"":"s")+'</span>';
+  if(d!==null&&d<0&&st!=="expired")tags+='<span class="tag bad">Expired '+Math.abs(d)+' days ago</span>';
+  return tags;
+}
+function render(){
+  var s=stats(state.products,today());
+  $("aOut").textContent=s.out; $("aLow").textContent=s.low;
+  $("aExp").textContent=s.expiring+s.expired; $("aValue").textContent=fmtMoney(state.currency,s.costValue);
+  $("sProducts").textContent=s.products; $("sUnits").textContent=s.units;
+  $("sSaleValue").textContent=fmtMoney(state.currency,s.saleValue);
+  $("sMargin").textContent=fmtMoney(state.currency,s.margin);
+  $("verdict").textContent=verdict(state,today());
+  if(document.activeElement!==$("shopName"))$("shopName").value=state.shopName;
+  if(document.activeElement!==$("currency"))$("currency").value=state.currency;
+  var q=$("search").value.trim().toLowerCase(),f=$("filter").value,sort=$("sort").value;
+  var rank={out:0,expired:1,low:2,expiring:3,ok:4};
+  var items=state.products.filter(function(p){
+    var st=statusOf(p,today());
+    if(f==="out"&&st!=="out")return false;
+    if(f==="low"&&st!=="low")return false;
+    if(f==="ok"&&st!=="ok")return false;
+    if(f==="expiring"){var d=daysUntil(p.expiry,today());if(d===null||d>30)return false;}
+    if(q&&(p.name+" "+p.sku+" "+p.supplier).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  items.sort(function(a,b){
+    if(sort==="name")return a.name.localeCompare(b.name);
+    if(sort==="qtyAsc")return a.qty-b.qty;
+    if(sort==="valueDesc")return b.qty*b.cost-a.qty*a.cost;
+    return rank[statusOf(a,today())]-rank[statusOf(b,today())]||a.qty-b.qty||a.name.localeCompare(b.name);
+  });
+  $("list").innerHTML=items.length?items.map(function(p){
+    var st=statusOf(p,today()),cls=st==="out"||st==="expired"?"out":(st==="low"||st==="expiring"?"low":"ok");
+    var meta=[];
+    if(p.sku)meta.push("SKU "+esc(p.sku));
+    if(p.supplier)meta.push(esc(p.supplier));
+    if(p.cost)meta.push("Cost "+fmtMoney(state.currency,p.cost));
+    if(p.price)meta.push("Sale "+fmtMoney(state.currency,p.price));
+    meta.push("Warn at "+p.reorder+" "+esc(p.unit));
+    if(p.expiry)meta.push("Expiry "+esc(p.expiry));
+    var order=suggestedOrder(p);
+    return '<div class="item '+cls+'"><h3><span>'+esc(p.name)+'</span><span class="qty">'+p.qty+' '+esc(p.unit)+'</span></h3>'
+      +'<div>'+tagFor(p)+(order?'<span class="tag warn">Order '+order+' '+esc(p.unit)+'</span>':"")+'</div>'
+      +'<p class="meta">'+meta.join(" - ")+'</p>'
+      +'<div class="stockbtns"><input type="number" min="0" step="any" value="1" id="amt-'+p.id+'" aria-label="Movement amount for '+esc(p.name)+'">'
+      +'<button type="button" class="small" data-act="in" data-id="'+p.id+'">Stock in</button>'
+      +'<button type="button" class="small ghost" data-act="out" data-id="'+p.id+'">Stock out</button>'
+      +'<button type="button" class="small ghost" data-act="edit" data-id="'+p.id+'">Edit</button>'
+      +'<button type="button" class="small danger" data-act="del" data-id="'+p.id+'">Delete</button></div></div>';
+  }).join(""):'<p class="hint">Nothing matches. Add a product or change the search and filter.</p>';
+  $("log").innerHTML=state.log.length?state.log.slice(0,60).map(function(e){
+    return "<div>"+esc(e.at.slice(0,10))+" - "+esc(e.name)+": "+(e.delta>0?"+":"")+e.delta+" (now "+e.qtyAfter+")"+(e.note?" - "+esc(e.note):"")+"</div>";
+  }).join(""):'<div>No movements yet. Use Stock in and Stock out on a product.</div>';
+  save();
+}
+function find(id){return state.products.filter(function(p){return p.id===id;})[0];}
+function move(id,sign){
+  var p=find(id); if(!p)return;
+  var amt=num(($("amt-"+id)||{}).value); if(amt<=0){toast("Enter an amount above zero first.");return;}
+  var r=applyMovement(p,sign*amt);
+  if(r.applied===0){toast(p.name+" is already at zero.");return;}
+  state.log.unshift({at:new Date().toISOString(),name:p.name,delta:r.applied,qtyAfter:r.after,note:sign>0?"Stock in":"Stock out"});
+  state.log=state.log.slice(0,300);
+  render(); toast(p.name+" now "+r.after+" "+p.unit+".");
+}
+$("list").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-act]"); if(!b)return;
+  var id=b.getAttribute("data-id"),act=b.getAttribute("data-act"),p=find(id); if(!p)return;
+  if(act==="in")move(id,1);
+  else if(act==="out")move(id,-1);
+  else if(act==="edit"){
+    editId=id; $("formTitle").textContent="Edit product"; $("btnSave").textContent="Save changes"; $("btnCancelEdit").hidden=false;
+    $("fName").value=p.name;$("fQty").value=p.qty;$("fUnit").value=p.unit;$("fCost").value=p.cost||"";$("fPrice").value=p.price||"";
+    $("fReorder").value=p.reorder;$("fExpiry").value=p.expiry;$("fSku").value=p.sku;$("fSupplier").value=p.supplier;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  else if(act==="del"){
+    if(b.textContent!=="Tap again to delete"){b.textContent="Tap again to delete";setTimeout(function(){if(b.isConnected)b.textContent="Delete";},3000);return;}
+    state.products=state.products.filter(function(x){return x.id!==id;});
+    render(); toast(p.name+" deleted.");
+  }
+});
+function resetForm(){editId=null;$("formTitle").textContent="Add a product";$("btnSave").textContent="Add product";$("btnCancelEdit").hidden=true;
+  ["fName","fCost","fPrice","fExpiry","fSku","fSupplier"].forEach(function(id){$(id).value="";});$("fQty").value=0;$("fReorder").value=5;}
+$("btnCancelEdit").addEventListener("click",resetForm);
+$("btnSave").addEventListener("click",function(){
+  var p=sanitizeProduct({id:editId||undefined,name:$("fName").value,qty:$("fQty").value,unit:$("fUnit").value,cost:$("fCost").value,price:$("fPrice").value,reorder:$("fReorder").value,expiry:$("fExpiry").value,sku:$("fSku").value,supplier:$("fSupplier").value});
+  if(!p){toast("Product name is required.");$("fName").focus();return;}
+  var dup=state.products.some(function(x){return x.id!==p.id&&x.name.toLowerCase()===p.name.toLowerCase();});
+  if(editId){var i=state.products.findIndex(function(x){return x.id===editId;});if(i>=0)state.products[i]=p;}
+  else state.products.push(p);
+  render(); toast((editId?"Saved ":"Added ")+p.name+(dup?". Note: another product has the same name.":".")); resetForm();
+});
+$("btnSample").addEventListener("click",function(){
+  if(state.products.length&&$("btnSample").textContent!=="Tap again: replace with sample"){$("btnSample").textContent="Tap again: replace with sample";setTimeout(function(){$("btnSample").textContent="Load sample shop";},3000);return;}
+  state=sampleState(today()); $("btnSample").textContent="Load sample shop"; resetForm(); render();
+  toast("Sample shop loaded: 1 out, 2 low, expiry alerts showing.");
+});
+$("btnBulk").addEventListener("click",function(){
+  var r=parseBulk($("bulk").value);
+  if(!r.products.length&&!r.errors.length){toast("Paste at least one product line first.");return;}
+  state.products=state.products.concat(r.products);
+  $("bulkMsg").textContent="Added "+r.products.length+" product(s)."+(r.errors.length?" Problems: "+r.errors.join("; "):"");
+  if(r.products.length)$("bulk").value="";
+  render(); toast("Added "+r.products.length+" product(s).");
+});
+["search","filter","sort"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+$("shopName").addEventListener("input",function(){state.shopName=cleanStr(this.value,80);save();});
+$("currency").addEventListener("input",function(){state.currency=cleanStr(this.value,8)||"Rs";render();});
+function download(name,content,type){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed. Your browser blocked it.");}ta.remove();}
+}
+$("btnOrderCopy").addEventListener("click",function(){copyText(orderText(state),"Supplier order list copied.");});
+$("btnOrderWa").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(orderText(state)),"_blank","noopener");});
+$("btnCsv").addEventListener("click",function(){download("dtz-stock-list.csv",toCsv(state,today()),"text/csv");toast("CSV stock list downloaded.");});
+$("btnPrint").addEventListener("click",function(){window.print();});
+$("btnBackup").addEventListener("click",function(){download("dtz-stock-backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup downloaded. Keep it safe.");});
+$("btnRestoreBtn").addEventListener("click",function(){$("restoreFile").click();});
+$("restoreFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f)return;
+  f.text().then(function(t){var s=sanitizeState(JSON.parse(t));if(!s.products.length)throw new Error("empty");state=s;resetForm();render();toast("Backup restored: "+s.products.length+" products.");})
+  .catch(function(){toast("That file is not a valid stock backup.");});
+  this.value="";
+});
+$("btnClear").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear everything";var b=this;setTimeout(function(){clearArmed=false;b.textContent="Clear all stock";},3000);return;}
+  state=sanitizeState(null);clearArmed=false;this.textContent="Clear all stock";resetForm();render();toast("All stock cleared.");
+});
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
