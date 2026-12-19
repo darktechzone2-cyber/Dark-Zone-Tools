@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Detector Camera Online Free - Turn Phone Into Motion Alarm | Dark Tech Zone</title>
+<meta name="description" content="Free motion detector camera in your browser. Turn a spare phone or laptop camera into a motion alarm for your shop, room or gate. Live motion level, alarm sound, snapshot on motion and event log. No signup, video never uploaded.">
+<meta name="keywords" content="motion detector camera, motion alarm online, phone cctv camera, webcam motion detector, security camera browser, motion sensor camera free">
+<link rel="canonical" href="https://darktechzon.site/motion-detector-camera-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motion Detector Camera - Dark Tech Zone">
+<meta property="og:description" content="Turn a spare phone into a motion alarm. Live motion level, alarm, snapshot on motion and event log. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://darktechzon.site/motion-detector-camera-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Motion Detector Camera Studio","url":"https://darktechzon.site/motion-detector-camera-studio/","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser motion detector camera with alarm, snapshot on motion and event log. Video stays on your device."}</script>
+<style>
+/* Hallmark · genre: atmospheric · macrostructure: Workbench · theme: night-watch console (custom tokens) · critique: live view is the signature, controls stay quiet · waive: splash colours are the shared DTZ snippet, spacing reflex waived for dense console */
+:root{
+--bg:#070b12;--panel:#0e1622;--panel2:#142033;--ink:#eef4fb;--muted:#9db2c9;--line:#243750;
+--accent:#ffb02e;--accent-ink:#241703;--cyan:#37c8e8;--danger:#ff6b6b;--ok:#4ade80;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:ui-monospace,Consolas,monospace;
+--radius:14px;--gap:16px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header{padding:18px 0 6px}
+.brand{color:var(--accent);font-weight:700;font-size:14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:var(--gap);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:var(--gap)}
+.card h2{font-size:19px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 11px;font-family:var(--font);font-size:15px}
+input[type=range]{padding:0}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:9px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+button:disabled{background:var(--panel2);color:var(--muted);border-color:var(--line);cursor:default}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:14px;margin-top:12px}
+.check input{width:auto}
+.hint{color:var(--muted);font-size:13px}
+.err{color:var(--danger);font-size:14px;min-height:20px}
+.verdict{font-size:17px;font-weight:700;margin:0 0 4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:16px}
+.stage{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.stage video,.stage canvas.view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stage canvas.heat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .empty{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
+.stage.alarm{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger)}
+.rec{position:absolute;top:12px;left:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;display:none}
+.rec.on{display:block}
+.rec .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:7px}
+.rec.motion .dot{background:var(--danger)}
+.meter{height:14px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transform-origin:left;transition:transform .2s ease}
+.meter i.hot{background:var(--danger)}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.events img{width:84px;height:63px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.events .meta{flex:1;min-width:0}
+.events .meta b{display:block}
+.events .meta span{color:var(--muted);font-size:13px}
+.events button{padding:6px 10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:13px;margin-top:26px}
+footer a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">Dark Tech Zone</div>
+<h1>Motion Detector Camera</h1>
+<p class="lede">Turn a spare phone or laptop into a motion alarm for your shop, room or gate. The camera watches for movement, sounds an alarm, saves a snapshot and logs the time. Video never leaves your device.</p>
+</header>
+<div class="grid">
+<main>
+<section class="card">
+<p class="verdict" id="verdict">Camera is off. Start the camera, or try the demo first.</p>
+<p class="hint" id="statusHint">Demo mode shows a simulated room with a moving person, so you can test the alarm without giving camera permission.</p>
+<div class="stage" id="stage">
+<video id="camVideo" playsinline muted></video>
+<canvas id="demoCanvas" class="view" width="640" height="480" aria-label="Demo camera view"></canvas>
+<canvas id="heatCanvas" class="heat" width="640" height="480" aria-hidden="true"></canvas>
+<div class="empty" id="emptyBox"><strong>No camera running</strong><span>Point the phone at a door, counter or gate, then press Start camera.</span></div>
+<div class="rec" id="recBadge"><span class="dot"></span><span id="recText">Watching</span></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+<div class="stats" id="stats"></div>
+<div class="row">
+<button id="startCamBtn" type="button">Start camera</button>
+<button id="demoBtn" type="button" class="ghost">Try demo mode</button>
+<button id="stopBtn" type="button" class="danger" disabled>Stop</button>
+<button id="snapBtn" type="button" class="ghost" disabled>Snapshot now</button>
+</div>
+<p class="err" id="errorText"></p>
+</section>
+<section class="card">
+<h2>Motion events</h2>
+<p class="hint">Each alarm saves one snapshot here with the time and motion level. Snapshots stay in this tab only, download the ones you need as proof.</p>
+<ul class="events" id="eventList"></ul>
+<p class="hint" id="noEvents">No motion events yet.</p>
+<div class="row">
+<button id="copyBtn" type="button" class="ghost">Copy summary</button>
+<button id="waBtn" type="button" class="ghost">Share on WhatsApp</button>
+<button id="reportBtn" type="button" class="ghost">Download report</button>
+<button id="clearBtn" type="button" class="danger">Clear events</button>
+</div>
+</section>
+</main>
+<aside>
+<section class="card">
+<h2>Watch settings</h2>
+<label for="placeInput">Place name (shown in the report)</label>
+<input id="placeInput" type="text" maxlength="60" value="My shop counter">
+<label for="facingSelect">Camera</label>
+<select id="facingSelect"><option value="environment">Back camera</option><option value="user">Front camera</option></select>
+<label for="sensRange">Sensitivity: alarm when motion reaches <b id="sensVal">2.0%</b> of the view</label>
+<input id="sensRange" type="range" min="0.5" max="10" step="0.5" value="2">
+<p class="hint">Lower is more sensitive. A person walking past is usually 3 to 15%. A curtain or fan can trigger 1%.</p>
+<label for="cooldownSelect">Wait between alarms</label>
+<select id="cooldownSelect"><option value="5">5 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select>
+<label class="check"><input id="alarmCheck" type="checkbox" checked> Play alarm sound and vibrate</label>
+<label class="check"><input id="snapCheck" type="checkbox" checked> Save a snapshot on every alarm</label>
+<label class="check"><input id="heatCheck" type="checkbox" checked> Show motion heat blocks on the view</label>
+</section>
+<section class="card">
+<h2>How to use it</h2>
+<p class="hint">1. Put a spare phone where it can see the door or counter, plugged into charging.<br>
+2. Open this page, press Start camera and allow permission.<br>
+3. Leave the tab open and the screen on. When someone moves, the alarm sounds and a snapshot is saved here.<br>
+4. Download the report or share the summary on WhatsApp.</p>
+<p class="hint"><strong>Honest limits:</strong> this is a browser tool, not a professional CCTV system. It only works while this tab stays open and the screen is on, it does not record video or send alerts to another phone, and strong light changes can look like motion. Test it at your place before trusting it.</p>
+</section>
+</aside>
+</div>
+<footer>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a>. Learn. Build. Secure. Your camera video is processed only in your browser and is never uploaded.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script id="core">
+(function(){
+function clamp(v,a,b){v=Number(v);if(!isFinite(v))return a;return Math.min(b,Math.max(a,v));}
+function frameDiff(prev,curr,w,h,pixelThreshold){
+  var total=Math.min(prev.length,curr.length,w*h),changed=0,sum=0;
+  var cols=8,rows=6,grid=new Array(cols*rows).fill(0),cell=new Array(cols*rows).fill(0);
+  for(var i=0;i<total;i++){var d=Math.abs(curr[i]-prev[i]);sum+=d;
+    var x=i%w,y=(i/w)|0,gi=Math.min(rows-1,(y*rows/h)|0)*cols+Math.min(cols-1,(x*cols/w)|0);cell[gi]++;
+    if(d>pixelThreshold){changed++;grid[gi]++;}}
+  var pct=total?changed/total*100:0;
+  var heat=grid.map(function(g,i){return cell[i]?Math.round(g/cell[i]*100):0;});
+  var hot=heat.indexOf(Math.max.apply(null,heat));
+  return{changed:changed,total:total,pct:Math.round(pct*100)/100,avgDiff:total?Math.round(sum/total*10)/10:0,heat:heat,hotZone:hot};
+}
+function zoneName(i){var r=(i/8)|0,c=i%8;var v=r<2?'top':r<4?'middle':'bottom';var hz=c<3?'left':c<6?'centre':'right';return v+' '+hz;}
+function motionLevel(pct,threshold){
+  if(pct>=threshold*3)return'Strong motion';
+  if(pct>=threshold)return'Motion detected';
+  if(pct>=threshold/2)return'Small movement';
+  return'Still';
+}
+function shouldTrigger(pct,threshold,lastAt,now,cooldownSec){
+  if(pct<threshold)return false;
+  if(lastAt&&now-lastAt<cooldownSec*1000)return false;
+  return true;
+}
+function demoFrame(t,w,h){
+  var a=new Uint8ClampedArray(w*h);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++)a[y*w+x]=y<h*0.7?70:45;
+  var cycle=(t%12000)/12000;
+  if(cycle>0.15&&cycle<0.85){
+    var px=Math.round(((cycle-0.15)/0.7)*(w+30)-15),pw=Math.max(4,Math.round(w*0.13)),ph=Math.round(h*0.52),py=h-ph-Math.round(h*0.08);
+    for(var yy=py;yy<py+ph;yy++)for(var xx=px;xx<px+pw;xx++)if(xx>=0&&xx<w&&yy>=0&&yy<h)a[yy*w+xx]=215;
+    var hr=Math.max(2,Math.round(w*0.045)),hx=px+pw/2,hy=py-hr;
+    for(var y2=hy-hr;y2<hy+hr;y2++)for(var x2=hx-hr;x2<hx+hr;x2++)if(x2>=0&&x2<w&&y2>=0&&y2<h&&(x2-hx)*(x2-hx)+(y2-hy)*(y2-hy)<=hr*hr)a[Math.round(y2)*w+Math.round(x2)]=235;
+  }
+  return a;
+}
+function fmtTime(ts){var d=new Date(ts);function p(n){return String(n).padStart(2,'0');}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+function fmtDur(sec){sec=Math.max(0,Math.round(sec));var h=(sec/3600)|0,m=((sec%3600)/60)|0,s=sec%60;
+  if(h)return h+'h '+m+'m';if(m)return m+'m '+s+'s';return s+'s';}
+function sanitizeEvents(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(function(e){return e&&isFinite(e.at)&&isFinite(e.pct);})
+    .map(function(e){return{at:Number(e.at),pct:clamp(e.pct,0,100),zone:String(e.zone||'').slice(0,30)};}).slice(0,50);
+}
+function verdict(state){
+  if(!state.running)return'Camera is off. Start the camera, or try the demo first.';
+  if(state.events.length)return'Watching '+state.place+'. '+state.events.length+' motion event'+(state.events.length===1?'':'s')+' so far, last at '+fmtTime(state.events[0].at)+'.';
+  return'Watching '+state.place+'. No motion events yet, peak motion '+state.peak.toFixed(1)+'%.';
+}
+function summaryText(state){
+  var lines=['DTZ Motion Detector Camera','Place: '+state.place,'Watch time: '+fmtDur(state.watchSec),
+  'Motion events: '+state.events.length,'Peak motion: '+state.peak.toFixed(1)+'%'];
+  state.events.slice(0,10).forEach(function(e,i){lines.push((i+1)+'. '+fmtTime(e.at)+' - motion '+e.pct.toFixed(1)+'% ('+e.zone+')');});
+  lines.push('Free tool: https://darktechzon.site/motion-detector-camera-studio/');
+  return lines.join('\n');
+}
+function reportText(state){return summaryText(state)+'\n\nNote: snapshots are saved in the browser tab only. Download each snapshot from the event list to keep it as proof.\nGenerated '+fmtTime(state.now||Date.now())+' by DTZ Motion Detector Camera Studio.';}
+var api={clamp:clamp,frameDiff:frameDiff,zoneName:zoneName,motionLevel:motionLevel,shouldTrigger:shouldTrigger,
+demoFrame:demoFrame,fmtTime:fmtTime,fmtDur:fmtDur,sanitizeEvents:sanitizeEvents,verdict:verdict,summaryText:summaryText,reportText:reportText};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZMotion=api;
+})();
+</script>
+<script>
+(function(){
+var C=window.DTZMotion,$=function(id){return document.getElementById(id);};
+var SW=96,SH=72,stream=null,mode=null,timer=null,demoStart=0,prev=null,lastAlarm=0,startedAt=0,watchSec=0,peak=0,curPct=0,events=[],clearArmed=false;
+var sample=document.createElement('canvas');sample.width=SW;sample.height=SH;
+var sctx=sample.getContext('2d',{willReadFrequently:true});
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function settings(){return{place:($('placeInput').value||'My place').trim().slice(0,60)||'My place',
+threshold:C.clamp($('sensRange').value,0.5,10),cooldown:C.clamp($('cooldownSelect').value,5,300),
+alarm:$('alarmCheck').checked,snap:$('snapCheck').checked,heat:$('heatCheck').checked,facing:$('facingSelect').value};}
+function state(){return{running:!!mode,place:settings().place,events:events,peak:peak,
+watchSec:watchSec+(startedAt?(Date.now()-startedAt)/1000:0),now:Date.now()};}
+function saveSettings(){try{localStorage.setItem('dtz-motion-settings',JSON.stringify(settings()));
+localStorage.setItem('dtz-motion-events',JSON.stringify(events.map(function(e){return{at:e.at,pct:e.pct,zone:e.zone};})));}catch(e){}}
+function loadSettings(){try{var s=JSON.parse(localStorage.getItem('dtz-motion-settings')||'null');
+if(s){if(s.place)$('placeInput').value=s.place;if(s.threshold)$('sensRange').value=s.threshold;
+if(s.cooldown)$('cooldownSelect').value=String(s.cooldown);$('alarmCheck').checked=s.alarm!==false;
+$('snapCheck').checked=s.snap!==false;$('heatCheck').checked=s.heat!==false;if(s.facing)$('facingSelect').value=s.facing;}
+events=C.sanitizeEvents(JSON.parse(localStorage.getItem('dtz-motion-events')||'[]'));}catch(e){}}
+function renderStats(){var s=settings();
+$('sensVal').textContent=s.threshold.toFixed(1)+'%';
+$('stats').innerHTML='<span class="stat">Status <b>'+(mode?(mode==='demo'?'Demo watching':'Watching'):'Off')+'</b></span>'
++'<span class="stat">Motion now <b>'+curPct.toFixed(1)+'%</b></span>'
++'<span class="stat">Peak <b>'+peak.toFixed(1)+'%</b></span>'
++'<span class="stat">Events <b>'+events.length+'</b></span>'
++'<span class="stat">Watch time <b>'+C.fmtDur(state().watchSec)+'</b></span>';
+$('verdict').textContent=C.verdict(state());
+var fill=$('meterFill');fill.style.transform='scaleX('+Math.min(1,curPct/Math.max(s.threshold*2,1))+')';
+fill.className=curPct>=s.threshold?'hot':'';}
+function renderEvents(){var ul=$('eventList');ul.innerHTML='';
+$('noEvents').style.display=events.length?'none':'block';
+events.forEach(function(e,i){var li=document.createElement('li');
+if(e.img){var im=document.createElement('img');im.src=e.img;im.alt='Motion snapshot';li.appendChild(im);}
+var meta=document.createElement('div');meta.className='meta';
+meta.innerHTML='<b></b><span></span>';meta.querySelector('b').textContent=C.fmtTime(e.at);
+meta.querySelector('span').textContent='Motion '+e.pct.toFixed(1)+'% at '+e.zone+(e.img?'':' (no snapshot saved)');
+li.appendChild(meta);
+if(e.img){var b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Download';
+b.onclick=function(){var a=document.createElement('a');a.href=e.img;a.download='dtz-motion-'+e.at+'.jpg';a.click();};li.appendChild(b);}
+ul.appendChild(li);});}
+function beep(){if(!settings().alarm)return;
+try{var ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());
+[0,0.25,0.5].forEach(function(off){var o=ctx.createOscillator(),g=ctx.createGain();
+o.type='square';o.frequency.value=880;g.gain.setValueAtTime(0.12,ctx.currentTime+off);
+g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+off+0.2);
+o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+off);o.stop(ctx.currentTime+off+0.22);});}catch(e){}
+if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+function snapshot(){var src=mode==='demo'?$('demoCanvas'):$('camVideo');
+var c=document.createElement('canvas');c.width=640;c.height=480;var x=c.getContext('2d');
+x.drawImage(src,0,0,640,480);x.fillStyle='rgba(0,0,0,0.65)';x.fillRect(0,442,640,38);
+x.fillStyle='#ffffff';x.font='bold 20px Arial';x.fillText(settings().place+'  '+C.fmtTime(Date.now()),14,468);
+return c.toDataURL('image/jpeg',0.82);}
+function drawHeat(heat){var c=$('heatCanvas'),x=c.getContext('2d');x.clearRect(0,0,640,480);
+if(!settings().heat)return;var cw=640/8,ch=480/6;
+heat.forEach(function(v,i){if(v<4)return;var col=i%8,row=(i/8)|0;
+x.fillStyle='rgba(255,70,70,'+Math.min(0.55,v/120)+')';x.fillRect(col*cw+2,row*ch+2,cw-4,ch-4);
+x.strokeStyle='rgba(255,176,46,0.9)';x.strokeRect(col*cw+2,row*ch+2,cw-4,ch-4);});}
+function grabGray(){
+if(mode==='demo'){var t=Date.now()-demoStart;drawDemo(t);return C.demoFrame(t,SW,SH);}
+var v=$('camVideo');if(!v.videoWidth)return null;
+sctx.drawImage(v,0,0,SW,SH);var d=sctx.getImageData(0,0,SW,SH).data;
+var g=new Uint8ClampedArray(SW*SH);
+for(var i=0;i<SW*SH;i++)g[i]=d[i*4]*0.299+d[i*4+1]*0.587+d[i*4+2]*0.114;
+return g;}
+function drawDemo(t){var c=$('demoCanvas'),x=c.getContext('2d');
+x.fillStyle='#243447';x.fillRect(0,0,640,336);x.fillStyle='#16202e';x.fillRect(0,336,640,144);
+x.fillStyle='#31465f';x.fillRect(40,60,150,276);x.fillStyle='#3d5878';x.fillRect(450,50,140,180);
+x.fillStyle='#ffb02e';x.font='bold 22px Arial';x.fillText('DEMO ROOM',24,36);
+x.fillStyle='#9db2c9';x.font='16px Arial';x.fillText('Simulated person walks across every few seconds',24,462);
+var g=C.demoFrame(t,SW,SH);
+for(var yy=0;yy<SH;yy++)for(var xx=0;xx<SW;xx++){var v=g[yy*SW+xx];
+if(v>180){x.fillStyle=v>225?'#f2c99a':'#37c8e8';x.fillRect(xx*640/SW,yy*480/SH,640/SW+1,480/SH+1);}}}
+function tick(){var g=grabGray();if(!g)return;
+if(prev){var s=settings(),r=C.frameDiff(prev,g,SW,SH,28);
+curPct=r.pct;if(r.pct>peak)peak=r.pct;drawHeat(r.heat);
+var badge=$('recBadge');badge.classList.toggle('motion',r.pct>=s.threshold);
+$('recText').textContent=C.motionLevel(r.pct,s.threshold)+' '+r.pct.toFixed(1)+'%';
+if(C.shouldTrigger(r.pct,s.threshold,lastAlarm,Date.now(),s.cooldown)){
+lastAlarm=Date.now();var ev={at:Date.now(),pct:r.pct,zone:C.zoneName(r.hotZone),img:s.snap?snapshot():null};
+events.unshift(ev);events=events.slice(0,50);beep();
+var st=$('stage');st.classList.add('alarm');setTimeout(function(){st.classList.remove('alarm');},1600);
+toast('Motion detected: '+r.pct.toFixed(1)+'% at '+ev.zone);renderEvents();saveSettings();}}
+prev=g;renderStats();}
+function setRunning(m){mode=m;prev=null;curPct=0;startedAt=m?Date.now():0;
+$('emptyBox').style.display=m?'none':'flex';
+$('camVideo').style.display=m==='camera'?'block':'none';
+$('demoCanvas').style.display=m==='demo'?'block':'none';
+$('recBadge').classList.toggle('on',!!m);
+$('stopBtn').disabled=!m;$('snapBtn').disabled=!m;
+$('startCamBtn').disabled=!!m;$('demoBtn').disabled=!!m;
+$('statusHint').textContent=m==='demo'?'Demo is running. Watch the motion meter: when the person crosses, the alarm triggers and a snapshot is saved below.'
+:m==='camera'?'Camera is watching. Leave this tab open and the screen on. Walk in front of the camera to test the alarm.'
+:'Demo mode shows a simulated room with a moving person, so you can test the alarm without giving camera permission.';
+if(m){timer=setInterval(tick,250);}else if(timer){clearInterval(timer);timer=null;drawHeat([]);}
+renderStats();}
+function stopAll(){if(startedAt)watchSec+=(Date.now()-startedAt)/1000;
+if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+setRunning(null);toast('Watch stopped. '+events.length+' motion events saved in the list.');}
+$('startCamBtn').onclick=function(){$('errorText').textContent='';
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+$('errorText').textContent='This browser does not support camera access here. Try Chrome on Android, or use demo mode.';return;}
+navigator.mediaDevices.getUserMedia({video:{facingMode:settings().facing},audio:false})
+.then(function(st){stream=st;var v=$('camVideo');v.srcObject=st;return v.play();})
+.then(function(){setRunning('camera');toast('Camera watching. Walk in front of it to test.');})
+.catch(function(e){$('errorText').textContent='Camera could not start: '+(e&&e.name==='NotAllowedError'?'permission was denied. Allow camera permission in the browser, then try again.':(e&&e.message)||'unknown error')+' You can still test everything in demo mode.';});};
+$('demoBtn').onclick=function(){$('errorText').textContent='';demoStart=Date.now();setRunning('demo');toast('Demo watching. A simulated person will walk across.');};
+$('stopBtn').onclick=stopAll;
+$('snapBtn').onclick=function(){if(!mode)return;var ev={at:Date.now(),pct:curPct,zone:'manual snapshot',img:snapshot()};
+events.unshift(ev);events=events.slice(0,50);renderEvents();renderStats();saveSettings();toast('Snapshot saved in the event list.');};
+$('copyBtn').onclick=function(){var txt=C.summaryText(state());
+if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Summary copied.');});
+else toast('Copy is not available in this browser.');};
+$('waBtn').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(C.summaryText(state())),'_blank');};
+$('reportBtn').onclick=function(){var blob=new Blob([C.reportText(state())],{type:'text/plain'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dtz-motion-report.txt';a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},4000);toast('Report downloaded.');};
+$('clearBtn').onclick=function(){if(!clearArmed){clearArmed=true;$('clearBtn').textContent='Tap again to clear all';
+setTimeout(function(){clearArmed=false;$('clearBtn').textContent='Clear events';},3500);return;}
+events=[];peak=0;clearArmed=false;$('clearBtn').textContent='Clear events';
+renderEvents();renderStats();saveSettings();toast('Events cleared.');};
+['placeInput','sensRange','cooldownSelect','alarmCheck','snapCheck','heatCheck','facingSelect'].forEach(function(id){
+$(id).addEventListener('input',function(){renderStats();saveSettings();});
+$(id).addEventListener('change',function(){renderStats();saveSettings();});});
+loadSettings();renderEvents();renderStats();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
