@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournament Bracket Maker Online Free - Single Elimination Bracket Generator | Dark Tech Zone</title>
+<meta name="description" content="Make a tournament bracket free in your browser for PUBG, Free Fire, cricket or any game. 4 to 32 teams, seeded draw, shuffle, live scores, winners advance automatically, download PNG and share on WhatsApp. No signup, nothing uploaded.">
+<meta name="keywords" content="tournament bracket maker, bracket generator, single elimination bracket, pubg tournament bracket, free fire tournament, esports bracket maker, knockout bracket">
+<link rel="canonical" href="https://darktechzon.site/tournament-bracket-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tournament Bracket Maker - Dark Tech Zone">
+<meta property="og:description" content="Seeded knockout bracket for 4 to 32 teams. Enter scores, winners advance automatically, download the bracket as PNG. Free, no signup.">
+<meta property="og:url" content="https://darktechzon.site/tournament-bracket-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Tournament Bracket Maker Studio","url":"https://darktechzon.site/tournament-bracket-studio/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free single-elimination tournament bracket maker for 4 to 32 teams with seeded draw, live scores and PNG download."}</script>
+<style>
+/* Hallmark · genre: atmospheric · macrostructure: Workbench · theme: arena-scoreboard (custom tokens) · critique: bracket is the signature, controls stay quiet · waive: splash colours are the shared DTZ snippet, spacing reflex waived for dense bracket grid */
+:root{
+--bg:#0a101d;--panel:#111a2c;--panel2:#16223a;--ink:#eef3fb;--muted:#9db0cc;--line:#26365a;
+--accent:#b8e62e;--accent-ink:#16210a;--cyan:#37c8e8;--danger:#ff7a7a;--gold:#f2c14e;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:ui-monospace,Consolas,monospace;
+--radius:14px;--gap:16px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header{padding:18px 0 6px}
+.brand{color:var(--accent);font-weight:700;font-size:14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--gap);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:var(--gap)}
+.card h2{font-size:19px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 11px;font-family:var(--font);font-size:15px}
+textarea{min-height:150px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:9px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;color:var(--ink);font-size:14px}
+.check input{width:auto}
+.hint{color:var(--muted);font-size:13px}
+.err{color:var(--danger);font-size:14px;min-height:20px}
+.verdict{font-size:17px;font-weight:700;margin:0 0 4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:16px}
+.bracket{display:flex;gap:26px;overflow-x:auto;padding:8px 2px 16px;align-items:stretch}
+.round{min-width:228px;display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.round h3{font-size:15px;margin:0;color:var(--cyan);text-align:center}
+.match{background:var(--panel2);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.slot{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 11px;font-weight:600}
+.slot:last-child{border-bottom:0}
+.slot .seed{color:var(--muted);font-family:var(--mono);font-size:12px;min-width:20px}
+.slot .nm{flex:1;overflow-wrap:anywhere}
+.slot.win{background:var(--accent);color:var(--accent-ink)}
+.slot.win .seed{color:var(--accent-ink)}
+.slot:disabled{cursor:default;background:var(--panel);color:var(--muted)}
+.score{width:52px;padding:6px;text-align:center;font-family:var(--mono)}
+.champ{border:1px solid var(--gold);border-radius:var(--radius);padding:16px;text-align:center;margin-bottom:var(--gap);background:var(--panel)}
+.champ .big{font-size:28px;font-weight:800;color:var(--gold);overflow-wrap:anywhere}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.recent button{padding:5px 10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:13px;margin-top:26px}
+footer a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:var(--ink);color:var(--bg)}.no-print{display:none!important}.card,.match{background:transparent}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">Dark Tech Zone</div>
+<h1>Tournament Bracket Maker</h1>
+<p class="lede">Seeded knockout bracket for 4 to 32 teams. Enter scores or tap the winner, and winners advance to the next round automatically.</p>
+</header>
+<div class="grid">
+<section class="card no-print" aria-label="Tournament setup">
+<h2>Set up the tournament</h2>
+<label for="titleInput">Tournament name</label>
+<input id="titleInput" maxlength="70" value="DTZ PUBG Custom Room Cup">
+<label for="gameInput">Game or sport</label>
+<select id="gameInput">
+<option>PUBG Mobile</option><option>Free Fire</option><option>Cricket</option><option>Tekken</option>
+<option>EA FC / FIFA</option><option>Chess</option><option>Badminton</option><option>Other</option>
+</select>
+<label for="namesInput">Teams or players, one per line (best team first for seeding)</label>
+<textarea id="namesInput" placeholder="Team Alpha&#10;Team Bravo&#10;Team Charlie&#10;Team Delta"></textarea>
+<label class="check"><input type="checkbox" id="shuffleInput"> Shuffle the draw instead of seeding</label>
+<p class="err" id="errorText" role="alert"></p>
+<div class="row">
+<button id="createBtn" type="button">Create bracket</button>
+<button id="sampleBtn" class="ghost" type="button">Load sample</button>
+<button id="shuffleBtn" class="ghost" type="button">Shuffle names</button>
+</div>
+<p class="hint">Not a power of two? No problem. With 5 to 7 teams the top seeds get a bye into the next round, exactly like a real knockout draw. Everything stays in your browser, nothing is uploaded.</p>
+<h2 style="margin-top:22px">Saved tournaments</h2>
+<ul class="recent" id="recentList"></ul>
+<div class="row"><button id="clearRecentBtn" class="ghost" type="button">Clear saved</button></div>
+</section>
+<main>
+<div class="champ" id="champBox" hidden>
+<div>Champion</div><div class="big" id="champName"></div>
+<div class="hint" id="champSub"></div>
+</div>
+<section class="card" aria-label="Bracket">
+<p class="verdict" id="verdict">Load the sample or add your teams to start.</p>
+<p class="hint" id="verdictSub">Tap a team name to mark it as the match winner, or type both scores and the higher score wins.</p>
+<div class="stats" id="stats"></div>
+<div class="bracket" id="bracket"></div>
+<div class="row no-print">
+<button id="copyBtn" type="button">Copy results</button>
+<button id="waBtn" class="ghost" type="button">Share on WhatsApp</button>
+<button id="pngBtn" class="ghost" type="button">Download bracket PNG</button>
+<button id="printBtn" class="ghost" type="button">Print</button>
+<button id="resetBtn" class="ghost" type="button">Reset results</button>
+</div>
+<p class="hint">Single elimination: lose once and you are out. Changing an earlier winner clears the later results that depended on it, so the bracket can never show an impossible path to the final.</p>
+</section>
+</main>
+</div>
+<footer>Free tool by <a href="https://darktechzon.site/">Dark Tech Zone</a>. Brackets are saved only in this browser. For a fair draw, shuffle the names before creating the bracket and share the PNG with all teams before the first match.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script id="core">
+(function(){
+'use strict';
+var SAMPLE=['Team Alpha','Team Bravo','Team Charlie','Team Delta','Team Echo','Team Foxtrot','Team Golf','Team Hotel'];
+function parseNames(text){
+  var seen={},out=[];
+  String(text||'').split(/[\n,;]+/).forEach(function(p){
+    var n=p.trim().replace(/\s+/g,' ').slice(0,40);
+    if(!n)return; var k=n.toLowerCase();
+    if(seen[k])return; seen[k]=1; out.push(n);
+  });
+  return out.slice(0,32);
+}
+function nextPow2(n){var s=4;while(s<n)s*=2;return Math.min(s,32);}
+function seedOrder(size){
+  var order=[1,2];
+  while(order.length<size){
+    var next=[],sum=order.length*2+1;
+    order.forEach(function(s){next.push(s);next.push(sum-s);});
+    order=next;
+  }
+  return order;
+}
+function rng(seed){
+  var a=0;var s=String(seed||'dtz');
+  for(var i=0;i<s.length;i++)a=(a*31+s.charCodeAt(i))>>>0;
+  return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+}
+function shuffled(list,seed){
+  var out=list.slice(),r=rng(seed);
+  for(var i=out.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=out[i];out[i]=out[j];out[j]=t;}
+  return out;
+}
+function roundName(matchesLeft){
+  if(matchesLeft===1)return'Final';
+  if(matchesLeft===2)return'Semi-finals';
+  if(matchesLeft===4)return'Quarter-finals';
+  return'Round of '+(matchesLeft*2);
+}
+function blankMatch(r,i){return{id:'r'+r+'m'+i,a:null,b:null,seedA:null,seedB:null,scoreA:'',scoreB:'',winner:null,bye:false};}
+function buildBracket(names,opts){
+  opts=opts||{};
+  var list=parseNames(names.join('\n'));
+  if(list.length<4)throw new Error('Add at least 4 teams or players.');
+  var size=nextPow2(list.length);
+  var ordered=opts.shuffle?shuffled(list,opts.seed||Date.now()):list;
+  var seeds=seedOrder(size);
+  var rounds=[];var count=size/2;var r=0;
+  while(count>=1){
+    var round=[];
+    for(var i=0;i<count;i++)round.push(blankMatch(r,i));
+    rounds.push(round);count=count/2;r++;
+  }
+  seeds.forEach(function(seed,idx){
+    var m=rounds[0][Math.floor(idx/2)];
+    var name=seed<=ordered.length?ordered[seed-1]:null;
+    if(idx%2===0){m.a=name;m.seedA=name?seed:null;}else{m.b=name;m.seedB=name?seed:null;}
+  });
+  var state={title:String(opts.title||'Tournament').slice(0,70)||'Tournament',
+    game:String(opts.game||'Other').slice(0,30),size:size,teams:list.length,rounds:rounds,created:opts.created||null};
+  rounds[0].forEach(function(m){
+    if((m.a&&!m.b)||(!m.a&&m.b)){m.bye=true;m.winner=m.a||m.b;propagate(state,m);}
+  });
+  return state;
+}
+function findMatch(state,id){
+  for(var r=0;r<state.rounds.length;r++)for(var i=0;i<state.rounds[r].length;i++)
+    if(state.rounds[r][i].id===id)return{match:state.rounds[r][i],round:r,index:i};
+  return null;
+}
+function clearDownstream(state,round,index){
+  if(round+1>=state.rounds.length)return;
+  var next=state.rounds[round+1][Math.floor(index/2)];
+  var slot=index%2===0?'a':'b';
+  var old=next[slot];
+  next[slot]=null;next[slot==='a'?'seedA':'seedB']=null;
+  if(next.winner&&next.winner===old){
+    next.winner=null;next.scoreA='';next.scoreB='';
+    clearDownstream(state,round+1,Math.floor(index/2));
+  }
+}
+function propagate(state,m){
+  var f=findMatch(state,m.id);if(!f||f.round+1>=state.rounds.length)return;
+  var next=state.rounds[f.round+1][Math.floor(f.index/2)];
+  var slot=f.index%2===0?'a':'b';
+  next[slot]=m.winner;
+  next[slot==='a'?'seedA':'seedB']=m.winner===(m.a)?m.seedA:m.seedB;
+}
+function setWinner(state,id,side){
+  var f=findMatch(state,id);if(!f)return false;
+  var m=f.match;var name=side==='a'?m.a:m.b;
+  if(!name||m.bye)return false;
+  if(m.winner===name){m.winner=null;clearDownstream(state,f.round,f.index);return true;}
+  if(m.winner)clearDownstream(state,f.round,f.index);
+  m.winner=name;propagate(state,m);return true;
+}
+function setScore(state,id,side,value){
+  var f=findMatch(state,id);if(!f)return false;
+  var m=f.match;
+  var v=String(value==null?'':value).replace(/[^0-9]/g,'').slice(0,3);
+  if(side==='a')m.scoreA=v;else m.scoreB=v;
+  if(m.a&&m.b&&m.scoreA!==''&&m.scoreB!==''&&Number(m.scoreA)!==Number(m.scoreB)){
+    var win=Number(m.scoreA)>Number(m.scoreB)?m.a:m.b;
+    if(m.winner!==win){if(m.winner)clearDownstream(state,f.round,f.index);m.winner=win;propagate(state,m);}
+  }
+  return true;
+}
+function champion(state){
+  var last=state.rounds[state.rounds.length-1][0];
+  return last?last.winner:null;
+}
+function progress(state){
+  var total=0,played=0;
+  state.rounds.forEach(function(round){round.forEach(function(m){
+    if(m.bye)return;total++;if(m.winner)played++;
+  });});
+  return{total:total,played:played,left:total-played,
+    pct:total?Math.round(played/total*100):0};
+}
+function verdict(state){
+  var c=champion(state),p=progress(state);
+  if(c)return c+' wins '+state.title+'.';
+  if(p.played===0)return state.teams+' teams, '+p.total+' matches to the trophy. First round is ready.';
+  return p.played+' of '+p.total+' matches decided, '+p.left+' to go.';
+}
+function summaryText(state){
+  var lines=[state.title+' ('+state.game+')',''];
+  state.rounds.forEach(function(round){
+    lines.push(roundName(round.length)+':');
+    round.forEach(function(m){
+      var a=m.a||'TBD',b=m.b||'TBD';
+      var score=(m.scoreA!==''||m.scoreB!=='')?' ('+(m.scoreA||0)+'-'+(m.scoreB||0)+')':'';
+      lines.push('- '+a+' vs '+b+score+(m.bye?' (bye)':m.winner?' -> '+m.winner:''));
+    });
+    lines.push('');
+  });
+  var c=champion(state);
+  if(c)lines.push('Champion: '+c);
+  lines.push('Bracket made free at darktechzon.site/tournament-bracket-studio/');
+  return lines.join('\n');
+}
+function sanitizeSaved(raw){
+  if(!Array.isArray(raw))return[];
+  return raw.filter(function(x){return x&&x.state&&Array.isArray(x.state.rounds)&&x.state.rounds.length;})
+    .slice(0,10).map(function(x){
+      return{label:String(x.label||x.state.title||'Tournament').slice(0,80),
+        when:Number(x.when)||0,state:x.state};
+    });
+}
+var api={SAMPLE:SAMPLE,parseNames:parseNames,nextPow2:nextPow2,seedOrder:seedOrder,shuffled:shuffled,
+roundName:roundName,buildBracket:buildBracket,setWinner:setWinner,setScore:setScore,champion:champion,
+progress:progress,verdict:verdict,summaryText:summaryText,sanitizeSaved:sanitizeSaved,findMatch:findMatch};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZBracket=api;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var C=window.DTZBracket;
+var $=function(id){return document.getElementById(id);};
+var state=null;
+var LS='dtz-bracket-saved-v1',LS_STATE='dtz-bracket-state-v1';
+function toast(msg){var t=$('toast');t.textContent=msg;t.className='show';setTimeout(function(){t.className='';},2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function saved(){try{return C.sanitizeSaved(JSON.parse(localStorage.getItem(LS)||'[]'));}catch(e){return[];}}
+function storeSaved(list){try{localStorage.setItem(LS,JSON.stringify(list.slice(0,10)));}catch(e){}}
+function persist(){
+  try{if(state)localStorage.setItem(LS_STATE,JSON.stringify(state));}catch(e){}
+  if(!state)return;
+  var list=saved().filter(function(x){return x.label!==state.title;});
+  list.unshift({label:state.title,when:Date.now(),state:state});
+  storeSaved(list);renderRecent();
+}
+function renderRecent(){
+  var list=saved(),ul=$('recentList');ul.innerHTML='';
+  if(!list.length){ul.innerHTML='<li>No saved tournaments yet.</li>';return;}
+  list.forEach(function(x,i){
+    var li=document.createElement('li');
+    var champ=C.champion(x.state);
+    li.innerHTML='<span>'+esc(x.label)+(champ?' - champion: '+esc(champ):'')+'</span>';
+    var b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Open';
+    b.addEventListener('click',function(){state=JSON.parse(JSON.stringify(x.state));$('titleInput').value=state.title;$('gameInput').value=state.game;render();toast('Tournament opened.');});
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+function slotHtml(m,side){
+  var name=side==='a'?m.a:m.b,seed=side==='a'?m.seedA:m.seedB,score=side==='a'?m.scoreA:m.scoreB;
+  var win=m.winner&&name&&m.winner===name;
+  return '<div style="display:flex;align-items:center">'
+    +'<button type="button" class="slot'+(win?' win':'')+'" data-match="'+m.id+'" data-side="'+side+'"'+(name&&!m.bye?'':' disabled')+' title="Tap to mark winner">'
+    +'<span class="seed">'+(seed?'#'+seed:'')+'</span><span class="nm">'+esc(name||(m.bye?'Bye':'To be decided'))+'</span></button>'
+    +'<input class="score" inputmode="numeric" aria-label="Score" data-score-match="'+m.id+'" data-score-side="'+side+'" value="'+esc(score)+'" '+(name&&!m.bye?'':'disabled')+'></div>';
+}
+function render(){
+  var box=$('bracket');
+  if(!state){box.innerHTML='';$('stats').innerHTML='';$('champBox').hidden=true;return;}
+  $('verdict').textContent=C.verdict(state);
+  var p=C.progress(state),c=C.champion(state);
+  $('stats').innerHTML='<span class="stat">Teams <b>'+state.teams+'</b></span>'
+    +'<span class="stat">Bracket size <b>'+state.size+'</b></span>'
+    +'<span class="stat">Matches decided <b>'+p.played+' / '+p.total+'</b></span>'
+    +'<span class="stat">Progress <b>'+p.pct+'%</b></span>';
+  $('champBox').hidden=!c;
+  if(c){$('champName').textContent=c;$('champSub').textContent=state.title+' - '+state.game;}
+  box.innerHTML=state.rounds.map(function(round){
+    return '<div class="round"><h3>'+C.roundName(round.length)+'</h3>'
+      +round.map(function(m){return '<div class="match">'+slotHtml(m,'a')+slotHtml(m,'b')+'</div>';}).join('')
+      +'</div>';
+  }).join('');
+  box.querySelectorAll('.slot').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(C.setWinner(state,b.getAttribute('data-match'),b.getAttribute('data-side'))){render();persist();}
+    });
+  });
+  box.querySelectorAll('.score').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      C.setScore(state,inp.getAttribute('data-score-match'),inp.getAttribute('data-score-side'),inp.value);
+      render();persist();
+      var c2=C.champion(state);if(c2)toast(c2+' is the champion.');
+    });
+  });
+}
+function create(names){
+  $('errorText').textContent='';
+  try{
+    state=C.buildBracket(names,{title:$('titleInput').value.trim()||'Tournament',
+      game:$('gameInput').value,shuffle:$('shuffleInput').checked,seed:Date.now(),created:Date.now()});
+  }catch(e){$('errorText').textContent=e.message;return;}
+  render();persist();toast('Bracket created. Good luck to all teams.');
+}
+$('createBtn').addEventListener('click',function(){create(C.parseNames($('namesInput').value));});
+$('sampleBtn').addEventListener('click',function(){
+  $('namesInput').value=C.SAMPLE.join('\n');$('shuffleInput').checked=false;create(C.SAMPLE.slice());
+});
+$('shuffleBtn').addEventListener('click',function(){
+  var names=C.parseNames($('namesInput').value);
+  if(names.length<2){$('errorText').textContent='Add at least 2 names to shuffle.';return;}
+  $('namesInput').value=C.shuffled(names,Date.now()).join('\n');toast('Names shuffled.');
+});
+$('resetBtn').addEventListener('click',function(){
+  if(!state)return;
+  var names=[];state.rounds[0].forEach(function(m){if(m.a)names.push(m.a);if(m.b)names.push(m.b);});
+  names.sort(function(x,y){return 0;});
+  var seeded=[];
+  state.rounds[0].forEach(function(m){
+    if(m.a)seeded.push({seed:m.seedA,name:m.a});
+    if(m.b)seeded.push({seed:m.seedB,name:m.b});
+  });
+  seeded.sort(function(x,y){return x.seed-y.seed;});
+  state=C.buildBracket(seeded.map(function(x){return x.name;}),
+    {title:state.title,game:state.game,shuffle:false,created:Date.now()});
+  render();persist();toast('Results reset. Bracket is fresh again.');
+});
+function needState(){if(!state){toast('Create a bracket first.');return false;}return true;}
+$('copyBtn').addEventListener('click',function(){
+  if(!needState())return;
+  var text=C.summaryText(state);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('Results copied. Paste them anywhere.');},
+      function(){toast('Copy failed in this browser.');});
+  }else toast('Copy is not available in this browser.');
+});
+$('waBtn').addEventListener('click',function(){
+  if(!needState())return;
+  window.open('https://wa.me/?text='+encodeURIComponent(C.summaryText(state)),'_blank','noopener');
+});
+$('printBtn').addEventListener('click',function(){if(needState())window.print();});
+$('pngBtn').addEventListener('click',function(){
+  if(!needState())return;
+  var rounds=state.rounds,colW=300,headH=120;
+  var rows=rounds[0].length,rowH=118;
+  var W=Math.max(700,rounds.length*colW+40),H=headH+rows*rowH+50;
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var g=cv.getContext('2d');
+  g.fillStyle='#0a101d';g.fillRect(0,0,W,H);
+  g.fillStyle='#b8e62e';g.font='bold 34px Arial';g.fillText(state.title.slice(0,44),28,52);
+  g.fillStyle='#9db0cc';g.font='20px Arial';
+  g.fillText(state.game+' - '+state.teams+' teams - darktechzon.site',28,86);
+  rounds.forEach(function(round,ri){
+    var x=20+ri*colW;
+    g.fillStyle='#37c8e8';g.font='bold 21px Arial';g.fillText(C.roundName(round.length),x+8,headH-12);
+    var span=H-headH-30;
+    round.forEach(function(m,mi){
+      var y=headH+ (mi+0.5)*(span/round.length)-44;
+      g.fillStyle='#16223a';g.strokeStyle='#26365a';
+      g.beginPath();g.roundRect(x,y,colW-28,88,12);g.fill();g.stroke();
+      [['a',m.a,m.scoreA],['b',m.b,m.scoreB]].forEach(function(s,si){
+        var win=m.winner&&s[1]&&m.winner===s[1];
+        g.fillStyle=win?'#b8e62e':'#eef3fb';g.font=(win?'bold ':'')+'20px Arial';
+        var label=(s[1]||(m.bye?'Bye':'TBD')).slice(0,24);
+        g.fillText(label,x+16,y+34+si*38);
+        if(s[2]!==''){g.textAlign='right';g.fillText(String(s[2]),x+colW-44,y+34+si*38);g.textAlign='left';}
+      });
+    });
+  });
+  var c=C.champion(state);
+  if(c){g.fillStyle='#f2c14e';g.font='bold 26px Arial';g.fillText('Champion: '+c.slice(0,40),28,H-16);}
+  var a=document.createElement('a');
+  a.download=state.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-bracket.png';
+  a.href=cv.toDataURL('image/png');a.click();
+  toast('Bracket PNG downloaded.');
+});
+var clearArmed=false;
+$('clearRecentBtn').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear all';return;}
+  clearArmed=false;this.textContent='Clear saved';storeSaved([]);renderRecent();toast('Saved tournaments cleared.');
+});
+try{
+  var prev=JSON.parse(localStorage.getItem(LS_STATE)||'null');
+  if(prev&&Array.isArray(prev.rounds)&&prev.rounds.length){
+    state=prev;$('titleInput').value=state.title||'Tournament';
+    if(state.game)$('gameInput').value=state.game;
+  }
+}catch(e){}
+if(!state){$('namesInput').value=C.SAMPLE.join('\n');create(C.SAMPLE.slice());}
+else{render();renderRecent();}
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
