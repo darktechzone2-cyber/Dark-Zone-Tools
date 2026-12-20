@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Regex Tester Online — Test Regular Expressions Live | Dark Tech Zone</title>
+<meta name="description" content="Free online regex tester by Dark Tech Zone. Test regular expressions live with match highlighting, capture groups, replace preview, ready presets for email, Pakistani mobile numbers and URLs, and copy-ready JavaScript, Python and PHP code. No signup, runs in your browser.">
+<meta name="keywords" content="regex tester, regular expression tester, regex online, test regex, regex match highlighter, email regex, pakistani mobile number regex, url regex, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/regex-tester-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Regex Tester Online — Dark Tech Zone">
+<meta property="og:description" content="Test regular expressions live: highlighted matches, capture groups, replace preview, presets and copy-ready code. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/regex-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · theme: parchment-ink · shape: workbench · signature: live highlighted match canvas */
+:root{
+  --paper:#f6f3ec; --surface:#fffdf8; --ink:#1c2430; --muted:#5c6675; --line:#e2dccc;
+  --accent:#0f766e; --accent-ink:#ffffff; --mark:#fde68a; --mark-line:#d97706;
+  --bad:#b91c1c; --bad-bg:#fef2f2; --code-bg:#141a24; --code-ink:#dbe7f3;
+  --radius:14px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+header.site{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+header.site img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+header.site .brand{font-weight:700;letter-spacing:.02em}
+header.site .brand small{display:block;font-weight:400;color:var(--muted)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:22px 0 8px;overflow-wrap:break-word}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 16px}
+.panel h2{font-size:18px;margin:0 0 12px}
+label.f{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.pattern-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.slash{display:flex;align-items:center;font-family:var(--mono);font-size:20px;color:var(--muted)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:11px 12px;font-size:15px;font-family:inherit}
+#pattern{flex:1 1 260px;font-family:var(--mono);font-size:16px}
+textarea{font-family:var(--mono);font-size:14px;min-height:130px;resize:vertical}
+.flags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flags label{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:14px;cursor:pointer;background:#fff}
+.flags input{accent-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.err{display:none;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;margin-top:12px;font-family:var(--mono);font-size:14px;word-break:break-word}
+.err.on{display:block}
+.status{font-size:14px;color:var(--muted);margin-top:10px}
+.status b{color:var(--accent)}
+.highlight{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:64px}
+.highlight mark{background:var(--mark);border-bottom:2px solid var(--mark-line);border-radius:3px;padding:0 1px;color:inherit}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+th{color:var(--muted);font-weight:600}
+td.mono,th.mono{font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;margin:0;white-space:pre}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 18px;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+details table td:first-child{font-family:var(--mono);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.toast.on{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Regex Tester Studio</h1>
+<p class="lede">Write a regular expression and watch every match light up in your test text. Check capture groups, preview a replace, then copy ready code for JavaScript, Python or PHP. Everything runs in your browser, so your text never leaves your phone.</p>
+
+<section class="panel" aria-labelledby="h-pattern">
+  <h2 id="h-pattern">1. Your pattern</h2>
+  <div class="pattern-row">
+    <span class="slash" aria-hidden="true">/</span>
+    <input type="text" id="pattern" spellcheck="false" autocomplete="off" aria-label="Regular expression pattern" value="\b03\d{2}-?\d{7}\b">
+    <span class="slash" aria-hidden="true">/</span>
+    <div class="flags" id="flags" role="group" aria-label="Flags">
+      <label title="Global: find all matches"><input type="checkbox" value="g" checked>g</label>
+      <label title="Case-insensitive"><input type="checkbox" value="i">i</label>
+      <label title="Multiline: ^ and $ match line starts and ends"><input type="checkbox" value="m">m</label>
+      <label title="Dot matches newlines too"><input type="checkbox" value="s">s</label>
+      <label title="Unicode mode"><input type="checkbox" value="u">u</label>
+    </div>
+  </div>
+  <div class="chips" id="presets" aria-label="Ready-made patterns"></div>
+  <div class="err" id="error" role="alert"></div>
+  <p class="status" id="status"></p>
+</section>
+
+<section class="panel" aria-labelledby="h-text">
+  <h2 id="h-text">2. Test text</h2>
+  <label class="f" for="testText">Paste the text your pattern should search. Matches highlight below as you type.</label>
+  <textarea id="testText" spellcheck="false">Call Ahmed on 0300-1234567 or WhatsApp 03219876543.
+Office landline is 042-35781234, that one should not match.
+Email us at support@darktechzon.site for help.</textarea>
+  <label class="f" for="highlight" style="margin-top:14px">Highlighted matches</label>
+  <div class="highlight" id="highlight" aria-live="polite"></div>
+</section>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="h-matches">
+    <h2 id="h-matches">3. Matches and groups</h2>
+    <div id="matchTable"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-replace">
+    <h2 id="h-replace">4. Replace preview</h2>
+    <label class="f" for="replacement">Replacement text. Use $1, $2 for capture groups, $&amp; for the whole match.</label>
+    <input type="text" id="replacement" value="[hidden number]" spellcheck="false">
+    <label class="f" for="replaceOut" style="margin-top:12px">Result</label>
+    <div class="highlight" id="replaceOut"></div>
+    <div class="row"><button class="btn ghost" id="copyReplace" type="button">Copy result</button></div>
+  </section>
+</div>
+
+<section class="panel" aria-labelledby="h-code">
+  <h2 id="h-code">5. Use it in your code</h2>
+  <div class="tabs" role="tablist" aria-label="Code language">
+    <button type="button" role="tab" data-lang="js" aria-selected="true">JavaScript</button>
+    <button type="button" role="tab" data-lang="py" aria-selected="false">Python</button>
+    <button type="button" role="tab" data-lang="php" aria-selected="false">PHP</button>
+  </div>
+  <pre class="code" id="codeOut"></pre>
+  <div class="row">
+    <button class="btn" id="copyCode" type="button">Copy code</button>
+    <button class="btn ghost" id="shareLink" type="button">Copy share link</button>
+  </div>
+  <details>
+    <summary>Quick cheat sheet</summary>
+    <table>
+      <tr><td>\d \w \s</td><td>Digit, word character, whitespace. Capital letter means the opposite.</td></tr>
+      <tr><td>.</td><td>Any character except a newline (add flag s to include newlines).</td></tr>
+      <tr><td>* + ?</td><td>Zero or more, one or more, optional. Add ? after them to match as little as possible.</td></tr>
+      <tr><td>{2,4}</td><td>Between 2 and 4 repeats of the thing before it.</td></tr>
+      <tr><td>[abc] [^abc]</td><td>One character from the set, or one character not in the set.</td></tr>
+      <tr><td>( ... )</td><td>Capture group. Read it back as $1 in replace, or group 1 in code.</td></tr>
+      <tr><td>(?&lt;name&gt; ... )</td><td>Named capture group, easier to read in big patterns.</td></tr>
+      <tr><td>^ $ \b</td><td>Start, end, and word boundary. Flag m makes ^ and $ work per line.</td></tr>
+      <tr><td>a|b</td><td>Either a or b.</td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>Common mistakes this studio helps you catch</summary>
+    <table>
+      <tr><td>Greedy match</td><td><span class="mono">".*"</span> swallows everything up to the last quote. Use <span class="mono">".*?"</span> to stop at the first one.</td></tr>
+      <tr><td>Missing g flag</td><td>Without g only the first match is found, in replace too.</td></tr>
+      <tr><td>Unescaped dot</td><td><span class="mono">file.txt</span> also matches fileXtxt. Write <span class="mono">file\.txt</span> for a real dot.</td></tr>
+      <tr><td>Slow patterns</td><td>Nested repeats like <span class="mono">(a+)+</span> can hang on long text. This studio caps test text at 20,000 characters and stops after 500 matches.</td></tr>
+    </table>
+  </details>
+</section>
+
+<footer>
+  <p>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. No signup, no upload, your pattern and text stay on this device. Share links keep the pattern in the link itself, so only share text you are happy for others to see.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*CORE-START*/
+var MAX_TEXT=20000, MAX_MATCHES=500;
+var PRESETS=[
+ {name:'Pakistani mobile',pattern:'\\b03\\d{2}-?\\d{7}\\b',flags:'g',text:'Call Ahmed on 0300-1234567 or WhatsApp 03219876543.\nOffice landline is 042-35781234, that one should not match.'},
+ {name:'Email address',pattern:'[\\w.+-]+@[\\w-]+\\.[\\w.]+',flags:'gi',text:'Write to support@darktechzon.site or hassnain.ali+dtz@gmail.com today.'},
+ {name:'Web link (URL)',pattern:'https?://[^\\s)]+',flags:'gi',text:'Visit https://www.darktechzon.site/ and http://example.com/page?a=1 for details.'},
+ {name:'Date DD-MM-YYYY',pattern:'\\b(\\d{2})-(\\d{2})-(\\d{4})\\b',flags:'g',text:'Duty starts 20-12-2026 and the report is due 05-01-2027.'},
+ {name:'Hex colour',pattern:'#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b',flags:'g',text:'Brand colours: #00e5ff, #ff2e88 and short form #fff.'},
+ {name:'Hashtags',pattern:'#\\w+',flags:'g',text:'New tool live #DarkTechZone #FreeTools #Pakistan'},
+ {name:'Price in PKR',pattern:'(?:Rs\\.?|PKR)\\s?[\\d,]+',flags:'gi',text:'The course costs Rs. 1,500 and the book is PKR 850 only.'},
+ {name:'Strong password check',pattern:'^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^\\w\\s]).{8,}$',flags:'m',text:'weakpass\nStr0ng!Pass\nalllowercase1!'}
+];
+function runRegex(pattern,flags,text){
+  var out={matches:[],error:'',truncated:false};
+  if(!pattern){return out;}
+  var re;
+  try{re=new RegExp(pattern,flags);}catch(e){out.error=String(e.message||e);return out;}
+  var src=String(text==null?'':text);
+  if(src.length>MAX_TEXT){src=src.slice(0,MAX_TEXT);out.truncated=true;}
+  if(flags.indexOf('g')===-1){
+    var m=re.exec(src);
+    if(m)out.matches.push(packMatch(m));
+    return out;
+  }
+  var guard=0;
+  while(guard++<MAX_MATCHES){
+    var mm=re.exec(src);
+    if(!mm)break;
+    out.matches.push(packMatch(mm));
+    if(mm[0]==='')re.lastIndex++;
+    if(re.lastIndex>src.length)break;
+  }
+  return out;
+}
+function packMatch(m){
+  var groups=[];
+  for(var i=1;i<m.length;i++)groups.push(m[i]===undefined?null:m[i]);
+  var named=null;
+  if(m.groups){named={};for(var k in m.groups)named[k]=m.groups[k]===undefined?null:m.groups[k];}
+  return {match:m[0],index:m.index,groups:groups,named:named};
+}
+function applyReplace(pattern,flags,text,replacement){
+  if(!pattern)return{text:String(text||''),error:''};
+  try{
+    var re=new RegExp(pattern,flags);
+    return{text:String(text||'').slice(0,MAX_TEXT).replace(re,String(replacement==null?'':replacement)),error:''};
+  }catch(e){return{text:'',error:String(e.message||e)};}
+}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function highlightHtml(text,matches){
+  var src=String(text||'').slice(0,MAX_TEXT),html='',pos=0;
+  matches.forEach(function(m){
+    if(m.index<pos)return;
+    html+=escapeHtml(src.slice(pos,m.index));
+    html+='<mark>'+escapeHtml(m.match||'\u200b')+'</mark>';
+    pos=m.index+m.match.length;
+  });
+  html+=escapeHtml(src.slice(pos));
+  return html||'<span style="color:#5c6675">Nothing to show yet.</span>';
+}
+function snippet(lang,pattern,flags){
+  var p=String(pattern||'');
+  if(lang==='py'){
+    var pf=[];
+    if(flags.indexOf('i')>-1)pf.push('re.IGNORECASE');
+    if(flags.indexOf('m')>-1)pf.push('re.MULTILINE');
+    if(flags.indexOf('s')>-1)pf.push('re.DOTALL');
+    return 'import re\n\npattern = r"'+p.replace(/"/g,'\\"')+'"\ntext = "your text here"\n'+
+      'matches = re.findall(pattern, text'+(pf.length?', '+pf.join(' | '):'')+')\nprint(matches)';
+  }
+  if(lang==='php'){
+    var pf2=flags.replace(/u/g,'u').replace(/g/g,'');
+    return '<?php\n$pattern = \'/'+p.replace(/'/g,"\\'").replace(/\//g,'\\/')+'/'+pf2+'\';\n$text = \'your text here\';\n'+
+      (flags.indexOf('g')>-1?'preg_match_all($pattern, $text, $matches);':'preg_match($pattern, $text, $matches);')+
+      '\nprint_r($matches[0]);';
+  }
+  return 'const pattern = /'+p.replace(/\//g,'\\/')+'/'+flags+';\nconst text = "your text here";\n'+
+    (flags.indexOf('g')>-1?'const matches = [...text.matchAll(pattern)].map(m => m[0]);':'const match = text.match(pattern);')+
+    '\nconsole.log('+(flags.indexOf('g')>-1?'matches':'match')+');';
+}
+function encodeShare(pattern,flags,text,replacement){
+  return btoa(unescape(encodeURIComponent(JSON.stringify({p:pattern,f:flags,t:text,r:replacement}))));
+}
+function decodeShare(s){
+  try{return JSON.parse(decodeURIComponent(escape(atob(s))));}catch(e){return null;}
+}
+/*CORE-END*/
+
+function $(id){return document.getElementById(id);}
+var lang='js';
+function currentFlags(){
+  var f='';
+  document.querySelectorAll('#flags input').forEach(function(c){if(c.checked)f+=c.value;});
+  return f;
+}
+function setFlags(f){
+  document.querySelectorAll('#flags input').forEach(function(c){c.checked=f.indexOf(c.value)>-1;});
+}
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('on');
+  setTimeout(function(){t.classList.remove('on');},2200);
+}
+function copyText(s,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(s).then(function(){toast(msg);},function(){fallbackCopy(s,msg);});
+  }else fallbackCopy(s,msg);
+}
+function fallbackCopy(s,msg){
+  var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');toast(msg);}catch(e){toast('Copy failed, select and copy manually.');}
+  ta.remove();
+}
+function render(){
+  var pattern=$('pattern').value, flags=currentFlags(), text=$('testText').value;
+  var res=runRegex(pattern,flags,text);
+  var err=$('error');
+  if(res.error){err.textContent='Pattern error: '+res.error;err.classList.add('on');}
+  else{err.textContent='';err.classList.remove('on');}
+  var n=res.matches.length;
+  $('status').innerHTML=res.error?'Fix the pattern above and matches will appear here.':
+    (n===0?'No matches yet. Try a preset below the pattern, or loosen the pattern.':
+     '<b>'+n+'</b> match'+(n===1?'':'es')+' found'+(n>=MAX_MATCHES?' (stopped at '+MAX_MATCHES+')':'')+
+     (res.truncated?' — text trimmed to '+MAX_TEXT.toLocaleString()+' characters for safety.':'.'));
+  $('highlight').innerHTML=res.error?escapeHtml(text.slice(0,MAX_TEXT)):highlightHtml(text,res.matches);
+  var html='';
+  if(n===0){html='<p style="color:#5c6675;margin:0">Matches will be listed here with their position and capture groups.</p>';}
+  else{
+    html='<table><tr><th>#</th><th>Match</th><th>At</th><th>Groups</th></tr>';
+    res.matches.slice(0,100).forEach(function(m,i){
+      var g=m.groups.map(function(v,j){return '$'+(j+1)+': '+(v===null?'(empty)':escapeHtml(v));}).join('<br>');
+      if(m.named){for(var k in m.named)g+=(g?'<br>':'')+escapeHtml(k)+': '+(m.named[k]===null?'(empty)':escapeHtml(m.named[k]));}
+      html+='<tr><td>'+(i+1)+'</td><td class="mono">'+escapeHtml(m.match||'(empty match)')+'</td><td>'+m.index+'</td><td class="mono">'+(g||'—')+'</td></tr>';
+    });
+    html+='</table>';
+    if(n>100)html+='<p style="color:#5c6675">Showing first 100 of '+n+' matches.</p>';
+  }
+  $('matchTable').innerHTML=html;
+  var rep=applyReplace(pattern,flags,text,$('replacement').value);
+  $('replaceOut').textContent=res.error?'':rep.text;
+  $('codeOut').textContent=snippet(lang,pattern,flags);
+}
+function init(){
+  var box=$('presets');
+  PRESETS.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.name;
+    b.addEventListener('click',function(){
+      $('pattern').value=p.pattern;setFlags(p.flags);$('testText').value=p.text;render();
+      toast(p.name+' preset loaded.');
+    });
+    box.appendChild(b);
+  });
+  ['pattern','testText','replacement'].forEach(function(id){$(id).addEventListener('input',render);});
+  document.querySelectorAll('#flags input').forEach(function(c){c.addEventListener('change',render);});
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      lang=b.getAttribute('data-lang');
+      document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+      render();
+    });
+  });
+  $('copyCode').addEventListener('click',function(){copyText($('codeOut').textContent,'Code copied.');});
+  $('copyReplace').addEventListener('click',function(){copyText($('replaceOut').textContent,'Replace result copied.');});
+  $('shareLink').addEventListener('click',function(){
+    var s=encodeShare($('pattern').value,currentFlags(),$('testText').value,$('replacement').value);
+    copyText(location.origin+location.pathname+'#'+s,'Share link copied.');
+  });
+  if(location.hash.length>1){
+    var d=decodeShare(location.hash.slice(1));
+    if(d){$('pattern').value=d.p||'';setFlags(d.f||'g');$('testText').value=d.t||'';$('replacement').value=d.r||'';}
+  }
+  render();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
