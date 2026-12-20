@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Certificate Maker Online - Bulk Certificates with Names | Dark Tech Zone</title>
+<meta name="description" content="Free online certificate maker: design achievement, appreciation, participation and course completion certificates, paste a list of names and download print-ready PNG certificates in bulk. No signup, no watermark.">
+<meta property="og:title" content="DTZ Certificate Maker Studio - Bulk Certificates Free">
+<meta property="og:description" content="Five certificate templates, five classic themes, your logo and seal. Paste names, download every certificate as a print-ready PNG. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/certificate-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://www.darktechzon.site/certificate-maker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · macrostructure: Registrar desk, controls left and certificate right · genre: editorial · theme: custom parchment-and-navy · critique: P5 H4 E5 S5 R5 V4 */
+/* Hallmark · waive 24b · compact tool density like prior factory tools · spacing scale waived */
+/* Hallmark · waive 48 67 7a · shared DTZ splash snippet injected verbatim per Ali rule · splash styles are not this page design */
+:root{
+--desk:#ece5d3;--desk2:#e2d8bf;--paper:#fffdf4;--ink:#1d2433;--muted:#5d6472;--line:#d8cdb0;
+--navy:#1b2a4a;--navy2:#24365e;--gold:#b8862b;--gold2:#d9a441;--good:#1e7a46;--bad:#b3261e;
+--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',system-ui,Arial,sans-serif;
+--radius:14px;--shadow:0 18px 44px rgba(27,42,74,.18);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:linear-gradient(160deg,var(--desk),var(--desk2));min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 48px}
+header.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header.top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(26px,4.4vw,40px);margin:0;color:var(--navy);overflow-wrap:break-word;min-width:0}
+.sub{margin:4px 0 18px;color:var(--muted);max-width:760px;line-height:1.55}
+.layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.panel h2{font-family:var(--serif);font-size:19px;margin:0 0 4px;color:var(--navy)}
+.panel p.hint{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input[type=text],input[type=date],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:15px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical;min-height:64px;line-height:1.5}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:var(--sans)}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid transparent;padding:0}
+.swatch[aria-pressed=true]{border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.check{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--sans);background:var(--navy);color:var(--paper)}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold2);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.small{padding:8px 13px;font-size:13.5px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stage{position:sticky;top:16px}
+@media(max-width:900px){.stage{position:static}}
+canvas#preview{width:100%;height:auto;display:block;border-radius:6px;box-shadow:var(--shadow);background:var(--paper)}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.count{color:var(--muted);font-size:13.5px}
+#bulkList{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+#bulkList li{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--paper);font-size:14.5px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14.5px;transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.note{margin-top:16px;color:var(--muted);font-size:13.5px;line-height:1.6}
+#printArea{display:none}
+@media print{
+body>*{display:none!important}
+#printArea{display:block!important}
+#printArea img{width:100%}
+@page{size:landscape;margin:8mm}
+}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Certificate Maker Studio</h1>
+</header>
+<p class="sub">Design a proper certificate for your school, institute, shop or event, then paste a list of names and download every certificate as a print-ready PNG. Everything runs in your browser, nothing is uploaded.</p>
+
+<div class="layout">
+<section class="panel" aria-label="Certificate settings">
+<h2>Certificate details</h2>
+<p class="hint">Pick a template and theme, fill the details, and watch the preview update live.</p>
+
+<label>Template</label>
+<div class="chips" id="templateChips"></div>
+
+<label>Theme</label>
+<div class="swatches" id="themeSwatches"></div>
+
+<label for="org">Organization name</label>
+<input type="text" id="org" maxlength="60" value="Dark Tech Zone Institute">
+
+<label for="logoFile">Your logo (optional)</label>
+<input type="file" id="logoFile" accept="image/*">
+
+<label for="recipient">Recipient name</label>
+<input type="text" id="recipient" maxlength="60" value="Ahmed Raza">
+
+<label for="detail">Course, position or reason</label>
+<input type="text" id="detail" maxlength="90" value="the Web Development Course">
+
+<label for="bodyText">Certificate text</label>
+<textarea id="bodyText" maxlength="320"></textarea>
+
+<div class="row2">
+<div><label for="dateInput">Date</label><input type="date" id="dateInput"></div>
+<div><label for="certId">Certificate ID</label><input type="text" id="certId" maxlength="30"></div>
+</div>
+
+<div class="row2">
+<div><label for="sign1">Signatory name</label><input type="text" id="sign1" maxlength="40" value="Hassnain Ali"></div>
+<div><label for="sign1Title">Signatory title</label><input type="text" id="sign1Title" maxlength="40" value="Director"></div>
+</div>
+<div class="row2">
+<div><label for="sign2">Second signatory (optional)</label><input type="text" id="sign2" maxlength="40" placeholder="Leave empty to hide"></div>
+<div><label for="sign2Title">Second title</label><input type="text" id="sign2Title" maxlength="40" placeholder="Principal"></div>
+</div>
+
+<label class="check"><input type="checkbox" id="showSeal" checked> Show gold seal</label>
+<label class="check"><input type="checkbox" id="showSignature" checked> Show script signature above the line</label>
+
+<h2 style="margin-top:26px">Bulk certificates</h2>
+<p class="hint">One name per line. Add a course or position after a pipe, like <b>Fatima Noor | 1st Position</b>. Up to 60 names at a time.</p>
+<label for="bulkNames">Names list</label>
+<textarea id="bulkNames" rows="6" placeholder="Ahmed Raza&#10;Fatima Noor | 1st Position&#10;Bilal Khan"></textarea>
+<div class="actions">
+<button class="btn gold" id="bulkBuild" type="button">Build bulk list</button>
+<button class="btn ghost" id="bulkAll" type="button" disabled>Download all</button>
+</div>
+<ul id="bulkList"></ul>
+<p class="note">Tip: if your browser asks about multiple downloads, allow them for this page, or use the button beside each name.</p>
+</section>
+
+<section class="stage" aria-label="Preview">
+<canvas id="preview" width="1754" height="1240"></canvas>
+<div class="stagebar">
+<button class="btn" id="downloadOne" type="button">Download PNG</button>
+<button class="btn ghost" id="printOne" type="button">Print</button>
+<span class="count" id="madeCount"></span>
+</div>
+<p class="note">The PNG is 1754 x 1240 pixels, sized for A4 landscape printing. For best print quality, choose landscape, fit to page, and use a slightly thick paper if you have it.</p>
+</section>
+</div>
+</div>
+<div id="toast" role="status"></div>
+<div id="printArea"><img id="printImg" alt="Certificate" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg"></div>
+
+<script>
+/*CORE-START*/
+var TEMPLATES={
+achievement:{label:'Achievement',title:'CERTIFICATE',subtitle:'OF ACHIEVEMENT',presented:'This certificate is proudly presented to',body:function(d){return 'in recognition of outstanding achievement in '+d+'. Your dedication, hard work and commitment to excellence are truly appreciated.';}},
+appreciation:{label:'Appreciation',title:'CERTIFICATE',subtitle:'OF APPRECIATION',presented:'This certificate is gratefully presented to',body:function(d){return 'in sincere appreciation of your valuable contribution to '+d+'. Thank you for your time, effort and generous support.';}},
+participation:{label:'Participation',title:'CERTIFICATE',subtitle:'OF PARTICIPATION',presented:'This certificate is presented to',body:function(d){return 'for actively participating in '+d+'. Your enthusiasm and involvement made the event a success.';}},
+completion:{label:'Course Completion',title:'CERTIFICATE',subtitle:'OF COMPLETION',presented:'This certificate is proudly presented to',body:function(d){return 'for successfully completing '+d+' with dedication and distinction. We wish you continued success in your future endeavours.';}},
+excellence:{label:'Excellence',title:'CERTIFICATE',subtitle:'OF EXCELLENCE',presented:'This certificate is proudly presented to',body:function(d){return 'for exceptional performance in '+d+'. Your talent and perseverance set an example for everyone around you.';}}
+};
+var THEMES={
+navy:{label:'Royal Navy',primary:'#1b2a4a',accent:'#b8862b',soft:'#eef0f5',ink:'#1d2433'},
+emerald:{label:'Emerald',primary:'#0d4d33',accent:'#b8862b',soft:'#eaf3ee',ink:'#1d2b23'},
+maroon:{label:'Maroon Classic',primary:'#5e1224',accent:'#c19a3d',soft:'#f6ecec',ink:'#2b1d20'},
+plum:{label:'Midnight Plum',primary:'#3a1c5c',accent:'#c19a3d',soft:'#f0ebf7',ink:'#241d33'},
+charcoal:{label:'Minimal Charcoal',primary:'#26282c',accent:'#8a8f98',soft:'#f1f2f3',ink:'#1d1f22'}
+};
+function parseBulk(text){
+var out=[];var lines=String(text||'').split(/\r?\n/);
+for(var i=0;i<lines.length;i++){
+var line=lines[i].trim();if(!line)continue;
+var parts=line.split('|');
+var name=parts[0].trim().slice(0,60);
+var detail=parts.length>1?parts.slice(1).join('|').trim().slice(0,90):'';
+if(name)out.push({name:name,detail:detail});
+if(out.length>=60)break;
+}
+return out;
+}
+function makeCertId(org,dateStr,index){
+var initials=String(org||'DTZ').split(/\s+/).filter(Boolean).map(function(w){return w[0].toUpperCase();}).join('').slice(0,4)||'DTZ';
+var d=String(dateStr||'').replace(/[^0-9]/g,'').slice(0,8);
+var n=String((index||0)+1);while(n.length<3)n='0'+n;
+return initials+(d?'-'+d:'')+'-'+n;
+}
+function fileName(name){
+var clean=String(name||'certificate').trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-');
+return 'Certificate-'+(clean||'Recipient')+'.png';
+}
+function wrapLines(text,maxWidth,measure){
+var words=String(text||'').split(/\s+/).filter(Boolean);
+var lines=[];var cur='';
+for(var i=0;i<words.length;i++){
+var trial=cur?cur+' '+words[i]:words[i];
+if(measure(trial)<=maxWidth||!cur){cur=trial;}
+else{lines.push(cur);cur=words[i];}
+}
+if(cur)lines.push(cur);
+return lines;
+}
+function prettyDate(dateStr){
+if(!dateStr)return '';
+var p=dateStr.split('-');if(p.length!==3)return dateStr;
+var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var m=parseInt(p[1],10)-1;if(m<0||m>11)return dateStr;
+return parseInt(p[2],10)+' '+months[m]+' '+p[0];
+}
+/*CORE-END*/
+
+var state={template:'achievement',theme:'navy',logo:null,made:0};
+try{state.made=parseInt(localStorage.getItem('dtz-cert-made')||'0',10)||0;}catch(e){}
+var $=function(id){return document.getElementById(id);};
+var canvas=$('preview'),ctx=canvas.getContext('2d');
+var W=1754,H=1240;
+
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},3200);}
+function val(id){return $(id).value.trim();}
+
+function buildChips(){
+var box=$('templateChips');box.innerHTML='';
+Object.keys(TEMPLATES).forEach(function(k){
+var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=TEMPLATES[k].label;
+b.setAttribute('aria-pressed',state.template===k?'true':'false');
+b.onclick=function(){state.template=k;syncBody();buildChips();draw();};
+box.appendChild(b);
+});
+var sw=$('themeSwatches');sw.innerHTML='';
+Object.keys(THEMES).forEach(function(k){
+var b=document.createElement('button');b.type='button';b.className='swatch';b.title=THEMES[k].label;b.setAttribute('aria-label',THEMES[k].label+' theme');
+b.style.background='linear-gradient(135deg,'+THEMES[k].primary+' 55%,'+THEMES[k].accent+' 55%)';
+b.setAttribute('aria-pressed',state.theme===k?'true':'false');
+b.onclick=function(){state.theme=k;buildChips();draw();};
+sw.appendChild(b);
+});
+}
+function syncBody(){
+var d=val('detail')||'this achievement';
+$('bodyText').value=TEMPLATES[state.template].body(d);
+}
+function spaced(c,text,x,y,spacing){
+var widths=[],total=0,i;
+for(i=0;i<text.length;i++){var w=c.measureText(text[i]).width;widths.push(w);total+=w+spacing;}
+total-=spacing;var cx=x-total/2;var prev=c.textAlign;c.textAlign='left';
+for(i=0;i<text.length;i++){c.fillText(text[i],cx,y);cx+=widths[i]+spacing;}
+c.textAlign=prev;
+}
+function drawSeal(c,x,y,r,theme){
+c.save();
+// ribbons
+c.fillStyle=theme.primary;
+c.beginPath();c.moveTo(x-r*0.55,y+r*0.55);c.lineTo(x-r*0.95,y+r*1.75);c.lineTo(x-r*0.35,y+r*1.45);c.lineTo(x-r*0.05,y+r*1.8);c.lineTo(x+r*0.05,y+r*0.6);c.closePath();c.fill();
+c.beginPath();c.moveTo(x+r*0.55,y+r*0.55);c.lineTo(x+r*0.95,y+r*1.75);c.lineTo(x+r*0.35,y+r*1.45);c.lineTo(x+r*0.05,y+r*1.8);c.lineTo(x-r*0.05,y+r*0.6);c.closePath();c.fill();
+// rosette
+c.fillStyle=theme.accent;c.beginPath();
+var teeth=24;
+for(var i=0;i<teeth*2;i++){
+var ang=(Math.PI*i)/teeth;var rad=i%2?r*0.9:r;
+var px=x+Math.cos(ang)*rad,py=y+Math.sin(ang)*rad;
+if(i===0)c.moveTo(px,py);else c.lineTo(px,py);
+}
+c.closePath();c.fill();
+c.fillStyle='#fff8e6';c.beginPath();c.arc(x,y,r*0.72,0,Math.PI*2);c.fill();
+c.strokeStyle=theme.accent;c.lineWidth=3;c.beginPath();c.arc(x,y,r*0.62,0,Math.PI*2);c.stroke();
+// star
+c.fillStyle=theme.accent;c.beginPath();
+for(var j=0;j<10;j++){
+var a=-Math.PI/2+(Math.PI*j)/5;var rr=j%2?r*0.2:r*0.42;
+var sx=x+Math.cos(a)*rr,sy=y+Math.sin(a)*rr;
+if(j===0)c.moveTo(sx,sy);else c.lineTo(sx,sy);
+}
+c.closePath();c.fill();
+c.restore();
+}
+function corner(c,x,y,dx,dy,theme){
+c.save();c.strokeStyle=theme.accent;c.lineWidth=5;
+c.beginPath();c.moveTo(x+dx*120,y);c.lineTo(x,y);c.lineTo(x,y+dy*120);c.stroke();
+c.fillStyle=theme.accent;c.save();c.translate(x+dx*34,y+dy*34);c.rotate(Math.PI/4);c.fillRect(-11,-11,22,22);c.restore();
+c.restore();
+}
+function drawCertificate(c,data){
+var theme=THEMES[state.theme],tpl=TEMPLATES[state.template];
+c.clearRect(0,0,W,H);
+c.fillStyle='#fffdf4';c.fillRect(0,0,W,H);
+c.fillStyle=theme.soft;c.fillRect(0,0,W,26);c.fillRect(0,H-26,W,26);
+// watermark
+c.save();c.globalAlpha=0.05;c.fillStyle=theme.primary;
+c.beginPath();c.arc(W/2,H/2+40,330,0,Math.PI*2);c.fill();
+c.globalAlpha=0.07;c.font='700 300px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+c.fillText((data.org||'D').trim().charAt(0).toUpperCase()||'D',W/2,H/2+52);c.restore();
+// borders
+c.strokeStyle=theme.primary;c.lineWidth=10;c.strokeRect(48,48,W-96,H-96);
+c.strokeStyle=theme.accent;c.lineWidth=3;c.strokeRect(74,74,W-148,H-148);
+corner(c,96,96,1,1,theme);corner(c,W-96,96,-1,1,theme);corner(c,96,H-96,1,-1,theme);corner(c,W-96,H-96,-1,-1,theme);
+c.textAlign='center';c.textBaseline='alphabetic';
+var y=168;
+if(state.logo){
+var s=118;c.save();c.beginPath();c.arc(W/2,y+s/2-34,s/2,0,Math.PI*2);c.clip();
+c.drawImage(state.logo,W/2-s/2,y-34,s,s);c.restore();
+c.strokeStyle=theme.accent;c.lineWidth=3;c.beginPath();c.arc(W/2,y+s/2-34,s/2,0,Math.PI*2);c.stroke();
+y+=118;
+}
+c.fillStyle=theme.primary;c.font='700 44px Georgia,serif';
+spaced(c,(data.org||'Organization').toUpperCase(),W/2,y,6);
+y+=34;
+c.strokeStyle=theme.accent;c.lineWidth=2;
+c.beginPath();c.moveTo(W/2-230,y);c.lineTo(W/2-26,y);c.moveTo(W/2+26,y);c.lineTo(W/2+230,y);c.stroke();
+c.save();c.translate(W/2,y);c.rotate(Math.PI/4);c.fillStyle=theme.accent;c.fillRect(-9,-9,18,18);c.restore();
+y+=96;
+c.fillStyle=theme.ink;c.font='700 92px Georgia,serif';
+spaced(c,tpl.title,W/2,y,14);
+y+=58;
+c.fillStyle=theme.accent;c.font='700 40px Georgia,serif';
+spaced(c,tpl.subtitle,W/2,y,10);
+y+=66;
+c.fillStyle='#5d6472';c.font='italic 34px Georgia,serif';
+c.fillText(tpl.presented,W/2,y);
+y+=104;
+c.fillStyle=theme.primary;
+var name=data.name||'Recipient Name';
+var size=96;c.font='italic 700 '+size+'px "Brush Script MT","Segoe Script",Georgia,serif';
+while(c.measureText(name).width>W-420&&size>44){size-=6;c.font='italic 700 '+size+'px "Brush Script MT","Segoe Script",Georgia,serif';}
+c.fillText(name,W/2,y);
+y+=30;
+c.strokeStyle=theme.accent;c.lineWidth=2.5;
+c.beginPath();c.moveTo(W/2-360,y);c.lineTo(W/2+360,y);c.stroke();
+y+=64;
+c.fillStyle='#3c4352';c.font='33px Georgia,serif';
+var lines=wrapLines(data.body,W-460,function(t){return c.measureText(t).width;}).slice(0,3);
+lines.forEach(function(line){c.fillText(line,W/2,y);y+=48;});
+// footer: date, seal, signatures
+var footY=H-238;
+c.fillStyle='#5d6472';c.font='27px Georgia,serif';
+if(data.date)c.fillText('Date: '+prettyDate(data.date),W/2,footY-118);
+function signature(x,name,title){
+if(!name)return;
+if(data.showSignature){c.fillStyle=theme.primary;c.font='italic 700 46px "Brush Script MT","Segoe Script",Georgia,serif';c.fillText(name,x,footY-16);}
+c.strokeStyle='#9aa0ab';c.lineWidth=2;c.beginPath();c.moveTo(x-190,footY+8);c.lineTo(x+190,footY+8);c.stroke();
+c.fillStyle=theme.ink;c.font='700 29px Georgia,serif';c.fillText(name,x,footY+48);
+c.fillStyle='#5d6472';c.font='25px Georgia,serif';c.fillText(title||'',x,footY+84);
+}
+if(data.sign2){signature(430,data.sign1,data.sign1Title);signature(W-430,data.sign2,data.sign2Title);}
+else{signature(430,data.sign1,data.sign1Title);}
+if(data.showSeal)drawSeal(c,data.sign2?W/2:W-430,footY-40,86,theme);
+if(data.certId){c.fillStyle='#8a8f98';c.font='23px Georgia,serif';c.textAlign='left';c.fillText('Certificate ID: '+data.certId,110,H-96);c.textAlign='center';}
+}
+function currentData(nameOverride,detailOverride,index){
+var detail=detailOverride||val('detail');
+var body=(detailOverride&&detailOverride!==val('detail'))?TEMPLATES[state.template].body(detailOverride):val('bodyText');
+return{
+org:val('org'),name:nameOverride||val('recipient'),body:body,
+date:val('dateInput'),certId:index===undefined?val('certId'):makeCertId(val('org'),val('dateInput'),index),
+sign1:val('sign1'),sign1Title:val('sign1Title'),sign2:val('sign2'),sign2Title:val('sign2Title'),
+showSeal:$('showSeal').checked,showSignature:$('showSignature').checked
+};
+}
+function draw(){drawCertificate(ctx,currentData());updateCount();}
+function updateCount(){$('madeCount').textContent=state.made?state.made+' certificate'+(state.made===1?'':'s')+' downloaded on this device':'';}
+function bumpMade(n){state.made+=n;try{localStorage.setItem('dtz-cert-made',String(state.made));}catch(e){}updateCount();}
+function downloadCanvas(cv,name){
+cv.toBlob(function(blob){
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName(name);
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+},'image/png');
+}
+function renderFor(person,index){
+var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+drawCertificate(cv.getContext('2d'),currentData(person.name,person.detail||undefined,index));
+return cv;
+}
+
+$('downloadOne').onclick=function(){
+if(!val('recipient')){toast('Pehle recipient ka naam likho.');$('recipient').focus();return;}
+downloadCanvas(canvas,val('recipient'));bumpMade(1);toast('Certificate download ho gaya.');
+};
+$('printOne').onclick=function(){
+$('printImg').src=canvas.toDataURL('image/png');
+setTimeout(function(){window.print();},80);
+};
+var bulkPeople=[];
+$('bulkBuild').onclick=function(){
+bulkPeople=parseBulk($('bulkNames').value);
+var list=$('bulkList');list.innerHTML='';
+if(!bulkPeople.length){toast('Names list khaali hai, pehle naam likho.');$('bulkAll').disabled=true;return;}
+bulkPeople.forEach(function(person,i){
+var li=document.createElement('li');
+var span=document.createElement('span');span.textContent=(i+1)+'. '+person.name+(person.detail?' - '+person.detail:'');
+var b=document.createElement('button');b.type='button';b.className='btn small ghost';b.textContent='Download';
+b.onclick=function(){downloadCanvas(renderFor(person,i),person.name);bumpMade(1);};
+li.appendChild(span);li.appendChild(b);list.appendChild(li);
+});
+$('bulkAll').disabled=false;
+toast(bulkPeople.length+' certificates tayyar hain.');
+};
+$('bulkAll').onclick=function(){
+if(!bulkPeople.length)return;
+var i=0;$('bulkAll').disabled=true;
+(function next(){
+if(i>=bulkPeople.length){$('bulkAll').disabled=false;toast('Saaray certificates download ho gaye.');return;}
+downloadCanvas(renderFor(bulkPeople[i],i),bulkPeople[i].name);bumpMade(1);i++;
+setTimeout(next,650);
+})();
+};
+$('logoFile').addEventListener('change',function(){
+var f=this.files&&this.files[0];if(!f)return;
+var img=new Image();
+img.onload=function(){state.logo=img;draw();toast('Logo lag gaya.');};
+img.onerror=function(){toast('Ye image load nahi hui, doosri try karo.');};
+img.src=URL.createObjectURL(f);
+});
+['org','recipient','bodyText','dateInput','certId','sign1','sign1Title','sign2','sign2Title'].forEach(function(id){
+$(id).addEventListener('input',draw);
+});
+$('detail').addEventListener('input',function(){syncBody();draw();});
+$('showSeal').addEventListener('change',draw);
+$('showSignature').addEventListener('change',draw);
+
+(function init(){
+var today=new Date();
+var iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+$('dateInput').value=iso;
+$('certId').value=makeCertId(val('org'),iso,0);
+buildChips();syncBody();draw();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
