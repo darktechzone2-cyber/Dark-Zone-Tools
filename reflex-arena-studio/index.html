@@ -212,6 +212,7 @@ function scoreAim(seconds,accuracy){if(!(seconds>0))return 0;var base=clamp(1000
 function scoreCps(cps){if(!(cps>0))return 0;return Math.round(clamp(cps/10*1000,0,1000));}
 function scoreMemory(level){if(!(level>0))return 0;return Math.round(clamp(level/12*1000,0,1000));}
 function gradeFor(total){if(total>=3400)return "S";if(total>=2800)return "A";if(total>=2100)return "B";if(total>=1400)return "C";return "D";}
+function isPlausibleReaction(ms){return ms>=80&&ms<=2000;}
 function reactionRank(avgMs){if(avgMs<=200)return "Lightning";if(avgMs<=250)return "Very fast";if(avgMs<=300)return "Fast";if(avgMs<=350)return "Average";if(avgMs<=420)return "Warming up";return "Keep practising";}
 function cpsRank(cps){if(cps>=9)return "Turbo finger";if(cps>=7)return "Very fast";if(cps>=5.5)return "Fast";if(cps>=4)return "Average";return "Keep practising";}
 function aimRank(seconds){if(seconds<=10)return "Sharpshooter";if(seconds<=14)return "Very fast";if(seconds<=20)return "Fast";if(seconds<=27)return "Average";return "Keep practising";}
@@ -223,7 +224,7 @@ function strongest(s){var names=[["reaction","Reaction"],["aim","Aim"],["cps","C
 function seededSequence(seed,length){var x=seed>>>0||1;var out=[];for(var i=0;i<length;i++){x=(x*1664525+1013904223)>>>0;out.push(x%4);}return out;}
 function sanitizeHistory(raw){if(!Array.isArray(raw))return[];var out=[];for(var i=0;i<raw.length&&out.length<10;i++){var h=raw[i];if(!h||typeof h!=="object")continue;var total=clamp(Math.round(Number(h.total)||0),0,4000);if(total<=0)continue;out.push({date:String(h.date||"").slice(0,24),name:String(h.name||"Player").slice(0,30),total:total,grade:gradeFor(total)});}return out;}
 function summaryText(name,detail,scores){var total=arenaTotal(scores);var lines=["DTZ Reflex Arena - "+(name||"Player")];if(detail.reactionAvg)lines.push("Reaction: "+Math.round(detail.reactionAvg)+" ms average");if(detail.aimSeconds)lines.push("Aim: 20 targets in "+detail.aimSeconds.toFixed(1)+"s ("+Math.round(detail.aimAccuracy*100)+"% accuracy)");if(detail.cps)lines.push("Click speed: "+detail.cps.toFixed(1)+" clicks per second");if(detail.memoryLevel!=null&&detail.memoryLevel>0)lines.push("Sequence memory: level "+detail.memoryLevel);if(isComplete(scores))lines.push("Arena Score: "+total+" / 4000 (Grade "+gradeFor(total)+")");else lines.push("Arena Score so far: "+total+" (tests still pending)");lines.push("Beat my score free: https://www.darktechzon.site/reflex-arena-studio/");return lines.join("\n");}
-return{clamp:clamp,median:median,average:average,scoreReaction:scoreReaction,scoreAim:scoreAim,scoreCps:scoreCps,scoreMemory:scoreMemory,gradeFor:gradeFor,reactionRank:reactionRank,cpsRank:cpsRank,aimRank:aimRank,memoryRank:memoryRank,arenaTotal:arenaTotal,isComplete:isComplete,weakest:weakest,strongest:strongest,seededSequence:seededSequence,sanitizeHistory:sanitizeHistory,summaryText:summaryText};
+return{clamp:clamp,median:median,average:average,scoreReaction:scoreReaction,scoreAim:scoreAim,scoreCps:scoreCps,scoreMemory:scoreMemory,gradeFor:gradeFor,isPlausibleReaction:isPlausibleReaction,reactionRank:reactionRank,cpsRank:cpsRank,aimRank:aimRank,memoryRank:memoryRank,arenaTotal:arenaTotal,isComplete:isComplete,weakest:weakest,strongest:strongest,seededSequence:seededSequence,sanitizeHistory:sanitizeHistory,summaryText:summaryText};
 })();
 //CORE END
 </script>
@@ -240,7 +241,7 @@ $("soundToggle").addEventListener("click",function(){soundOn=!soundOn;this.textC
 
 var scores={reaction:null,aim:null,cps:null,memory:null};
 var detail={};
-var savedForRun=false;
+var lastSavedTotal=null;
 function renderArena(){
 var total=R.arenaTotal(scores);
 $("arenaTotal").textContent=total;
@@ -253,14 +254,14 @@ if(R.isComplete(scores)){
 $("arenaGrade").textContent=R.gradeFor(total);
 var weak=R.weakest(scores),strong=R.strongest(scores);
 $("arenaVerdict").textContent="Grade "+R.gradeFor(total)+". Strongest: "+strong.label+" ("+strong.value+"). Practise "+weak.label+" ("+weak.value+") to raise your score.";
-if(!savedForRun){savedForRun=true;saveHistory(total);}
+if(lastSavedTotal!==total){lastSavedTotal=total;saveHistory(total);}
 }else{
 $("arenaGrade").textContent="?";
 var done=Object.keys(scores).filter(function(k){return scores[k]!=null;}).length;
 $("arenaVerdict").textContent=done===0?"Play any test below. Finish all four to earn your grade.":done+" of 4 tests done. Finish the rest to earn your grade.";
 }
 }
-function setScore(key,value){scores[key]=value;if(!R.isComplete(scores))savedForRun=false;renderArena();}
+function setScore(key,value){scores[key]=value;renderArena();}
 
 /* Tabs */
 var tabs=[["tabReaction","panelReaction"],["tabAim","panelAim"],["tabCps","panelCps"],["tabMemory","panelMemory"]];
@@ -291,10 +292,12 @@ rPad.addEventListener("pointerdown",function(e){
 e.preventDefault();
 if(rState==="idle"||rState==="done"){rTrials=[];$("reactionResult").className="result";reactionStartTrial();}
 else if(rState==="waiting"){clearTimeout(rTimer);rState="early";reactionShow("Too early!","That trial does not count. Tap to try trial "+(rTrials.length+1)+" again.","early");beep(220,0.2);}
-else if(rState==="early"){reactionStartTrial();}
-else if(rState==="go"){var ms=performance.now()-rGoAt;rTrials.push(ms);beep(660,0.08);
+else if(rState==="early"||rState==="between"){reactionStartTrial();}
+else if(rState==="go"){var ms=performance.now()-rGoAt;
+if(!R.isPlausibleReaction(ms)){rState="early";reactionShow("Too fast to count","That tap was under 80 ms, faster than a human reaction. Tap to retry trial "+(rTrials.length+1)+".","early");beep(220,0.2);return;}
+rTrials.push(ms);beep(660,0.08);
 if(rTrials.length>=5)reactionFinish();
-else reactionShow(Math.round(ms)+" ms","Trial "+rTrials.length+" of 5 done. Tap for the next trial.","");}
+else{rState="between";reactionShow(Math.round(ms)+" ms","Trial "+rTrials.length+" of 5 done. Tap for the next trial.","");}}
 });
 $("reactionReset").addEventListener("click",function(){clearTimeout(rTimer);rState="idle";rTrials=[];scores.reaction=null;detail.reactionAvg=null;$("reactionResult").className="result";reactionShow("Tap to start","Trial 0 of 5. Keep your finger ready, but do not guess.","");renderArena();});
 
@@ -336,13 +339,14 @@ aim.misses++;aimHud();beep(220,0.06);
 });
 
 /* Click speed */
-var cps={duration:5,running:false,count:0,start:0,timer:null};
+var cps={duration:5,running:false,count:0,start:0,timer:null,justFinished:false};
 function cpsShow(main,sub){$("cpsMain").textContent=main;$("cpsSub").textContent=sub;}
 function setCpsDuration(d){cps.duration=d;$("cps5").setAttribute("aria-pressed",d===5?"true":"false");$("cps10").setAttribute("aria-pressed",d===10?"true":"false");if(!cps.running)cpsShow("Tap to start",d+" second sprint. Use one finger or your mouse.");}
 $("cps5").addEventListener("click",function(){setCpsDuration(5);});
 $("cps10").addEventListener("click",function(){setCpsDuration(10);});
 $("cpsPad").addEventListener("pointerdown",function(e){
 e.preventDefault();
+if(cps.justFinished){cps.justFinished=false;cpsShow("Tap to start",cps.duration+" second sprint. Use one finger or your mouse.");return;}
 if(!cps.running){
 cps.running=true;cps.count=0;cps.start=performance.now();
 $("cpsResult").className="result";
@@ -350,10 +354,10 @@ clearInterval(cps.timer);
 cps.timer=setInterval(function(){
 var left=cps.duration-(performance.now()-cps.start)/1000;
 if(left<=0){
-clearInterval(cps.timer);cps.running=false;
+clearInterval(cps.timer);cps.running=false;cps.justFinished=true;
 var rate=cps.count/cps.duration;
 detail.cps=rate;setScore("cps",R.scoreCps(rate));
-cpsShow(rate.toFixed(1)+" clicks / second",cps.count+" taps in "+cps.duration+" seconds. Tap to play again.");
+cpsShow(rate.toFixed(1)+" clicks / second",cps.count+" taps in "+cps.duration+" seconds. Tap once to reset, then tap to play again.");
 var box=$("cpsResult");box.className="result show";
 box.textContent="Click speed: "+cps.count+" taps in "+cps.duration+" seconds = "+rate.toFixed(1)+" CPS. Rank: "+R.cpsRank(rate)+". Score "+scores.cps+" / 1000.";
 beep(990,0.2);
