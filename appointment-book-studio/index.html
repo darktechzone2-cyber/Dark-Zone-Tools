@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Appointment Book Online - Booking Register with WhatsApp Reminders | Dark Tech Zone</title>
+<meta name="description" content="Free online appointment book for barbers, salons, clinics and tutors. Book time slots, stop double bookings, find free slots, send WhatsApp reminders and print the day sheet. No signup, data stays in your browser.">
+<meta property="og:title" content="DTZ Appointment Book Studio - Free Booking Register">
+<meta property="og:description" content="Book appointments, prevent double bookings, find free slots and send WhatsApp reminders. Free, no signup, works on phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/appointment-book-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="canonical" href="https://www.darktechzon.site/appointment-book-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · macrostructure: Workbench ledger · genre: editorial · theme: custom appointment-book (warm paper, ink, teal signal) · critique: P5 H4 E5 S5 R5 V4 · waive: spacing scale (compact tool density) */
+:root{
+--paper:#f7f1e5;--paper2:#fffdf7;--ink:#1d2420;--muted:#66706a;--line:#ddd2bd;
+--teal:#0f766e;--teal-dark:#0b5952;--coral:#c2410c;--gold:#b45309;--red:#b91c1c;--green:#15803d;
+--chip:#efe6d2;--err-bg:#fee2e2;--ok-bg:#dcfce7;--now-bg:#fef3c7;--radius:14px;--font-body:"Segoe UI",system-ui,Arial,sans-serif;--font-head:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:14px 0 6px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.brand{font-family:var(--font-head);font-size:20px;font-weight:700}
+.brand small{display:block;font-family:var(--font-body);font-size:12px;color:var(--muted);font-weight:400}
+h1{text-wrap:balance;font-family:var(--font-head);font-size:clamp(28px,5vw,44px);line-height:1.12;margin:14px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{max-width:68ch;color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.card h2{font-family:var(--font-head);font-size:21px;margin:0 0 4px}
+.card p.hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:560px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--teal)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:var(--paper2);font-weight:700;width:100%;padding:12px;margin-top:14px}
+button.primary:hover{background:var(--teal-dark)}
+button.small{padding:5px 10px;font-size:13px}
+button.danger{color:var(--red)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat b{font-variant-numeric:tabular-nums;font-size:24px;display:block;font-family:var(--font-head)}
+.stat span{font-size:12px;color:var(--muted)}
+.verdict{background:var(--teal-dark);color:var(--paper2);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;font-size:17px}
+.appt{border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--paper2)}
+.appt.done{border-left-color:var(--green);opacity:.82}
+.appt.cancelled,.appt.noshow{border-left-color:var(--red);opacity:.68}
+.appt.arrived{border-left-color:var(--gold)}
+.appt .when{font-weight:700;font-family:var(--font-head);font-size:17px}
+.appt .meta{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 9px;font-size:12px;margin-left:6px}
+.tag.warn{background:var(--err-bg);color:var(--red)}
+.tag.now{background:var(--now-bg);color:var(--gold)}
+.slots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.slots button{padding:6px 11px;font-size:13px;background:var(--chip)}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.msg{display:none;border-radius:10px;padding:11px 13px;margin-top:12px;font-size:14px}
+.msg.err{display:block;background:var(--err-bg);color:var(--red)}
+.msg.ok{display:block;background:var(--ok-bg);color:var(--green)}
+.queue-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper2);padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{header.top,.no-print,#toast{display:none}body{background:var(--paper2)}.card{border:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>Appointment Book Studio</h1>
+<p class="lede">A free booking register for barbers, salons, clinics, tutors and workshops. Book time slots, stop double bookings, see free time at a glance and send WhatsApp reminders. No signup, and your book stays in this browser only.</p>
+
+<div class="verdict" id="verdict">Loading your book…</div>
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Appointments this day</span></div>
+<div class="stat"><b id="stDone">0</b><span>Done</span></div>
+<div class="stat"><b id="stEarn">Rs 0</b><span>Earned (done)</span></div>
+<div class="stat"><b id="stExpect">Rs 0</b><span>Still expected</span></div>
+</div>
+
+<div class="grid">
+<div>
+<section class="card no-print">
+<h2>New appointment</h2>
+<p class="hint">Pick a free slot below or type a time. If that staff member is already booked then, the tool stops you and suggests the next free time.</p>
+<label for="bizName">Business name</label>
+<input id="bizName" placeholder="e.g. Ahmed Hair Studio" autocomplete="off">
+<div class="row">
+<div><label for="custName">Customer name</label><input id="custName" placeholder="e.g. Bilal" autocomplete="off"></div>
+<div><label for="custPhone">Phone / WhatsApp</label><input id="custPhone" placeholder="0300 1234567" autocomplete="off" inputmode="tel"></div>
+</div>
+<div class="row">
+<div><label for="service">Service</label><input id="service" list="serviceList" placeholder="e.g. Haircut" autocomplete="off"><datalist id="serviceList"></datalist></div>
+<div><label for="staff">Staff / chair / room</label><input id="staff" list="staffList" placeholder="e.g. Chair 1" autocomplete="off"><datalist id="staffList"></datalist></div>
+</div>
+<div class="row3">
+<div><label for="apptDate">Date</label><input id="apptDate" type="date"></div>
+<div><label for="apptTime">Start time</label><input id="apptTime" type="time" value="10:00"></div>
+<div><label for="duration">Minutes</label><select id="duration"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select></div>
+</div>
+<div class="row">
+<div><label for="price">Price (Rs)</label><input id="price" type="number" min="0" step="50" placeholder="500"></div>
+<div><label for="note">Note</label><input id="note" placeholder="Optional" autocomplete="off"></div>
+</div>
+<button class="primary" id="addBtn" type="button">Book appointment</button>
+<div class="msg" id="formMsg" role="status"></div>
+<label>Free slots on the chosen date (tap one to fill the time)</label>
+<div class="row">
+<div><label for="openTime">Opens</label><input id="openTime" type="time" value="09:00"></div>
+<div><label for="closeTime">Closes</label><input id="closeTime" type="time" value="21:00"></div>
+</div>
+<div class="slots" id="slotBox"></div>
+</section>
+
+<section class="card no-print">
+<h2>Walk-in queue</h2>
+<p class="hint">People waiting without a booking. Estimated wait uses your average appointment length today.</p>
+<div class="row">
+<div><label for="queueName">Name</label><input id="queueName" placeholder="Walk-in name" autocomplete="off"></div>
+<div><label for="queueService">Service</label><input id="queueService" placeholder="e.g. Beard trim" autocomplete="off"></div>
+</div>
+<button class="primary" id="queueAddBtn" type="button">Add to queue</button>
+<div id="queueBox" style="margin-top:14px"></div>
+</section>
+
+<section class="card no-print">
+<h2>Add many at once</h2>
+<p class="hint">One per line: Name | time | service | phone | price. Example: Bilal | 11:30 | Haircut | 03001234567 | 500. Lines that clash are reported, not booked.</p>
+<textarea id="bulkText" placeholder="Bilal | 11:30 | Haircut | 03001234567 | 500"></textarea>
+<button class="primary" id="bulkBtn" type="button">Add these appointments</button>
+<div class="msg" id="bulkMsg" role="status"></div>
+</section>
+</div>
+
+<div>
+<section class="card">
+<h2 id="dayTitle">Day sheet</h2>
+<p class="hint">Tap a status as the day goes. Reminders open WhatsApp with the message ready, you press send.</p>
+<div class="btnrow no-print" style="margin:0 0 12px">
+<button class="small" id="prevDayBtn" type="button">Previous day</button>
+<button class="small" id="todayBtn" type="button">Today</button>
+<button class="small" id="nextDayBtn" type="button">Next day</button>
+<input id="viewDate" type="date" style="width:auto;padding:6px 10px" aria-label="View date">
+</div>
+<div id="dayBox"></div>
+<div class="btnrow no-print">
+<button class="small" id="copySheetBtn" type="button">Copy day sheet</button>
+<button class="small" id="shareBtn" type="button">WhatsApp day sheet</button>
+<button class="small" id="printBtn" type="button">Print day sheet</button>
+<button class="small" id="csvBtn" type="button">Download CSV</button>
+</div>
+</section>
+
+<section class="card no-print">
+<h2>Find a customer</h2>
+<p class="hint">Search every booking by name, phone or service, past and coming.</p>
+<input id="searchBox" placeholder="Type a name or number" autocomplete="off">
+<div id="searchBoxResults" style="margin-top:12px"></div>
+</section>
+
+<section class="card no-print">
+<h2>Your book</h2>
+<p class="hint">Saved only in this browser on this phone. Download a backup regularly, clearing browser data erases the book. Reminders are manual, nothing is sent automatically, and two phones do not sync.</p>
+<div class="btnrow">
+<button class="small" id="sampleBtn" type="button">Load sample day</button>
+<button class="small" id="backupBtn" type="button">Download backup</button>
+<button class="small" id="restoreBtn" type="button">Restore backup</button>
+<input id="restoreFile" type="file" accept="application/json" hidden>
+<button class="small danger" id="clearBtn" type="button">Clear whole book</button>
+</div>
+</section>
+</div>
+</div>
+<footer>Dark Tech Zone - free tools, no signup. Your appointments never leave this device.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* Pure logic (also tested in Node) */
+function toMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||"").trim());if(!m)return null;var h=+m[1],mi=+m[2];if(h>23||mi>59)return null;return h*60+mi;}
+function fmtTime(min){min=((min%1440)+1440)%1440;var h=Math.floor(min/60),mi=min%60;var ap=h>=12?"PM":"AM";var h12=h%12||12;return h12+":"+(mi<10?"0":"")+mi+" "+ap;}
+function pad(n){return (n<10?"0":"")+n;}
+function dateStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDays(ds,n){var p=ds.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);return dateStr(d);}
+function money(n){return "Rs "+Math.round(n||0).toLocaleString("en-PK");}
+function overlaps(aStart,aDur,bStart,bDur){return aStart<bStart+bDur&&bStart<aStart+aDur;}
+function active(a){return a.status!=="cancelled"&&a.status!=="noshow";}
+function findConflict(list,cand){var cs=toMin(cand.time);if(cs===null)return null;for(var i=0;i<list.length;i++){var a=list[i];if(a.id===cand.id||a.date!==cand.date||!active(a))continue;if(String(a.staff||"").trim().toLowerCase()!==String(cand.staff||"").trim().toLowerCase())continue;var as=toMin(a.time);if(as!==null&&overlaps(cs,cand.duration,as,a.duration))return a;}return null;}
+function freeSlots(list,date,staff,duration,open,close,step){var out=[];var o=toMin(open),c=toMin(close);if(o===null||c===null||c<=o)return out;step=step||30;for(var t=o;t+duration<=c;t+=step){var cand={date:date,staff:staff,time:pad(Math.floor(t/60))+":"+pad(t%60),duration:duration};if(!findConflict(list,cand))out.push(cand.time);}return out;}
+function nextFree(list,cand,close){var start=toMin(cand.time);var c=toMin(close||"21:00");if(start===null||c===null)return null;for(var t=start;t+cand.duration<=c;t+=15){var trial={id:cand.id,date:cand.date,staff:cand.staff,time:pad(Math.floor(t/60))+":"+pad(t%60),duration:cand.duration};if(!findConflict(list,trial))return trial.time;}return null;}
+function dayStats(list,date){var day=list.filter(function(a){return a.date===date&&active(a);});var done=day.filter(function(a){return a.status==="done";});var earn=done.reduce(function(s,a){return s+(+a.price||0);},0);var expect=day.filter(function(a){return a.status!=="done";}).reduce(function(s,a){return s+(+a.price||0);},0);var noshow=list.filter(function(a){return a.date===date&&a.status==="noshow";}).length;return{total:day.length,done:done.length,earn:earn,expect:expect,noshow:noshow};}
+function normPhone(p){var d=String(p||"").replace(/\D/g,"");if(d.indexOf("0092")===0)d=d.slice(2);if(d.length===11&&d[0]==="0")d="92"+d.slice(1);if(d.length===10&&d[0]==="3")d="92"+d;if(d.length<11||d.length>15)return "";return d;}
+function reminderText(biz,a){return "Assalam-o-Alaikum "+a.name+", reminder from "+(biz||"Dark Tech Zone")+": your "+(a.service||"appointment")+" is booked on "+a.date+" at "+fmtTime(toMin(a.time))+(a.staff?" ("+a.staff+")":"")+". Please arrive 5 minutes early. Reply here if you need to change the time.";}
+function daySheet(biz,list,date){var day=list.filter(function(a){return a.date===date;}).sort(function(x,y){return toMin(x.time)-toMin(y.time);});var lines=[(biz||"Appointment Book")+" - "+date];if(!day.length)lines.push("No appointments.");day.forEach(function(a){lines.push(fmtTime(toMin(a.time))+" - "+a.name+" - "+(a.service||"Service")+(a.staff?" - "+a.staff:"")+" - "+a.status+(a.price?" - "+money(a.price):""));});var s=dayStats(list,date);lines.push("Total "+s.total+", done "+s.done+", earned "+money(s.earn)+", expected "+money(s.expect));return lines.join("\n");}
+function parseBulk(text,date,staff,duration){var out=[],errors=[];String(text||"").split(/\n/).forEach(function(line,i){line=line.trim();if(!line)return;var p=line.split("|").map(function(x){return x.trim();});if(p.length<2||!p[0]||toMin(p[1])===null){errors.push("Line "+(i+1)+": use Name | time | service | phone | price");return;}out.push({name:p[0],date:date,time:pad(Math.floor(toMin(p[1])/60))+":"+pad(toMin(p[1])%60),service:p[2]||"",phone:p[3]||"",price:Math.max(0,parseFloat(String(p[4]||"0").replace(/[^\d.]/g,""))||0),staff:staff||"",duration:duration||30,note:"",status:"booked"});});return{items:out,errors:errors};}
+function sanitize(data){var out={biz:"",open:"09:00",close:"21:00",appts:[],queue:[]};if(!data||typeof data!=="object")return out;out.biz=String(data.biz||"").slice(0,80);if(toMin(data.open)!==null)out.open=data.open;if(toMin(data.close)!==null)out.close=data.close;var statuses=["booked","arrived","done","noshow","cancelled"];if(Array.isArray(data.appts))out.appts=data.appts.slice(0,2000).filter(function(a){return a&&a.name&&/^\d{4}-\d{2}-\d{2}$/.test(a.date||"")&&toMin(a.time)!==null;}).map(function(a){return{id:String(a.id||Math.random().toString(36).slice(2)),name:String(a.name).slice(0,80),phone:String(a.phone||"").slice(0,30),service:String(a.service||"").slice(0,80),staff:String(a.staff||"").slice(0,60),date:a.date,time:a.time,duration:Math.min(480,Math.max(5,+a.duration||30)),price:Math.max(0,+a.price||0),note:String(a.note||"").slice(0,200),status:statuses.indexOf(a.status)>=0?a.status:"booked"};});if(Array.isArray(data.queue))out.queue=data.queue.slice(0,100).filter(function(q){return q&&q.name;}).map(function(q){return{id:String(q.id||Math.random().toString(36).slice(2)),name:String(q.name).slice(0,80),service:String(q.service||"").slice(0,80)};});return out;}
+function sampleData(today){return{biz:"Ahmed Hair Studio",open:"09:00",close:"21:00",queue:[{id:"q1",name:"Usman (walk-in)",service:"Beard trim"}],appts:[
+{id:"s1",name:"Bilal",phone:"03001234567",service:"Haircut",staff:"Chair 1",date:today,time:"10:00",duration:30,price:500,note:"",status:"done"},
+{id:"s2",name:"Hamza",phone:"03219876543",service:"Haircut + beard",staff:"Chair 1",date:today,time:"11:00",duration:45,price:800,note:"Regular customer",status:"booked"},
+{id:"s3",name:"Ali Raza",phone:"03335550101",service:"Kids haircut",staff:"Chair 2",date:today,time:"11:00",duration:30,price:400,note:"",status:"booked"},
+{id:"s4",name:"Shahid",phone:"03007778899",service:"Hair colour",staff:"Chair 1",date:today,time:"13:00",duration:90,price:2500,note:"Patch test done",status:"booked"},
+{id:"s5",name:"Faisal",phone:"03450001122",service:"Beard trim",staff:"Chair 2",date:today,time:"16:30",duration:15,price:300,note:"",status:"noshow"},
+{id:"s6",name:"Imran",phone:"03009998877",service:"Haircut",staff:"Chair 1",date:addDays(today,1),time:"10:30",duration:30,price:500,note:"",status:"booked"}]};}
+function csvText(list){function esc(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}var rows=[["Date","Time","Customer","Phone","Service","Staff","Minutes","Price","Status","Note"]];list.slice().sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1;}).forEach(function(a){rows.push([a.date,a.time,a.name,a.phone,a.service,a.staff,a.duration,a.price,a.status,a.note]);});return rows.map(function(r){return r.map(esc).join(",");}).join("\n");}
+function verdictText(list,date,nowMin){var s=dayStats(list,date);if(!s.total)return "No appointments on "+date+" yet. Book the first one, or load the sample day to see how it works.";var upcoming=list.filter(function(a){return a.date===date&&active(a)&&a.status!=="done";}).sort(function(x,y){return toMin(x.time)-toMin(y.time);});var next=upcoming.filter(function(a){return toMin(a.time)>=nowMin;})[0]||upcoming[0];var txt=s.total+" appointment"+(s.total>1?"s":"")+" on "+date+": "+s.done+" done, "+money(s.earn)+" earned, "+money(s.expect)+" still expected.";if(next)txt+=" Next: "+next.name+" at "+fmtTime(toMin(next.time))+" ("+(next.service||"service")+").";if(s.noshow)txt+=" "+s.noshow+" no-show.";return txt;}
+var DTZ={toMin:toMin,fmtTime:fmtTime,overlaps:overlaps,findConflict:findConflict,freeSlots:freeSlots,nextFree:nextFree,dayStats:dayStats,normPhone:normPhone,reminderText:reminderText,daySheet:daySheet,parseBulk:parseBulk,sanitize:sanitize,sampleData:sampleData,csvText:csvText,verdictText:verdictText,addDays:addDays,dateStr:dateStr};
+if(typeof module!=="undefined"&&module.exports)module.exports=DTZ;
+</script>
+<script>
+"use strict";
+var KEY="dtz-appointment-book-v1";
+var state=sanitize(JSON.parse(localStorage.getItem(KEY)||"null")||{});
+var viewDate=dateStr(new Date());
+function $(id){return document.getElementById(id);}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function toast(t){var el=$("toast");el.textContent=t;el.className="show";setTimeout(function(){el.className="";},2600);}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg);},function(){toast("Copy failed, select and copy manually");});}else toast("Copy not supported in this browser");}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function statusLabel(s){return{booked:"Booked",arrived:"Arrived",done:"Done",noshow:"No-show",cancelled:"Cancelled"}[s]||s;}
+function render(){
+ $("bizName").value=state.biz;$("openTime").value=state.open;$("closeTime").value=state.close;
+ if(!$("apptDate").value)$("apptDate").value=viewDate;
+ $("viewDate").value=viewDate;
+ $("dayTitle").textContent="Day sheet - "+viewDate;
+ var now=new Date();var nowMin=now.getHours()*60+now.getMinutes();
+ $("verdict").textContent=verdictText(state.appts,viewDate,viewDate===dateStr(now)?nowMin:0);
+ var s=dayStats(state.appts,viewDate);
+ $("stTotal").textContent=s.total;$("stDone").textContent=s.done;$("stEarn").textContent=money(s.earn);$("stExpect").textContent=money(s.expect);
+ var services={},staffs={};state.appts.forEach(function(a){if(a.service)services[a.service]=1;if(a.staff)staffs[a.staff]=1;});
+ $("serviceList").innerHTML=Object.keys(services).map(function(x){return "<option value=\""+esc(x)+"\">";}).join("");
+ $("staffList").innerHTML=Object.keys(staffs).map(function(x){return "<option value=\""+esc(x)+"\">";}).join("");
+ renderDay(now,nowMin);renderSlots();renderQueue();renderSearch();
+}
+function renderDay(now,nowMin){
+ var day=state.appts.filter(function(a){return a.date===viewDate;}).sort(function(x,y){return toMin(x.time)-toMin(y.time);});
+ if(!day.length){$("dayBox").innerHTML="<div class=\"empty\">No appointments this day. Book one on the left, or load the sample day below.</div>";return;}
+ $("dayBox").innerHTML=day.map(function(a){
+  var start=toMin(a.time),end=start+a.duration;var isToday=viewDate===dateStr(now);
+  var tag="";if(isToday&&active(a)&&a.status!=="done"&&nowMin>=start&&nowMin<end)tag="<span class=\"tag now\">Now</span>";
+  else if(isToday&&a.status==="booked"&&nowMin>end)tag="<span class=\"tag warn\">Time passed</span>";
+  var phone=normPhone(a.phone);
+  var remind=phone?"<a href=\"https://wa.me/"+phone+"?text="+encodeURIComponent(reminderText(state.biz,a))+"\" target=\"_blank\" rel=\"noopener\"><button class=\"small\" type=\"button\">WhatsApp reminder</button></a>":"";
+  return "<div class=\"appt "+a.status+"\">"
+  +"<div class=\"when\">"+fmtTime(start)+" - "+fmtTime(end)+tag+"<span class=\"tag\">"+statusLabel(a.status)+"</span></div>"
+  +"<div><strong>"+esc(a.name)+"</strong> - "+esc(a.service||"Service")+(a.price?" - "+money(a.price):"")+"</div>"
+  +"<div class=\"meta\">"+esc(a.staff||"Any staff")+(a.phone?" - "+esc(a.phone):"")+(a.note?" - "+esc(a.note):"")+"</div>"
+  +"<div class=\"btnrow no-print\">"
+  +"<button class=\"small\" data-act=\"arrived\" data-id=\""+a.id+"\" type=\"button\">Arrived</button>"
+  +"<button class=\"small\" data-act=\"done\" data-id=\""+a.id+"\" type=\"button\">Done</button>"
+  +"<button class=\"small\" data-act=\"noshow\" data-id=\""+a.id+"\" type=\"button\">No-show</button>"
+  +"<button class=\"small\" data-act=\"cancelled\" data-id=\""+a.id+"\" type=\"button\">Cancel</button>"
+  +remind
+  +"<button class=\"small\" data-act=\"copyrem\" data-id=\""+a.id+"\" type=\"button\">Copy reminder</button>"
+  +"<button class=\"small danger\" data-act=\"delete\" data-id=\""+a.id+"\" type=\"button\">Delete</button>"
+  +"</div></div>";
+ }).join("");
+}
+function renderSlots(){
+ var date=$("apptDate").value||viewDate;var staff=$("staff").value.trim();var dur=+$("duration").value;
+ var slots=freeSlots(state.appts,date,staff,dur,$("openTime").value,$("closeTime").value,30);
+ $("slotBox").innerHTML=slots.length?slots.map(function(t){return "<button type=\"button\" data-slot=\""+t+"\">"+fmtTime(toMin(t))+"</button>";}).join(""):"<span class=\"meta\">No free "+dur+"-minute slot for "+esc(staff||"this staff")+" that day.</span>";
+}
+function renderQueue(){
+ var day=state.appts.filter(function(a){return a.date===dateStr(new Date())&&active(a);});
+ var avg=day.length?Math.round(day.reduce(function(s,a){return s+a.duration;},0)/day.length):30;
+ if(!state.queue.length){$("queueBox").innerHTML="<div class=\"empty\">Queue is empty.</div>";return;}
+ $("queueBox").innerHTML=state.queue.map(function(q,i){
+  return "<div class=\"queue-item\"><div><strong>"+(i+1)+". "+esc(q.name)+"</strong>"+(q.service?" - "+esc(q.service):"")+"<div class=\"meta\">Estimated wait about "+(i*avg)+" min</div></div>"
+  +"<div class=\"btnrow\" style=\"margin:0\"><button class=\"small\" data-qact=\"book\" data-id=\""+q.id+"\" type=\"button\">Book now</button><button class=\"small danger\" data-qact=\"remove\" data-id=\""+q.id+"\" type=\"button\">Remove</button></div></div>";
+ }).join("");
+}
+function renderSearch(){
+ var q=$("searchBox").value.trim().toLowerCase();var box=$("searchBoxResults");
+ if(!q){box.innerHTML="";return;}
+ var hits=state.appts.filter(function(a){return (a.name+" "+a.phone+" "+a.service+" "+a.staff).toLowerCase().indexOf(q)>=0;}).sort(function(x,y){return (x.date+x.time)<(y.date+y.time)?-1:1;}).slice(0,20);
+ box.innerHTML=hits.length?hits.map(function(a){return "<div class=\"queue-item\"><div><strong>"+esc(a.name)+"</strong> - "+esc(a.service||"Service")+"<div class=\"meta\">"+a.date+" "+fmtTime(toMin(a.time))+" - "+statusLabel(a.status)+"</div></div><button class=\"small\" data-goto=\""+a.date+"\" type=\"button\">Open day</button></div>";}).join(""):"<div class=\"empty\">No booking matches that search.</div>";
+}
+function showMsg(id,text,ok){var el=$(id);el.textContent=text;el.className="msg "+(ok?"ok":"err");}
+$("addBtn").addEventListener("click",function(){
+ state.biz=$("bizName").value.trim();state.open=$("openTime").value||"09:00";state.close=$("closeTime").value||"21:00";
+ var cand={id:uid(),name:$("custName").value.trim(),phone:$("custPhone").value.trim(),service:$("service").value.trim(),staff:$("staff").value.trim(),date:$("apptDate").value,time:$("apptTime").value,duration:+$("duration").value,price:Math.max(0,+$("price").value||0),note:$("note").value.trim(),status:"booked"};
+ if(!cand.name||!cand.date||toMin(cand.time)===null){showMsg("formMsg","Customer name, date and start time are required.",false);return;}
+ var clash=findConflict(state.appts,cand);
+ if(clash){var nf=nextFree(state.appts,cand,state.close);showMsg("formMsg","Double booking stopped: "+(cand.staff||"that staff")+" already has "+clash.name+" at "+fmtTime(toMin(clash.time))+" ("+(clash.service||"service")+")."+(nf?" Next free time: "+fmtTime(toMin(nf))+".":" No free time left that day."),false);if(nf)$("apptTime").value=nf;save();render();return;}
+ state.appts.push(cand);viewDate=cand.date;save();render();
+ showMsg("formMsg","Booked: "+cand.name+" on "+cand.date+" at "+fmtTime(toMin(cand.time))+".",true);
+ $("custName").value="";$("custPhone").value="";$("note").value="";
+});
+$("bulkBtn").addEventListener("click",function(){
+ var date=$("apptDate").value||viewDate;var parsed=parseBulk($("bulkText").value,date,$("staff").value.trim(),+$("duration").value);
+ var added=0,msgs=parsed.errors.slice();
+ parsed.items.forEach(function(item){item.id=uid();var clash=findConflict(state.appts,item);if(clash){msgs.push(item.name+" at "+fmtTime(toMin(item.time))+" clashes with "+clash.name+", skipped.");}else{state.appts.push(item);added++;}});
+ viewDate=date;save();render();
+ showMsg("bulkMsg","Added "+added+" appointment(s)."+(msgs.length?" "+msgs.join(" "):""),added>0&&!msgs.length);
+ if(added)$("bulkText").value="";
+});
+$("queueAddBtn").addEventListener("click",function(){
+ var name=$("queueName").value.trim();if(!name){toast("Write the walk-in name first");return;}
+ state.queue.push({id:uid(),name:name,service:$("queueService").value.trim()});save();render();
+ $("queueName").value="";$("queueService").value="";toast(name+" added to the queue");
+});
+document.addEventListener("click",function(e){
+ var slot=e.target.closest("[data-slot]");if(slot){$("apptTime").value=slot.getAttribute("data-slot");toast("Time set to "+fmtTime(toMin(slot.getAttribute("data-slot"))));return;}
+ var gotoBtn=e.target.closest("[data-goto]");if(gotoBtn){viewDate=gotoBtn.getAttribute("data-goto");render();window.scrollTo({top:0,behavior:"smooth"});return;}
+ var q=e.target.closest("[data-qact]");if(q){var qid=q.getAttribute("data-id");var item=state.queue.filter(function(x){return x.id===qid;})[0];
+  if(q.getAttribute("data-qact")==="remove"){state.queue=state.queue.filter(function(x){return x.id!==qid;});save();render();return;}
+  if(item){$("custName").value=item.name;$("service").value=item.service;var n=new Date();$("apptDate").value=dateStr(n);$("apptTime").value=pad(n.getHours())+":"+pad(Math.floor(n.getMinutes()/15)*15);state.queue=state.queue.filter(function(x){return x.id!==qid;});save();render();toast("Filled the booking form for "+item.name+", press Book appointment");}return;}
+ var b=e.target.closest("[data-act]");if(!b)return;
+ var id=b.getAttribute("data-id");var act=b.getAttribute("data-act");
+ var appt=state.appts.filter(function(x){return x.id===id;})[0];if(!appt)return;
+ if(act==="delete"){if(b.dataset.armed){state.appts=state.appts.filter(function(x){return x.id!==id;});save();render();toast("Deleted "+appt.name);}else{b.dataset.armed="1";b.textContent="Tap again to delete";setTimeout(function(){b.dataset.armed="";b.textContent="Delete";},3000);}return;}
+ if(act==="copyrem"){copyText(reminderText(state.biz,appt),"Reminder copied");return;}
+ appt.status=act;save();render();toast(appt.name+": "+statusLabel(act));
+});
+["apptDate","staff","duration","openTime","closeTime"].forEach(function(id){$(id).addEventListener("change",function(){state.open=$("openTime").value||state.open;state.close=$("closeTime").value||state.close;save();renderSlots();});$(id).addEventListener("input",renderSlots);});
+$("bizName").addEventListener("change",function(){state.biz=$("bizName").value.trim();save();render();});
+$("viewDate").addEventListener("change",function(){if($("viewDate").value){viewDate=$("viewDate").value;render();}});
+$("prevDayBtn").addEventListener("click",function(){viewDate=addDays(viewDate,-1);render();});
+$("nextDayBtn").addEventListener("click",function(){viewDate=addDays(viewDate,1);render();});
+$("todayBtn").addEventListener("click",function(){viewDate=dateStr(new Date());render();});
+$("searchBox").addEventListener("input",renderSearch);
+$("copySheetBtn").addEventListener("click",function(){copyText(daySheet(state.biz,state.appts,viewDate),"Day sheet copied");});
+$("shareBtn").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(daySheet(state.biz,state.appts,viewDate)),"_blank");});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("csvBtn").addEventListener("click",function(){download("dtz-appointments.csv",csvText(state.appts),"text/csv");toast("CSV downloaded");});
+$("sampleBtn").addEventListener("click",function(){state=sanitize(sampleData(dateStr(new Date())));viewDate=dateStr(new Date());$("apptDate").value=viewDate;save();render();toast("Sample day loaded: Ahmed Hair Studio");});
+$("backupBtn").addEventListener("click",function(){download("dtz-appointment-book-backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup downloaded, keep it safe");});
+$("restoreBtn").addEventListener("click",function(){$("restoreFile").click();});
+$("restoreFile").addEventListener("change",function(){var f=$("restoreFile").files[0];if(!f)return;f.text().then(function(t){try{state=sanitize(JSON.parse(t));save();render();toast("Backup restored: "+state.appts.length+" appointments");}catch(e){toast("That file is not a valid backup");}});});
+$("clearBtn").addEventListener("click",function(){var b=$("clearBtn");if(b.dataset.armed){state=sanitize({});save();render();b.dataset.armed="";b.textContent="Clear whole book";toast("Book cleared");}else{b.dataset.armed="1";b.textContent="Tap again to clear everything";setTimeout(function(){b.dataset.armed="";b.textContent="Clear whole book";},3000);}});
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
