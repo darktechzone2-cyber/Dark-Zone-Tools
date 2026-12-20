@@ -207,7 +207,7 @@ var DTZReflex=(function(){
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
 function median(arr){if(!arr.length)return 0;var s=arr.slice().sort(function(a,b){return a-b;});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 function average(arr){if(!arr.length)return 0;var t=0;for(var i=0;i<arr.length;i++)t+=arr[i];return t/arr.length;}
-function scoreReaction(avgMs){if(!(avgMs>0))return 0;return Math.round(clamp(1000*(450-avgMs)/(450-180),0,1000));}
+function scoreReaction(avgMs){if(!(avgMs>0))return 0;return Math.round(clamp(1000*(550-avgMs)/(550-180),0,1000));}
 function scoreAim(seconds,accuracy){if(!(seconds>0))return 0;var base=clamp(1000*(35-seconds)/(35-8),0,1000);var acc=clamp(accuracy,0,1);return Math.round(base*(0.7+0.3*acc));}
 function scoreCps(cps){if(!(cps>0))return 0;return Math.round(clamp(cps/10*1000,0,1000));}
 function scoreMemory(level){if(!(level>0))return 0;return Math.round(clamp(level/12*1000,0,1000));}
@@ -339,14 +339,14 @@ aim.misses++;aimHud();beep(220,0.06);
 });
 
 /* Click speed */
-var cps={duration:5,running:false,count:0,start:0,timer:null,justFinished:false};
+var cps={duration:5,running:false,count:0,start:0,timer:null,lockUntil:0};
 function cpsShow(main,sub){$("cpsMain").textContent=main;$("cpsSub").textContent=sub;}
 function setCpsDuration(d){cps.duration=d;$("cps5").setAttribute("aria-pressed",d===5?"true":"false");$("cps10").setAttribute("aria-pressed",d===10?"true":"false");if(!cps.running)cpsShow("Tap to start",d+" second sprint. Use one finger or your mouse.");}
 $("cps5").addEventListener("click",function(){setCpsDuration(5);});
 $("cps10").addEventListener("click",function(){setCpsDuration(10);});
 $("cpsPad").addEventListener("pointerdown",function(e){
 e.preventDefault();
-if(cps.justFinished){cps.justFinished=false;cpsShow("Tap to start",cps.duration+" second sprint. Use one finger or your mouse.");return;}
+if(performance.now()<cps.lockUntil){cps.lockUntil=performance.now()+1200;return;}
 if(!cps.running){
 cps.running=true;cps.count=0;cps.start=performance.now();
 $("cpsResult").className="result";
@@ -354,10 +354,10 @@ clearInterval(cps.timer);
 cps.timer=setInterval(function(){
 var left=cps.duration-(performance.now()-cps.start)/1000;
 if(left<=0){
-clearInterval(cps.timer);cps.running=false;cps.justFinished=true;
+clearInterval(cps.timer);cps.running=false;cps.lockUntil=performance.now()+1500;
 var rate=cps.count/cps.duration;
 detail.cps=rate;setScore("cps",R.scoreCps(rate));
-cpsShow(rate.toFixed(1)+" clicks / second",cps.count+" taps in "+cps.duration+" seconds. Tap once to reset, then tap to play again.");
+cpsShow(rate.toFixed(1)+" clicks / second",cps.count+" taps in "+cps.duration+" seconds. Stop tapping for a second, then tap to play again.");
 var box=$("cpsResult");box.className="result show";
 box.textContent="Click speed: "+cps.count+" taps in "+cps.duration+" seconds = "+rate.toFixed(1)+" CPS. Rank: "+R.cpsRank(rate)+". Score "+scores.cps+" / 1000.";
 beep(990,0.2);
@@ -369,7 +369,7 @@ $("cpsSub").textContent=left.toFixed(1)+" seconds left. Keep tapping.";
 cps.count++;
 $("cpsMain").textContent=cps.count+" taps";
 });
-$("cpsReset").addEventListener("click",function(){clearInterval(cps.timer);cps.running=false;cps.count=0;scores.cps=null;detail.cps=null;$("cpsResult").className="result";cpsShow("Tap to start",cps.duration+" second sprint. Use one finger or your mouse.");renderArena();});
+$("cpsReset").addEventListener("click",function(){clearInterval(cps.timer);cps.running=false;cps.count=0;cps.lockUntil=0;scores.cps=null;detail.cps=null;$("cpsResult").className="result";cpsShow("Tap to start",cps.duration+" second sprint. Use one finger or your mouse.");renderArena();});
 
 /* Sequence memory */
 var mem={sequence:[],input:0,playing:false,accepting:false};
