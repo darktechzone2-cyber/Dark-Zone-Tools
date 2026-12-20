@@ -331,7 +331,7 @@ c.fillStyle='#3c4352';c.font='33px Georgia,serif';
 var lines=wrapLines(data.body,W-460,function(t){return c.measureText(t).width;}).slice(0,3);
 lines.forEach(function(line){c.fillText(line,W/2,y);y+=48;});
 // footer: date, seal, signatures
-var footY=H-238;
+var footY=H-212;
 c.fillStyle='#5d6472';c.font='27px Georgia,serif';
 if(data.date)c.fillText('Date: '+prettyDate(data.date),W/2,footY-118);
 function signature(x,name,title){
@@ -344,7 +344,7 @@ c.fillStyle='#5d6472';c.font='25px Georgia,serif';c.fillText(title||'',x,footY+8
 if(data.sign2){signature(430,data.sign1,data.sign1Title);signature(W-430,data.sign2,data.sign2Title);}
 else{signature(430,data.sign1,data.sign1Title);}
 if(data.showSeal)drawSeal(c,data.sign2?W/2:W-430,footY-40,86,theme);
-if(data.certId){c.fillStyle='#8a8f98';c.font='23px Georgia,serif';c.textAlign='left';c.fillText('Certificate ID: '+data.certId,110,H-96);c.textAlign='center';}
+if(data.certId){c.fillStyle='#8a8f98';c.font='23px Georgia,serif';c.textAlign='left';c.textAlign='center';c.fillText('Certificate ID: '+data.certId,W/2,H-104);}
 }
 function currentData(nameOverride,detailOverride,index){
 var detail=detailOverride||val('detail');
@@ -373,8 +373,8 @@ return cv;
 }
 
 $('downloadOne').onclick=function(){
-if(!val('recipient')){toast('Pehle recipient ka naam likho.');$('recipient').focus();return;}
-downloadCanvas(canvas,val('recipient'));bumpMade(1);toast('Certificate download ho gaya.');
+if(!val('recipient')){toast('Please enter the recipient name first.');$('recipient').focus();return;}
+downloadCanvas(canvas,val('recipient'));bumpMade(1);toast('Certificate downloaded.');
 };
 $('printOne').onclick=function(){
 $('printImg').src=canvas.toDataURL('image/png');
@@ -384,7 +384,7 @@ var bulkPeople=[];
 $('bulkBuild').onclick=function(){
 bulkPeople=parseBulk($('bulkNames').value);
 var list=$('bulkList');list.innerHTML='';
-if(!bulkPeople.length){toast('Names list khaali hai, pehle naam likho.');$('bulkAll').disabled=true;return;}
+if(!bulkPeople.length){toast('The names list is empty. Add names first.');$('bulkAll').disabled=true;return;}
 bulkPeople.forEach(function(person,i){
 var li=document.createElement('li');
 var span=document.createElement('span');span.textContent=(i+1)+'. '+person.name+(person.detail?' - '+person.detail:'');
@@ -393,13 +393,13 @@ b.onclick=function(){downloadCanvas(renderFor(person,i),person.name);bumpMade(1)
 li.appendChild(span);li.appendChild(b);list.appendChild(li);
 });
 $('bulkAll').disabled=false;
-toast(bulkPeople.length+' certificates tayyar hain.');
+toast(bulkPeople.length+(bulkPeople.length===1?' certificate':' certificates')+' ready.');
 };
 $('bulkAll').onclick=function(){
 if(!bulkPeople.length)return;
 var i=0;$('bulkAll').disabled=true;
 (function next(){
-if(i>=bulkPeople.length){$('bulkAll').disabled=false;toast('Saaray certificates download ho gaye.');return;}
+if(i>=bulkPeople.length){$('bulkAll').disabled=false;toast('All certificates downloaded.');return;}
 downloadCanvas(renderFor(bulkPeople[i],i),bulkPeople[i].name);bumpMade(1);i++;
 setTimeout(next,650);
 })();
@@ -407,8 +407,8 @@ setTimeout(next,650);
 $('logoFile').addEventListener('change',function(){
 var f=this.files&&this.files[0];if(!f)return;
 var img=new Image();
-img.onload=function(){state.logo=img;draw();toast('Logo lag gaya.');};
-img.onerror=function(){toast('Ye image load nahi hui, doosri try karo.');};
+img.onload=function(){state.logo=img;draw();toast('Logo added.');};
+img.onerror=function(){toast('That image could not be loaded. Try another one.');};
 img.src=URL.createObjectURL(f);
 });
 ['org','recipient','bodyText','dateInput','certId','sign1','sign1Title','sign2','sign2Title'].forEach(function(id){
