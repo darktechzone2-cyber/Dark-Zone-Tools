@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadith Explorer — Sahih Bukhari, Muslim &amp; More in Urdu, English, Arabic | Dark Tech Zone</title>
+<meta name="description" content="Read and search Hadith free online: Sahih al-Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta Malik and Forty Hadith collections in Urdu, English and Arabic. No signup, no account.">
+<link rel="canonical" href="https://www.darktechzon.site/hadith-explorer-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hadith Explorer Studio — Dark Tech Zone">
+<meta property="og:description" content="Sahih Bukhari, Sahih Muslim and 8 more Hadith collections in Urdu, English and Arabic. Browse chapters, search, bookmark and share — free, no signup.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:url" content="https://www.darktechzon.site/hadith-explorer-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Hadith Explorer Studio","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.darktechzon.site/hadith-explorer-studio/"}</script>
+<style>
+:root{--ink:#0c1a16;--paper:#f7f3ea;--card:#fffdf7;--emerald:#0e5c46;--emerald2:#0a4433;--gold:#b98a2f;--muted:#5d6b63;--line:#e3dcc9;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:var(--emerald)}
+header{background:linear-gradient(160deg,var(--emerald2),var(--emerald) 60%,#12755a);color:#f5efdd;padding:34px 18px 26px;text-align:center;border-bottom:4px solid var(--gold)}
+header img{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+header h1{font-size:clamp(26px,5vw,40px);letter-spacing:.5px;margin:10px 0 4px;font-weight:600}
+header p{font-family:system-ui,sans-serif;font-size:14px;opacity:.92;max-width:640px;margin:0 auto}
+.wrap{max-width:920px;margin:0 auto;padding:18px 14px 60px}
+.daily{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(12,26,22,.06)}
+.daily h2{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.daily .txt{font-size:17px}
+.daily .ref{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);margin-top:8px}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px 0;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+select,input[type=text],input[type=number]{font-family:system-ui,sans-serif;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+select{flex:1;min-width:180px}
+input[type=text]{flex:1;min-width:160px}
+input[type=number]{width:120px}
+.seg{display:flex;border:1px solid var(--emerald);border-radius:10px;overflow:hidden}
+.seg button{font-family:system-ui,sans-serif;font-size:14px;padding:10px 16px;background:#fff;color:var(--emerald);border:0;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--emerald);color:#fff;font-weight:700}
+.btn{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid var(--emerald);background:var(--emerald);color:#fff;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fff;color:var(--emerald)}
+.btn:active{transform:scale(.98)}
+.status{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+.note{font-family:system-ui,sans-serif;font-size:13px;background:#fdf6e0;border:1px solid #ead9a0;border-radius:10px;padding:10px 12px;display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 6px rgba(12,26,22,.05)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;background:var(--emerald);color:#fff;border-radius:999px;padding:4px 12px}
+.grade{font-family:system-ui,sans-serif;font-size:12px;color:var(--gold);font-weight:700}
+.card .txt{font-size:var(--fs,18px);white-space:pre-wrap}
+.card .txt.rtl{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;line-height:2.1}
+.card .arabic{direction:rtl;text-align:right;font-family:'Noto Naskh Arabic',serif;font-size:calc(var(--fs,18px) + 2px);line-height:2;color:#33473e;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;white-space:pre-wrap}
+.card .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.card .actions button{font-family:system-ui,sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:38px}
+.card .actions button.saved{background:var(--gold);color:#fff;border-color:var(--gold)}
+mark{background:#ffe58a;padding:0 1px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+footer{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);text-align:center;padding:24px 14px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:system-ui,sans-serif;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;padding:34px 10px}
+@media(max-width:560px){.seg button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>Hadith Explorer Studio</h1>
+<p>Read Sahih al-Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta Malik and the Forty Hadith collections — in Urdu, English and Arabic. Free, no signup, no account.</p>
+</header>
+<div class="wrap">
+<section class="daily" aria-label="Hadith of the day">
+<h2>Hadith of the Day</h2>
+<div class="txt" id="dailyText">Loading…</div>
+<div class="ref" id="dailyRef"></div>
+</section>
+
+<section class="controls">
+<div class="row"><label for="bookSel">Collection</label><select id="bookSel"></select></div>
+<div class="row"><label>Language</label>
+<div class="seg" id="langSeg">
+<button data-lang="urd" class="on">Urdu</button><button data-lang="eng">English</button><button data-lang="ara">Arabic</button>
+</div>
+<button class="btn ghost" id="arabicToggle" aria-pressed="false">Show Arabic too</button>
+</div>
+<div class="row"><label for="chapterSel">Chapter</label><select id="chapterSel"></select></div>
+<div class="row">
+<input type="text" id="searchInput" placeholder="Search in this chapter… (e.g. intention, prayer, patience)">
+<input type="number" id="jumpInput" placeholder="Hadith #" min="1">
+<button class="btn" id="jumpBtn">Go</button>
+</div>
+<div class="row">
+<button class="btn" id="randomBtn">Random Hadith</button>
+<button class="btn ghost" id="bookmarkBtn">My Bookmarks (<span id="bmCount">0</span>)</button>
+<button class="btn ghost" id="fontMinus">A−</button>
+<button class="btn ghost" id="fontPlus">A+</button>
+<span class="status" id="status"></span>
+</div>
+<div class="note" id="langNote"></div>
+</section>
+
+<main id="list"></main>
+<div class="pager">
+<button class="btn ghost" id="prevChapter">← Previous chapter</button>
+<button class="btn ghost" id="nextChapter">Next chapter →</button>
+</div>
+<section class="daily">
+<h2>About this tool</h2>
+<p style="font-family:system-ui,sans-serif;font-size:14px">Ten classical Hadith collections with chapter-by-chapter reading, search inside a chapter, jump to any hadith number, a daily hadith, bookmarks saved on your device, and one-tap copy or WhatsApp sharing with full reference. Urdu translation is available for Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah and Muwatta Malik; the Forty Hadith collections are in English and Arabic. Text is loaded from a free public Hadith dataset (fawazahmed0/hadith-api via jsDelivr) — nothing is uploaded and no account is needed. Always verify important matters with qualified scholars.</p>
+</section>
+</div>
+<footer>Dark Tech Zone — Learn. Build. Secure. · <a href="https://www.darktechzon.site/">All free tools</a> · <a href="https://www.darktechzon.site/quran-recitation-studio/">Quran Recitation</a> · <a href="https://www.darktechzon.site/prayer-times/">Prayer Times</a></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const BOOKS = {"abudawud": {"name": "Sunan Abu Dawud", "sections": [[1, "Purification (Kitab Al-Taharah)", 1, 390], [2, "Prayer (Kitab Al-Salat)", 391, 1160], [3, "The Book Of The Prayer For Rain (Kitab al-Istisqa')", 1161, 1197], [4, "Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey", 1198, 1249], [5, "Prayer (Kitab Al-Salat): Voluntary Prayers", 1250, 1370], [6, "Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan", 1371, 1400], [7, "Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an", 1401, 1415], [8, "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr", 1416, 1555], [9, "Zakat (Kitab Al-Zakat)", 1556, 1700], [10, "The Book of Lost and Found Items", 1701, 1720], [11, "The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj)", 1721, 2045], [12, "Marriage (Kitab Al-Nikah)", 2046, 2174], [13, "Divorce (Kitab Al-Talaq)", 2175, 2312], [14, "Fasting (Kitab Al-Siyam)", 2313, 2476], [15, "Jihad (Kitab Al-Jihad)", 2477, 2787], [16, "Sacrifice (Kitab Al-Dahaya)", 2788, 2843], [17, "Game (Kitab Al-Said)", 2844, 2861], [18, "Wills (Kitab Al-Wasaya)", 2862, 2884], [19, "Shares of Inheritance (Kitab Al-Fara'id)", 2885, 2927], [20, "Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)", 2928, 3088], [21, "Funerals (Kitab Al-Jana'iz)", 3089, 3241], [22, "Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)", 3242, 3325], [23, "Commercial Transactions (Kitab Al-Buyu)", 3326, 3415], [24, "Wages (Kitab Al-Ijarah)", 3416, 3570], [25, "The Office of the Judge (Kitab Al-Aqdiyah)", 3571, 3640], [26, "Knowledge (Kitab Al-Ilm)", 3641, 3668], [27, "Drinks (Kitab Al-Ashribah)", 3669, 3735], [28, "Foods (Kitab Al-At'imah)", 3736, 3854], [29, "Medicine (Kitab Al-Tibb)", 3855, 3903], [30, "Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)", 3904, 3925], [31, "The Book of Manumission of Slaves", 3926, 3968], [32, "Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at)", 3969, 4008], [33, "Hot Baths (Kitab Al-Hammam)", 4009, 4019], [34, "Clothing (Kitab Al-Libas)", 4020, 4158], [35, "Combing the Hair (Kitab Al-Tarajjul)", 4159, 4213], [36, "Signet-Rings (Kitab Al-Khatam)", 4214, 4239], [37, "Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)", 4240, 4278], [38, "The Promised Deliverer (Kitab Al-Mahdi)", 4279, 4290], [39, "Battles (Kitab Al-Malahim)", 4291, 4350], [40, "Prescribed Punishments (Kitab Al-Hudud)", 4351, 4493], [41, "Types of Blood-Wit (Kitab Al-Diyat)", 4494, 4595], [42, "Model Behavior of the Prophet (Kitab Al-Sunnah)", 4596, 4772], [43, "General Behavior (Kitab Al-Adab)", 4773, 5274]], "total": 5274, "max": 5274}, "bukhari": {"name": "Sahih al Bukhari", "sections": [[1, "Revelation", 1, 7], [2, "Belief", 8, 58], [3, "Knowledge", 59, 134], [4, "Ablutions (Wudu')", 135, 247], [5, "Bathing (Ghusl)", 248, 293], [6, "Menstrual Periods", 294, 333], [7, "Rubbing hands and feet with dust (Tayammum)", 334, 348], [8, "Prayers (Salat)", 349, 520], [9, "Times of the Prayers", 522, 602], [10, "Call to Prayers (Adhaan)", 603, 875], [11, "Friday Prayer", 876, 941], [12, "Fear Prayer", 942, 947], [13, "The Two Festivals (Eids)", 948, 989], [14, "Witr Prayer", 990, 1004], [15, "Invoking Allah for Rain (Istisqaa)", 1005, 1039], [16, "Eclipses", 1040, 1066], [17, "Prostration During Recital of Qur'an", 1067, 1079], [18, "Shortening the Prayers (At-Taqseer)", 1080, 1119], [19, "Prayer at Night (Tahajjud)", 1120, 1187], [20, "Virtues of Prayer at Masjid Makkah and Madinah", 1188, 1197], [21, "Actions while Praying", 1198, 1223], [22, "Forgetfulness in Prayer", 1224, 1236], [23, "Funerals (Al-Janaa'iz)", 1237, 1394], [24, "Obligatory Charity Tax (Zakat)", 1395, 1512], [25, "Hajj (Pilgrimage)", 1513, 1772], [26, "`Umrah (Minor pilgrimage)", 1773, 1805], [27, "Pilgrims Prevented from Completing the Pilgrimage", 1806, 1820], [28, "Penalty of Hunting while on Pilgrimage", 1821, 1866], [29, "Virtues of Madinah", 1867, 1890], [30, "Fasting", 1891, 2007], [31, "Praying at Night in Ramadaan (Taraweeh)", 2008, 2013], [32, "Virtues of the Night of Qadr", 2014, 2024], [33, "Retiring to a Mosque for Remembrance of Allah (I'tikaf)", 2025, 2046], [34, "Sales and Trade", 2047, 2238], [35, "Sales in which a Price is paid for Goods to be Delivered Later (As-Salam)", 2239, 2256], [36, "Shuf'a", 2257, 2259], [37, "Hiring", 2260, 2286], [38, "Transferance of a Debt from One Person to Another (Al-Hawaala)", 2287, 2289], [39, "Kafalah", 2290, 2298], [40, "Representation, Authorization, Business by Proxy", 2299, 2319], [41, "Agriculture", 2320, 2350], [42, "Distribution of Water", 2351, 2383], [43, "Loans, Payment of Loans, Freezing of Property, Bankruptcy", 2385, 2409], [44, "Khusoomaat", 2410, 2425], [45, "Lost Things Picked up by Someone (Luqatah)", 2426, 2439], [46, "Oppressions", 2440, 2482], [47, "Partnership", 2483, 2507], [48, "Mortgaging", 2508, 2515], [49, "Manumission of Slaves", 2517, 2559], [50, "Makaatib", 2560, 2565], [51, "Gifts", 2566, 2636], [52, "Witnesses", 2637, 2689], [53, "Peacemaking", 2690, 2710], [54, "Conditions", 2712, 2737], [55, "Wills and Testaments (Wasaayaa)", 2738, 2781], [56, "Fighting for the Cause of Allah (Jihaad)", 2782, 3090], [57, "One-fifth of Booty to the Cause of Allah (Khumus)", 3091, 3155], [58, "Jizyah and Mawaada'ah", 3157, 3189], [59, "Beginning of Creation", 3190, 3325], [60, "Prophets", 3326, 3488], [61, "Virtues and Merits of the Prophet (pbuh) and his Companions", 3489, 3648], [62, "Companions of the Prophet", 3649, 3775], [63, "Merits of the Helpers in Madinah (Ansaar)", 3776, 3948], [64, "Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)", 3949, 4473], [65, "Prophetic Commentary on the Qur'an (Tafseer of the Prophet (pbuh))", 4474, 4977], [66, "Virtues of the Qur'an", 4979, 5062], [67, "Wedlock, Marriage (Nikaah)", 5063, 5250], [68, "Divorce", 5251, 5350], [69, "Supporting the Family", 5351, 5372], [70, "Food, Meals", 5373, 5466], [71, "Sacrifice on Occasion of Birth (`Aqiqa)", 5467, 5474], [72, "Hunting, Slaughtering", 5475, 5544], [73, "Al-Adha Festival Sacrifice (Adaahi)", 5545, 5574], [74, "Drinks", 5575, 5639], [75, "Patients", 5640, 5677], [76, "Medicine", 5678, 5782], [77, "Dress", 5783, 5969], [78, "Good Manners and Form (Al-Adab)", 5970, 6226], [79, "Asking Permission", 6227, 6303], [80, "Invocations", 6304, 6411], [81, "To make the Heart Tender (Ar-Riqaq)", 6412, 6593], [82, "Divine Will (Al-Qadar)", 6594, 6620], [83, "Oaths and Vows", 6621, 6707], [84, "Expiation for Unfulfilled Oaths", 6708, 6722], [85, "Laws of Inheritance (Al-Faraa'id)", 6723, 6771], [86, "Limits and Punishments set by Allah (Hudood)", 6772, 6860], [87, "Blood Money (Ad-Diyat)", 6861, 6917], [88, "Apostates", 6918, 6939], [89, "(Statements made under) Coercion", 6940, 6952], [90, "Tricks", 6953, 6981], [91, "Interpretation of Dreams", 6982, 7047], [92, "Afflictions and the End of the World", 7048, 7136], [93, "Judgments (Ahkaam)", 7137, 7225], [94, "Wishes", 7226, 7245], [95, "Accepting Information Given by a Truthful Person", 7246, 7267], [96, "Holding Fast to the Qur'an and Sunnah", 7268, 7370], [97, "Oneness, Uniqueness of Allah (Tawheed)", 7371, 7563]], "total": 7589, "max": 7563}, "dehlawi": {"name": "Forty Hadith of Shah Waliullah Dehlawi", "sections": [[1, "Forty Hadith of Shah Waliullah Dehlawi", 1, 40]], "total": 40, "max": 40}, "ibnmajah": {"name": "Sunan Ibn Majah", "sections": [[0, "The Book of the Sunnah", 1, 266], [1, "The Book of Purification and its Sunnah", 267, 666], [2, "The Book of the Prayer", 667, 705], [3, "The Book of the Adhan and the Sunnah Regarding It", 706, 734], [4, "The Book On The Mosques And The Congregations", 735, 802], [5, "Establishing the Prayer and the Sunnah Regarding Them", 803, 1432], [6, "Chapters Regarding Funerals", 1433, 1637], [7, "Fasting", 1638, 1782], [8, "The Chapters Regarding Zakat", 1783, 1844], [9, "The Chapters on Marriage", 1845, 2015], [10, "The Chapters on Divorce", 2016, 2477], [11, "The Chapters on Expiation", 2090, 2136], [12, "The Chapters on Business Transactions", 2137, 2307], [13, "The Chapters on Rulings", 2308, 2374], [14, "The Chapters on Gifts", 2375, 2389], [15, "The Chapters on Charity", 2390, 2528], [16, "The Chapters on Pawning", 2436, 2491], [17, "The Chapters on Pre-emption", 2492, 2501], [18, "The Chapters on Lost Property", 2502, 2511], [19, "The Chapters on Manumission (of Slaves)", 2512, 2532], [20, "The Chapters on Legal Punishments", 2533, 2614], [21, "The Chapters on Blood Money", 2615, 2694], [22, "The Chapters on Wills", 2695, 2718], [23, "Chapters on Shares of Inheritance", 2719, 2752], [24, "The Chapters on Jihad", 2753, 2881], [25, "Chapters on Hajj Rituals", 2882, 3119], [26, "Chapters on Sacrifices", 3120, 3161], [27, "Chapters on Slaughtering", 3162, 3199], [28, "Chapters on Hunting", 3200, 3250], [29, " Chapters on Food", 3251, 3370], [30, "Chapters on Drinks", 3371, 3435], [31, "Chapters on Medicine", 3436, 3549], [32, "Chapters on Dress", 3550, 3656], [33, "Etiquette", 3657, 3826], [34, "Supplication", 3827, 3892], [35, "Interpretation of Dreams", 3893, 3926], [36, "Tribulations", 3927, 4099], [37, "Zuhd", 4100, 4341]], "total": 4343, "max": 4341}, "malik": {"name": "Muwatta Malik", "sections": [[1, "The Times of Prayer", 1, 31], [2, "Purity", 32, 145], [3, "Prayer", 146, 221], [4, "Forgetfulness in Prayer", 222, 224], [5, "Jumu'a", 225, 245], [6, "Prayer in Ramadan", 246, 253], [7, "Tahajjud", 254, 286], [8, "Prayer in Congregation", 287, 325], [9, "Shortening the Prayer", 326, 427], [10, "The Two 'Ids", 428, 440], [11, "The Fear Prayer", 441, 444], [12, "The Eclipse Prayer", 445, 448], [13, "Asking for Rain", 449, 454], [14, "The Qibla", 455, 469], [15, "The Qur'an", 470, 519], [16, "Burials", 520, 577], [17, "Zakat", 578, 629], [18, "Fasting", 630, 689], [19, "I'tikaf in Ramadan", 690, 704], [20, "Hajj", 705, 957], [21, "Jihad", 959, 1008], [22, "Vows and Oaths", 1009, 1027], [23, "Sacrificial Animals", 1028, 1041], [24, "Slaughtering Animals", 1042, 1051], [25, "Game", 1052, 1066], [26, "The 'Aqiqa", 1067, 1073], [27, "Fara'id", 1074, 1089], [28, "Marriage", 1091, 1149], [29, "Divorce", 1150, 1271], [30, "Suckling", 1272, 1289], [31, "Business Transactions", 1290, 1385], [32, "Qirad", 1386, 1387], [33, "Sharecropping", 1388, 1389], [34, "Renting Land", 1390, 1394], [35, "Pre-emption in Property", 1395, 1398], [36, "Judgements", 1399, 1454], [37, "Wills and Testaments", 1455, 1463], [38, "Setting Free and Wala'", 1464, 1488], [39, "The Mukatab", 1489, 1496], [40, "The Mudabbar", 1497, 1499], [41, "Hudud", 1500, 1536], [42, "Drinks", 1537, 1551], [43, "Blood-Money", 1552, 1595], [44, "The Oath of Qasama", 1596, 1597], [45, "Madina", 1598, 1622], [46, "The Decree", 1623, 1632], [47, "Good Character", 1633, 1650], [48, "Dress", 1651, 1670], [49, "The Description of the Prophet, may Allah Bless Him and Grant Him Peace", 1671, 1710], [50, "The Evil Eye", 1711, 1729], [51, "Hair", 1730, 1746], [52, "Visions", 1747, 1755], [53, "Greetings", 1756, 1762], [54, "General Subjects", 1763, 1807], [55, "The Oath of Allegiance", 1808, 1810], [56, "Speech", 1811, 1838], [57, "Jahannam", 1839, 1840], [58, "Sadaqa", 1841, 1855], [59, "Knowledge", 1856, 1856], [60, "The Supplication of the Unjustly Wronged", 1857, 1857], [61, "The Names of the Prophet, may Allah Bless Him and Grant Him Peace", 1858, 1858]], "total": 1858, "max": 1858}, "muslim": {"name": "Sahih Muslim", "sections": [[0, "Introduction", 1, 92], [1, "The Book of Faith", 93, 533], [2, "The Book of Purification", 534, 678], [3, "The Book of Menstruation", 679, 836], [4, "The Book of Prayers ", 837, 1160], [5, "The Book of Mosques and Places of Prayer", 1161, 1569], [6, "The Book of Prayer - Travellers", 1570, 1950], [7, "The Book of Prayer - Friday", 1951, 2043], [8, "The Book of Prayer - Two Eids", 2044, 2069], [9, "The Book of Prayer - Rain", 2070, 2088], [10, "The Book of Prayer - Eclipses", 2089, 2122], [11, "The Book of Prayer - Funerals", 2123, 2262], [12, "The Book of Zakat", 2263, 2494], [13, "The Book of Fasting ", 2495, 2779], [14, "The Book of I'tikaf", 2780, 2790], [15, "The Book of Pilgrimage", 2791, 3397], [16, "The Book of Marriage", 388, 3567], [17, "The Book of Suckling", 3568, 3651], [18, "The Book of Divorce ", 3652, 3742], [19, "The Book of Invoking Curses", 3743, 3769], [20, "The Book of Emancipating Slaves", 3770, 3800], [21, "The Book of Transactions", 3801, 3961], [22, "The Book of Musaqah", 3962, 4139], [23, "The Book of the Rules of Inheritance", 4140, 4162], [24, "The Book of Gifts", 4163, 4203], [25, "The Book of Wills", 4204, 4234], [26, "The Book of Vows", 4235, 4253], [27, "The Book of Oaths", 4254, 4341], [28, "The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)", 4342, 4397], [29, "The Book of Legal Punishments", 4398, 4469], [30, "The Book of Judicial Decisions", 4470, 4497], [31, "The Book of Lost Property", 4498, 4518], [32, "The Book of Jihad and Expeditions", 4519, 4700], [33, "The Book on Government", 4701, 4967], [34, "The Book of Hunting, Slaughter, and what may be Eaten", 4972, 5063], [35, "The Book of Sacrifices", 5064, 5126], [36, "The Book of Drinks", 5114, 5383], [37, "The Book of Clothes and Adornment", 5385, 5585], [38, "The Book of Manners and Etiquette", 5586, 5645], [39, "The Book of Greetings", 5646, 5861], [40, "The Book Concerning the Use of Correct Words", 5862, 5884], [41, "The Book of Poetry", 5887, 5896], [42, "The Book of Dreams", 5897, 5937], [43, "The Book of Virtues", 384, 6168], [44, "The Book of the Merits of the Companions", 6169, 6499], [45, "The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship", 6500, 6722], [46, "The Book of Destiny", 6723, 6774], [47, "The Book of Knowledge", 6775, 6804], [48, "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness ", 6805, 6936], [49, "The Book of Heart-Melting Traditions", 6937, 6951], [50, "The Book of Repentance", 6952, 7023], [51, "Characteristics of The Hypocrites And Rulings Concerning Them", 7024, 7044], [52, "Characteristics of the Day of Judgment, Paradise, and Hell", 7045, 7129], [53, "The Book of Paradise, its Description, its Bounties and its Inhabitants", 7130, 7234], [54, "The Book of Tribulations and Portents of the Last Hour", 7235, 7416], [55, "The Book of Zuhd and Softening of Hearts ", 7417, 7522], [56, "The Book of Commentary on the Qur'an", 7523, 7563]], "total": 7563, "max": 7563}, "nasai": {"name": "Sunan an Nasai", "sections": [[1, "The Book of Purification", 1, 324], [2, "The Book of Water", 325, 347], [3, "The Book of Menstruation and Istihadah", 348, 395], [4, "The Book of Ghusl and Tayammum", 396, 447], [5, "The Book of Salah", 448, 493], [6, "The Book of the Times (of Prayer)", 494, 625], [7, "The Book of the Adhan (The Call to Prayer)", 626, 687], [8, "The Book of the Masjids", 688, 741], [9, "The Book of the Qiblah", 742, 776], [10, "The Book of Leading the Prayer (Al-Imamah)", 777, 875], [11, "The Book of the Commencement of the Prayer", 876, 1028], [12, "The Book of The At-Tatbiq (Clasping One's Hands Together)", 1029, 1178], [13, "The Book of Forgetfulness (In Prayer)", 1179, 1366], [14, "The Book of Jumu'ah (Friday Prayer)", 1367, 1432], [15, "The Book of Shortening the Prayer When Traveling", 1433, 1458], [16, "The Book of Eclipses", 1459, 1503], [17, "The Book of Praying for Rain (Al-Istisqa')", 1504, 1528], [18, "The Book of the Fear Prayer", 1529, 1555], [19, "The Book of the Prayer for the Two 'Eids", 1556, 1597], [20, "The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day", 1598, 1817], [21, "The Book of Funerals", 1818, 2089], [22, "The Book of Fasting", 2090, 2434], [23, "The Book of Zakah", 2435, 2618], [24, "The Book of Hajj", 2619, 3084], [25, "The Book of Jihad", 3085, 3195], [26, "The Book of Marriage", 3196, 3388], [27, "The Book of Divorce", 3389, 3560], [28, "The Book of Horses, Races and Shooting", 3561, 3593], [29, "The Book of Endowments", 3594, 3610], [30, "The Book of Wills", 3611, 3671], [31, "The Book of Presents", 3672, 3687], [32, "The Book of Gifts", 3688, 3705], [33, "The Book of ar-Ruqba", 3706, 3719], [34, "The Book of 'Umra", 3720, 3760], [35, "The Book of Agriculture", 3761, 3856], [36, "The Book of the Kind Treatment of Women", 3939, 3965], [37, "The Book of Fighting [The Prohibition of Bloodshed]", 3966, 4132], [38, "The Book of Distribution of Al-Fay'", 4133, 4148], [39, "The Book of al-Bay'ah", 4149, 4211], [40, "The Book of al-'Aqiqah", 4212, 4221], [41, "The Book of al-Fara' and al-'Atirah", 4222, 4262], [42, "The Book of Hunting and Slaughtering", 4263, 4360], [43, "The Book of ad-Dahaya (Sacrifices)", 4361, 4448], [44, "The Book of Financial Transactions", 4449, 4705], [45, "The Book of Oaths (qasamah), Retaliation and Blood Money", 4706, 4869], [46, "The Book of Cutting off the Hand of the Thief", 4870, 4984], [47, "The Book Of Faith and its Signs", 4985, 5039], [48, "The Book of Adornment", 5040, 5378], [49, "The Book of the Etiquette of Judges", 5379, 5427], [50, "The Book of Seeking Refuge with Allah", 5428, 5539], [51, "The Book of Drinks", 5540, 5758]], "total": 5765, "max": 5758}, "nawawi": {"name": "Forty Hadith of an-Nawawi", "sections": [[1, "Forty Hadith of an-Nawawi", 1, 42]], "total": 42, "max": 42}, "qudsi": {"name": "Forty Hadith Qudsi", "sections": [[1, "Forty Hadith Qudsi", 1, 40]], "total": 40, "max": 40}, "tirmidhi": {"name": "Jami At Tirmidhi", "sections": [[1, "The Book on Purification", 1, 148], [2, "The Book on Salat (Prayer)", 149, 451], [3, "The Book on Al-Witr", 452, 487], [4, "The Book on the Day of Friday", 488, 529], [5, "The Book on the Two Eids", 530, 543], [6, "The Book on Traveling", 544, 616], [7, "The Book on Zakat", 617, 681], [8, "The Book on Fasting", 682, 808], [9, "The Book on Hajj", 809, 964], [10, "The Book on Jana''iz (Funerals)", 965, 1079], [11, "The Book on Marriage", 1080, 1145], [12, "The Book on Suckling", 1146, 1174], [13, "The Book on Divorce and Li'an", 1175, 1204], [14, "The Book on Business", 1205, 1321], [15, "The Chapters On Judgements From The Messenger of Allah", 1322, 1385], [16, "The Book on Blood Money", 1386, 1422], [17, "The Book on Legal Punishments (Al-Hudud)", 1423, 1463], [18, "The Book on Hunting", 1464, 1492], [19, "The Book on Sacrifices", 1493, 1523], [20, "The Book on Vows and Oaths", 1524, 1547], [21, "The Book on Military Expeditions", 1548, 1618], [22, "The Book on Virtues of Jihad", 1619, 1669], [23, "The Book on Jihad", 1670, 1719], [24, "The Book on Clothing", 1720, 1787], [25, "The Book on Food", 1788, 1860], [26, "The Book on Drinks", 1861, 1896], [27, "Chapters on Righteousness And Maintaining Good Relations With Relatives", 1897, 2035], [28, "Chapters on Medicine", 2036, 2089], [29, "Chapters On Inheritance", 2090, 2115], [30, "Chapters On Wasaya (Wills and Testament)", 2116, 2124], [31, "Chapters On Wala' And Gifts", 2125, 2132], [32, "Chapters On Al-Qadar", 2133, 2298], [33, "Chapters On Al-Fitan", 2158, 2269], [34, "Chapters On Dreams", 2270, 2294], [35, "Chapters On Witnesses", 2295, 2303], [36, "Chapters On Zuhd", 2304, 2414], [37, "Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara'", 2415, 2522], [38, "Chapters on the description of Paradise", 2523, 2735], [39, "The Book on the Description of Hellfire", 2573, 2795], [40, "The Book on Faith", 2606, 2644], [41, "Chapters on Knowledge", 2645, 2687], [42, "Chapters on Seeking Permission", 2688, 2734], [43, "Chapters on Manners", 2736, 2858], [44, "Chapters on Parables", 2859, 2874], [45, "Chapters on The Virtues of the Qur'an", 2875, 2926], [46, "Chapters on Recitation", 2927, 2949], [47, "Chapters on Tafsir", 2950, 3723], [48, "Chapters on Supplication", 3370, 3604.1], [49, "Chapters on Virtues", 3605, 3956]], "total": 3998, "max": 3956}};
+const ORDER = ["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik","nawawi","qudsi","dehlawi"];
+const URDU = {bukhari:1,muslim:1,abudawud:1,tirmidhi:1,nasai:1,ibnmajah:1,malik:1};
+const BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
+let state = {book:"bukhari",lang:"urd",chapter:1,showArabic:false,hadiths:[],arabic:{},view:"chapter",font:18};
+try{const s=JSON.parse(localStorage.getItem("dtz-hadith-state")||"{}");Object.assign(state,s,{hadiths:[],arabic:{},view:"chapter"});}catch(e){}
+const $=id=>document.getElementById(id);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function edition(book,lang){if(lang==="urd"&&!URDU[book])return "eng-"+book;return lang+"-"+book;}
+function effectiveLang(){return (state.lang==="urd"&&!URDU[state.book])?"eng":state.lang;}
+function saveState(){try{localStorage.setItem("dtz-hadith-state",JSON.stringify({book:state.book,lang:state.lang,chapter:state.chapter,showArabic:state.showArabic,font:state.font}));}catch(e){}}
+function bookmarks(){try{return JSON.parse(localStorage.getItem("dtz-hadith-bookmarks")||"[]");}catch(e){return[];}}
+function setBookmarks(b){try{localStorage.setItem("dtz-hadith-bookmarks",JSON.stringify(b));}catch(e){}$("bmCount").textContent=b.length;}
+function isBookmarked(book,num){return bookmarks().some(b=>b.book===book&&b.num===num);}
+function sectionForNumber(book,num){const secs=BOOKS[book].sections;for(const s of secs){if(num>=s[2]&&num<=s[3])return s[0];}return null;}
+function dailyIndex(dateStr,total){let h=0;for(const c of dateStr)h=(h*31+c.charCodeAt(0))>>>0;return h%total;}
+async function fetchJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
+async function loadChapter(){
+  state.view="chapter";saveState();
+  const ed=edition(state.book,state.lang);
+  $("status").textContent="Loading…";$("list").innerHTML="";
+  const note=$("langNote");
+  if(state.lang==="urd"&&!URDU[state.book]){note.style.display="block";note.textContent="Urdu translation is not available for this collection in the free dataset — showing English instead. Arabic is available above.";}
+  else note.style.display="none";
+  try{
+    const data=await fetchJSON(BASE+ed+"/sections/"+state.chapter+".min.json");
+    state.hadiths=data.hadiths||[];state.arabic={};
+    if(state.showArabic&&effectiveLang()!=="ara"){
+      try{const ar=await fetchJSON(BASE+"ara-"+state.book+"/sections/"+state.chapter+".min.json");
+      (ar.hadiths||[]).forEach(h=>state.arabic[h.hadithnumber]=h.text);}catch(e){}
+    }
+    $("status").textContent=BOOKS[state.book].name+" · "+state.hadiths.length+" hadith in this chapter";
+    render();
+  }catch(e){
+    $("status").textContent="";
+    $("list").innerHTML='<div class="empty">Could not load this chapter. Check your internet connection and tap the chapter again.<br><button class="btn" style="margin-top:12px" onclick="loadChapter()">Retry</button></div>';
+  }
+}
+function highlight(text,q){if(!q)return esc(text);const i=text.toLowerCase().indexOf(q.toLowerCase());if(i<0)return esc(text);
+  return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length));}
+function cardHTML(h,book,q){
+  const lang=effectiveLang();const rtl=(lang==="urd"||lang==="ara");
+  const grades=(h.grades||[]).map(g=>g.grade).filter(Boolean).join(", ");
+  const saved=isBookmarked(book,h.hadithnumber);
+  let arabic="";
+  if(state.showArabic&&state.arabic[h.hadithnumber])arabic='<div class="arabic">'+esc(state.arabic[h.hadithnumber])+"</div>";
+  return '<article class="card" id="h-'+h.hadithnumber+'"><div class="top"><span class="badge">'+esc(BOOKS[book].name)+" · Hadith "+h.hadithnumber+"</span>"+
+    (grades?'<span class="grade">Grade: '+esc(grades)+"</span>":"")+"</div>"+
+    '<div class="txt'+(rtl?" rtl":"")+'">'+highlight(h.text,q)+"</div>"+arabic+
+    '<div class="actions"><button data-act="copy" data-num="'+h.hadithnumber+'">Copy</button>'+
+    '<button data-act="share" data-num="'+h.hadithnumber+'">Share on WhatsApp</button>'+
+    '<button data-act="bm" data-num="'+h.hadithnumber+'" class="'+(saved?"saved":"")+'">'+(saved?"Bookmarked":"Bookmark")+"</button></div></article>";
+}
+function render(){
+  const q=$("searchInput").value.trim();
+  let items=state.hadiths;
+  if(q)items=items.filter(h=>h.text.toLowerCase().includes(q.toLowerCase())||String(h.hadithnumber)===q);
+  document.documentElement.style.setProperty("--fs",state.font+"px");
+  if(!items.length){$("list").innerHTML='<div class="empty">No hadith in this chapter matches "'+esc(q)+'". Try a shorter word, or open another chapter.</div>';return;}
+  $("list").innerHTML=items.map(h=>cardHTML(h,state.book,q)).join("");
+}
+function renderBookmarks(){
+  state.view="bookmarks";const b=bookmarks();
+  $("status").textContent=b.length+" bookmarked hadith";
+  if(!b.length){$("list").innerHTML='<div class="empty">No bookmarks yet. Tap Bookmark on any hadith and it will be saved here on your device.</div>';return;}
+  $("list").innerHTML=b.map(x=>'<article class="card"><div class="top"><span class="badge">'+esc(BOOKS[x.book].name)+" · Hadith "+x.num+'</span></div><div class="txt'+(x.rtl?" rtl":"")+'">'+esc(x.text)+'</div><div class="actions"><button data-act="open" data-book="'+x.book+'" data-num="'+x.num+'">Open in collection</button><button data-act="unbm" data-book="'+x.book+'" data-num="'+x.num+'">Remove</button></div></article>').join("");
+}
+function findHadith(num){return state.hadiths.find(h=>h.hadithnumber===num);}
+async function jumpTo(book,num){
+  const sec=sectionForNumber(book,num);
+  if(sec===null){toast("Hadith "+num+" not found in "+BOOKS[book].name);return;}
+  state.book=book;state.chapter=sec;$("bookSel").value=book;fillChapters();
+  await loadChapter();
+  const el=$("h-"+num);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.outline="2px solid var(--gold)";setTimeout(()=>el.style.outline="",2500);}
+  else toast("Hadith "+num+" is in this chapter range but missing in the dataset edition.");
+}
+function fillBooks(){$("bookSel").innerHTML=ORDER.map(b=>'<option value="'+b+'">'+esc(BOOKS[b].name)+" ("+BOOKS[b].total+" hadith)</option>").join("");$("bookSel").value=state.book;}
+function fillChapters(){
+  const secs=BOOKS[state.book].sections;
+  $("chapterSel").innerHTML=secs.map(s=>'<option value="'+s[0]+'">'+s[0]+". "+esc(s[1])+" ("+s[2]+"–"+s[3]+")</option>").join("");
+  if(!secs.some(s=>s[0]===state.chapter))state.chapter=secs[0][0];
+  $("chapterSel").value=state.chapter;
+}
+function syncLang(){$("langSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.lang===state.lang));
+  $("arabicToggle").textContent=state.showArabic?"Hide Arabic":"Show Arabic too";
+  $("arabicToggle").setAttribute("aria-pressed",state.showArabic);}
+async function daily(){
+  try{
+    const d=await fetchJSON(BASE+"eng-nawawi.min.json");
+    const today=new Date().toISOString().slice(0,10);
+    const h=d.hadiths[dailyIndex(today,d.hadiths.length)];
+    $("dailyText").textContent=h.text;
+    $("dailyRef").textContent="Forty Hadith of an-Nawawi · Hadith "+h.hadithnumber+" · "+today;
+  }catch(e){$("dailyText").textContent="Actions are but by intentions, and every man shall have only that which he intended.";$("dailyRef").textContent="Forty Hadith of an-Nawawi · Hadith 1";}
+}
+$("bookSel").addEventListener("change",e=>{state.book=e.target.value;state.chapter=BOOKS[state.book].sections[0][0];fillChapters();loadChapter();});
+$("chapterSel").addEventListener("change",e=>{state.chapter=parseInt(e.target.value,10);loadChapter();});
+$("langSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.lang=b.dataset.lang;syncLang();loadChapter();});
+$("arabicToggle").addEventListener("click",()=>{state.showArabic=!state.showArabic;syncLang();saveState();loadChapter();});
+$("searchInput").addEventListener("input",()=>{if(state.view==="chapter")render();});
+$("jumpBtn").addEventListener("click",()=>{const n=parseInt($("jumpInput").value,10);if(n>0)jumpTo(state.book,n);else toast("Enter a hadith number first");});
+$("randomBtn").addEventListener("click",()=>{const total=BOOKS[state.book].max;const n=1+Math.floor(Math.random()*total);jumpTo(state.book,n);});
+$("bookmarkBtn").addEventListener("click",renderBookmarks);
+$("fontMinus").addEventListener("click",()=>{state.font=Math.max(14,state.font-1);saveState();render();});
+$("fontPlus").addEventListener("click",()=>{state.font=Math.min(26,state.font+1);saveState();render();});
+$("prevChapter").addEventListener("click",()=>{const secs=BOOKS[state.book].sections;const i=secs.findIndex(s=>s[0]===state.chapter);if(i>0){state.chapter=secs[i-1][0];$("chapterSel").value=state.chapter;loadChapter();window.scrollTo({top:0,behavior:"smooth"});}});
+$("nextChapter").addEventListener("click",()=>{const secs=BOOKS[state.book].sections;const i=secs.findIndex(s=>s[0]===state.chapter);if(i<secs.length-1){state.chapter=secs[i+1][0];$("chapterSel").value=state.chapter;loadChapter();window.scrollTo({top:0,behavior:"smooth"});}});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const act=b.dataset.act,num=parseInt(b.dataset.num,10);
+  if(act==="open"){jumpTo(b.dataset.book,num);return;}
+  if(act==="unbm"){setBookmarks(bookmarks().filter(x=>!(x.book===b.dataset.book&&x.num===num)));renderBookmarks();return;}
+  const h=findHadith(num);if(!h)return;
+  const ref=BOOKS[state.book].name+", Hadith "+num;
+  if(act==="copy"){const txt=h.text+"\n\n— "+ref+"\nVia Dark Tech Zone Hadith Explorer: https://www.darktechzon.site/hadith-explorer-studio/";
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast("Copied with reference"));else toast("Copy not supported in this browser");}
+  if(act==="share"){window.open("https://wa.me/?text="+encodeURIComponent(h.text+"\n\n— "+ref),"__blank");}
+  if(act==="bm"){let bm=bookmarks();
+    if(isBookmarked(state.book,num)){bm=bm.filter(x=>!(x.book===state.book&&x.num===num));toast("Bookmark removed");}
+    else{bm.unshift({book:state.book,num:num,text:h.text,rtl:effectiveLang()!=="eng"});toast("Bookmarked");}
+    setBookmarks(bm);render();}
+});
+fillBooks();fillChapters();syncLang();setBookmarks(bookmarks());daily();loadChapter();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
