@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Document Anonymizer Online | Hide Private Data Before AI | Dark Tech Zone</title>
+<meta name="description" content="Free document anonymizer by Dark Tech Zone. Hide emails, phone numbers, CNIC, IBAN and card numbers with placeholders before using AI, then restore the real details in the reply. No upload, no signup.">
+<meta name="keywords" content="document anonymizer online, anonymize text before chatgpt, hide personal data ai, redact email phone cnic, pseudonymize document free, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/ai-privacy-shield-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Document Anonymizer Online - Dark Tech Zone">
+<meta property="og:description" content="Replace private details with placeholders before you paste text into AI, then restore them in the reply. Free, no upload, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/ai-privacy-shield-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark - genre: modern-minimal - theme: vault-desk - shape: workbench - signature: two-step shield and restore desk */
+:root{
+  --paper:#f4f1e8; --surface:#fffdf6; --surface2:#ece6d6; --ink:#1d2a24; --muted:#5d6b62;
+  --line:#d8d0bc; --accent:#0f6b4f; --accent-ink:#f2fff8; --warn:#9a5b00; --warn-bg:#fff3d6;
+  --bad:#b3261e; --chip:#e2efe7; --radius:14px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(24px,4.5vw,36px);margin:0;line-height:1.15;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.verdict{font-size:17px;font-weight:600;margin:0}
+.hint{color:var(--muted);font-size:14px}
+.step{display:flex;gap:10px;align-items:center;margin:0 0 10px}
+.step b{background:var(--accent);color:var(--accent-ink);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.step h2{font-size:19px;margin:0}
+textarea{width:100%;min-height:170px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;resize:vertical}
+textarea.small{min-height:74px}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 14px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toggles label{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--chip);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+th{color:var(--muted);font-weight:600}
+.mono{font-family:var(--mono)}
+.warn{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:13px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>DTZ AI Privacy Shield Studio</h1>
+<p class="sub">Hide private details before you paste a client message, document or log into AI. Placeholders go to the AI, the real details stay with you, and one tap puts them back into the reply.</p>
+</div>
+</header>
+
+<section class="card">
+<p class="verdict" id="verdict">Paste your text below, or load the sample to see the shield work.</p>
+<p class="hint">Everything runs in your browser. Your text and mapping are never uploaded, and nothing sensitive is saved. Free, no account, no API key.</p>
+<div class="chips" id="stats"></div>
+</section>
+
+<section class="card">
+<div class="step"><b>1</b><h2>Shield the private details</h2></div>
+<label class="hint" for="input">Your original text (client message, email, application, log or document text)</label>
+<textarea id="input" placeholder="Paste the text you want to send to AI here..."></textarea>
+<div class="drop" id="drop">Or drop a .txt, .md, .csv, .log or .json file here (up to 2 MB). It is read on this device only.
+<div class="row"><input type="file" id="file" accept=".txt,.md,.csv,.log,.json,text/plain"></div></div>
+<label class="hint" for="custom">Names and private words to always hide, one per line (client name, shop name, address words). Names are only hidden when you list them here.</label>
+<textarea id="custom" class="small" placeholder="Ahmed Raza&#10;Ahmed General Store&#10;Main Bazaar Road"></textarea>
+<div class="toggles" id="toggles">
+<label><input type="checkbox" id="opt-email" checked> Emails</label>
+<label><input type="checkbox" id="opt-phone" checked> Phone numbers</label>
+<label><input type="checkbox" id="opt-cnic" checked> CNIC</label>
+<label><input type="checkbox" id="opt-iban" checked> IBAN</label>
+<label><input type="checkbox" id="opt-card" checked> Card numbers</label>
+<label><input type="checkbox" id="opt-ip" checked> IP addresses</label>
+<label><input type="checkbox" id="opt-url"> Links</label>
+</div>
+<div class="row">
+<button class="primary" id="shieldBtn">Shield my text</button>
+<button id="sampleBtn">Load sample</button>
+<button id="clearBtn">Clear all</button>
+</div>
+</section>
+
+<section class="card">
+<div class="step"><b>2</b><h2>Send the safe version to AI</h2></div>
+<label class="hint" for="output">Safe text. The same detail always gets the same placeholder, so the AI can still follow who is who.</label>
+<textarea id="output" readonly placeholder="Your shielded text will appear here..."></textarea>
+<div class="row">
+<button class="primary" id="copyAiBtn">Copy for AI (with keep-placeholders note)</button>
+<button id="copyBtn">Copy safe text</button>
+<button id="downloadBtn">Download safe .txt</button>
+<button id="shareBtn">WhatsApp share summary</button>
+</div>
+<div id="mappingWrap"></div>
+<div class="row">
+<button id="showMapBtn">Show original values</button>
+<button id="downloadMapBtn">Download mapping key (.json)</button>
+</div>
+<p class="warn">The mapping key is the only way back to the real details. Keep it private on your own device. Never paste the mapping key into AI, and never send it with the safe text.</p>
+</section>
+
+<section class="card">
+<div class="step"><b>3</b><h2>Restore the AI reply</h2></div>
+<label class="hint" for="reply">Paste the AI reply here. Placeholders like [EMAIL_1] are swapped back to the real details using the mapping above.</label>
+<textarea id="reply" placeholder="Paste the AI reply with placeholders here..."></textarea>
+<div class="row">
+<button class="primary" id="restoreBtn">Restore real details</button>
+<button id="importMapBtn">Import mapping key</button>
+<input type="file" id="mapFile" accept=".json,application/json" hidden>
+</div>
+<label class="hint" for="restored">Restored text</label>
+<textarea id="restored" readonly placeholder="The reply with real details back in place will appear here..."></textarea>
+<div class="row">
+<button id="copyRestoredBtn">Copy restored text</button>
+<button id="downloadRestoredBtn">Download restored .txt</button>
+</div>
+<p class="hint" id="restoreNote"></p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0;font-size:18px">Recent shields on this device</h2>
+<p class="hint">Only counts and times are remembered here, never your text or private details.</p>
+<div id="recent"></div>
+<div class="row"><button id="clearRecentBtn">Clear recent list</button></div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0;font-size:18px">Honest limits</h2>
+<p class="hint">This is a pattern-based shield, not magic. It reliably catches emails, Pakistani and international phone numbers, dashed CNIC numbers, valid IBANs, card numbers that pass the bank check digit, and IP addresses. It cannot guess names, addresses or account numbers in odd formats, so list names above and always read the safe text once before sending it. If you lose the mapping key, the placeholders cannot be turned back.</p>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools, no signup.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+/*CORE-START*/
+var CATEGORIES=['EMAIL','PHONE','CNIC','IBAN','CARD','IP','URL','PRIVATE'];
+function escapeRegExp(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function luhnValid(digits){
+  var d=String(digits||'').replace(/\D/g,'');
+  if(d.length<13||d.length>19)return false;
+  var sum=0,alt=false;
+  for(var i=d.length-1;i>=0;i--){var n=+d[i];if(alt){n*=2;if(n>9)n-=9;}sum+=n;alt=!alt;}
+  return sum%10===0;
+}
+function ibanValid(raw){
+  var s=String(raw||'').replace(/\s+/g,'').toUpperCase();
+  if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)||s.length<15||s.length>34)return false;
+  if(s.slice(0,2)==='PK'&&s.length!==24)return false;
+  var rearr=s.slice(4)+s.slice(0,4),rem=0;
+  for(var i=0;i<rearr.length;i++){
+    var c=rearr[i],v=(c>='0'&&c<='9')?c:String(c.charCodeAt(0)-55);
+    for(var j=0;j<v.length;j++)rem=(rem*10+(+v[j]))%97;
+  }
+  return rem===1;
+}
+function normalizeValue(category,value){
+  var v=String(value||'').trim();
+  if(category==='EMAIL'||category==='PRIVATE')return v.toLowerCase();
+  if(category==='IBAN')return v.replace(/\s+/g,'').toUpperCase();
+  if(category==='CARD'||category==='CNIC')return v.replace(/\D/g,'');
+  if(category==='PHONE'){
+    var d=v.replace(/\D/g,'');
+    if(d.indexOf('0092')===0)d='0'+d.slice(4);
+    else if(d.indexOf('92')===0&&d.length===12)d='0'+d.slice(2);
+    return d;
+  }
+  return v;
+}
+function parseCustomTerms(text){
+  var seen={},out=[];
+  String(text||'').split(/[\n,;]+/).forEach(function(part){
+    var t=part.trim();
+    if(t.length<2||t.length>80)return;
+    var k=t.toLowerCase();
+    if(seen[k])return;
+    seen[k]=1;out.push(t);
+  });
+  return out.slice(0,100);
+}
+function collectMatches(text,opts,customTerms){
+  var found=[];
+  function add(category,regex,validate){
+    var m;regex.lastIndex=0;
+    while((m=regex.exec(text))!==null){
+      var value=m[0];
+      if(!value){regex.lastIndex++;continue;}
+      if(validate&&!validate(value))continue;
+      found.push({category:category,value:value,start:m.index,end:m.index+value.length});
+    }
+  }
+  (customTerms||[]).forEach(function(term){
+    var pattern=escapeRegExp(term);
+    if(/^[A-Za-z0-9]/.test(term))pattern='\\b'+pattern;
+    if(/[A-Za-z0-9]$/.test(term))pattern=pattern+'\\b';
+    add('PRIVATE',new RegExp(pattern,'gi'));
+  });
+  if(opts.email)add('EMAIL',/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi);
+  if(opts.iban)add('IBAN',/\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,3})?\b/g,ibanValid);
+  if(opts.cnic)add('CNIC',/\b\d{5}-\d{7}-\d\b/g);
+  if(opts.card)add('CARD',/\b\d(?:[ -]?\d){12,18}\b/g,function(v){return luhnValid(v);});
+  if(opts.phone){
+    add('PHONE',/(?:\+92|0092|0)[- ]?3\d{2}[- ]?\d{7}\b/g);
+    add('PHONE',/\+(?!92\b)\d{1,3}[- ]?\d{6,12}\b/g);
+  }
+  if(opts.url)add('URL',/https?:\/\/[^\s<>"')]+/gi);
+  if(opts.ip)add('IP',/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,function(v){
+    return v.split('.').every(function(o){return +o<=255&&String(+o)===String(Number(o));});
+  });
+  var priority={PRIVATE:0,URL:1,EMAIL:2,IBAN:3,CNIC:4,CARD:5,PHONE:6,IP:7};
+  found.sort(function(a,b){
+    return priority[a.category]-priority[b.category]||(b.end-b.start)-(a.end-a.start)||a.start-b.start;
+  });
+  var accepted=[];
+  found.forEach(function(m){
+    var clash=accepted.some(function(a){return m.start<a.end&&a.start<m.end;});
+    if(!clash)accepted.push(m);
+  });
+  accepted.sort(function(a,b){return a.start-b.start;});
+  return accepted;
+}
+function anonymize(text,opts,customTerms){
+  text=String(text||'');
+  opts=opts||{};
+  var matches=collectMatches(text,opts,customTerms||[]);
+  var byKey={},mapping=[],counters={},out='',last=0;
+  matches.forEach(function(m){
+    var key=m.category+'|'+normalizeValue(m.category,m.value);
+    var entry=byKey[key];
+    if(!entry){
+      counters[m.category]=(counters[m.category]||0)+1;
+      entry={placeholder:'['+m.category+'_'+counters[m.category]+']',category:m.category,value:m.value,count:0};
+      byKey[key]=entry;mapping.push(entry);
+    }
+    entry.count++;
+    out+=text.slice(last,m.start)+entry.placeholder;
+    last=m.end;
+  });
+  out+=text.slice(last);
+  var byCategory={};
+  mapping.forEach(function(e){byCategory[e.category]=(byCategory[e.category]||0)+e.count;});
+  return {text:out,mapping:mapping,total:matches.length,unique:mapping.length,byCategory:byCategory,chars:text.length};
+}
+function sanitizeMapping(raw){
+  var list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.mapping)?raw.mapping:[]);
+  var seen={},out=[];
+  list.slice(0,500).forEach(function(e){
+    if(!e||typeof e!=='object')return;
+    var ph=String(e.placeholder||'').trim().toUpperCase();
+    if(!/^\[(EMAIL|PHONE|CNIC|IBAN|CARD|IP|URL|PRIVATE)_\d+\]$/.test(ph))return;
+    if(seen[ph])return;
+    var value=String(e.value==null?'':e.value).slice(0,300);
+    if(!value)return;
+    seen[ph]=1;
+    out.push({placeholder:ph,category:ph.slice(1,ph.indexOf('_')),value:value,count:Math.max(1,Math.min(9999,+e.count||1))});
+  });
+  return out;
+}
+function restore(text,mapping){
+  var out=String(text||''),restored=0;
+  var entries=sanitizeMapping(mapping).slice().sort(function(a,b){return b.placeholder.length-a.placeholder.length;});
+  entries.forEach(function(e){
+    var bare=e.placeholder.slice(1,-1);
+    var re=new RegExp(escapeRegExp(e.placeholder)+'|\\b'+escapeRegExp(bare)+'\\b','g');
+    out=out.replace(re,function(){restored++;return e.value;});
+  });
+  var unknown=[],seen={},m,re2=/\[(EMAIL|PHONE|CNIC|IBAN|CARD|IP|URL|PRIVATE)_\d+\]/g;
+  while((m=re2.exec(out))!==null){if(!seen[m[0]]){seen[m[0]]=1;unknown.push(m[0]);}}
+  return {text:out,restored:restored,unknown:unknown};
+}
+function maskValue(value){
+  var v=String(value||'');
+  if(v.length<=4)return '****';
+  return v.slice(0,2)+'****'+v.slice(-2);
+}
+function verdictText(result){
+  if(!result||!result.chars)return 'Paste your text below, or load the sample to see the shield work.';
+  if(!result.total)return 'No private details found in this text. Read it once yourself before sending, names are only hidden when you list them.';
+  return 'Shielded '+result.total+' private detail'+(result.total===1?'':'s')+' ('+result.unique+' unique) across '+Object.keys(result.byCategory).length+' type'+(Object.keys(result.byCategory).length===1?'':'s')+'. Copy the safe version to AI, keep the mapping key with you.';
+}
+function summaryText(result){
+  if(!result)return '';
+  var parts=Object.keys(result.byCategory).sort().map(function(k){return k.toLowerCase()+' x'+result.byCategory[k];});
+  return 'DTZ AI Privacy Shield: '+result.total+' private details hidden ('+(parts.join(', ')||'none')+') in '+result.chars+' characters. Safe text made free at darktechzon.site/ai-privacy-shield-studio/';
+}
+function aiCopyText(safeText){
+  return 'Keep every placeholder like [EMAIL_1] and [PHONE_1] exactly as written in your reply. Do not invent the hidden details.\n\n'+String(safeText||'');
+}
+function sampleText(){
+  return 'Assalam o Alaikum, I am Ahmed Raza from Ahmed General Store, Main Bazaar Road.\n'+
+  'Please make a payment reminder for our customer. My email is ahmed.raza@example.com and my WhatsApp is 0300-1234567 (also +92 300 1234567).\n'+
+  'Customer CNIC for the record: 35202-1234567-1. Send payment to IBAN PK36SCBL0000001123456702.\n'+
+  'Card on file ends with the test card 4242 4242 4242 4242. Our shop server IP is 192.168.10.25.\n'+
+  'Also email my partner at partner@ahmedstore.example.pk before Friday.';
+}
+function sampleCustom(){return 'Ahmed Raza\nAhmed General Store\nMain Bazaar Road';}
+function sanitizeRecent(raw){
+  var list=Array.isArray(raw)?raw:[];
+  return list.slice(0,10).filter(function(e){return e&&isFinite(+e.at);}).map(function(e){
+    return {at:+e.at,chars:Math.max(0,Math.min(9999999,+e.chars||0)),total:Math.max(0,Math.min(99999,+e.total||0)),unique:Math.max(0,Math.min(99999,+e.unique||0))};
+  });
+}
+/*CORE-END*/
+(function(){
+var $=function(id){return document.getElementById(id);};
+var current=null,showOriginal=false,clearArmed=false,recentArmed=false,toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function opts(){return{email:$('opt-email').checked,phone:$('opt-phone').checked,cnic:$('opt-cnic').checked,iban:$('opt-iban').checked,card:$('opt-card').checked,ip:$('opt-ip').checked,url:$('opt-url').checked};}
+function saveSettings(){try{localStorage.setItem('dtz-shield-settings',JSON.stringify(opts()));}catch(e){}}
+function loadSettings(){try{var s=JSON.parse(localStorage.getItem('dtz-shield-settings')||'null');if(!s)return;['email','phone','cnic','iban','card','ip','url'].forEach(function(k){if(typeof s[k]==='boolean')$('opt-'+k).checked=s[k];});}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function renderStats(){
+  var box=$('stats');box.innerHTML='';
+  if(!current)return;
+  var items=[current.chars+' characters',current.total+' details hidden',current.unique+' unique placeholders'];
+  Object.keys(current.byCategory).sort().forEach(function(k){items.push(k.toLowerCase()+' x'+current.byCategory[k]);});
+  items.forEach(function(t){var s=document.createElement('span');s.className='chip';s.textContent=t;box.appendChild(s);});
+}
+function renderMapping(){
+  var wrap=$('mappingWrap');
+  if(!current||!current.mapping.length){wrap.innerHTML='<p class="hint">No mapping yet. Shield some text first.</p>';return;}
+  var rows=current.mapping.map(function(e){
+    return '<tr><td class="mono">'+esc(e.placeholder)+'</td><td>'+esc(e.category.toLowerCase())+'</td><td class="mono">'+esc(showOriginal?e.value:maskValue(e.value))+'</td><td>'+e.count+'</td></tr>';
+  }).join('');
+  wrap.innerHTML='<table><thead><tr><th>Placeholder</th><th>Type</th><th>Original (kept with you)</th><th>Times</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  $('showMapBtn').textContent=showOriginal?'Hide original values':'Show original values';
+}
+function loadRecent(){try{return sanitizeRecent(JSON.parse(localStorage.getItem('dtz-shield-recent')||'[]'));}catch(e){return[];}}
+function renderRecent(){
+  var list=loadRecent(),box=$('recent');
+  if(!list.length){box.innerHTML='<p class="hint">Nothing shielded yet on this device.</p>';return;}
+  box.innerHTML='<table><thead><tr><th>When</th><th>Characters</th><th>Details hidden</th><th>Placeholders</th></tr></thead><tbody>'+
+    list.map(function(e){return '<tr><td>'+esc(new Date(e.at).toLocaleString())+'</td><td>'+e.chars+'</td><td>'+e.total+'</td><td>'+e.unique+'</td></tr>';}).join('')+'</tbody></table>';
+}
+function remember(result){
+  var list=loadRecent();
+  list.unshift({at:Date.now(),chars:result.chars,total:result.total,unique:result.unique});
+  try{localStorage.setItem('dtz-shield-recent',JSON.stringify(sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+function shield(announce){
+  var text=$('input').value;
+  if(!text.trim()){toast('Paste some text first, or load the sample.');return;}
+  current=anonymize(text,opts(),parseCustomTerms($('custom').value));
+  $('output').value=current.text;
+  $('verdict').textContent=verdictText(current);
+  renderStats();renderMapping();saveSettings();
+  if(announce!==false){remember(current);toast(current.total?('Shielded '+current.total+' private details.'):'No private details found. Read it once before sending.');}
+}
+function copyText(text,msg){
+  if(!text){toast('Nothing to copy yet.');return;}
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){toast('Copy failed. Select the text and copy it manually.');}
+    document.body.removeChild(ta);
+  }
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function readFile(file){
+  if(!file)return;
+  if(file.size>2*1024*1024){toast('That file is over 2 MB. Paste the part you need instead.');return;}
+  var reader=new FileReader();
+  reader.onload=function(){$('input').value=String(reader.result||'');shield(true);};
+  reader.onerror=function(){toast('Could not read that file on this device.');};
+  reader.readAsText(file);
+}
+$('shieldBtn').addEventListener('click',function(){shield(true);});
+$('sampleBtn').addEventListener('click',function(){$('input').value=sampleText();$('custom').value=sampleCustom();shield(true);});
+$('clearBtn').addEventListener('click',function(){
+  if(!clearArmed){clearArmed=true;this.textContent='Tap again to clear everything';setTimeout(function(){clearArmed=false;$('clearBtn').textContent='Clear all';},3500);return;}
+  clearArmed=false;this.textContent='Clear all';
+  ['input','custom','output','reply','restored'].forEach(function(id){$(id).value='';});
+  current=null;showOriginal=false;$('verdict').textContent=verdictText(null);$('restoreNote').textContent='';
+  renderStats();renderMapping();toast('Cleared. Nothing was saved.');
+});
+$('copyBtn').addEventListener('click',function(){copyText($('output').value,'Safe text copied. Paste it into AI.');});
+$('copyAiBtn').addEventListener('click',function(){copyText($('output').value?aiCopyText($('output').value):'','Copied for AI with the keep-placeholders note.');});
+$('downloadBtn').addEventListener('click',function(){if(!$('output').value){toast('Shield some text first.');return;}download('dtz-safe-text.txt',$('output').value);toast('Safe text downloaded.');});
+$('shareBtn').addEventListener('click',function(){
+  if(!current){toast('Shield some text first.');return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(summaryText(current)),'_blank','noopener');
+});
+$('showMapBtn').addEventListener('click',function(){showOriginal=!showOriginal;renderMapping();});
+$('downloadMapBtn').addEventListener('click',function(){
+  if(!current||!current.mapping.length){toast('No mapping to download yet.');return;}
+  download('dtz-mapping-key.json',JSON.stringify({tool:'DTZ AI Privacy Shield Studio',warning:'Private key. Never paste this into AI or send it with the safe text.',mapping:current.mapping},null,2),'application/json');
+  toast('Mapping key downloaded. Keep it private.');
+});
+$('restoreBtn').addEventListener('click',function(){
+  var reply=$('reply').value;
+  if(!reply.trim()){toast('Paste the AI reply first.');return;}
+  if(!current||!current.mapping.length){toast('Shield text first, or import your mapping key.');return;}
+  var r=restore(reply,current.mapping);
+  $('restored').value=r.text;
+  $('restoreNote').textContent='Restored '+r.restored+' placeholder'+(r.restored===1?'':'s')+'.'+(r.unknown.length?' Still unknown: '+r.unknown.join(', ')+' (not in this mapping key).':'');
+  toast(r.restored?('Restored '+r.restored+' real details.'):'No placeholders from this mapping were found.');
+});
+$('importMapBtn').addEventListener('click',function(){$('mapFile').click();});
+$('mapFile').addEventListener('change',function(){
+  var file=this.files&&this.files[0];this.value='';
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var mapping=sanitizeMapping(JSON.parse(String(reader.result||'{}')));
+      if(!mapping.length){toast('That file has no valid mapping entries.');return;}
+      current={text:$('output').value,mapping:mapping,total:mapping.reduce(function(a,e){return a+e.count;},0),unique:mapping.length,byCategory:{},chars:$('input').value.length};
+      mapping.forEach(function(e){current.byCategory[e.category]=(current.byCategory[e.category]||0)+e.count;});
+      renderStats();renderMapping();
+      toast('Mapping key imported: '+mapping.length+' placeholders. Now paste the AI reply and restore.');
+    }catch(e){toast('That mapping file could not be read.');}
+  };
+  reader.readAsText(file);
+});
+$('copyRestoredBtn').addEventListener('click',function(){copyText($('restored').value,'Restored text copied.');});
+$('downloadRestoredBtn').addEventListener('click',function(){if(!$('restored').value){toast('Restore a reply first.');return;}download('dtz-restored-text.txt',$('restored').value);toast('Restored text downloaded.');});
+$('file').addEventListener('change',function(){readFile(this.files&&this.files[0]);this.value='';});
+var drop=$('drop');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){readFile(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);});
+$('clearRecentBtn').addEventListener('click',function(){
+  if(!recentArmed){recentArmed=true;this.textContent='Tap again to clear recent list';setTimeout(function(){recentArmed=false;$('clearRecentBtn').textContent='Clear recent list';},3500);return;}
+  recentArmed=false;this.textContent='Clear recent list';
+  try{localStorage.removeItem('dtz-shield-recent');}catch(e){}
+  renderRecent();toast('Recent list cleared.');
+});
+['email','phone','cnic','iban','card','ip','url'].forEach(function(k){$('opt-'+k).addEventListener('change',saveSettings);});
+loadSettings();renderMapping();renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
