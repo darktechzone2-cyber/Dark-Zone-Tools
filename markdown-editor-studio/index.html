@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Markdown Editor Online | Live Preview, README Maker | Dark Tech Zone</title>
+<meta name="description" content="Free online Markdown editor by Dark Tech Zone with live preview. Write GitHub README files, blog posts and notes, use templates, import .md files and export Markdown or standalone HTML. No signup, nothing uploaded.">
+<meta name="keywords" content="markdown editor online, free markdown editor, markdown live preview, github readme maker, md editor online, markdown to html, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/markdown-editor-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Markdown Editor Online — Dark Tech Zone">
+<meta property="og:description" content="Write Markdown with live preview, templates and one-tap export to .md or HTML. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/markdown-editor-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · theme: paper-desk · shape: split workbench · signature: editor and live preview side by side */
+:root{
+  --paper:#f4f1ea; --surface:#fffdf8; --surface2:#ece7db; --ink:#1d2430; --muted:#5d6878;
+  --line:#d8d2c2; --accent:#0b6e5d; --accent-ink:#ffffff; --warn:#b3261e;
+  --code-bg:#141a22; --code-ink:#d7e3f2; --quote:#e7f0ec;
+  --radius:12px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(24px,4.5vw,36px);margin:0;line-height:1.15;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .spacer{flex:1}
+button,select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.danger{color:var(--warn)}
+button[aria-pressed="true"]{background:var(--surface2);border-color:var(--accent);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.toolbar button{font-family:var(--mono);font-size:13px;padding:5px 10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split.show-edit .pane-preview{display:none}.split.show-preview .pane-edit{display:none}}
+.pane h2{font-size:15px;margin:0 0 8px}
+textarea#editor{width:100%;min-height:480px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius);padding:14px;font-family:var(--mono);font-size:14px;line-height:1.65;background:var(--surface);color:var(--ink)}
+#preview{border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px 20px;min-height:480px;background:var(--surface);overflow-wrap:break-word}
+#preview h1{font-size:30px;border-bottom:2px solid var(--line);padding-bottom:8px}
+#preview h2{font-size:23px;border-bottom:1px solid var(--line);padding-bottom:6px}
+#preview h3{font-size:19px}
+#preview code{font-family:var(--mono);font-size:.9em;background:var(--surface2);padding:2px 6px;border-radius:5px}
+#preview pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:10px;overflow-x:auto}
+#preview pre code{background:none;color:inherit;padding:0}
+#preview blockquote{margin:12px 0;padding:8px 16px;background:var(--quote);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+#preview table{border-collapse:collapse;width:100%;margin:12px 0}
+#preview th,#preview td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+#preview th{background:var(--surface2)}
+#preview img{max-width:100%}
+#preview a{color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--surface2);border-radius:999px;padding:4px 12px;font-size:13px}
+#toc{margin:0;padding-left:18px}
+#toc button{border:none;background:none;padding:2px 4px;color:var(--accent);text-align:left}
+.hint{color:var(--muted);font-size:14px}
+#status{font-size:14px;color:var(--accent);min-height:20px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+@media print{header.top,.card.controls,.pane-edit,.stats,footer,#tocCard{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>DTZ Markdown Editor Studio</h1>
+<p class="sub">Write Markdown with a live preview — perfect for GitHub README files, blog posts and study notes. Start from a template, import a .md file, then export Markdown or a standalone HTML page. Everything runs in your browser: free, no signup, nothing uploaded.</p>
+</div>
+</header>
+
+<section class="card controls" aria-label="Document controls">
+<div class="row">
+<label for="template">Template</label>
+<select id="template">
+<option value="readme">GitHub README</option>
+<option value="blog">Blog post</option>
+<option value="notes">Study notes</option>
+<option value="blank">Blank page</option>
+</select>
+<button id="btnTemplate" type="button">Load template</button>
+<button id="btnImport" type="button">Import .md file</button>
+<input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+<span class="spacer"></span>
+<button id="btnCopyMd" type="button">Copy Markdown</button>
+<button id="btnCopyHtml" type="button">Copy HTML</button>
+<button id="btnDownloadMd" class="primary" type="button">Download .md</button>
+<button id="btnDownloadHtml" type="button">Download HTML</button>
+<button id="btnPrint" type="button">Print / PDF</button>
+<button id="btnClear" class="danger" type="button">Clear</button>
+</div>
+<div class="row" style="margin-top:10px" role="group" aria-label="View mode">
+<button id="viewBoth" type="button" aria-pressed="true">Side by side</button>
+<button id="viewEdit" type="button" aria-pressed="false">Editor only</button>
+<button id="viewPreview" type="button" aria-pressed="false">Preview only</button>
+<span id="status" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<section class="card">
+<div class="toolbar" aria-label="Formatting toolbar">
+<button type="button" data-act="h1">H1</button>
+<button type="button" data-act="h2">H2</button>
+<button type="button" data-act="h3">H3</button>
+<button type="button" data-act="bold"><strong>B</strong></button>
+<button type="button" data-act="italic"><em>I</em></button>
+<button type="button" data-act="strike"><s>S</s></button>
+<button type="button" data-act="code">Code</button>
+<button type="button" data-act="link">Link</button>
+<button type="button" data-act="image">Image</button>
+<button type="button" data-act="ul">List</button>
+<button type="button" data-act="ol">Numbered</button>
+<button type="button" data-act="task">Task</button>
+<button type="button" data-act="quote">Quote</button>
+<button type="button" data-act="table">Table</button>
+<button type="button" data-act="codeblock">Code block</button>
+<button type="button" data-act="hr">Divider</button>
+</div>
+<div class="split" id="split">
+<div class="pane pane-edit">
+<h2>Markdown</h2>
+<textarea id="editor" aria-label="Markdown editor" spellcheck="false" placeholder="# Start writing Markdown here..."></textarea>
+</div>
+<div class="pane pane-preview">
+<h2>Live preview</h2>
+<div id="preview" aria-label="Markdown preview"></div>
+</div>
+</div>
+<div class="stats" id="stats"></div>
+</section>
+
+<section class="card" id="tocCard">
+<h2 style="margin-top:0;font-size:17px">Contents</h2>
+<ul id="toc"></ul>
+<p class="hint" id="tocHint">Headings you write (lines starting with #) appear here. Tap one to jump to it in the preview.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0;font-size:19px">How to use this Markdown editor</h2>
+<p>Pick a template or start typing on the left. The preview updates as you write, and your draft is saved automatically in this browser, so a refresh will not lose your work. Use the toolbar buttons if you do not remember the Markdown symbols: they insert headings, bold text, links, lists, tables and code blocks for you.</p>
+<p>When your document is ready, download it as a <strong>.md</strong> file for GitHub, or as a standalone <strong>HTML</strong> page you can open anywhere or put on a website. You can also copy the HTML and paste it into a blog editor, or print the preview to save a PDF. Importing an existing .md file works the same way in reverse.</p>
+<p class="hint">More free tools: <a href="https://www.darktechzon.site/">Dark Tech Zone home</a> · <a href="https://www.darktechzon.site/code-playground/">Code Playground</a> · <a href="https://www.darktechzon.site/guides/">Guides</a></p>
+</section>
+
+<footer>Dark Tech Zone — Learn. Build. Secure. Your text never leaves this device.</footer>
+</div>
+
+<script>
+"use strict";
+/*PARSER START*/
+function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function safeUrl(u){
+  u=String(u).trim();
+  if(/^(https?:\/\/|mailto:|#|\/)/i.test(u)) return u;
+  return "#";
+}
+function inlineMd(s){
+  var codes=[];
+  s=s.replace(/`([^`]+)`/g,function(m,c){codes.push(c);return "\u0001"+(codes.length-1)+"\u0002";});
+  s=escHtml(s);
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,function(m,alt,url){return '<img alt="'+alt+'" src="'+escHtml(safeUrl(url))+'">';});
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,text,url){return '<a href="'+escHtml(safeUrl(url))+'" target="_blank" rel="noopener">'+text+"</a>";});
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/__([^_]+)__/g,"<strong>$1</strong>");
+  s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  s=s.replace(/(^|[^_])_([^_\n]+)_/g,"$1<em>$2</em>");
+  s=s.replace(/~~([^~]+)~~/g,"<s>$1</s>");
+  s=s.replace(/\u0001(\d+)\u0002/g,function(m,i){return "<code>"+escHtml(codes[Number(i)])+"</code>";});
+  return s;
+}
+function slugify(t){
+  var s=String(t).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]+/g,"").trim().replace(/\s+/g,"-");
+  return s||"section";
+}
+function splitRow(line){
+  return line.replace(/^\s*\|/,"").replace(/\|\s*$/,"").split("|").map(function(c){return c.trim();});
+}
+function isTableSep(line){
+  return /^\s*\|?[\s:|-]+\|?\s*$/.test(line)&&line.indexOf("-")>-1;
+}
+function mdToHtml(md){
+  var lines=String(md).replace(/\r\n?/g,"\n").split("\n");
+  var out=[],i=0,headings=[];
+  function listBlock(start,ordered){
+    var items=[],j=start;
+    var re=ordered?/^\s*\d+[.)]\s+(.*)$/:/^\s*[-*+]\s+(.*)$/;
+    while(j<lines.length){
+      var m=lines[j].match(re);
+      if(!m) break;
+      var text=m[1],task=text.match(/^\[([ xX])\]\s+(.*)$/);
+      if(task){
+        items.push("<li><input type=\"checkbox\" disabled"+(task[1].toLowerCase()==="x"?" checked":"")+"> "+inlineMd(task[2])+"</li>");
+      }else{
+        items.push("<li>"+inlineMd(text)+"</li>");
+      }
+      j++;
+    }
+    var tag=ordered?"ol":"ul";
+    return {html:"<"+tag+">"+items.join("")+"</"+tag+">",next:j};
+  }
+  while(i<lines.length){
+    var line=lines[i];
+    if(/^\s*$/.test(line)){i++;continue;}
+    var fence=line.match(/^```(\S*)\s*$/);
+    if(fence){
+      var buf=[];i++;
+      while(i<lines.length&&!/^```\s*$/.test(lines[i])){buf.push(lines[i]);i++;}
+      i++;
+      out.push("<pre><code>"+escHtml(buf.join("\n"))+"</code></pre>");
+      continue;
+    }
+    var h=line.match(/^(#{1,6})\s+(.*)$/);
+    if(h){
+      var level=h[1].length,text=h[2].replace(/\s+#+\s*$/,"");
+      var id=slugify(text);
+      headings.push({level:level,text:text,id:id});
+      out.push("<h"+level+" id=\""+id+"\">"+inlineMd(text)+"</h"+level+">");
+      i++;continue;
+    }
+    if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){out.push("<hr>");i++;continue;}
+    if(i+1<lines.length&&line.indexOf("|")>-1&&isTableSep(lines[i+1])){
+      var head=splitRow(line);i+=2;var rows=[];
+      while(i<lines.length&&lines[i].indexOf("|")>-1&&!/^\s*$/.test(lines[i])){rows.push(splitRow(lines[i]));i++;}
+      var th=head.map(function(c){return "<th>"+inlineMd(c)+"</th>";}).join("");
+      var trs=rows.map(function(r){return "<tr>"+head.map(function(_,k){return "<td>"+inlineMd(r[k]||"")+"</td>";}).join("")+"</tr>";}).join("");
+      out.push("<table><thead><tr>"+th+"</tr></thead><tbody>"+trs+"</tbody></table>");
+      continue;
+    }
+    if(/^\s*>\s?/.test(line)){
+      var q=[];
+      while(i<lines.length&&/^\s*>\s?/.test(lines[i])){q.push(lines[i].replace(/^\s*>\s?/,""));i++;}
+      out.push("<blockquote><p>"+inlineMd(q.join(" "))+"</p></blockquote>");
+      continue;
+    }
+    if(/^\s*[-*+]\s+/.test(line)){var lb=listBlock(i,false);out.push(lb.html);i=lb.next;continue;}
+    if(/^\s*\d+[.)]\s+/.test(line)){var lo=listBlock(i,true);out.push(lo.html);i=lo.next;continue;}
+    var para=[line];i++;
+    while(i<lines.length&&!/^\s*$/.test(lines[i])&&!/^(#{1,6})\s+/.test(lines[i])&&!/^```/.test(lines[i])&&!/^\s*[-*+]\s+/.test(lines[i])&&!/^\s*\d+[.)]\s+/.test(lines[i])&&!/^\s*>/.test(lines[i])){para.push(lines[i]);i++;}
+    out.push("<p>"+para.map(inlineMd).join("<br>")+"</p>");
+  }
+  return {html:out.join("\n"),headings:headings};
+}
+function docStats(md){
+  var text=String(md);
+  var words=(text.match(/\S+/g)||[]).length;
+  return {
+    words:words,
+    chars:text.length,
+    lines:text?text.split("\n").length:0,
+    headings:(text.match(/^#{1,6}\s+/gm)||[]).length,
+    readingMinutes:Math.max(1,Math.round(words/200))
+  };
+}
+function standaloneHtml(title,bodyHtml){
+  return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>"+escHtml(title)+"</title>\n<style>body{font-family:system-ui,Arial,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1d2430}pre{background:#141a22;color:#d7e3f2;padding:14px;border-radius:10px;overflow-x:auto}code{font-family:Consolas,monospace}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px 10px}blockquote{border-left:4px solid #0b6e5d;margin-left:0;padding-left:16px;color:#444}img{max-width:100%}</style>\n</head>\n<body>\n"+bodyHtml+"\n</body>\n</html>";
+}
+/*PARSER END*/
+
+var TEMPLATES={
+readme:"# Project Name\n\nA short line about what this project does and who it is for.\n\n## Features\n\n- Fast and free to use\n- Works on phone and desktop\n- No signup needed\n\n## How to use\n\n1. Open the tool\n2. Add your input\n3. Get your result\n\n## Example\n\n```\nYour example code or command here\n```\n\n## Support\n\nQuestions? Open an issue or message us.\n\n---\n\nMade with **Dark Tech Zone** — Learn. Build. Secure.\n",
+blog:"# Your Blog Post Title\n\nWrite a strong opening line that tells the reader what they will learn.\n\n## First section\n\nExplain the first idea in simple words. Use **bold** for key points and *italic* for emphasis.\n\n> A memorable quote or tip goes here.\n\n## Second section\n\n- Point one\n- Point two\n- Point three\n\n## Conclusion\n\nSum up the post and tell the reader what to do next.\n",
+notes:"# Study Notes — Topic Name\n\n## Key ideas\n\n- Main idea one\n- Main idea two\n\n## Definitions\n\n| Term | Meaning |\n| --- | --- |\n| Example | What it means |\n\n## To revise\n\n- [ ] Read the chapter again\n- [ ] Practice 10 questions\n- [ ] Make flashcards\n",
+blank:"# Untitled\n\nStart writing here.\n"
+};
+
+var editor=document.getElementById("editor");
+var preview=document.getElementById("preview");
+var statsEl=document.getElementById("stats");
+var tocEl=document.getElementById("toc");
+var statusEl=document.getElementById("status");
+var LS_KEY="dtz-markdown-editor-draft-v1";
+var statusTimer=null;
+function setStatus(msg){
+  statusEl.textContent=msg;
+  clearTimeout(statusTimer);
+  statusTimer=setTimeout(function(){statusEl.textContent="";},3500);
+}
+function render(){
+  var result=mdToHtml(editor.value);
+  preview.innerHTML=result.html||'<p class="hint">Your preview will appear here.</p>';
+  var s=docStats(editor.value);
+  statsEl.innerHTML="";
+  [s.words+" words",s.chars+" characters",s.lines+" lines",s.headings+" headings","About "+s.readingMinutes+" min read"].forEach(function(t){
+    var span=document.createElement("span");span.className="pill";span.textContent=t;statsEl.appendChild(span);
+  });
+  tocEl.innerHTML="";
+  result.headings.forEach(function(h){
+    var li=document.createElement("li");
+    li.style.marginLeft=((h.level-1)*16)+"px";
+    var b=document.createElement("button");b.type="button";b.textContent=h.text;
+    b.addEventListener("click",function(){
+      var el=preview.querySelector("#"+CSS.escape(h.id));
+      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    li.appendChild(b);tocEl.appendChild(li);
+  });
+  document.getElementById("tocHint").style.display=result.headings.length?"none":"";
+  try{localStorage.setItem(LS_KEY,editor.value);}catch(e){}
+}
+editor.addEventListener("input",render);
+
+function wrapSelection(before,after,placeholder){
+  var start=editor.selectionStart,end=editor.selectionEnd;
+  var sel=editor.value.slice(start,end)||placeholder;
+  editor.setRangeText(before+sel+after,start,end,"select");
+  editor.focus();render();
+}
+function prefixLines(prefix){
+  var start=editor.selectionStart,end=editor.selectionEnd;
+  var lineStart=editor.value.lastIndexOf("\n",start-1)+1;
+  var block=editor.value.slice(lineStart,end)||"Text";
+  var replaced=block.split("\n").map(function(l){return prefix+l;}).join("\n");
+  editor.setRangeText(replaced,lineStart,end,"end");
+  editor.focus();render();
+}
+function insertBlock(text){
+  var start=editor.selectionStart;
+  var needsNl=start>0&&editor.value[start-1]!=="\n";
+  editor.setRangeText((needsNl?"\n\n":"")+text+"\n",start,editor.selectionEnd,"end");
+  editor.focus();render();
+}
+var ACTIONS={
+  h1:function(){prefixLines("# ");},
+  h2:function(){prefixLines("## ");},
+  h3:function(){prefixLines("### ");},
+  bold:function(){wrapSelection("**","**","bold text");},
+  italic:function(){wrapSelection("*","*","italic text");},
+  strike:function(){wrapSelection("~~","~~","crossed out");},
+  code:function(){wrapSelection("`","`","code");},
+  link:function(){wrapSelection("[","](https://example.com)","link text");},
+  image:function(){insertBlock("![Image description](https://example.com/image.jpg)");},
+  ul:function(){prefixLines("- ");},
+  ol:function(){prefixLines("1. ");},
+  task:function(){prefixLines("- [ ] ");},
+  quote:function(){prefixLines("> ");},
+  table:function(){insertBlock("| Column 1 | Column 2 |\n| --- | --- |\n| Cell | Cell |");},
+  codeblock:function(){insertBlock("```\nYour code here\n```");},
+  hr:function(){insertBlock("---");}
+};
+document.querySelectorAll(".toolbar button").forEach(function(b){
+  b.addEventListener("click",function(){ACTIONS[b.getAttribute("data-act")]();});
+});
+
+var templateSelect=document.getElementById("template");
+document.getElementById("btnTemplate").addEventListener("click",function(){
+  editor.value=TEMPLATES[templateSelect.value]||TEMPLATES.blank;
+  render();setStatus("Template loaded.");
+});
+var fileInput=document.getElementById("fileInput");
+document.getElementById("btnImport").addEventListener("click",function(){fileInput.click();});
+fileInput.addEventListener("change",function(){
+  var f=fileInput.files[0];if(!f)return;
+  if(f.size>2*1024*1024){setStatus("File is too large (max 2 MB).");return;}
+  var reader=new FileReader();
+  reader.onload=function(){editor.value=String(reader.result||"");render();setStatus("Imported "+f.name);};
+  reader.readAsText(f);
+  fileInput.value="";
+});
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function docTitle(){
+  var m=editor.value.match(/^#\s+(.+)$/m);
+  return m?m[1].trim():"Dark Tech Zone document";
+}
+function fileBase(){
+  return slugify(docTitle())||"document";
+}
+document.getElementById("btnDownloadMd").addEventListener("click",function(){
+  download(fileBase()+".md",editor.value,"text/markdown");setStatus("Markdown file downloaded.");
+});
+document.getElementById("btnDownloadHtml").addEventListener("click",function(){
+  download(fileBase()+".html",standaloneHtml(docTitle(),mdToHtml(editor.value).html),"text/html");
+  setStatus("HTML file downloaded.");
+});
+function copyText(text,msg){
+  function done(){setStatus(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){setStatus("Copy failed — select the text manually.");}
+    ta.remove();
+  }
+}
+document.getElementById("btnCopyMd").addEventListener("click",function(){copyText(editor.value,"Markdown copied.");});
+document.getElementById("btnCopyHtml").addEventListener("click",function(){copyText(mdToHtml(editor.value).html,"HTML copied.");});
+document.getElementById("btnPrint").addEventListener("click",function(){window.print();});
+var clearBtn=document.getElementById("btnClear"),clearArmed=false;
+clearBtn.addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;clearBtn.textContent="Tap again to clear";setTimeout(function(){clearArmed=false;clearBtn.textContent="Clear";},3000);return;}
+  clearArmed=false;clearBtn.textContent="Clear";editor.value="";render();setStatus("Cleared.");
+});
+var split=document.getElementById("split");
+function setView(mode){
+  split.className="split"+(mode==="both"?"":" show-"+mode);
+  [["viewBoth","both"],["viewEdit","edit"],["viewPreview","preview"]].forEach(function(pair){
+    document.getElementById(pair[0]).setAttribute("aria-pressed",pair[1]===mode?"true":"false");
+  });
+}
+document.getElementById("viewBoth").addEventListener("click",function(){setView("both");});
+document.getElementById("viewEdit").addEventListener("click",function(){setView("edit");});
+document.getElementById("viewPreview").addEventListener("click",function(){setView("preview");});
+
+var saved=null;
+try{saved=localStorage.getItem(LS_KEY);}catch(e){}
+editor.value=saved||TEMPLATES.readme;
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
