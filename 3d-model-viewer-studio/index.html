@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 3D Model Viewer Online | Open OBJ and STL Files | Dark Tech Zone</title>
+<meta name="description" content="Free online 3D model viewer by Dark Tech Zone. Open OBJ and STL files in your browser, rotate and zoom, check size, faces and volume, take a PNG screenshot and export as OBJ. No upload, no signup.">
+<meta name="keywords" content="3d model viewer online, obj viewer, stl viewer online free, open stl file online, 3d file viewer, view 3d model in browser, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/3d-model-viewer-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free 3D Model Viewer Online — Dark Tech Zone">
+<meta property="og:description" content="Open OBJ and STL models in your browser. Rotate, zoom, measure, screenshot and export. Free, no upload, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/3d-model-viewer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · theme: viewport-bench · shape: workbench · signature: live 3D stage with turntable controls */
+:root{
+  --paper:#0d1117; --surface:#161c26; --surface2:#1c2432; --ink:#e8edf5; --muted:#9aa7ba;
+  --line:#2a3446; --accent:#00b8d9; --accent-ink:#04222b; --good:#3fb97c; --bad:#f26d6d;
+  --stage-dark:#0a0e14; --stage-light:#eef1f6; --grid:#263146;
+  --radius:14px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(24px,4.5vw,36px);margin:0;line-height:1.15;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.verdict{font-size:17px;font-weight:600;margin:0}
+.hint{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--stage-dark)}
+.stage.light{background:var(--stage-light)}
+canvas#view{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:grab}
+canvas#view:active{cursor:grabbing}
+.stageTag{position:absolute;left:10px;bottom:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:99px;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:var(--font)}
+button:hover,.btn:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.on{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;font-family:var(--font)}
+textarea{font-family:var(--mono);font-size:12px;min-height:110px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=file]{display:none}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12px}
+.swatches{display:flex;gap:8px}
+.swatch{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.swatch.on{border-color:var(--ink)}
+ul.recent{list-style:none;margin:8px 0 0;padding:0}
+ul.recent li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+ul.recent span{color:var(--muted)}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+h2{font-size:19px;margin:0 0 8px}
+.seo p{color:var(--muted);max-width:75ch}
+footer{color:var(--muted);font-size:13px;margin-top:28px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--ink);border:1px solid var(--accent);border-radius:99px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>DTZ 3D Model Viewer Studio</h1>
+<p class="sub">Open an OBJ or STL model right in your browser. Drag to rotate, pinch or scroll to zoom, check its real size and face count, then screenshot or export it. Your file never leaves this device.</p>
+</div>
+</header>
+
+<section class="card">
+<p class="verdict" id="verdict">Loading a sample model.</p>
+<p class="hint" id="verdictHint"></p>
+</section>
+
+<div class="grid">
+<section class="card">
+<div class="stage" id="stage">
+<canvas id="view" aria-label="3D model stage. Drag to rotate the model."></canvas>
+<div class="stageTag" id="stageTag">Drag to rotate</div>
+</div>
+<div class="row" style="margin-top:12px">
+<button type="button" data-view="iso">Isometric</button>
+<button type="button" data-view="front">Front</button>
+<button type="button" data-view="top">Top</button>
+<button type="button" data-view="side">Side</button>
+<button type="button" id="spinBtn">Auto-rotate</button>
+<button type="button" id="wireBtn">Wireframe</button>
+<button type="button" id="gridBtn" class="on">Floor grid</button>
+<button type="button" id="bgBtn">Light stage</button>
+</div>
+<label for="zoom">Zoom</label>
+<input type="range" id="zoom" min="40" max="260" value="100">
+<div class="stats" id="stats"></div>
+</section>
+
+<section class="card">
+<h2>Open a model</h2>
+<div class="drop" id="drop" role="button" tabindex="0">
+<strong>Drop an .obj or .stl file here</strong><br>or tap to choose a file. Nothing is uploaded.
+</div>
+<input type="file" id="file" accept=".obj,.stl">
+<p class="err" id="err"></p>
+<label>Try a built-in sample</label>
+<div class="row">
+<button type="button" data-sample="rocket">Rocket</button>
+<button type="button" data-sample="torus">Torus</button>
+<button type="button" data-sample="gear">Gear</button>
+<button type="button" data-sample="cube">Cube</button>
+</div>
+<label>Model colour</label>
+<div class="swatches" id="swatches"></div>
+<label for="paste">Or paste OBJ text</label>
+<textarea id="paste" placeholder="v 0 0 0&#10;v 1 0 0&#10;v 0 1 0&#10;f 1 2 3"></textarea>
+<div class="row" style="margin-top:8px">
+<button type="button" id="pasteBtn">Load pasted OBJ</button>
+</div>
+<label>Share and export</label>
+<div class="row">
+<button type="button" class="primary" id="shotBtn">Download PNG</button>
+<button type="button" id="objBtn">Export as OBJ</button>
+<button type="button" id="copyBtn">Copy summary</button>
+<button type="button" id="waBtn">WhatsApp share</button>
+</div>
+<h2 style="margin-top:20px">Recent models</h2>
+<p class="hint">Names and sizes only, kept in this browser. The model files themselves are never stored.</p>
+<ul class="recent" id="recent"></ul>
+<div class="row" style="margin-top:10px">
+<button type="button" id="clearRecent">Clear recent list</button>
+</div>
+</section>
+</div>
+
+<section class="card seo">
+<h2>How this free 3D viewer works</h2>
+<p>Choose an OBJ file from Blender, Tinkercad or any 3D app, or an STL file made for 3D printing, and the model appears on the stage in seconds. The viewer reads both text and binary STL, triangulates OBJ faces, and reports the vertex count, triangle count, bounding box size, surface area and enclosed volume, so you can sanity-check a print file before sending it to a slicer.</p>
+<p>Everything runs on your own phone or computer: no upload, no account, no watermark. Textures, materials and animation are not shown, and GLB or FBX files are not supported yet, so export your model as OBJ or STL first. Very large models are drawn with a reduced triangle set to keep rotation smooth, while the statistics always describe the full file.</p>
+</section>
+
+<footer>Dark Tech Zone. Learn. Build. Secure. Free tools, no signup.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/*CORE-START*/
+function parseOBJ(text){
+  var verts=[],faces=[],name='';
+  var lines=String(text||'').split(/\r?\n/);
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    if(!line||line.charAt(0)==='#')continue;
+    var parts=line.split(/\s+/);
+    if(parts[0]==='v'&&parts.length>=4){
+      var x=parseFloat(parts[1]),y=parseFloat(parts[2]),z=parseFloat(parts[3]);
+      if(isFinite(x)&&isFinite(y)&&isFinite(z))verts.push([x,y,z]);
+    }else if(parts[0]==='f'&&parts.length>=4){
+      var idx=[];
+      for(var j=1;j<parts.length;j++){
+        var raw=parts[j].split('/')[0];
+        var n=parseInt(raw,10);
+        if(!isFinite(n)||n===0)continue;
+        var id=n>0?n-1:verts.length+n;
+        if(id>=0&&id<verts.length)idx.push(id);
+      }
+      for(var k=1;k+1<idx.length;k++)faces.push([idx[0],idx[k],idx[k+1]]);
+    }else if(parts[0]==='o'&&parts.length>1&&!name){
+      name=parts.slice(1).join(' ');
+    }
+  }
+  return {vertices:verts,faces:faces,name:name,format:'OBJ'};
+}
+function parseSTLAscii(text){
+  var verts=[],faces=[],map={},name='';
+  var lines=String(text||'').split(/\r?\n/);
+  var cur=[];
+  function vid(x,y,z){
+    var key=x+','+y+','+z;
+    if(map[key]===undefined){map[key]=verts.length;verts.push([x,y,z]);}
+    return map[key];
+  }
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    var parts=line.split(/\s+/);
+    if(parts[0]==='solid'&&parts.length>1&&!name)name=parts.slice(1).join(' ');
+    if(parts[0]==='vertex'&&parts.length>=4){
+      var x=parseFloat(parts[1]),y=parseFloat(parts[2]),z=parseFloat(parts[3]);
+      if(isFinite(x)&&isFinite(y)&&isFinite(z))cur.push(vid(x,y,z));
+      if(cur.length===3){faces.push(cur.slice());cur=[];}
+    }
+  }
+  return {vertices:verts,faces:faces,name:name,format:'STL'};
+}
+function parseSTLBinary(bytes){
+  if(!bytes||bytes.length<84)return {vertices:[],faces:[],name:'',format:'STL'};
+  var view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  var count=view.getUint32(80,true);
+  var verts=[],faces=[],map={};
+  function vid(x,y,z){
+    var key=x+','+y+','+z;
+    if(map[key]===undefined){map[key]=verts.length;verts.push([x,y,z]);}
+    return map[key];
+  }
+  var off=84;
+  for(var i=0;i<count&&off+50<=bytes.length;i++){
+    var tri=[];
+    for(var j=0;j<3;j++){
+      var base=off+12+j*12;
+      tri.push(vid(view.getFloat32(base,true),view.getFloat32(base+4,true),view.getFloat32(base+8,true)));
+    }
+    faces.push(tri);
+    off+=50;
+  }
+  return {vertices:verts,faces:faces,name:'',format:'STL'};
+}
+function isBinarySTL(bytes){
+  if(!bytes||bytes.length<84)return false;
+  var view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  var count=view.getUint32(80,true);
+  return 84+count*50===bytes.length;
+}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function modelStats(model){
+  var v=model.vertices,f=model.faces;
+  var min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  for(var i=0;i<v.length;i++)for(var a=0;a<3;a++){
+    if(v[i][a]<min[a])min[a]=v[i][a];
+    if(v[i][a]>max[a])max[a]=v[i][a];
+  }
+  if(!v.length){min=[0,0,0];max=[0,0,0];}
+  var area=0,vol=0,degen=0;
+  for(var j=0;j<f.length;j++){
+    var A=v[f[j][0]],B=v[f[j][1]],C=v[f[j][2]];
+    if(!A||!B||!C){degen++;continue;}
+    var cr=cross(sub(B,A),sub(C,A));
+    var len=Math.sqrt(dot(cr,cr));
+    if(len<1e-12)degen++;
+    area+=len/2;
+    vol+=dot(A,cross(B,C))/6;
+  }
+  var size=[max[0]-min[0],max[1]-min[1],max[2]-min[2]];
+  var center=[(min[0]+max[0])/2,(min[1]+max[1])/2,(min[2]+max[2])/2];
+  var radius=Math.sqrt(size[0]*size[0]+size[1]*size[1]+size[2]*size[2])/2;
+  return {vertices:v.length,faces:f.length,min:min,max:max,size:size,center:center,
+    radius:radius,area:area,volume:Math.abs(vol),degenerate:degen};
+}
+function sampleModel(kind){
+  var verts=[],faces=[];
+  function quad(a,b,c,d){faces.push([a,b,c]);faces.push([a,c,d]);}
+  if(kind==='cube'){
+    verts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+    quad(0,1,2,3);quad(5,4,7,6);quad(4,0,3,7);quad(1,5,6,2);quad(3,2,6,7);quad(4,5,1,0);
+    return {vertices:verts,faces:faces,name:'Sample Cube',format:'Sample'};
+  }
+  if(kind==='torus'){
+    var R=1.25,r=0.48,nu=36,nv=18,i,j;
+    for(i=0;i<nu;i++)for(j=0;j<nv;j++){
+      var u=i/nu*Math.PI*2,w=j/nv*Math.PI*2;
+      verts.push([(R+r*Math.cos(w))*Math.cos(u),r*Math.sin(w),(R+r*Math.cos(w))*Math.sin(u)]);
+    }
+    for(i=0;i<nu;i++)for(j=0;j<nv;j++){
+      var a=i*nv+j,b=((i+1)%nu)*nv+j,c=((i+1)%nu)*nv+(j+1)%nv,d=i*nv+(j+1)%nv;
+      quad(a,b,c,d);
+    }
+    return {vertices:verts,faces:faces,name:'Sample Torus',format:'Sample'};
+  }
+  if(kind==='gear'){
+    var teeth=9,steps=teeth*4,k;
+    var ring=[];
+    for(k=0;k<steps;k++){
+      var ang=k/steps*Math.PI*2;
+      var rad=(k%4===1||k%4===2)?1.45:1.05;
+      ring.push([Math.cos(ang)*rad,Math.sin(ang)*rad]);
+    }
+    var frontC=verts.length;verts.push([0,0,0.35]);
+    var backC=verts.length;verts.push([0,0,-0.35]);
+    var front=[],back=[];
+    for(k=0;k<steps;k++){front.push(verts.length);verts.push([ring[k][0],ring[k][1],0.35]);}
+    for(k=0;k<steps;k++){back.push(verts.length);verts.push([ring[k][0],ring[k][1],-0.35]);}
+    for(k=0;k<steps;k++){
+      var n=(k+1)%steps;
+      faces.push([frontC,front[k],front[n]]);
+      faces.push([backC,back[n],back[k]]);
+      quad(back[k],back[n],front[n],front[k]);
+    }
+    return {vertices:verts,faces:faces,name:'Sample Gear',format:'Sample'};
+  }
+  var profile=[[0.001,-1.7],[0.42,-1.7],[0.5,-1.1],[0.5,0.5],[0.38,1.15],[0.16,1.65],[0.001,2.0]];
+  var seg=28,p,s;
+  for(p=0;p<profile.length;p++)for(s=0;s<seg;s++){
+    var t=s/seg*Math.PI*2;
+    verts.push([Math.cos(t)*profile[p][0],profile[p][1],Math.sin(t)*profile[p][0]]);
+  }
+  for(p=0;p+1<profile.length;p++)for(s=0;s<seg;s++){
+    var a2=p*seg+s,b2=p*seg+(s+1)%seg,c2=(p+1)*seg+(s+1)%seg,d2=(p+1)*seg+s;
+    quad(a2,b2,c2,d2);
+  }
+  for(var fin=0;fin<3;fin++){
+    var fa=fin/3*Math.PI*2;
+    var dirx=Math.cos(fa),dirz=Math.sin(fa);
+    var base=verts.length;
+    verts.push([dirx*0.42,-1.05,dirz*0.42]);
+    verts.push([dirx*1.05,-1.95,dirz*1.05]);
+    verts.push([dirx*0.42,-1.95,dirz*0.42]);
+    faces.push([base,base+1,base+2]);
+    faces.push([base,base+2,base+1]);
+  }
+  return {vertices:verts,faces:faces,name:'Sample Rocket',format:'Sample'};
+}
+function renderFaces(model,maxFaces){
+  var f=model.faces;
+  if(f.length<=maxFaces)return f;
+  var stride=Math.ceil(f.length/maxFaces),out=[];
+  for(var i=0;i<f.length;i+=stride)out.push(f[i]);
+  return out;
+}
+function rotatePoint(p,rx,ry){
+  var cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+  var x=p[0]*cy+p[2]*sy;
+  var z=-p[0]*sy+p[2]*cy;
+  var y=p[1]*cx-z*sx;
+  var z2=p[1]*sx+z*cx;
+  return [x,y,z2];
+}
+function shade(hex,intensity){
+  var n=parseInt(hex.replace('#',''),16);
+  var r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  var t=Math.max(0.12,Math.min(1.15,intensity));
+  r=Math.min(255,Math.round(r*t));g=Math.min(255,Math.round(g*t));b=Math.min(255,Math.round(b*t));
+  return 'rgb('+r+','+g+','+b+')';
+}
+function fmtNum(n){
+  if(!isFinite(n))return '0';
+  if(Math.abs(n)>=1000)return Math.round(n).toLocaleString('en-US');
+  if(Math.abs(n)>=10)return n.toFixed(1).replace(/\.0$/,'');
+  if(Math.abs(n)>=0.01||n===0)return String(parseFloat(n.toFixed(2)));
+  return n.toExponential(1);
+}
+function fmtBytes(n){
+  if(n<1024)return n+' B';
+  if(n<1048576)return (n/1024).toFixed(1).replace(/\.0$/,'')+' KB';
+  return String(parseFloat((n/1048576).toFixed(2)))+' MB';
+}
+function toOBJ(model,name){
+  var out=['# Exported by DTZ 3D Model Viewer Studio','o '+(name||model.name||'model')];
+  model.vertices.forEach(function(v){out.push('v '+v[0]+' '+v[1]+' '+v[2]);});
+  model.faces.forEach(function(f){out.push('f '+(f[0]+1)+' '+(f[1]+1)+' '+(f[2]+1));});
+  return out.join('\n')+'\n';
+}
+function summaryText(name,model,stats){
+  return name+' ('+model.format+')\n'+
+    'Vertices: '+stats.vertices.toLocaleString('en-US')+'\n'+
+    'Triangles: '+stats.faces.toLocaleString('en-US')+'\n'+
+    'Size: '+fmtNum(stats.size[0])+' x '+fmtNum(stats.size[1])+' x '+fmtNum(stats.size[2])+' units\n'+
+    'Surface area: '+fmtNum(stats.area)+' sq units\n'+
+    'Volume: '+fmtNum(stats.volume)+' cubic units\n'+
+    'Viewed free with DTZ 3D Model Viewer Studio: https://www.darktechzon.site/3d-model-viewer-studio/';
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  for(var i=0;i<list.length&&out.length<10;i++){
+    var r=list[i];
+    if(!r||typeof r.name!=='string'||!r.name.trim())continue;
+    out.push({name:r.name.slice(0,80),format:String(r.format||'').slice(0,10),
+      faces:Math.max(0,Math.round(Number(r.faces)||0)),
+      size:Math.max(0,Math.round(Number(r.size)||0)),
+      when:String(r.when||'').slice(0,10)});
+  }
+  return out;
+}
+function addRecent(list,entry){
+  var clean=sanitizeRecent([entry].concat(list||[]));
+  var seen={},out=[];
+  clean.forEach(function(r){
+    var key=r.name+'|'+r.faces;
+    if(!seen[key]){seen[key]=1;out.push(r);}
+  });
+  return out.slice(0,10);
+}
+function verdictFor(name,model,stats,drawn){
+  if(!stats.faces)return name+' has no triangles to draw. Check that the file really contains a mesh.';
+  var text=name+': '+stats.faces.toLocaleString('en-US')+' triangles, '+
+    fmtNum(stats.size[0])+' x '+fmtNum(stats.size[1])+' x '+fmtNum(stats.size[2])+' units.';
+  if(drawn<stats.faces)text+=' Drawing '+drawn.toLocaleString('en-US')+' of them to keep rotation smooth.';
+  if(stats.degenerate>0)text+=' Note: '+stats.degenerate.toLocaleString('en-US')+' degenerate triangles found.';
+  return text;
+}
+/*CORE-END*/
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var canvas=$('view'),ctx=canvas.getContext('2d');
+var COLORS=['#00b8d9','#f2a33c','#3fb97c','#e85d8a','#8b7cf0','#c9d4e3'];
+var state={model:null,name:'',stats:null,rx:-0.5,ry:0.7,zoom:1,wire:false,grid:true,light:false,spin:false,color:COLORS[0],drawn:0};
+try{
+  var saved=JSON.parse(localStorage.getItem('dtz3d-settings')||'{}');
+  if(COLORS.indexOf(saved.color)>=0)state.color=saved.color;
+  state.wire=!!saved.wire;state.grid=saved.grid!==false;state.light=!!saved.light;
+}catch(e){}
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);
+}
+function saveSettings(){
+  try{localStorage.setItem('dtz3d-settings',JSON.stringify({color:state.color,wire:state.wire,grid:state.grid,light:state.light}));}catch(e){}
+}
+function recentList(){
+  try{return sanitizeRecent(JSON.parse(localStorage.getItem('dtz3d-recent')||'[]'));}catch(e){return [];}
+}
+function renderRecent(){
+  var list=recentList(),ul=$('recent');
+  ul.innerHTML='';
+  if(!list.length){ul.innerHTML='<li><span>No models opened yet.</span></li>';return;}
+  list.forEach(function(r){
+    var li=document.createElement('li');
+    var left=document.createElement('span');left.textContent=r.name;
+    var right=document.createElement('span');
+    right.textContent=r.format+' · '+r.faces.toLocaleString('en-US')+' tris'+(r.size?' · '+fmtBytes(r.size):'');
+    li.appendChild(left);li.appendChild(right);ul.appendChild(li);
+  });
+}
+function pushRecent(name,model,stats,size){
+  var entry={name:name,format:model.format,faces:stats.faces,size:size||0,
+    when:new Date().toISOString().slice(0,10)};
+  try{localStorage.setItem('dtz3d-recent',JSON.stringify(addRecent(recentList(),entry)));}catch(e){}
+  renderRecent();
+}
+function drawTo(c,w,h){
+  var g=c.getContext('2d');
+  g.fillStyle=state.light?'#eef1f6':'#0a0e14';
+  g.fillRect(0,0,w,h);
+  if(!state.model||!state.stats||!state.stats.faces)return;
+  var st=state.stats;
+  var scale=(Math.min(w,h)*0.42*state.zoom)/Math.max(st.radius,0.0001);
+  var cx=w/2,cy=h/2;
+  function project(p){
+    var q=rotatePoint([(p[0]-st.center[0]),(p[1]-st.center[1]),(p[2]-st.center[2])],state.rx,state.ry);
+    return [cx+q[0]*scale,cy-q[1]*scale,q[2]];
+  }
+  if(state.grid){
+    g.strokeStyle=state.light?'#c7d0de':'#263146';g.lineWidth=1;
+    var ext=st.radius*1.25,floorY=st.min[1]-st.center[1];
+    for(var i=-4;i<=4;i++){
+      var t=i/4*ext;
+      var a=project([st.center[0]+t,st.center[1]+floorY,st.center[2]-ext]);
+      var b=project([st.center[0]+t,st.center[1]+floorY,st.center[2]+ext]);
+      g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+      var c2=project([st.center[0]-ext,st.center[1]+floorY,st.center[2]+t]);
+      var d=project([st.center[0]+ext,st.center[1]+floorY,st.center[2]+t]);
+      g.beginPath();g.moveTo(c2[0],c2[1]);g.lineTo(d[0],d[1]);g.stroke();
+    }
+  }
+  var faces=renderFaces(state.model,30000);
+  state.drawn=faces.length;
+  var v=state.model.vertices;
+  var tris=[];
+  for(var j=0;j<faces.length;j++){
+    var f=faces[j];
+    var A=v[f[0]],B=v[f[1]],C=v[f[2]];
+    if(!A||!B||!C)continue;
+    var pa=project(A),pb=project(B),pc=project(C);
+    var n=cross(sub(B,A),sub(C,A));
+    var nl=Math.sqrt(dot(n,n))||1;
+    var rn=rotatePoint([n[0]/nl,n[1]/nl,n[2]/nl],state.rx,state.ry);
+    var light=0.35+0.75*Math.abs(rn[2]*0.8+rn[1]*0.35);
+    tris.push({pa:pa,pb:pb,pc:pc,depth:(pa[2]+pb[2]+pc[2])/3,light:light});
+  }
+  tris.sort(function(x,y){return x.depth-y.depth;});
+  for(var k=0;k<tris.length;k++){
+    var tr=tris[k];
+    g.beginPath();
+    g.moveTo(tr.pa[0],tr.pa[1]);g.lineTo(tr.pb[0],tr.pb[1]);g.lineTo(tr.pc[0],tr.pc[1]);g.closePath();
+    if(state.wire){
+      g.strokeStyle=shade(state.color,0.9);g.lineWidth=1;g.stroke();
+    }else{
+      g.fillStyle=shade(state.color,tr.light);g.fill();
+      g.strokeStyle=state.light?'rgba(20,30,45,0.18)':'rgba(0,0,0,0.25)';
+      g.lineWidth=0.5;g.stroke();
+    }
+  }
+}
+function resize(){
+  var r=canvas.getBoundingClientRect();
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(300,Math.round(r.width*dpr));
+  canvas.height=Math.max(300,Math.round(r.height*dpr));
+  draw();
+}
+function draw(){drawTo(canvas,canvas.width,canvas.height);}
+function renderStats(){
+  var st=state.stats;
+  var items=[
+    [st.vertices.toLocaleString('en-US'),'Vertices'],
+    [st.faces.toLocaleString('en-US'),'Triangles'],
+    [fmtNum(st.size[0])+' x '+fmtNum(st.size[1])+' x '+fmtNum(st.size[2]),'Size (units)'],
+    [fmtNum(st.area),'Surface area'],
+    [fmtNum(st.volume),'Volume'],
+    [state.model.format,'Format']
+  ];
+  $('stats').innerHTML=items.map(function(it){
+    return '<div class="stat"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>';
+  }).join('');
+}
+function setModel(model,name,size){
+  state.model=model;state.name=name;
+  state.stats=modelStats(model);
+  draw();
+  $('verdict').textContent=verdictFor(name,model,state.stats,state.drawn);
+  $('verdictHint').textContent=state.stats.faces?
+    'Drag on the stage to rotate. Pinch, scroll or use the zoom slider. Double-tap resets the view.':
+    'Try a sample below, or export your model again as OBJ or STL.';
+  $('stageTag').textContent=name+' · '+state.stats.faces.toLocaleString('en-US')+' triangles';
+  renderStats();
+  if(size)pushRecent(name,model,state.stats,size);
+}
+function loadSample(kind){
+  $('err').textContent='';
+  var m=sampleModel(kind);
+  setModel(m,m.name,0);
+}
+function handleFile(file){
+  if(!file)return;
+  $('err').textContent='';
+  var lower=file.name.toLowerCase();
+  if(!/\.(obj|stl)$/.test(lower)){
+    $('err').textContent='That file is not OBJ or STL. Export your model as .obj or .stl and try again.';
+    return;
+  }
+  if(file.size>60*1048576){
+    $('err').textContent='That file is larger than 60 MB. A smaller export will open faster on a phone.';
+    return;
+  }
+  file.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf);
+    var model;
+    if(lower.slice(-4)==='.stl'&&isBinarySTL(bytes)){
+      model=parseSTLBinary(bytes);
+    }else{
+      var text=new TextDecoder('utf-8',{fatal:false}).decode(bytes);
+      model=lower.slice(-4)==='.stl'?parseSTLAscii(text):parseOBJ(text);
+    }
+    if(!model.faces.length){
+      $('err').textContent='No triangles found in '+file.name+'. The file may be empty or use a feature this viewer cannot read.';
+      return;
+    }
+    setModel(model,model.name||file.name,file.size);
+    toast('Model loaded: '+file.name);
+  }).catch(function(){
+    $('err').textContent='Could not read that file on this device.';
+  });
+}
+var drop=$('drop'),fileInput=$('file');
+drop.addEventListener('click',function(){fileInput.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+fileInput.addEventListener('change',function(){handleFile(fileInput.files[0]);fileInput.value='';});
+['dragenter','dragover'].forEach(function(ev){
+  drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});
+});
+['dragleave','drop'].forEach(function(ev){
+  drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});
+});
+drop.addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  handleFile(f);
+});
+document.querySelectorAll('[data-sample]').forEach(function(btn){
+  btn.addEventListener('click',function(){loadSample(btn.getAttribute('data-sample'));});
+});
+$('pasteBtn').addEventListener('click',function(){
+  var model=parseOBJ($('paste').value);
+  if(!model.faces.length){
+    $('err').textContent='No faces found in the pasted text. OBJ needs v lines for vertices and f lines for faces.';
+    return;
+  }
+  $('err').textContent='';
+  setModel(model,model.name||'Pasted OBJ',0);
+  toast('Pasted model loaded.');
+});
+var sw=$('swatches');
+COLORS.forEach(function(col){
+  var b=document.createElement('button');
+  b.type='button';b.className='swatch'+(col===state.color?' on':'');
+  b.style.background=col;b.title='Model colour '+col;
+  b.setAttribute('aria-label','Model colour '+col);
+  b.addEventListener('click',function(){
+    state.color=col;saveSettings();
+    sw.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');draw();
+  });
+  sw.appendChild(b);
+});
+function syncToggles(){
+  $('wireBtn').classList.toggle('on',state.wire);
+  $('gridBtn').classList.toggle('on',state.grid);
+  $('bgBtn').textContent=state.light?'Dark stage':'Light stage';
+  $('stage').classList.toggle('light',state.light);
+  $('spinBtn').classList.toggle('on',state.spin);
+}
+$('wireBtn').addEventListener('click',function(){state.wire=!state.wire;saveSettings();syncToggles();draw();});
+$('gridBtn').addEventListener('click',function(){state.grid=!state.grid;saveSettings();syncToggles();draw();});
+$('bgBtn').addEventListener('click',function(){state.light=!state.light;saveSettings();syncToggles();draw();});
+var spinRaf=null,lastSpin=0;
+function spinStep(ts){
+  if(!state.spin)return;
+  if(lastSpin)state.ry+=(ts-lastSpin)*0.0006;
+  lastSpin=ts;draw();
+  spinRaf=requestAnimationFrame(spinStep);
+}
+$('spinBtn').addEventListener('click',function(){
+  state.spin=!state.spin;lastSpin=0;syncToggles();
+  if(state.spin)spinRaf=requestAnimationFrame(spinStep);
+  else if(spinRaf)cancelAnimationFrame(spinRaf);
+});
+document.querySelectorAll('[data-view]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var v=btn.getAttribute('data-view');
+    if(v==='front'){state.rx=0;state.ry=0;}
+    if(v==='top'){state.rx=-Math.PI/2;state.ry=0;}
+    if(v==='side'){state.rx=0;state.ry=Math.PI/2;}
+    if(v==='iso'){state.rx=-0.5;state.ry=0.7;}
+    draw();
+  });
+});
+$('zoom').addEventListener('input',function(){
+  state.zoom=Number($('zoom').value)/100;draw();
+});
+var pointers={},pinchDist=0,lastTap=0;
+canvas.addEventListener('pointerdown',function(e){
+  canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var now=Date.now();
+  if(now-lastTap<320){state.rx=-0.5;state.ry=0.7;state.zoom=1;$('zoom').value=100;draw();}
+  lastTap=now;
+});
+canvas.addEventListener('pointermove',function(e){
+  var p=pointers[e.pointerId];
+  if(!p)return;
+  var ids=Object.keys(pointers);
+  if(ids.length===2){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var a=pointers[ids[0]],b=pointers[ids[1]];
+    var d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(pinchDist>0){
+      state.zoom=Math.max(0.4,Math.min(2.6,state.zoom*d/pinchDist));
+      $('zoom').value=Math.round(state.zoom*100);
+      draw();
+    }
+    pinchDist=d;
+    return;
+  }
+  var dx=e.clientX-p.x,dy=e.clientY-p.y;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  state.ry+=dx*0.01;
+  state.rx=Math.max(-1.5,Math.min(1.5,state.rx+dy*0.01));
+  draw();
+});
+function endPointer(e){delete pointers[e.pointerId];pinchDist=0;}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();
+  state.zoom=Math.max(0.4,Math.min(2.6,state.zoom*(e.deltaY<0?1.08:0.92)));
+  $('zoom').value=Math.round(state.zoom*100);
+  draw();
+},{passive:false});
+function download(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+$('shotBtn').addEventListener('click',function(){
+  var c=document.createElement('canvas');c.width=1080;c.height=1080;
+  drawTo(c,1080,1080);
+  var g=c.getContext('2d');
+  g.fillStyle=state.light?'#334155':'#9aa7ba';
+  g.font='600 30px sans-serif';
+  g.fillText(state.name,36,1032);
+  g.font='24px sans-serif';
+  g.fillText('Dark Tech Zone 3D Model Viewer',36,70);
+  c.toBlob(function(blob){
+    if(blob){download(blob,'dtz-3d-model.png');toast('PNG screenshot downloaded.');}
+  },'image/png');
+});
+$('objBtn').addEventListener('click',function(){
+  if(!state.model)return;
+  download(new Blob([toOBJ(state.model,state.name)],{type:'text/plain'}),'dtz-model.obj');
+  toast('OBJ export downloaded.');
+});
+function copyText(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){toast('Copy failed on this browser.');});
+  }else toast('Copy is not available on this browser.');
+}
+$('copyBtn').addEventListener('click',function(){
+  if(state.model)copyText(summaryText(state.name,state.model,state.stats),'Summary copied.');
+});
+$('waBtn').addEventListener('click',function(){
+  if(!state.model)return;
+  var text=summaryText(state.name,state.model,state.stats);
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+});
+var clearArmed=false;
+$('clearRecent').addEventListener('click',function(){
+  if(!clearArmed){
+    clearArmed=true;$('clearRecent').textContent='Tap again to clear';
+    setTimeout(function(){clearArmed=false;$('clearRecent').textContent='Clear recent list';},3000);
+    return;
+  }
+  try{localStorage.removeItem('dtz3d-recent');}catch(e){}
+  clearArmed=false;$('clearRecent').textContent='Clear recent list';
+  renderRecent();toast('Recent list cleared.');
+});
+window.addEventListener('resize',resize);
+syncToggles();
+renderRecent();
+loadSample('rocket');
+resize();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
