@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Subscription Finder | Find Recurring Charges in Bank Statement | Dark Tech Zone</title>
+<meta name="description" content="Free subscription finder by Dark Tech Zone. Drop your bank, card, JazzCash or Easypaisa statement CSV and instantly find recurring charges, price rises and duplicate payments. Nothing is uploaded, no signup.">
+<meta name="keywords" content="subscription finder, recurring charges finder, bank statement analyzer, find subscriptions, cancel subscriptions, duplicate charge checker, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/subscription-finder-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Subscription Finder — Dark Tech Zone">
+<meta property="og:description" content="Drop a statement CSV, see every recurring charge, price rise and duplicate. Runs fully in your browser, nothing uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/subscription-finder-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · theme: ledger-desk · shape: statement workbench · signature: verdict strip over a ruled ledger table */
+/* waive 48: splash snippet colours are Ali's mandated DTZ splash, injected verbatim */
+:root{
+  --paper:#f3efe6; --surface:#fffdf7; --surface2:#eae3d3; --ink:#221d14; --muted:#6d6350;
+  --line:#d8cfb8; --accent:#9a3412; --accent-ink:#ffffff; --good:#166534; --warn:#b45309; --bad:#b3261e;
+  --radius:12px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(24px,4.5vw,38px);line-height:1.15;margin:2px 0 4px;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);max-width:72ch;margin:0}
+.badge{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;margin:10px 6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel p{color:var(--muted);margin:0 0 12px;font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px 14px;text-align:center;background:var(--paper);cursor:pointer}
+.drop.over{border-color:var(--accent)}
+.drop strong{display:block;font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--mono);font-size:13px;background:var(--surface);color:var(--ink)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 4px}
+select,input[type=text]{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--ink);font-size:15px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;font-family:var(--font)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.verdict{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:16px 18px;font-size:17px}
+.verdict b{color:var(--surface2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.stat .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.merchant{font-weight:700;font-size:15px}
+.meta{color:var(--muted);font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;border:1px solid var(--line);margin:2px 4px 0 0;background:var(--paper)}
+.tag.rise{color:var(--bad);border-color:var(--bad)}
+.tag.dup{color:var(--warn);border-color:var(--warn)}
+.tag.soon{color:var(--accent);border-color:var(--accent)}
+.tag.ended{color:var(--muted)}
+.decide{display:flex;gap:6px}
+.decide button{padding:6px 12px;font-size:13px;border-radius:999px}
+.decide button.on-keep{background:var(--good);color:var(--accent-ink);border-color:var(--good)}
+.decide button.on-cancel{background:var(--bad);color:var(--accent-ink);border-color:var(--bad)}
+.savings{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:16px}
+.empty{color:var(--muted);padding:18px 4px}
+.honest{margin-top:18px;color:var(--muted);font-size:14px;max-width:80ch}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.recent{margin-top:16px}
+.recent li{margin:4px 0;color:var(--muted);font-size:14px}
+footer{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.noprint{display:none}body{background:var(--surface)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>Subscription Finder Studio</h1>
+<p class="sub">Drop a bank, card, JazzCash or Easypaisa statement CSV. This tool finds the recurring charges hiding in it, flags price rises and duplicates, and shows what cancelling the forgotten ones would save.</p>
+<span class="badge">100% free</span><span class="badge">No signup</span><span class="badge">Statement never uploaded</span>
+</div>
+</header>
+
+<div class="grid">
+<section class="panel noprint" aria-label="Add your statement">
+<h2>1. Add your statement</h2>
+<p>Export a CSV statement from your bank or wallet app (3 to 12 months works best), then drop it here. Everything is read inside this browser tab only.</p>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a statement CSV file">
+<strong>Drop statement CSV here</strong>
+<span>or tap to choose a file (max 5 MB)</span>
+</div>
+<input type="file" id="file" accept=".csv,.txt,text/csv" hidden>
+<label for="paste">Or paste statement rows</label>
+<textarea id="paste" placeholder="Date,Description,Amount&#10;01/11/2026,NETFLIX.COM,-1100&#10;01/12/2026,NETFLIX.COM,-1100"></textarea>
+<label for="currency">Currency symbol</label>
+<select id="currency">
+<option value="Rs">Rs (PKR)</option>
+<option value="$">$ (USD)</option>
+<option value="€">€ (EUR)</option>
+<option value="£">£ (GBP)</option>
+<option value="₹">₹ (INR)</option>
+</select>
+<div class="btnrow">
+<button class="primary" id="analyze">Find subscriptions</button>
+<button id="sample">Try sample statement</button>
+<button id="clear">Clear</button>
+</div>
+<div class="recent" id="recentWrap" hidden>
+<h2 style="font-size:16px">Recent checks</h2>
+<ul id="recent"></ul>
+<button id="clearRecent">Clear history</button>
+</div>
+</section>
+
+<section aria-label="Results">
+<div class="verdict" id="verdict">Your verdict will appear here. Load a statement, or tap <b>Try sample statement</b> to see how it works.</div>
+<div class="stats" id="stats" hidden>
+<div class="stat"><div class="n" id="stCount">0</div><div class="l">recurring charges found</div></div>
+<div class="stat"><div class="n" id="stMonthly">0</div><div class="l">estimated per month</div></div>
+<div class="stat"><div class="n" id="stYearly">0</div><div class="l">estimated per year</div></div>
+<div class="stat"><div class="n" id="stAlerts">0</div><div class="l">price rises / duplicates</div></div>
+</div>
+<div class="panel" id="resultsPanel" hidden>
+<h2>2. Keep or cancel?</h2>
+<p>Mark each charge. Your cancel list and savings update instantly, and your choices stay saved in this browser.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Charge</th><th>Latest</th><th>Per month</th><th>Next expected</th><th>Decision</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="savings" id="savings"></div>
+<div class="btnrow noprint">
+<button id="copyCancel">Copy cancel list</button>
+<button id="whats">WhatsApp share</button>
+<button id="exportCsv">Download CSV</button>
+<button id="printBtn">Print</button>
+</div>
+</div>
+<p class="honest"><strong>Honest limits:</strong> CSV statements only (PDF and screenshots are not read). Detection is pattern based, so a regular grocery or fuel payment can occasionally look like a subscription, and a subscription paid from a different account will not appear. Always confirm in your bank or wallet app before cancelling anything, and never share your statement file with anyone. Your file is processed only in this tab; only charge names you marked and check counts are saved in this browser.</p>
+</section>
+</div>
+
+<footer>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. Learn. Build. Secure. More free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a>.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="core">
+"use strict";
+function parseCSV(text){
+  const rows=[];let row=[],cell="",q=false;
+  const s=String(text||"").replace(/\r\n?/g,"\n");
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(q){
+      if(c==='"'){ if(s[i+1]==='"'){cell+='"';i++;} else q=false; }
+      else cell+=c;
+    }else if(c==='"'&&cell===""){ q=true; }
+    else if(c===","||c===";"||c==="\t"){ row.push(cell);cell=""; }
+    else if(c==="\n"){ row.push(cell);cell=""; if(row.some(x=>x.trim()!==""))rows.push(row); row=[]; }
+    else cell+=c;
+  }
+  row.push(cell); if(row.some(x=>x.trim()!==""))rows.push(row);
+  return rows;
+}
+function parseAmount(v){
+  if(v==null)return null;
+  let s=String(v).trim(); if(!s)return null;
+  let neg=false;
+  if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}
+  if(/\bDR\.?$/i.test(s)){neg=true;s=s.replace(/\bDR\.?$/i,"");}
+  if(/\bCR\.?$/i.test(s)){s=s.replace(/\bCR\.?$/i,"");}
+  if(s.startsWith("-")){neg=true;s=s.slice(1).trim();}
+  if(s.startsWith("+"))s=s.slice(1).trim();
+  s=s.replace(/(PKR|Rs\.?|USD|EUR|GBP|INR|[$€£₹])/gi,"").replace(/,/g,"").trim();
+  if(s.startsWith("-")){neg=true;s=s.slice(1);}
+  if(s.startsWith("+"))s=s.slice(1);
+  if(!/^\d+(\.\d+)?$/.test(s))return null;
+  const n=parseFloat(s);
+  return neg?-n:n;
+}
+const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseDate(v){
+  if(v==null)return null;
+  const s=String(v).trim(); if(!s)return null;
+  let m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if(m)return Date.UTC(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})/);
+  if(m){let y=+m[3]; if(y<100)y+=2000; return Date.UTC(y,+m[2]-1,+m[1]);}
+  m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s,]+(\d{2,4})/);
+  if(m&&MONTHS[m[2].slice(0,3).toLowerCase()]!=null){let y=+m[3];if(y<100)y+=2000;return Date.UTC(y,MONTHS[m[2].slice(0,3).toLowerCase()],+m[1]);}
+  m=s.match(/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})/);
+  if(m&&MONTHS[m[1].slice(0,3).toLowerCase()]!=null)return Date.UTC(+m[3],MONTHS[m[1].slice(0,3).toLowerCase()],+m[2]);
+  return null;
+}
+const NOISE=new Set(["POS","IBFT","ACH","DEBIT","CREDIT","PURCHASE","PAYMENT","PAY","TXN","TRANSACTION","REF","CARD","VISA","MASTERCARD","ONLINE","WWW","COM","PK","LTD","PVT","PRIVATE","LIMITED","KARACHI","LAHORE","ISLAMABAD","PAKISTAN","THE","AND","FOR","FEE","CHARGES","BILL","BILLING","SUBSCRIPTION","RECURRING","AUTO","AUTOPAY","EASYPAY","JAZZCASH","EASYPAISA"]);
+function normalizeMerchant(desc){
+  let s=String(desc||"").toUpperCase();
+  s=s.replace(/\b\d[\d\-\/]*\b/g," ").replace(/[^A-Z ]+/g," ");
+  const words=s.split(/\s+/).filter(w=>w.length>=2&&!NOISE.has(w));
+  return words.slice(0,4).join(" ").trim();
+}
+function detectColumns(header){
+  const h=header.map(x=>String(x).toLowerCase().trim());
+  const find=re=>h.findIndex(x=>re.test(x));
+  return {
+    date:find(/date|time/),
+    desc:find(/desc|detail|narrat|particular|merchant|name|transaction|remarks/),
+    amount:find(/^amount$|amount|value/),
+    debit:find(/debit|withdraw|paid out|money out/),
+    credit:find(/credit|deposit|paid in|money in/)
+  };
+}
+function rowsToTxns(rows){
+  if(!rows.length)return{txns:[],error:"No rows found. Paste or drop a CSV statement first."};
+  let start=0,cols={date:0,desc:1,amount:2,debit:-1,credit:-1};
+  const head=detectColumns(rows[0]);
+  if(head.date>=0||head.desc>=0||head.amount>=0||head.debit>=0){
+    start=1;
+    cols={date:head.date>=0?head.date:0,desc:head.desc>=0?head.desc:1,amount:head.amount,debit:head.debit,credit:head.credit};
+    if(cols.amount<0&&cols.debit<0)cols.amount=2;
+  }
+  const raw=[];
+  for(let i=start;i<rows.length;i++){
+    const r=rows[i];
+    const date=parseDate(r[cols.date]);
+    const desc=String(r[cols.desc]||"").trim();
+    if(date==null||!desc)continue;
+    let amt=null;
+    if(cols.debit>=0||cols.credit>=0){
+      const d=cols.debit>=0?parseAmount(r[cols.debit]):null;
+      const c=cols.credit>=0?parseAmount(r[cols.credit]):null;
+      if(d!=null&&d!==0)amt=-Math.abs(d);
+      else if(c!=null&&c!==0)amt=Math.abs(c);
+    }else{
+      amt=parseAmount(r[cols.amount]);
+    }
+    if(amt==null||amt===0)continue;
+    raw.push({date,desc,amount:amt,merchant:normalizeMerchant(desc)});
+  }
+  if(!raw.length)return{txns:[],error:"No dated transactions could be read. Check the CSV has date, description and amount columns."};
+  const anyNeg=raw.some(t=>t.amount<0);
+  const txns=raw.filter(t=>anyNeg?t.amount<0:true)
+    .map(t=>({date:t.date,desc:t.desc,merchant:t.merchant,cost:Math.abs(t.amount)}))
+    .filter(t=>t.merchant&&t.cost>0);
+  return{txns,totalRows:raw.length};
+}
+function median(a){const s=[...a].sort((x,y)=>x-y);const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function cadenceLabel(days){
+  if(days>=5&&days<=9)return"Weekly";
+  if(days>=12&&days<=16)return"Every 2 weeks";
+  if(days>=25&&days<=35)return"Monthly";
+  if(days>=80&&days<=100)return"Quarterly";
+  if(days>=350&&days<=380)return"Yearly";
+  return"Every "+Math.round(days)+" days";
+}
+function detectRecurring(txns,now){
+  now=now||Date.now();
+  const groups={};
+  for(const t of txns){(groups[t.merchant]=groups[t.merchant]||[]).push(t);}
+  const out=[];
+  for(const merchant of Object.keys(groups)){
+    const list=[...groups[merchant]].sort((a,b)=>a.date-b.date);
+    if(list.length<2)continue;
+    const gaps=[];
+    for(let i=1;i<list.length;i++)gaps.push((list[i].date-list[i-1].date)/86400000);
+    const medGap=median(gaps);
+    if(medGap<4)continue;
+    const costs=list.map(t=>t.cost);
+    const medCost=median(costs);
+    const ratio=Math.max(...costs)/Math.max(1,Math.min(...costs));
+    if(ratio>1.8)continue;
+    const regular=gaps.filter(g=>Math.abs(g-medGap)<=Math.max(4,medGap*0.25)).length;
+    const regularShare=regular/gaps.length;
+    if(list.length===2&&regularShare<1)continue;
+    if(list.length>=3&&regularShare<0.5)continue;
+    const latest=list[list.length-1],first=list[0];
+    const next=latest.date+medGap*86400000;
+    const dupDays=list.filter((t,i)=>i>0&&(t.date-list[i-1].date)/86400000<=1&&Math.abs(t.cost-list[i-1].cost)<0.01).length;
+    out.push({
+      merchant,
+      name:latest.desc.replace(/\s+/g," ").slice(0,48),
+      count:list.length,
+      cadenceDays:Math.round(medGap),
+      cadence:cadenceLabel(medGap),
+      latestCost:latest.cost,
+      firstCost:first.cost,
+      medianCost:medCost,
+      monthlyCost:latest.cost*30.44/medGap,
+      yearlyCost:latest.cost*365.25/medGap,
+      totalPaid:costs.reduce((a,b)=>a+b,0),
+      lastDate:latest.date,
+      nextDate:next,
+      priceRisePct:first.cost>0?((latest.cost-first.cost)/first.cost)*100:0,
+      duplicates:dupDays,
+      confidence:(list.length>=3&&regularShare>=0.8&&ratio<=1.35)?"High":"Medium",
+      possiblyEnded:now-next>medGap*86400000,
+      renewingSoon:next>=now&&next-now<=30*86400000
+    });
+  }
+  return out.sort((a,b)=>b.monthlyCost-a.monthlyCost);
+}
+function summarize(subs){
+  return{
+    count:subs.length,
+    monthly:subs.reduce((a,s)=>a+s.monthlyCost,0),
+    yearly:subs.reduce((a,s)=>a+s.yearlyCost,0),
+    alerts:subs.filter(s=>s.priceRisePct>5||s.duplicates>0).length
+  };
+}
+function fmtMoney(n,sym){
+  const r=Math.round(n);
+  return sym+" "+r.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function fmtDate(ts){
+  const d=new Date(ts);
+  const mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
+  return d.getUTCDate()+" "+mon+" "+d.getUTCFullYear();
+}
+function sampleCSV(now){
+  now=now||Date.now();
+  const lines=["Date,Description,Amount"];
+  const day=86400000;
+  const add=(daysAgo,desc,amt)=>{const d=new Date(now-daysAgo*day);lines.push(d.getUTCDate()+"/"+(d.getUTCMonth()+1)+"/"+d.getUTCFullYear()+","+desc+","+amt);};
+  for(let m=5;m>=0;m--){
+    add(m*30+2,"SALARY CREDIT ACME",120000);
+    add(m*30+4,"NETFLIX.COM 4029357734",m>=3?-1100:-1250);
+    add(m*30+9,"SPOTIFY PREMIUM",-549);
+    add(m*30+12,"GOOGLE *CLOUD STORAGE",-299);
+    add(m*30+15,"JAZZ MONTHLY PKG 03001234567",-850);
+    add(m*30+18,"FIT CLUB GYM KARACHI",-3000);
+    add(m*30+6,"IMTIAZ SUPER MARKET",-(3200+m*900));
+    add(m*30+21,"SHELL PETROL PUMP",-(1800+m*700));
+  }
+  add(39,"SPOTIFY PREMIUM",-549);
+  add(365+20,"DOMAIN HOSTING RENEWAL",-4500);
+  add(20,"DOMAIN HOSTING RENEWAL",-4500);
+  return lines.join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={parseCSV,parseAmount,parseDate,normalizeMerchant,detectColumns,rowsToTxns,detectRecurring,summarize,fmtMoney,fmtDate,sampleCSV,cadenceLabel};
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let subs=[],decisions={};
+try{decisions=JSON.parse(localStorage.getItem("dtz-sub-decisions")||"{}");}catch(e){decisions={};}
+const savedCur=localStorage.getItem("dtz-sub-currency");
+if(savedCur)$("currency").value=savedCur;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function sym(){return $("currency").value;}
+function analyze(text,label){
+  const parsed=rowsToTxns(parseCSV(text));
+  if(parsed.error){$("verdict").innerHTML=esc(parsed.error);return;}
+  subs=detectRecurring(parsed.txns,Date.now());
+  const sum=summarize(subs);
+  $("stats").hidden=false;
+  $("stCount").textContent=sum.count;
+  $("stMonthly").textContent=fmtMoney(sum.monthly,sym());
+  $("stYearly").textContent=fmtMoney(sum.yearly,sym());
+  $("stAlerts").textContent=sum.alerts;
+  if(!subs.length){
+    $("verdict").innerHTML="No recurring charges found in <b>"+parsed.txns.length+" payments</b>. Try a longer statement period (3 to 12 months) so monthly charges repeat.";
+    $("resultsPanel").hidden=true;
+  }else{
+    const top=subs[0];
+    $("verdict").innerHTML="Found <b>"+sum.count+" recurring charges</b> costing about <b>"+fmtMoney(sum.monthly,sym())+" a month</b> ("+fmtMoney(sum.yearly,sym())+" a year). Biggest: <b>"+esc(top.merchant)+"</b> at "+fmtMoney(top.monthlyCost,sym())+" a month."+(sum.alerts?" <b>"+sum.alerts+"</b> need a look for price rises or duplicates.":"");
+    $("resultsPanel").hidden=false;
+    render();
+  }
+  saveRecent(label,sum);
+}
+function tags(s){
+  let h='<span class="tag">'+esc(s.cadence)+'</span><span class="tag">'+s.count+' payments</span><span class="tag">'+s.confidence+' confidence</span>';
+  if(s.priceRisePct>5)h+='<span class="tag rise">Price up '+Math.round(s.priceRisePct)+'%</span>';
+  if(s.duplicates>0)h+='<span class="tag dup">Possible duplicate</span>';
+  if(s.renewingSoon)h+='<span class="tag soon">Renews within 30 days</span>';
+  if(s.possiblyEnded)h+='<span class="tag ended">May have ended</span>';
+  return h;
+}
+function render(){
+  $("rows").innerHTML=subs.map(s=>{
+    const d=decisions[s.merchant]||"";
+    return "<tr><td><div class='merchant'>"+esc(s.merchant)+"</div><div class='meta'>"+esc(s.name)+" · last "+fmtDate(s.lastDate)+" · paid "+fmtMoney(s.totalPaid,sym())+" in statement</div>"+tags(s)+"</td>"
+      +"<td>"+fmtMoney(s.latestCost,sym())+"</td><td>"+fmtMoney(s.monthlyCost,sym())+"</td><td>"+fmtDate(s.nextDate)+"</td>"
+      +"<td><div class='decide'><button data-m='"+esc(s.merchant)+"' data-d='keep' class='"+(d==="keep"?"on-keep":"")+"'>Keep</button>"
+      +"<button data-m='"+esc(s.merchant)+"' data-d='cancel' class='"+(d==="cancel"?"on-cancel":"")+"'>Cancel</button></div></td></tr>";
+  }).join("");
+  document.querySelectorAll(".decide button").forEach(b=>b.addEventListener("click",()=>{
+    const m=b.getAttribute("data-m"),d=b.getAttribute("data-d");
+    decisions[m]=decisions[m]===d?"":d;
+    if(!decisions[m])delete decisions[m];
+    localStorage.setItem("dtz-sub-decisions",JSON.stringify(decisions));
+    render();
+  }));
+  const cancel=subs.filter(s=>decisions[s.merchant]==="cancel");
+  const mSave=cancel.reduce((a,s)=>a+s.monthlyCost,0);
+  $("savings").innerHTML=cancel.length
+    ?"Cancelling <b>"+cancel.length+"</b> charge"+(cancel.length>1?"s":"")+" saves about <b>"+fmtMoney(mSave,sym())+" a month</b> — <b>"+fmtMoney(mSave*12,sym())+" a year</b>."
+    :"Mark anything you no longer use as <b>Cancel</b> and your yearly saving will appear here.";
+}
+function cancelListText(){
+  const cancel=subs.filter(s=>decisions[s.merchant]==="cancel");
+  if(!cancel.length)return"";
+  const mSave=cancel.reduce((a,s)=>a+s.monthlyCost,0);
+  return "My subscription cancel list (Dark Tech Zone Subscription Finder):\n"
+    +cancel.map(s=>"- "+s.merchant+": "+fmtMoney(s.latestCost,sym())+" "+s.cadence.toLowerCase()+", next expected "+fmtDate(s.nextDate)).join("\n")
+    +"\nSaving: "+fmtMoney(mSave,sym())+"/month, "+fmtMoney(mSave*12,sym())+"/year.";
+}
+function saveRecent(label,sum){
+  let recent=[];
+  try{recent=JSON.parse(localStorage.getItem("dtz-sub-recent")||"[]");}catch(e){}
+  recent.unshift({label:label||"Pasted statement",count:sum.count,monthly:Math.round(sum.monthly),when:Date.now()});
+  recent=recent.slice(0,10);
+  localStorage.setItem("dtz-sub-recent",JSON.stringify(recent));
+  renderRecent();
+}
+function renderRecent(){
+  let recent=[];
+  try{recent=JSON.parse(localStorage.getItem("dtz-sub-recent")||"[]");}catch(e){}
+  $("recentWrap").hidden=!recent.length;
+  $("recent").innerHTML=recent.map(r=>"<li>"+esc(r.label)+" — "+r.count+" recurring, about "+fmtMoney(r.monthly,sym())+"/month ("+fmtDate(r.when)+")</li>").join("");
+}
+$("analyze").addEventListener("click",()=>{
+  const text=$("paste").value.trim();
+  if(!text){toast("Drop a CSV file or paste statement rows first.");return;}
+  analyze(text,"Pasted statement");
+});
+$("sample").addEventListener("click",()=>{
+  $("paste").value=sampleCSV(Date.now());
+  analyze($("paste").value,"Sample statement");
+  toast("Sample loaded. Spot the price rise and the duplicate.");
+});
+$("clear").addEventListener("click",()=>{
+  $("paste").value="";subs=[];
+  $("stats").hidden=true;$("resultsPanel").hidden=true;
+  $("verdict").textContent="Cleared. Load a statement, or tap Try sample statement.";
+});
+$("currency").addEventListener("change",()=>{
+  localStorage.setItem("dtz-sub-currency",sym());
+  if(subs.length)render();
+  renderRecent();
+});
+function readFile(file){
+  if(!file)return;
+  if(file.size>5*1024*1024){toast("File is over 5 MB. Export a shorter statement period.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{analyze(String(reader.result||""),file.name);};
+  reader.onerror=()=>toast("Could not read that file.");
+  reader.readAsText(file);
+}
+$("drop").addEventListener("click",()=>$("file").click());
+$("drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+$("file").addEventListener("change",e=>readFile(e.target.files[0]));
+["dragenter","dragover"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("over");}));
+["dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("over");}));
+$("drop").addEventListener("drop",e=>readFile(e.dataTransfer.files[0]));
+$("copyCancel").addEventListener("click",async()=>{
+  const text=cancelListText();
+  if(!text){toast("Mark at least one charge as Cancel first.");return;}
+  try{await navigator.clipboard.writeText(text);toast("Cancel list copied.");}
+  catch(e){toast("Copy was blocked by the browser.");}
+});
+$("whats").addEventListener("click",()=>{
+  const text=cancelListText()||("I found "+subs.length+" recurring charges costing about "+fmtMoney(subs.reduce((a,s)=>a+s.monthlyCost,0),sym())+" a month with the free Dark Tech Zone Subscription Finder: https://www.darktechzon.site/subscription-finder-studio/");
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+});
+$("exportCsv").addEventListener("click",()=>{
+  if(!subs.length){toast("Nothing to export yet.");return;}
+  const lines=["Merchant,Cadence,Payments,Latest charge,Per month,Per year,Last paid,Next expected,Price rise %,Possible duplicates,Decision"];
+  for(const s of subs){
+    lines.push([s.merchant,s.cadence,s.count,Math.round(s.latestCost),Math.round(s.monthlyCost),Math.round(s.yearlyCost),fmtDate(s.lastDate),fmtDate(s.nextDate),Math.round(s.priceRisePct),s.duplicates,decisions[s.merchant]||""]
+      .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","));
+  }
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+  a.download="dtz-subscriptions.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("CSV downloaded.");
+});
+$("printBtn").addEventListener("click",()=>window.print());
+let clearArm=false;
+$("clearRecent").addEventListener("click",()=>{
+  if(!clearArm){clearArm=true;$("clearRecent").textContent="Tap again to clear history";setTimeout(()=>{clearArm=false;$("clearRecent").textContent="Clear history";},3000);return;}
+  localStorage.removeItem("dtz-sub-recent");renderRecent();toast("History cleared.");
+});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
