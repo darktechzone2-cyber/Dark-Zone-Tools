@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron Expression Builder &amp; Explainer Online Free | Dark Tech Zone</title>
+<meta name="description" content="Build and explain cron expressions free in your browser. See the next 10 run times, plain-English meaning, and ready crontab, GitHub Actions and Vercel snippets. No signup.">
+<link rel="canonical" href="https://www.darktechzon.site/cron-schedule-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cron Expression Builder &amp; Explainer Online Free | Dark Tech Zone">
+<meta property="og:description" content="Type a cron schedule, instantly see what it means and exactly when it runs next. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/cron-schedule-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Cron Schedule Studio","url":"https://www.darktechzon.site/cron-schedule-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#111827;--mut:#5b6472;--line:#e3e7ee;--acc:#0077b6;--ok:#0a7d42;--bad:#c81e1e;--code:#0b1220}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;gap:14px;align-items:center;margin:10px 0 6px}
+header img{width:52px;height:52px;border-radius:50%}
+h1{font-size:26px;margin:0}.sub{color:var(--mut);margin:4px 0 18px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input[type=text]{width:100%;padding:13px 14px;font-size:19px;font-family:ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink)}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.fields{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.fields div{background:#f1f5f9;border-radius:9px;padding:8px 6px;text-align:center}
+.fields b{display:block;font-family:ui-monospace,monospace;font-size:16px}
+.fields span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+#meaning{font-size:19px;line-height:1.5;font-weight:600}
+#err{color:var(--bad);font-weight:600;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+pre{background:var(--code);color:#d6e4ff;padding:14px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:8px 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h2{font-size:18px;margin:0 0 10px}
+.note{color:var(--mut);font-size:13.5px;line-height:1.6}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
+footer a{color:var(--acc)}
+@media(max-width:560px){.fields{grid-template-columns:repeat(5,1fr);gap:4px}.fields b{font-size:13px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div><h1>DTZ Cron Schedule Studio</h1></div>
+</header>
+<p class="sub">Build a cron schedule for your bot, backup or automation job — and see in plain English exactly when it will run next. Free, no signup, everything runs in your browser.</p>
+
+<div class="card">
+<label for="expr">Cron expression (minute hour day month weekday)</label>
+<input type="text" id="expr" value="30 8 * * 1-5" spellcheck="false" autocomplete="off">
+<div class="fields" id="fields"></div>
+<div class="chips" id="chips"></div>
+</div>
+
+<div class="card">
+<h2>What it means</h2>
+<div id="meaning"></div>
+<div id="err"></div>
+<p class="note" id="tzNote"></p>
+</div>
+
+<div class="card">
+<h2>Next 10 runs</h2>
+<table><thead><tr><th>#</th><th>Your time</th><th>UTC</th><th>In</th></tr></thead><tbody id="runs"></tbody></table>
+</div>
+
+<div class="card">
+<h2>Use it</h2>
+<label for="cmd">Your command (for the crontab line)</label>
+<input type="text" id="cmd" value="/usr/bin/python3 /home/user/bot.py" spellcheck="false" style="font-size:15px">
+<p class="note" style="margin-top:14px"><b>Linux crontab</b> — run <code>crontab -e</code> and paste:</p>
+<pre id="snipCron"></pre>
+<button class="btn" data-copy="snipCron">Copy crontab line</button>
+<p class="note" style="margin-top:16px"><b>GitHub Actions</b> workflow trigger (times are UTC on GitHub):</p>
+<pre id="snipGh"></pre>
+<button class="btn ghost" data-copy="snipGh">Copy GitHub snippet</button>
+<p class="note" style="margin-top:16px"><b>Vercel Cron</b> — add to <code>vercel.json</code> (times are UTC on Vercel):</p>
+<pre id="snipVercel"></pre>
+<button class="btn ghost" data-copy="snipVercel">Copy Vercel snippet</button>
+</div>
+
+<div class="card">
+<h2>Quick reference</h2>
+<p class="note">
+<code>*</code> every value &nbsp;·&nbsp; <code>*/15</code> every 15 &nbsp;·&nbsp; <code>1-5</code> range &nbsp;·&nbsp; <code>1,15</code> list &nbsp;·&nbsp; <code>9-17/2</code> every 2 in a range<br>
+Weekday: 0 or 7 = Sunday, 1 = Monday … 6 = Saturday. Names work too: <code>MON-FRI</code>, <code>JAN</code>.<br>
+When both day-of-month and weekday are restricted, cron runs when <b>either</b> matches — this tool follows that rule.
+</p>
+</div>
+<footer>Dark Tech Zone — Learn. Build. Secure. · <a href="https://www.darktechzon.site/">More free tools</a></footer>
+</div>
+
+<script>
+"use strict";
+var MONTHS={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+var DAYS={SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+var RANGES=[[0,59],[0,23],[1,31],[1,12],[0,7]];
+var NAMES=["minute","hour","day of month","month","weekday"];
+var PRESETS=[
+ ["Every minute","* * * * *"],["Every 5 minutes","*/5 * * * *"],["Every hour","0 * * * *"],
+ ["Daily 8:30 AM","30 8 * * *"],["Weekdays 8:30 AM","30 8 * * 1-5"],["Every 6 hours","0 */6 * * *"],
+ ["Twice a day","0 8,20 * * *"],["Monday 9 AM","0 9 * * 1"],["1st of month midnight","0 0 1 * *"],
+ ["Sunday 2 AM backup","0 2 * * 0"],["Every 15 min, work hours","*/15 9-17 * * 1-5"]
+];
+function parseField(text,idx){
+  var lo=RANGES[idx][0],hi=RANGES[idx][1],set={},restricted=text!=="*"&&text!=="?";
+  var parts=text.split(",");
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i].trim(); if(!p) throw new Error("Empty item in "+NAMES[idx]+" field.");
+    var step=1,base=p;
+    if(p.indexOf("/")>-1){var sp=p.split("/");base=sp[0];step=parseInt(sp[1],10);
+      if(!step||step<1) throw new Error("Bad step in "+NAMES[idx]+": "+p);}
+    var a,b;
+    function val(s){
+      var up=s.toUpperCase();
+      if(idx===3&&MONTHS[up])return MONTHS[up];
+      if(idx===4&&DAYS[up]!==undefined)return DAYS[up];
+      var n=Number(s);
+      if(!Number.isInteger(n)) throw new Error("Not a number in "+NAMES[idx]+": "+s);
+      return n;
+    }
+    if(base==="*"||base==="?"){a=lo;b=hi;}
+    else if(base.indexOf("-")>-1){var rp=base.split("-");a=val(rp[0]);b=val(rp[1]);}
+    else{a=val(base);b=(p.indexOf("/")>-1)?hi:a;}
+    if(a<lo||b>hi||a>b) throw new Error(NAMES[idx]+" out of range ("+lo+"-"+hi+"): "+p);
+    for(var v=a;v<=b;v+=step){set[idx===4&&v===7?0:v]=true;}
+  }
+  return{set:set,restricted:restricted};
+}
+function parseCron(expr){
+  var f=expr.trim().split(/\s+/);
+  if(f.length!==5) throw new Error("A cron expression needs 5 fields: minute hour day month weekday. You have "+f.length+".");
+  return f.map(function(t,i){return parseField(t,i);});
+}
+function matches(fields,d){
+  if(!fields[0].set[d.getMinutes()])return false;
+  if(!fields[1].set[d.getHours()])return false;
+  if(!fields[3].set[d.getMonth()+1])return false;
+  var domOk=!!fields[2].set[d.getDate()],dowOk=!!fields[4].set[d.getDay()];
+  if(fields[2].restricted&&fields[4].restricted)return domOk||dowOk;
+  return domOk&&dowOk;
+}
+function nextRuns(fields,count,from){
+  var out=[],d=new Date(from.getTime());d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
+  var limit=60*24*366*2;
+  for(var i=0;i<limit&&out.length<count;i++){if(matches(fields,d))out.push(new Date(d.getTime()));d.setMinutes(d.getMinutes()+1);}
+  return out;
+}
+var DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONNAMES=["","January","February","March","April","May","June","July","August","September","October","November","December"];
+function listOf(set){return Object.keys(set).map(Number).sort(function(a,b){return a-b;});}
+function describe(expr,fields){
+  var f=expr.trim().split(/\s+/);
+  var mins=listOf(fields[0].set),hrs=listOf(fields[1].set);
+  var timePart;
+  if(f[0]==="*"&&f[1]==="*")timePart="Every minute";
+  else if(f[0].indexOf("*/")===0&&f[1]==="*")timePart="Every "+f[0].slice(2)+" minutes";
+  else if(mins.length===1&&hrs.length===1){
+    var h=hrs[0],ap=h<12?"AM":"PM",h12=h%12===0?12:h%12;
+    timePart="At "+h12+":"+(mins[0]<10?"0":"")+mins[0]+" "+ap;
+  }else if(mins.length===1&&f[1].indexOf("*/")===0)timePart="At minute "+mins[0]+" past every "+f[1].slice(2)+"th hour";
+  else if(mins.length===1)timePart="At minute "+mins[0]+" past hour(s) "+hrs.join(", ");
+  else timePart="At minute(s) "+mins.join(", ")+" of hour(s) "+(f[1]==="*"?"every hour":hrs.join(", "));
+  var dayPart="";
+  if(fields[4].restricted&&!fields[2].restricted)dayPart=", on "+listOf(fields[4].set).map(function(d){return DAYNAMES[d];}).join(", ");
+  else if(fields[2].restricted&&!fields[4].restricted)dayPart=", on day "+listOf(fields[2].set).join(", ")+" of the month";
+  else if(fields[2].restricted&&fields[4].restricted)dayPart=", on day "+listOf(fields[2].set).join(", ")+" of the month OR on "+listOf(fields[4].set).map(function(d){return DAYNAMES[d];}).join(", ");
+  var monPart=fields[3].restricted?", in "+listOf(fields[3].set).map(function(m){return MONNAMES[m];}).join(", "):"";
+  if(!dayPart&&!monPart&&timePart.indexOf("At ")===0)dayPart=", every day";
+  return timePart+dayPart+monPart+".";
+}
+function fmt(d,utc){
+  var o={weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"};
+  if(utc)o.timeZone="UTC";
+  return d.toLocaleString(undefined,o);
+}
+function rel(ms){
+  var m=Math.round(ms/60000);
+  if(m<60)return "in "+m+" min";
+  if(m<60*24)return "in "+Math.floor(m/60)+"h "+(m%60)+"m";
+  return "in "+Math.floor(m/1440)+"d "+Math.floor((m%1440)/60)+"h";
+}
+var $=function(id){return document.getElementById(id);};
+function render(){
+  var expr=$("expr").value.trim();
+  var parts=expr.split(/\s+/);
+  $("fields").innerHTML=NAMES.map(function(n,i){
+    return "<div><b>"+(parts[i]||"—").replace(/</g,"&lt;")+"</b><span>"+n+"</span></div>";
+  }).join("");
+  try{
+    var fields=parseCron(expr);
+    $("err").style.display="none";
+    $("meaning").textContent=describe(expr,fields);
+    var runs=nextRuns(fields,10,new Date());
+    $("runs").innerHTML=runs.map(function(d,i){
+      return "<tr><td>"+(i+1)+"</td><td>"+fmt(d)+"</td><td>"+fmt(d,true)+"</td><td>"+rel(d-Date.now())+"</td></tr>";
+    }).join("")||"<tr><td colspan='4'>No run found in the next 2 years — check the date (e.g. Feb 30 never happens).</td></tr>";
+    var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}
+    $("tzNote").textContent="Times use your device timezone"+(tz?" ("+tz+")":"")+". Servers, GitHub Actions and Vercel use UTC — compare the UTC column before pasting there.";
+    $("snipCron").textContent=expr+" "+$("cmd").value.trim();
+    $("snipGh").textContent="on:\n  schedule:\n    - cron: '"+expr+"'";
+    $("snipVercel").textContent='{\n  "crons": [{ "path": "/api/cron", "schedule": "'+expr+'" }]\n}';
+    try{history.replaceState(null,"","#"+encodeURIComponent(expr));}catch(e){}
+  }catch(e){
+    $("meaning").textContent="";
+    $("err").style.display="block";
+    $("err").textContent=e.message;
+    $("runs").innerHTML="";
+  }
+}
+$("chips").innerHTML=PRESETS.map(function(p){
+  return '<button class="chip" data-expr="'+p[1]+'">'+p[0]+"</button>";
+}).join("");
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-expr]");if(!b)return;
+  $("expr").value=b.getAttribute("data-expr");render();
+});
+$("expr").addEventListener("input",render);
+$("cmd").addEventListener("input",render);
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=$(b.getAttribute("data-copy")).textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t);
+    var old=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=old;},1400);
+  });
+});
+if(location.hash.length>1){try{$("expr").value=decodeURIComponent(location.hash.slice(1));}catch(e){}}
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
