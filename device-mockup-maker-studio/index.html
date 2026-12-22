@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Device Mockup Maker Online | Phone Mockup Generator | Dark Tech Zone</title>
+<meta name="description" content="Free online device mockup maker by Dark Tech Zone. Put your app or website screenshot inside a phone, browser, laptop or tablet frame, add a headline and export a promo PNG for Instagram, WhatsApp or YouTube. No signup, no watermark, nothing uploaded.">
+<meta name="keywords" content="device mockup maker, phone mockup generator, app screenshot mockup, browser mockup online, laptop mockup maker, promo image maker, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/device-mockup-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Device Mockup Maker Online — Dark Tech Zone">
+<meta property="og:description" content="Screenshot in, promo image out. Phone, browser, laptop and tablet frames with headline text and one-tap PNG export. Free, no signup, no watermark.">
+<meta property="og:url" content="https://www.darktechzon.site/device-mockup-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<style>
+/* Hallmark · genre: modern-minimal · theme: studio-light · shape: split workbench · signature: live promo canvas beside controls */
+/* waive 48: canvas drawing colours in JS are exported-image content, not page CSS; splash snippet colours are Ali's mandated DTZ splash */
+:root{
+  --paper:#eef1ee; --surface:#fbfcfb; --surface2:#e3e9e4; --ink:#17211c; --muted:#5b6a61;
+  --line:#cfd8d1; --accent:#0e7a5f; --accent-ink:#ffffff; --stage:#202a25; --warn:#b3261e;
+  --radius:12px; --stage-meta:#b9c6be; --canvas-shadow:rgba(0,0,0,.45); --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(24px,4.5vw,36px);margin:0;line-height:1.15;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h2:not(:first-child){margin-top:20px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input[type=text],select{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:52px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .spacer{flex:1}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2)}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.drop strong{color:var(--ink)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:40px;height:40px;border-radius:8px;border:2px solid var(--line);padding:0}
+.swatch[aria-pressed=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.stage{background:var(--stage);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:12px}
+@media (max-width:900px){.stage{position:static}}
+canvas#preview{max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:6px;box-shadow:0 12px 40px var(--canvas-shadow)}
+.meta{color:var(--muted);font-size:13px}
+.stage .meta{color:var(--stage-meta)}
+.msg{min-height:20px;font-size:14px;margin-top:10px}
+.msg.err{color:var(--warn)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:12px 0 0}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.howto{margin-top:16px}
+.howto li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div>
+    <h1>DTZ Device Mockup Maker Studio</h1>
+    <p class="sub">Drop an app or website screenshot, frame it in a phone, browser, laptop or tablet, add your headline, and export a ready-to-post promo PNG. Free, no signup, no watermark, and your screenshot never leaves this device.</p>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card" aria-label="Mockup controls">
+    <h2>1. Your screenshot</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload a screenshot image">
+      <strong>Tap to pick a screenshot</strong><br>or drag &amp; drop it here, or paste with Ctrl+V<br>
+      <span class="meta">PNG, JPG or WebP, up to 15 MB</span>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row" style="margin-top:10px">
+      <button id="sampleBtn" type="button">Use sample screenshot</button>
+      <span class="meta" id="imgMeta">Sample loaded</span>
+    </div>
+
+    <h2>2. Device frame</h2>
+    <div class="chips" id="deviceChips" role="group" aria-label="Device frame"></div>
+    <label for="frameColor">Frame colour</label>
+    <div class="chips" id="frameChips" role="group" aria-label="Frame colour"></div>
+    <label for="zoom">Screenshot zoom <span id="zoomVal"></span></label>
+    <input type="range" id="zoom" min="50" max="250" value="100">
+    <label for="panX">Screenshot shift left / right</label>
+    <input type="range" id="panX" min="-50" max="50" value="0">
+    <label for="panY">Screenshot shift up / down</label>
+    <input type="range" id="panY" min="-50" max="50" value="0">
+    <label class="check"><input type="checkbox" id="fitContain"> Fit whole screenshot (no crop)</label>
+
+    <h2>3. Canvas</h2>
+    <label for="sizeSel">Export size</label>
+    <select id="sizeSel"></select>
+    <label>Background</label>
+    <div class="swatches" id="bgSwatches" role="group" aria-label="Background presets"></div>
+    <div class="row" style="margin-top:8px">
+      <input type="color" id="bgCustom" value="#0e7a5f" aria-label="Custom background colour">
+      <span class="meta">Custom colour</span>
+    </div>
+    <label for="patternSel">Background pattern</label>
+    <select id="patternSel">
+      <option value="glow">Soft glow circles</option>
+      <option value="dots">Dots</option>
+      <option value="grid">Grid lines</option>
+      <option value="none">Plain</option>
+    </select>
+    <label for="scale">Device size <span id="scaleVal"></span></label>
+    <input type="range" id="scale" min="45" max="110" value="88">
+    <label for="tilt">Device tilt <span id="tiltVal"></span></label>
+    <input type="range" id="tilt" min="-14" max="14" value="0">
+    <label class="check"><input type="checkbox" id="shadow" checked> Soft shadow under device</label>
+
+    <h2>4. Headline text</h2>
+    <label for="headline">Headline</label>
+    <input type="text" id="headline" maxlength="80" value="My New App Is Live">
+    <label for="subline">Subline</label>
+    <input type="text" id="subline" maxlength="110" value="Free to use — try it today">
+    <label for="textPos">Text position</label>
+    <select id="textPos">
+      <option value="top">Above the device</option>
+      <option value="bottom">Below the device</option>
+      <option value="none">No text</option>
+    </select>
+    <label for="textSize">Text size <span id="textSizeVal"></span></label>
+    <input type="range" id="textSize" min="60" max="160" value="100">
+    <div class="row" style="margin-top:10px">
+      <input type="color" id="textColor" value="#ffffff" aria-label="Headline colour">
+      <span class="meta">Headline colour</span>
+      <span class="spacer"></span>
+      <button id="shuffleBtn" type="button">Shuffle style</button>
+      <button id="resetBtn" type="button">Reset</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <section class="stage" aria-label="Mockup preview">
+    <canvas id="preview" width="1080" height="1350"></canvas>
+    <div class="row">
+      <button class="primary" id="downloadBtn" type="button">Download PNG</button>
+      <button id="copyBtn" type="button">Copy image</button>
+    </div>
+    <p class="meta" id="outMeta"></p>
+  </section>
+</div>
+
+<section class="card howto">
+  <h2>How to make a phone mockup for your app or tool</h2>
+  <ol>
+    <li>Take a screenshot of your app, website or tool on your phone or computer.</li>
+    <li>Upload it here and pick a frame — phone for apps, browser or laptop for websites.</li>
+    <li>Choose the export size for where you will post it: Instagram post, story, YouTube thumbnail or X post.</li>
+    <li>Write a short headline, shuffle the style until it looks right, then download the PNG.</li>
+  </ol>
+  <p>Everything runs in your browser. The screenshot is drawn onto a canvas on your own device, so nothing is uploaded and there is no watermark on the exported image.</p>
+</section>
+
+<footer>
+  <p>DTZ Device Mockup Maker Studio — a free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. Learn. Build. Secure.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ==PURE-CORE-START== */
+var SIZES = [
+  { id:"ig-post", label:"Instagram Post — 1080 x 1350", w:1080, h:1350 },
+  { id:"square", label:"Square Post — 1080 x 1080", w:1080, h:1080 },
+  { id:"story", label:"Story / Reel / WhatsApp Status — 1080 x 1920", w:1080, h:1920 },
+  { id:"yt", label:"YouTube Thumbnail — 1280 x 720", w:1280, h:720 },
+  { id:"x-post", label:"X / Facebook Post — 1600 x 900", w:1600, h:900 }
+];
+var DEVICES = {
+  phone:   { label:"Phone",   aspect:0.485, bezel:0.035, radius:0.085 },
+  tablet:  { label:"Tablet",  aspect:0.75,  bezel:0.045, radius:0.045 },
+  browser: { label:"Browser", aspect:1.55,  bezel:0.0,   radius:0.022, bar:0.075 },
+  laptop:  { label:"Laptop",  aspect:1.55,  bezel:0.028, radius:0.025 }
+};
+/* Fit a device of the given aspect into an area, scaled by user percentage. */
+function deviceBox(areaW, areaH, aspect, scalePct) {
+  var w = areaW, h = w / aspect;
+  if (h > areaH) { h = areaH; w = h * aspect; }
+  var s = Math.max(0.1, Math.min(1.2, scalePct / 100));
+  return { w: Math.round(w * s), h: Math.round(h * s) };
+}
+/* Source rect for drawing an image into a screen rect (cover or contain). */
+function imageFit(imgW, imgH, boxW, boxH, zoom, panX, panY, contain) {
+  var base = contain ? Math.min(boxW / imgW, boxH / imgH) : Math.max(boxW / imgW, boxH / imgH);
+  var scale = base * Math.max(0.2, zoom);
+  var dw = imgW * scale, dh = imgH * scale;
+  var dx = (boxW - dw) / 2 + (panX / 100) * boxW;
+  var dy = (boxH - dh) / 2 + (panY / 100) * boxH;
+  return { dx: dx, dy: dy, dw: dw, dh: dh };
+}
+/* Wrap text to a max width using a measure function; returns lines. */
+function wrapText(text, maxW, measure) {
+  var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  var lines = [], line = words[0];
+  for (var i = 1; i < words.length; i++) {
+    var trial = line + " " + words[i];
+    if (measure(trial) <= maxW) { line = trial; }
+    else { lines.push(line); line = words[i]; }
+  }
+  lines.push(line);
+  return lines.slice(0, 3);
+}
+function hexToRgb(hex) {
+  var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+  if (!m) return { r:14, g:122, b:95 };
+  var n = parseInt(m[1], 16);
+  return { r:(n >> 16) & 255, g:(n >> 8) & 255, b:n & 255 };
+}
+function shade(hex, amt) {
+  var c = hexToRgb(hex);
+  function f(v){ return Math.max(0, Math.min(255, Math.round(v + amt))); }
+  return "rgb(" + f(c.r) + "," + f(c.g) + "," + f(c.b) + ")";
+}
+function luminance(hex) {
+  var c = hexToRgb(hex);
+  return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+}
+/* ==PURE-CORE-END== */
+
+var BG_PRESETS = ["#0e7a5f","#17211c","#f2b705","#e4572e","#1d4e89","#f4f1ea","#7a1f3d","#334155","#0f766e","#b45309"];
+var FRAME_COLORS = [
+  { id:"dark", label:"Black frame", body:"#14181d", edge:"#2b323a" },
+  { id:"light", label:"White frame", body:"#f5f6f7", edge:"#c9ced4" },
+  { id:"teal", label:"Teal frame", body:"#0b4f3f", edge:"#0e7a5f" }
+];
+var DEFAULTS = {
+  device:"phone", frame:"dark", size:"ig-post", bg:"#0e7a5f", pattern:"glow",
+  scale:88, tilt:0, shadow:true, zoom:100, panX:0, panY:0, contain:false,
+  headline:"My New App Is Live", subline:"Free to use — try it today",
+  textPos:"top", textSize:100, textColor:"#ffffff"
+};
+var state = Object.assign({}, DEFAULTS);
+try {
+  var saved = JSON.parse(localStorage.getItem("dtz-mockup-settings") || "null");
+  if (saved && typeof saved === "object") state = Object.assign({}, DEFAULTS, saved);
+} catch (e) { /* fresh start */ }
+
+var canvas = document.getElementById("preview");
+var ctx = canvas.getContext("2d");
+var shot = null; /* {img, w, h, name} */
+var $ = function(id){ return document.getElementById(id); };
+
+function setMsg(text, isErr) {
+  var m = $("msg"); m.textContent = text || "";
+  m.className = "msg" + (isErr ? " err" : "");
+}
+function saveSettings() {
+  try { localStorage.setItem("dtz-mockup-settings", JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- sample screenshot (drawn, no external image) ---------- */
+function makeSample() {
+  var c = document.createElement("canvas"); c.width = 540; c.height = 1110;
+  var g = c.getContext("2d");
+  g.fillStyle = "#fbfcfb"; g.fillRect(0, 0, 540, 1110);
+  g.fillStyle = "#0e7a5f"; g.fillRect(0, 0, 540, 190);
+  g.fillStyle = "#ffffff"; g.font = "bold 44px 'Segoe UI', Arial, sans-serif";
+  g.fillText("Dark Tech Zone", 36, 92);
+  g.font = "28px 'Segoe UI', Arial, sans-serif"; g.fillStyle = "#cfe8de";
+  g.fillText("Free tools for everyone", 36, 140);
+  var titles = ["Video Downloader", "AI Chat", "Temp Mail", "QR Code Maker", "Image Editor", "PDF Tools"];
+  for (var i = 0; i < titles.length; i++) {
+    var y = 240 + i * 138;
+    g.fillStyle = "#eef3f0"; roundRect(g, 32, y, 476, 112, 18); g.fill();
+    g.fillStyle = "#0e7a5f"; roundRect(g, 56, y + 26, 60, 60, 14); g.fill();
+    g.fillStyle = "#17211c"; g.font = "bold 32px 'Segoe UI', Arial, sans-serif";
+    g.fillText(titles[i], 140, y + 58);
+    g.fillStyle = "#5b6a61"; g.font = "24px 'Segoe UI', Arial, sans-serif";
+    g.fillText("Free · No signup", 140, y + 92);
+  }
+  return { img:c, w:c.width, h:c.height, name:"Sample screenshot" };
+}
+function roundRect(g, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+/* ---------- drawing ---------- */
+function drawBackground(W, H) {
+  var grad = ctx.createLinearGradient(0, 0, W * 0.3, H);
+  grad.addColorStop(0, shade(state.bg, 26));
+  grad.addColorStop(1, shade(state.bg, -34));
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  var light = luminance(state.bg) > 0.55;
+  if (state.pattern === "glow") {
+    var spots = [[0.12, 0.1, 0.42], [0.92, 0.3, 0.36], [0.8, 0.95, 0.46], [0.05, 0.88, 0.3]];
+    for (var i = 0; i < spots.length; i++) {
+      var x = spots[i][0] * W, y = spots[i][1] * H, r = spots[i][2] * Math.max(W, H);
+      var rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, light ? "rgba(0,0,0,0.10)" : "rgba(255,255,255,0.16)");
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    }
+  } else if (state.pattern === "dots") {
+    ctx.fillStyle = light ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.20)";
+    var step = Math.round(Math.min(W, H) / 22), rad = Math.max(2, step * 0.09);
+    for (var dx = step; dx < W; dx += step)
+      for (var dy = step; dy < H; dy += step) {
+        ctx.beginPath(); ctx.arc(dx, dy, rad, 0, Math.PI * 2); ctx.fill();
+      }
+  } else if (state.pattern === "grid") {
+    ctx.strokeStyle = light ? "rgba(0,0,0,0.10)" : "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    var gs = Math.round(Math.min(W, H) / 12);
+    ctx.beginPath();
+    for (var gx = gs; gx < W; gx += gs) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+    for (var gy = gs; gy < H; gy += gs) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+    ctx.stroke();
+  }
+}
+
+function drawScreen(x, y, w, h, r) {
+  ctx.save();
+  roundRect(ctx, x, y, w, h, r); ctx.clip();
+  ctx.fillStyle = "#10151a"; ctx.fillRect(x, y, w, h);
+  if (shot) {
+    var f = imageFit(shot.w, shot.h, w, h, state.zoom / 100, state.panX, state.panY, state.contain);
+    ctx.drawImage(shot.img, x + f.dx, y + f.dy, f.dw, f.dh);
+  }
+  ctx.restore();
+}
+
+function drawDevice(cx, cy, box) {
+  var dev = DEVICES[state.device];
+  var frame = FRAME_COLORS.filter(function(f){ return f.id === state.frame; })[0] || FRAME_COLORS[0];
+  var w = box.w, h = box.h, x = cx - w / 2, y = cy - h / 2;
+  var radius = Math.round(w * dev.radius);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(state.tilt * Math.PI / 180);
+  ctx.translate(-cx, -cy);
+  if (state.shadow) {
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = Math.round(Math.min(w, h) * 0.09);
+    ctx.shadowOffsetY = Math.round(h * 0.025);
+    ctx.fillStyle = frame.body;
+    roundRect(ctx, x, y, w, h, radius); ctx.fill();
+    ctx.restore();
+  }
+  if (state.device === "browser") {
+    var barH = Math.round(h * dev.bar);
+    ctx.fillStyle = frame.body; roundRect(ctx, x, y, w, h, radius); ctx.fill();
+    ctx.strokeStyle = frame.edge; ctx.lineWidth = 3;
+    roundRect(ctx, x, y, w, h, radius); ctx.stroke();
+    var dotR = Math.max(5, barH * 0.16), dotY = y + barH / 2;
+    ["#e4572e", "#f2b705", "#2ea44f"].forEach(function(col, i) {
+      ctx.fillStyle = col; ctx.beginPath();
+      ctx.arc(x + barH * 0.55 + i * dotR * 3.1, dotY, dotR, 0, Math.PI * 2); ctx.fill();
+    });
+    var pillX = x + barH * 2.1, pillW = w - barH * 2.7;
+    ctx.fillStyle = state.frame === "light" ? "#e8eaec" : "#232a31";
+    roundRect(ctx, pillX, y + barH * 0.22, pillW, barH * 0.56, barH * 0.28); ctx.fill();
+    ctx.fillStyle = state.frame === "light" ? "#5b6a61" : "#9fb3a8";
+    ctx.font = Math.round(barH * 0.34) + "px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("darktechzon.site", pillX + pillW / 2, dotY + 1);
+    drawScreen(x + 3, y + barH, w - 6, h - barH - 3, Math.max(4, radius - 4));
+  } else {
+    var bezel = Math.round(w * dev.bezel);
+    ctx.fillStyle = frame.body; roundRect(ctx, x, y, w, h, radius); ctx.fill();
+    ctx.strokeStyle = frame.edge; ctx.lineWidth = Math.max(2, w * 0.004);
+    roundRect(ctx, x, y, w, h, radius); ctx.stroke();
+    drawScreen(x + bezel, y + bezel, w - bezel * 2, h - bezel * 2, Math.max(6, radius - bezel));
+    if (state.device === "phone") {
+      var iw = w * 0.30, ih = Math.max(14, h * 0.022);
+      ctx.fillStyle = "#0a0d10";
+      roundRect(ctx, cx - iw / 2, y + bezel + ih * 0.45, iw, ih, ih / 2); ctx.fill();
+      ctx.fillStyle = frame.edge;
+      var bw = Math.max(3, w * 0.008);
+      roundRect(ctx, x + w, y + h * 0.24, bw, h * 0.09, bw / 2); ctx.fill();
+      roundRect(ctx, x - bw, y + h * 0.20, bw, h * 0.06, bw / 2); ctx.fill();
+      roundRect(ctx, x - bw, y + h * 0.28, bw, h * 0.06, bw / 2); ctx.fill();
+    } else if (state.device === "tablet") {
+      ctx.fillStyle = frame.edge; ctx.beginPath();
+      ctx.arc(cx, y + bezel / 2, Math.max(3, bezel * 0.16), 0, Math.PI * 2); ctx.fill();
+    } else if (state.device === "laptop") {
+      ctx.fillStyle = frame.edge; ctx.beginPath();
+      ctx.arc(cx, y + bezel / 2, Math.max(2.5, bezel * 0.15), 0, Math.PI * 2); ctx.fill();
+      var baseW = w * 1.14, baseH = Math.max(12, h * 0.028);
+      var bg2 = ctx.createLinearGradient(0, y + h, 0, y + h + baseH);
+      bg2.addColorStop(0, frame.edge); bg2.addColorStop(1, frame.body);
+      ctx.fillStyle = bg2;
+      roundRect(ctx, cx - baseW / 2, y + h - 2, baseW, baseH, baseH * 0.45); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      roundRect(ctx, cx - baseW * 0.09, y + h - 2, baseW * 0.18, baseH * 0.4, 4); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function textBlock(W) {
+  if (state.textPos === "none") return { lines: [], sub: [], headSize: 0, subSize: 0, height: 0 };
+  var headSize = Math.round(W * 0.062 * state.textSize / 100);
+  var subSize = Math.round(W * 0.030 * state.textSize / 100);
+  ctx.font = "800 " + headSize + "px 'Segoe UI', Arial, sans-serif";
+  var lines = wrapText(state.headline, W * 0.86, function(t){ return ctx.measureText(t).width; });
+  ctx.font = "500 " + subSize + "px 'Segoe UI', Arial, sans-serif";
+  var sub = wrapText(state.subline, W * 0.86, function(t){ return ctx.measureText(t).width; });
+  var height = lines.length * headSize * 1.18 + (sub.length ? sub.length * subSize * 1.3 + headSize * 0.35 : 0);
+  return { lines: lines, sub: sub, headSize: headSize, subSize: subSize, height: height };
+}
+
+function drawText(W, topY, tb) {
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  var y = topY;
+  ctx.fillStyle = state.textColor;
+  ctx.font = "800 " + tb.headSize + "px 'Segoe UI', Arial, sans-serif";
+  tb.lines.forEach(function(line) { ctx.fillText(line, W / 2, y); y += tb.headSize * 1.18; });
+  if (tb.sub.length) {
+    y += tb.headSize * 0.35;
+    ctx.globalAlpha = 0.88;
+    ctx.font = "500 " + tb.subSize + "px 'Segoe UI', Arial, sans-serif";
+    tb.sub.forEach(function(line) { ctx.fillText(line, W / 2, y); y += tb.subSize * 1.3; });
+    ctx.globalAlpha = 1;
+  }
+}
+
+function render() {
+  var size = SIZES.filter(function(s){ return s.id === state.size; })[0] || SIZES[0];
+  if (canvas.width !== size.w || canvas.height !== size.h) {
+    canvas.width = size.w; canvas.height = size.h;
+  }
+  var W = size.w, H = size.h;
+  drawBackground(W, H);
+  var tb = textBlock(W);
+  var pad = Math.round(Math.min(W, H) * 0.055);
+  var textH = tb.height ? tb.height + pad * 0.9 : 0;
+  var areaY = pad, areaH = H - pad * 2;
+  if (state.textPos === "top" && tb.height) { areaY += textH; areaH -= textH; }
+  if (state.textPos === "bottom" && tb.height) { areaH -= textH; }
+  var dev = DEVICES[state.device];
+  var box = deviceBox(W - pad * 2, areaH, dev.aspect, state.scale);
+  if (state.device === "laptop") box.h = Math.round(box.h * 0.97);
+  drawDevice(W / 2, areaY + areaH / 2, box);
+  if (tb.height) {
+    if (state.textPos === "top") drawText(W, pad, tb);
+    else drawText(W, H - pad - tb.height, tb);
+  }
+  $("outMeta").textContent = size.label + " · PNG export, no watermark";
+  saveSettings();
+}
+
+/* ---------- controls ---------- */
+function chipGroup(el, items, get, set) {
+  el.innerHTML = "";
+  items.forEach(function(item) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = item.label;
+    b.setAttribute("aria-pressed", get() === item.id ? "true" : "false");
+    b.addEventListener("click", function() { set(item.id); syncControls(); render(); });
+    el.appendChild(b);
+  });
+}
+function syncControls() {
+  chipGroup($("deviceChips"),
+    Object.keys(DEVICES).map(function(k){ return { id:k, label:DEVICES[k].label }; }),
+    function(){ return state.device; },
+    function(v){ state.device = v; });
+  chipGroup($("frameChips"), FRAME_COLORS,
+    function(){ return state.frame; },
+    function(v){ state.frame = v; });
+  var sw = $("bgSwatches"); sw.innerHTML = "";
+  BG_PRESETS.forEach(function(col) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "swatch"; b.style.background = col;
+    b.title = "Background " + col; b.setAttribute("aria-label", "Background " + col);
+    b.setAttribute("aria-pressed", state.bg === col ? "true" : "false");
+    b.addEventListener("click", function() {
+      state.bg = col; $("bgCustom").value = col;
+      if (luminance(col) > 0.55 && state.textColor === "#ffffff") state.textColor = "#17211c";
+      if (luminance(col) <= 0.55 && state.textColor === "#17211c") state.textColor = "#ffffff";
+      $("textColor").value = state.textColor;
+      syncControls(); render();
+    });
+    sw.appendChild(b);
+  });
+  $("sizeSel").value = state.size;
+  $("patternSel").value = state.pattern;
+  $("headline").value = state.headline;
+  $("subline").value = state.subline;
+  $("textPos").value = state.textPos;
+  $("bgCustom").value = state.bg;
+  $("textColor").value = state.textColor;
+  [["scale","scaleVal","%"],["tilt","tiltVal","°"],["zoom","zoomVal","%"],["textSize","textSizeVal","%"]]
+    .forEach(function(t) {
+      $(t[0]).value = state[t[0]];
+      $(t[1]).textContent = "(" + state[t[0]] + t[2] + ")";
+    });
+  $("panX").value = state.panX; $("panY").value = state.panY;
+  $("shadow").checked = !!state.shadow;
+  $("fitContain").checked = !!state.contain;
+}
+
+function bindRange(id, key) {
+  $(id).addEventListener("input", function() {
+    state[key] = Number($(id).value);
+    syncLabels(); render();
+  });
+}
+function syncLabels() {
+  $("scaleVal").textContent = "(" + state.scale + "%)";
+  $("tiltVal").textContent = "(" + state.tilt + "°)";
+  $("zoomVal").textContent = "(" + state.zoom + "%)";
+  $("textSizeVal").textContent = "(" + state.textSize + "%)";
+}
+["scale","tilt","zoom","textSize","panX","panY"].forEach(function(id){ bindRange(id, id); });
+$("sizeSel").addEventListener("change", function(){ state.size = this.value; render(); });
+$("patternSel").addEventListener("change", function(){ state.pattern = this.value; render(); });
+$("textPos").addEventListener("change", function(){ state.textPos = this.value; render(); });
+$("headline").addEventListener("input", function(){ state.headline = this.value; render(); });
+$("subline").addEventListener("input", function(){ state.subline = this.value; render(); });
+$("bgCustom").addEventListener("input", function(){ state.bg = this.value; syncControls(); render(); });
+$("textColor").addEventListener("input", function(){ state.textColor = this.value; render(); });
+$("shadow").addEventListener("change", function(){ state.shadow = this.checked; render(); });
+$("fitContain").addEventListener("change", function(){ state.contain = this.checked; render(); });
+
+$("shuffleBtn").addEventListener("click", function() {
+  var pick = function(arr){ return arr[Math.floor(Math.random() * arr.length)]; };
+  state.bg = pick(BG_PRESETS);
+  state.pattern = pick(["glow","dots","grid","none"]);
+  state.frame = pick(FRAME_COLORS).id;
+  state.tilt = pick([-6,-3,0,0,3,6]);
+  state.textColor = luminance(state.bg) > 0.55 ? "#17211c" : "#ffffff";
+  syncControls(); render();
+  setMsg("New style applied. Shuffle again or fine-tune with the controls.");
+});
+$("resetBtn").addEventListener("click", function() {
+  state = Object.assign({}, DEFAULTS);
+  syncControls(); render(); setMsg("Settings reset.");
+});
+
+/* ---------- image loading ---------- */
+function loadFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type)) { setMsg("That file is not an image. Pick a PNG, JPG or WebP screenshot.", true); return; }
+  if (file.size > 15 * 1024 * 1024) { setMsg("Image is over 15 MB. Pick a smaller screenshot.", true); return; }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function() {
+    shot = { img:img, w:img.naturalWidth, h:img.naturalHeight, name:file.name };
+    $("imgMeta").textContent = file.name + " · " + img.naturalWidth + " x " + img.naturalHeight;
+    setMsg("Screenshot loaded. Pick a frame and export when it looks right.");
+    render();
+  };
+  img.onerror = function() { URL.revokeObjectURL(url); setMsg("Could not read that image. Try another file.", true); };
+  img.src = url;
+}
+var drop = $("drop"), fileInput = $("file");
+drop.addEventListener("click", function(){ fileInput.click(); });
+drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+fileInput.addEventListener("change", function(){ loadFile(fileInput.files[0]); fileInput.value = ""; });
+["dragenter","dragover"].forEach(function(ev){
+  drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+});
+drop.addEventListener("drop", function(e){
+  var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  loadFile(f);
+});
+document.addEventListener("paste", function(e) {
+  var items = (e.clipboardData || {}).items || [];
+  for (var i = 0; i < items.length; i++) {
+    if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); return; }
+  }
+});
+$("sampleBtn").addEventListener("click", function() {
+  shot = makeSample();
+  $("imgMeta").textContent = "Sample screenshot · " + shot.w + " x " + shot.h;
+  setMsg("Sample screenshot loaded.");
+  render();
+});
+
+/* ---------- export ---------- */
+$("downloadBtn").addEventListener("click", function() {
+  canvas.toBlob(function(blob) {
+    if (!blob) { setMsg("Export failed in this browser. Try again or use Copy image.", true); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "dtz-" + state.device + "-mockup-" + canvas.width + "x" + canvas.height + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    setMsg("PNG downloaded (" + Math.round(blob.size / 1024) + " KB). Ready to post.");
+  }, "image/png");
+});
+$("copyBtn").addEventListener("click", function() {
+  if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+    setMsg("Copy image is not supported in this browser — use Download PNG.", true); return;
+  }
+  canvas.toBlob(function(blob) {
+    if (!blob) { setMsg("Copy failed. Use Download PNG instead.", true); return; }
+    navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function() {
+      setMsg("Mockup copied. Paste it into WhatsApp, Instagram or any chat.");
+    }, function() {
+      setMsg("Copy was blocked by the browser — use Download PNG.", true);
+    });
+  }, "image/png");
+});
+
+/* ---------- init ---------- */
+var sizeSel = $("sizeSel");
+SIZES.forEach(function(s) {
+  var o = document.createElement("option");
+  o.value = s.id; o.textContent = s.label; sizeSel.appendChild(o);
+});
+shot = makeSample();
+$("imgMeta").textContent = "Sample screenshot · " + shot.w + " x " + shot.h;
+syncControls();
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
