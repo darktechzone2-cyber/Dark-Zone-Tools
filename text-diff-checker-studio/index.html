@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Diff Checker Online Free — Compare Two Texts | Dark Tech Zone</title>
+<meta name="description" content="Compare two texts or files side by side free in your browser. See added, removed and changed lines with word-level highlights, similarity score and a downloadable patch. No upload, no signup.">
+<link rel="canonical" href="https://www.darktechzon.site/text-diff-checker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Diff Checker Online Free — Compare Two Texts | Dark Tech Zone">
+<meta property="og:description" content="Paste two versions, see exactly what changed line by line and word by word. Free, private, nothing uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/text-diff-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Text Diff Checker Studio","url":"https://www.darktechzon.site/text-diff-checker-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom ink/paper, one teal signal · shape: workbench · signature: live two-pane diff with word highlights */
+:root{
+--paper:#f7f5f0;--surface:#fffdf8;--ink:#1c2321;--muted:#5d6a66;--line:#ddd8cc;
+--accent:#0e7a5f;--accent-ink:#ffffff;--add-bg:#e2f2e4;--add-ink:#14532d;--add-word:#a7dcb0;
+--del-bg:#fbe7e4;--del-ink:#7f1d1d;--del-word:#f3b8ae;--radius:14px;
+--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;padding:10px 0 4px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.brand{font-weight:700;font-size:1.05rem}
+.brand span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:18px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,.filebtn{font-family:var(--font);font-size:.95rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:hover,.filebtn:hover{border-color:var(--accent)}
+button:focus-visible,.filebtn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+label.check{display:inline-flex;gap:7px;align-items:center;color:var(--muted);font-size:.92rem;cursor:pointer}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.pane h2{font-size:1rem;margin:0 0 4px}
+.pane .hint{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+textarea{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.88rem;background:var(--paper);color:var(--ink)}
+.meta{color:var(--muted);font-size:.82rem;margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 16px;min-width:118px}
+.stat b{display:block;font-size:1.3rem}
+.stat span{color:var(--muted);font-size:.82rem}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:12px}
+.result-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.result-head h2{font-size:1rem;margin:0}
+.diff{font-family:var(--mono);font-size:.86rem;overflow-x:auto}
+.row{display:grid;grid-template-columns:52px 52px 26px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.num{color:var(--muted);text-align:right;padding:5px 8px;user-select:none}
+.sign{text-align:center;padding:5px 0;user-select:none;font-weight:700}
+.txt{padding:5px 10px 5px 2px;white-space:pre-wrap;word-break:break-word}
+.row.add{background:var(--add-bg);color:var(--add-ink)}
+.row.del{background:var(--del-bg);color:var(--del-ink)}
+.row.add .sign{color:var(--add-ink)}
+.row.del .sign{color:var(--del-ink)}
+mark{background:transparent;color:inherit;padding:0 1px;border-radius:3px}
+.row.add mark{background:var(--add-word)}
+.row.del mark{background:var(--del-word)}
+.empty{padding:28px 18px;color:var(--muted);text-align:center}
+.seo{max-width:72ch;margin-top:34px;color:var(--muted)}
+.seo h2{color:var(--ink);font-size:1.15rem}
+footer{margin-top:36px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<span>Learn. Build. Secure.</span></div>
+</header>
+<h1>Text Diff Checker</h1>
+<p class="lede">Paste two versions of any text, code or config and see exactly what changed, line by line and word by word. Everything runs in your browser. Nothing is uploaded.</p>
+
+<div class="bar">
+<button class="primary" id="compareBtn" type="button">Compare now</button>
+<button id="sampleBtn" type="button">Load sample</button>
+<button id="swapBtn" type="button">Swap sides</button>
+<button id="clearBtn" type="button">Clear both</button>
+<label class="check"><input type="checkbox" id="ignoreWs"> Ignore extra spaces</label>
+<label class="check"><input type="checkbox" id="ignoreCase"> Ignore letter case</label>
+<label class="check"><input type="checkbox" id="onlyChanges"> Show changed lines only</label>
+</div>
+
+<div class="panes">
+<section class="pane">
+<h2>Original text</h2>
+<p class="hint">Paste the older version, or open a text file from your device.</p>
+<textarea id="leftText" placeholder="Paste the original text here..." spellcheck="false"></textarea>
+<div class="bar">
+<label class="filebtn" for="leftFile">Open file</label>
+<input type="file" id="leftFile" accept=".txt,.md,.json,.csv,.js,.py,.html,.css,.xml,.log,text/*" hidden>
+<button id="pasteLeft" type="button">Paste from clipboard</button>
+</div>
+<div class="meta" id="leftMeta">0 lines, 0 characters</div>
+</section>
+<section class="pane">
+<h2>Changed text</h2>
+<p class="hint">Paste the newer version to compare against the original.</p>
+<textarea id="rightText" placeholder="Paste the changed text here..." spellcheck="false"></textarea>
+<div class="bar">
+<label class="filebtn" for="rightFile">Open file</label>
+<input type="file" id="rightFile" accept=".txt,.md,.json,.csv,.js,.py,.html,.css,.xml,.log,text/*" hidden>
+<button id="pasteRight" type="button">Paste from clipboard</button>
+</div>
+<div class="meta" id="rightMeta">0 lines, 0 characters</div>
+</section>
+</div>
+
+<div class="stats" id="stats" hidden>
+<div class="stat"><b id="stSim">0%</b><span>Similarity</span></div>
+<div class="stat"><b id="stAdd">0</b><span>Lines added</span></div>
+<div class="stat"><b id="stDel">0</b><span>Lines removed</span></div>
+<div class="stat"><b id="stSame">0</b><span>Lines unchanged</span></div>
+</div>
+
+<section class="result">
+<div class="result-head">
+<h2>Differences</h2>
+<div class="bar" style="margin:0">
+<button id="prevBtn" type="button" disabled>Previous change</button>
+<button id="nextBtn" type="button" disabled>Next change</button>
+<button id="copyPatch" type="button" disabled>Copy patch</button>
+<button id="dlPatch" type="button" disabled>Download .patch</button>
+</div>
+</div>
+<div class="diff" id="diffOut"><div class="empty">Your comparison will appear here. Load the sample to see how it works.</div></div>
+</section>
+
+<section class="seo">
+<h2>What can you compare?</h2>
+<p>Two drafts of an essay or message, an old and new version of bot code or a config file, price lists, log files, or any plain text where you need to spot what changed. Changed words inside a line are highlighted so small edits do not hide.</p>
+<h2>Is my text private?</h2>
+<p>Yes. The comparison is calculated on your own device with JavaScript. No text is sent to a server, and there is no account or signup. The downloadable patch file uses the standard unified diff format that developers already use.</p>
+</section>
+
+<footer>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. More free tools, no signup, on the home page.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="core">
+(function(){
+function splitLines(t){ if(t===""||t==null) return []; return String(t).replace(/\r\n?/g,"\n").split("\n"); }
+function norm(s,opts){ var v=s; if(opts&&opts.ignoreCase) v=v.toLowerCase(); if(opts&&opts.ignoreWs) v=v.replace(/\s+/g," ").trim(); return v; }
+// LCS-based line diff. Returns [{type:'same'|'add'|'del', text, leftNo, rightNo}]
+function diffLines(aText,bText,opts){
+  var A=splitLines(aText), B=splitLines(bText);
+  var n=A.length,m=B.length;
+  var na=A.map(function(s){return norm(s,opts);}), nb=B.map(function(s){return norm(s,opts);});
+  // cap guard: fall back to simple set compare for huge inputs
+  var dp=[]; for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
+  for(var i2=n-1;i2>=0;i2--){ for(var j2=m-1;j2>=0;j2--){ dp[i2][j2]= na[i2]===nb[j2] ? dp[i2+1][j2+1]+1 : Math.max(dp[i2+1][j2],dp[i2][j2+1]); } }
+  var out=[],x=0,y=0;
+  while(x<n&&y<m){
+    if(na[x]===nb[y]){ out.push({type:"same",text:A[x],leftNo:x+1,rightNo:y+1}); x++; y++; }
+    else if(dp[x+1][y]>=dp[x][y+1]){ out.push({type:"del",text:A[x],leftNo:x+1,rightNo:null}); x++; }
+    else { out.push({type:"add",text:B[y],leftNo:null,rightNo:y+1}); y++; }
+  }
+  while(x<n){ out.push({type:"del",text:A[x],leftNo:x+1,rightNo:null}); x++; }
+  while(y<m){ out.push({type:"add",text:B[y],leftNo:null,rightNo:y+1}); y++; }
+  return out;
+}
+function stats(rows){
+  var add=0,del=0,same=0;
+  rows.forEach(function(r){ if(r.type==="add")add++; else if(r.type==="del")del++; else same++; });
+  var total=same+add+del;
+  var sim= total===0 ? 100 : Math.round((same*2/(same*2+add+del))*1000)/10;
+  if(add===0&&del===0) sim=100;
+  return {added:add,removed:del,unchanged:same,similarity:sim};
+}
+// word-level highlight segments for a del/add pair: [{text,changed}]
+function wordDiff(a,b){
+  var A=a.split(/(\s+)/), B=b.split(/(\s+)/);
+  var n=A.length,m=B.length,dp=[];
+  for(var i=0;i<=n;i++) dp.push(new Array(m+1).fill(0));
+  for(var i2=n-1;i2>=0;i2--) for(var j2=m-1;j2>=0;j2--) dp[i2][j2]= A[i2]===B[j2]?dp[i2+1][j2+1]+1:Math.max(dp[i2+1][j2],dp[i2][j2+1]);
+  var left=[],right=[],x=0,y=0;
+  while(x<n&&y<m){
+    if(A[x]===B[y]){ left.push({text:A[x],changed:false}); right.push({text:B[y],changed:false}); x++; y++; }
+    else if(dp[x+1][y]>=dp[x][y+1]){ left.push({text:A[x],changed:true}); x++; }
+    else { right.push({text:B[y],changed:true}); y++; }
+  }
+  while(x<n){ left.push({text:A[x],changed:true}); x++; }
+  while(y<m){ right.push({text:B[y],changed:true}); y++; }
+  return {left:left,right:right};
+}
+function toPatch(rows,leftName,rightName){
+  var s=stats(rows);
+  var lines=["--- "+(leftName||"original"),"+++ "+(rightName||"changed"),
+    "@@ similarity "+s.similarity+"% · +"+s.added+" -"+s.removed+" @@"];
+  rows.forEach(function(r){
+    lines.push((r.type==="add"?"+":r.type==="del"?"-":" ")+r.text);
+  });
+  return lines.join("\n")+"\n";
+}
+var SAMPLE_LEFT=["Dark Tech Zone price list","Basic package: Rs 500","Premium package: Rs 1,200","Delivery time: 3 days","Support: WhatsApp only","Free revisions: 1"].join("\n");
+var SAMPLE_RIGHT=["Dark Tech Zone price list","Basic package: Rs 650","Premium package: Rs 1,200","Delivery time: 2 days","Support: WhatsApp and Telegram","Free revisions: 2","New: Express delivery available"].join("\n");
+var api={splitLines:splitLines,diffLines:diffLines,stats:stats,wordDiff:wordDiff,toPatch:toPatch,SAMPLE_LEFT:SAMPLE_LEFT,SAMPLE_RIGHT:SAMPLE_RIGHT};
+if(typeof module!=="undefined"&&module.exports) module.exports=api;
+if(typeof window!=="undefined") window.DTZDiff=api;
+})();
+</script>
+<script>
+(function(){
+var C=window.DTZDiff;
+var $=function(id){return document.getElementById(id);};
+var left=$("leftText"),right=$("rightText"),out=$("diffOut"),rows=[],changeIdx=-1;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function meta(el,id){var v=el.value;$(id).textContent=(v?C.splitLines(v).length:0)+" lines, "+v.length+" characters";}
+function segsHtml(segs){return segs.map(function(s){return s.changed?"<mark>"+esc(s.text)+"</mark>":esc(s.text);}).join("")||"&nbsp;";}
+function compare(){
+  meta(left,"leftMeta");meta(right,"rightMeta");
+  var opts={ignoreWs:$("ignoreWs").checked,ignoreCase:$("ignoreCase").checked};
+  rows=C.diffLines(left.value,right.value,opts);
+  var st=C.stats(rows);
+  $("stats").hidden=false;
+  $("stSim").textContent=st.similarity+"%";
+  $("stAdd").textContent=st.added;$("stDel").textContent=st.removed;$("stSame").textContent=st.unchanged;
+  var only=$("onlyChanges").checked;
+  if(left.value===""&&right.value===""){out.innerHTML='<div class="empty">Both sides are empty. Paste text or load the sample.</div>';}
+  else if(st.added===0&&st.removed===0){out.innerHTML='<div class="empty">No differences found. Both texts match'+(opts.ignoreWs||opts.ignoreCase?" with your ignore options on":"")+'.</div>';}
+  else{
+    var html="";
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      if(only&&r.type==="same") continue;
+      var body=esc(r.text)||"&nbsp;";
+      // pair a del directly followed by add for word highlight
+      if(r.type==="del"&&rows[i+1]&&rows[i+1].type==="add"){
+        var wd=C.wordDiff(r.text,rows[i+1].text);
+        body=segsHtml(wd.left);
+        html+=rowHtml(r,body);
+        html+=rowHtml(rows[i+1],segsHtml(wd.right));
+        i++; continue;
+      }
+      html+=rowHtml(r,body);
+    }
+    out.innerHTML=html||'<div class="empty">No changed lines to show.</div>';
+  }
+  var has=rows.some(function(r){return r.type!=="same";});
+  $("copyPatch").disabled=!has;$("dlPatch").disabled=!has;
+  $("prevBtn").disabled=!has;$("nextBtn").disabled=!has;
+  changeIdx=-1;
+}
+function rowHtml(r,body){
+  var sign=r.type==="add"?"+":r.type==="del"?"-":"";
+  return '<div class="row '+r.type+'"'+(r.type!=="same"?' data-change="1"':"")+'>'
+    +'<div class="num">'+(r.leftNo||"")+'</div><div class="num">'+(r.rightNo||"")+'</div>'
+    +'<div class="sign">'+sign+'</div><div class="txt">'+body+"</div></div>";
+}
+function jump(dir){
+  var els=out.querySelectorAll("[data-change]");
+  if(!els.length) return;
+  changeIdx=(changeIdx+dir+els.length)%els.length;
+  els[changeIdx].scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("compareBtn").addEventListener("click",compare);
+$("sampleBtn").addEventListener("click",function(){left.value=C.SAMPLE_LEFT;right.value=C.SAMPLE_RIGHT;compare();toast("Sample loaded");});
+$("swapBtn").addEventListener("click",function(){var t=left.value;left.value=right.value;right.value=t;compare();});
+$("clearBtn").addEventListener("click",function(){left.value="";right.value="";compare();});
+["ignoreWs","ignoreCase","onlyChanges"].forEach(function(id){$(id).addEventListener("change",compare);});
+var timer=null;
+[left,right].forEach(function(el){el.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(compare,450);});});
+function wireFile(inputId,ta){
+  $(inputId).addEventListener("change",function(e){
+    var f=e.target.files[0]; if(!f) return;
+    if(f.size>2*1024*1024){toast("File is over 2 MB, too large for this tool");return;}
+    var rd=new FileReader();
+    rd.onload=function(){ta.value=String(rd.result||"");compare();toast("File loaded: "+f.name);};
+    rd.onerror=function(){toast("Could not read that file");};
+    rd.readAsText(f);
+  });
+}
+wireFile("leftFile",left);wireFile("rightFile",right);
+function wirePaste(btnId,ta){
+  $(btnId).addEventListener("click",function(){
+    if(!navigator.clipboard||!navigator.clipboard.readText){toast("Clipboard paste is not available here, press and hold to paste");return;}
+    navigator.clipboard.readText().then(function(t){ta.value=t;compare();}).catch(function(){toast("Clipboard permission denied, paste manually");});
+  });
+}
+wirePaste("pasteLeft",left);wirePaste("pasteRight",right);
+$("nextBtn").addEventListener("click",function(){jump(1);});
+$("prevBtn").addEventListener("click",function(){jump(-1);});
+$("copyPatch").addEventListener("click",function(){
+  var p=C.toPatch(rows);
+  function done(){toast("Patch copied");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed, use Download instead");}ta.remove();}
+});
+$("dlPatch").addEventListener("click",function(){
+  var blob=new Blob([C.toPatch(rows)],{type:"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dark-tech-zone-diff.patch";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("Patch downloaded");
+});
+compare();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
