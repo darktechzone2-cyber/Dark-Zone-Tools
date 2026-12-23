@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Loudness Checker Online Free — LUFS, Peak, Clipping and Silence | Dark Tech Zone</title>
+<meta name="description" content="Check any audio file free in your browser before uploading: estimated loudness for YouTube, Spotify and podcasts, peak level, clipping, silence parts and a normalized WAV export. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/audio-loudness-checker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audio Loudness Checker Online Free | Dark Tech Zone">
+<meta property="og:description" content="Is your voice note or video audio too quiet, too loud or clipping? Check it free, then download a normalized WAV. No signup.">
+<meta property="og:url" content="https://www.darktechzon.site/audio-loudness-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Audio Loudness Checker Studio","url":"https://www.darktechzon.site/audio-loudness-checker-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: studio-console (dark slate, one amber signal) · signature: waveform with silence bands · stamp 2026-12-23 */
+/* critique: one job per screen, verdict first, honest LUFS-approx labelling, no invented metrics */
+/* waive: splash snippet colours live outside tokens (shared DTZ splash, injected verbatim) */
+:root{--bg:#10151c;--panel:#171e28;--panel2:#1d2634;--ink:#e8edf4;--mut:#9aa7b8;--line:#2a3648;--acc:#f5a623;--acc-ink:#1a1206;--good:#3ecf8e;--warn:#ffb84d;--bad:#ff6b6b;--wave:#5ec8e6;--sil:#3a4658;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1020px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:50%}
+h1{font-size:27px;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--mut);margin:8px 0 18px;max-width:740px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--panel2)}
+.drop:hover,.drop.over{border-color:var(--acc)}
+.drop strong{font-size:17px}
+.drop p{color:var(--mut);margin:6px 0 0;font-size:13.5px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:9px;padding:10px 16px;font-size:14px;cursor:pointer;font-weight:700;font-family:var(--font)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.small{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{font-weight:600;font-size:13.5px;display:block;margin:0 0 6px}
+select,input[type=range]{accent-color:var(--acc)}
+select{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;font-family:var(--font)}
+#msg{font-size:13.5px;margin-top:10px;color:var(--warn);font-weight:600;min-height:18px}
+#verdict{font-size:18px;font-weight:700;margin:0 0 4px}
+#verdictSub{color:var(--mut);margin:0}
+canvas#wave{width:100%;height:150px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.legend{color:var(--mut);font-size:12.5px;margin-top:6px}
+.legend b{color:var(--wave)} .legend i{color:var(--sil);font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .k{color:var(--mut);font-size:12.5px}
+.stat .v{font-size:20px;font-weight:700;font-family:var(--mono);margin-top:2px}
+.stat .n{color:var(--mut);font-size:12px;margin-top:2px}
+.v.good{color:var(--good)} .v.warn{color:var(--warn)} .v.bad{color:var(--bad)}
+h2{font-size:17px;margin:0 0 10px}
+ul.tight{margin:0;padding-left:20px;color:var(--mut)}
+ul.tight li{margin:5px 0}
+ul.tight b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+th{font-family:var(--font);color:var(--mut);font-weight:600}
+.note{color:var(--mut);font-size:13px;line-height:1.65}
+.hidden{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
+footer a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:22px}canvas#wave{height:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<h1>DTZ Audio Loudness Checker Studio</h1>
+</header>
+<p class="sub">Before you upload a voice note, podcast or video, check if the sound is too quiet, too loud or clipping. Drop the audio file here — it is checked inside your browser and never uploaded. Then download a fixed, normalized WAV in one tap.</p>
+
+<div class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an audio file">
+<strong>Drop your audio file here, or tap to choose</strong>
+<p>MP3, WAV, M4A, OGG, OPUS (WhatsApp voice notes), FLAC — up to 80 MB. The file stays on your phone.</p>
+</div>
+<input type="file" id="file" accept="audio/*,.opus,.m4a,.aac,.flac" class="hidden">
+<div class="row">
+<button class="btn ghost" id="sampleBtn" type="button">Try the sample sound</button>
+<div>
+<label for="target">I am uploading to</label>
+<select id="target">
+<option value="-14">YouTube / Spotify (about -14 LUFS)</option>
+<option value="-16" selected>Podcast / WhatsApp voice note (about -16 LUFS)</option>
+<option value="-23">Broadcast TV (about -23 LUFS)</option>
+<option value="-11">Loud social video (about -11 LUFS)</option>
+</select>
+</div>
+<div>
+<label for="silDb">Silence is quieter than <span id="silDbVal">-50</span> dB</label>
+<input type="range" id="silDb" min="-70" max="-35" step="1" value="-50">
+</div>
+</div>
+<div id="msg" role="status"></div>
+</div>
+
+<div class="card hidden" id="resultCard">
+<p id="verdict"></p>
+<p id="verdictSub"></p>
+<canvas id="wave" width="960" height="150" aria-label="Waveform of your audio, grey bands are silence"></canvas>
+<p class="legend"><b>Blue</b> is sound, <i>grey bands</i> are silence parts. The amber line is the loudest peak.</p>
+<div class="stats" id="stats"></div>
+<div class="row">
+<button class="btn" id="normBtn" type="button">Download normalized WAV</button>
+<button class="btn ghost" id="trimBtn" type="button">Download silence-trimmed WAV</button>
+<button class="btn ghost" id="playBtn" type="button">Play</button>
+<button class="btn ghost" id="copyBtn" type="button">Copy report</button>
+<button class="btn ghost" id="waBtn" type="button">Share on WhatsApp</button>
+</div>
+<p class="note" id="fixNote"></p>
+</div>
+
+<div class="card hidden" id="silCard">
+<h2>Silence parts</h2>
+<div id="silBody"></div>
+</div>
+
+<div class="card">
+<h2>How to read this</h2>
+<ul class="tight">
+<li><b>Loudness</b> is how loud the whole file feels. YouTube and Spotify turn very loud uploads down to about -14 LUFS, so uploading louder than that gains nothing and can sound squashed.</li>
+<li><b>Peak</b> is the single loudest moment. Keep it under -1 dB so phones and Bluetooth speakers do not distort it.</li>
+<li><b>Clipping</b> means the sound was recorded too loud and the tops of the waves were cut off. That damage cannot be fully repaired — record again a little quieter if you can.</li>
+<li><b>Silence</b> at the start makes listeners wait. The trimmed download cuts the quiet start and end for you.</li>
+</ul>
+<p class="note">Honest limits: loudness here is a close estimate (gated RMS), not a certified broadcast LUFS meter, so expect roughly plus or minus 1 LU. Very long files take a few seconds to check and use phone memory. Export is WAV, which is bigger than MP3 but loses no quality.</p>
+</div>
+
+<div class="card hidden" id="recentCard">
+<h2>Recent checks on this device</h2>
+<div id="recentBody"></div>
+<div class="row"><button class="btn ghost small" id="clearRecent" type="button">Clear recent checks</button></div>
+</div>
+
+<footer>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a> — Learn. Build. Secure.</footer>
+</div>
+<script id="core">
+"use strict";
+/* DTZ Audio Loudness Checker — pure core (tested in Node) */
+function dbOf(x){ return x<=0 ? -Infinity : 20*Math.log10(x); }
+function fmtDb(v){ if(v===-Infinity||!isFinite(v)) return "-inf"; return (Math.round(v*10)/10).toFixed(1); }
+function fmtTime(s){ if(!isFinite(s)||s<0)s=0; var m=Math.floor(s/60), sec=s-m*60; return m+":"+(sec<10?"0":"")+sec.toFixed(1); }
+function analyze(channels, sampleRate, opts){
+  opts=opts||{};
+  var silDb=(typeof opts.silenceDb==="number")?opts.silenceDb:-50;
+  var minSil=(typeof opts.minSilenceSec==="number")?opts.minSilenceSec:0.5;
+  if(!channels||!channels.length||!channels[0]||!channels[0].length) throw new Error("No audio samples");
+  var n=channels[0].length, ch=channels.length, dur=n/sampleRate;
+  var peak=0, sumSq=0, clip=0, dcSum=0, i, c, v;
+  var chanPeak=[], chanSq=[];
+  for(c=0;c<ch;c++){ chanPeak.push(0); chanSq.push(0); }
+  for(i=0;i<n;i++){
+    for(c=0;c<ch;c++){
+      v=channels[c][i]; var a=Math.abs(v);
+      if(a>peak)peak=a; if(a>chanPeak[c])chanPeak[c]=a;
+      sumSq+=v*v; chanSq[c]+=v*v; dcSum+=v;
+      if(a>=0.999)clip++;
+    }
+  }
+  var rms=Math.sqrt(sumSq/(n*ch));
+  /* gated loudness estimate: 400ms blocks, absolute gate -70, relative gate -10 */
+  var block=Math.max(1,Math.round(sampleRate*0.4)), hop=Math.max(1,Math.round(sampleRate*0.1));
+  var blockDb=[];
+  for(var start=0; start+block<=n; start+=hop){
+    var bs=0;
+    for(i=start;i<start+block;i++) for(c=0;c<ch;c++){ v=channels[c][i]; bs+=v*v; }
+    blockDb.push(dbOf(Math.sqrt(bs/(block*ch))));
+  }
+  if(!blockDb.length) blockDb.push(dbOf(rms));
+  var absGated=blockDb.filter(function(d){return d>-70;});
+  var loud=-Infinity;
+  if(absGated.length){
+    var mean=function(arr){ var s=0; arr.forEach(function(d){s+=Math.pow(10,d/10);}); return 10*Math.log10(s/arr.length); };
+    var first=mean(absGated);
+    var rel=absGated.filter(function(d){return d>first-10;});
+    loud=rel.length?mean(rel):first;
+  }
+  /* short-term percentile spread for dynamics (10th..95th of gated blocks) */
+  var sorted=absGated.slice().sort(function(a,b){return a-b;});
+  function pct(p){ if(!sorted.length)return -Infinity; return sorted[Math.min(sorted.length-1,Math.floor(p*sorted.length))]; }
+  var dyn=(sorted.length>4)?(pct(0.95)-pct(0.10)):0;
+  /* silence segments: 20ms windows, all channels under threshold */
+  var win=Math.max(1,Math.round(sampleRate*0.02)), thresh=Math.pow(10,silDb/20);
+  var wins=Math.ceil(n/win), silentWin=[];
+  for(var w=0;w<wins;w++){
+    var mx=0, from=w*win, to=Math.min(n,from+win);
+    for(i=from;i<to;i++) for(c=0;c<ch;c++){ var av=Math.abs(channels[c][i]); if(av>mx)mx=av; }
+    silentWin.push(mx<thresh);
+  }
+  var segs=[], runStart=-1;
+  for(w=0;w<=wins;w++){
+    var isSil=w<wins&&silentWin[w];
+    if(isSil&&runStart<0)runStart=w;
+    if(!isSil&&runStart>=0){
+      var sSec=runStart*win/sampleRate, eSec=Math.min(dur,w*win/sampleRate);
+      if(eSec-sSec>=minSil) segs.push({start:sSec,end:eSec,length:eSec-sSec});
+      runStart=-1;
+    }
+  }
+  var silTotal=segs.reduce(function(s,x){return s+x.length;},0);
+  var lead=(segs.length&&segs[0].start<0.05)?segs[0].length:0;
+  var trail=(segs.length&&Math.abs(segs[segs.length-1].end-dur)<0.05)?segs[segs.length-1].length:0;
+  var balance=null;
+  if(ch===2){
+    var l=dbOf(Math.sqrt(chanSq[0]/n)), r=dbOf(Math.sqrt(chanSq[1]/n));
+    balance=(isFinite(l)&&isFinite(r))?(r-l):null;
+  }
+  return {duration:dur,sampleRate:sampleRate,channels:ch,peak:peak,peakDb:dbOf(peak),
+    rmsDb:dbOf(rms),loudness:loud,crest:(isFinite(dbOf(peak))&&isFinite(loud))?dbOf(peak)-loud:0,
+    clipSamples:clip,clipPct:100*clip/(n*ch),dcOffset:dcSum/(n*ch),
+    dynamics:dyn,silence:segs,silenceTotal:silTotal,silencePct:dur?100*silTotal/dur:0,
+    leadSilence:lead,trailSilence:trail,balanceDb:balance,
+    chanPeakDb:chanPeak.map(dbOf)};
+}
+function gainPlan(a,targetDb,ceilingDb){
+  ceilingDb=(typeof ceilingDb==="number")?ceilingDb:-1;
+  if(!isFinite(a.loudness)) return {gainDb:0,limited:false,resultLoudness:a.loudness,resultPeakDb:a.peakDb,note:"The file is silent, so there is nothing to normalize."};
+  var want=targetDb-a.loudness;
+  var maxGain=ceilingDb-a.peakDb;
+  var gain=Math.min(want,maxGain);
+  var limited=gain<want-0.05;
+  return {gainDb:gain,limited:limited,resultLoudness:a.loudness+gain,resultPeakDb:a.peakDb+gain,
+    note:limited?("Peak ceiling stops it at "+fmtDb(a.loudness+gain)+" LUFS approx. A limiter or recording with less peaky spikes would get closer to "+targetDb+".")
+                 :("This brings it to about "+targetDb+" LUFS with peaks at "+fmtDb(a.peakDb+gain)+" dB.")};
+}
+function verdictFor(a,targetDb){
+  if(!isFinite(a.loudness)||a.peak===0) return {level:"bad",title:"This file is silent.",sub:"No sound was found at all. Check you picked the right file."};
+  var diff=a.loudness-targetDb, issues=[];
+  if(a.clipSamples>0) issues.push(a.clipSamples.toLocaleString("en-US")+" clipped samples");
+  if(a.peakDb>-0.3) issues.push("peaks almost touching 0 dB");
+  if(a.leadSilence>=1) issues.push(fmtTime(a.leadSilence)+" of silence at the start");
+  if(a.silencePct>=40) issues.push(Math.round(a.silencePct)+"% of the file is silence");
+  var title,level;
+  if(Math.abs(diff)<=1.5&&!issues.length){ title="Ready to upload."; level="good"; }
+  else if(diff<-1.5){ title="Too quiet by about "+fmtDb(-diff)+" dB."; level=diff<-6?"bad":"warn"; }
+  else if(diff>1.5){ title="Louder than the target by about "+fmtDb(diff)+" dB."; level=diff>6?"bad":"warn"; }
+  else { title="Loudness is fine, but check the warnings."; level="warn"; }
+  if(a.clipSamples>0&&level==="good")level="warn";
+  var sub="Loudness about "+fmtDb(a.loudness)+" LUFS, target "+targetDb+" LUFS, peak "+fmtDb(a.peakDb)+" dB.";
+  if(issues.length) sub+=" Watch out: "+issues.join("; ")+".";
+  return {level:level,title:title,sub:sub,issues:issues};
+}
+function waveformPeaks(channels,buckets){
+  var n=channels[0].length, out=[], per=Math.max(1,Math.floor(n/buckets));
+  for(var b=0;b<buckets;b++){
+    var from=b*per, to=(b===buckets-1)?n:Math.min(n,from+per), mx=0;
+    for(var i=from;i<to;i++) for(var c=0;c<channels.length;c++){ var a=Math.abs(channels[c][i]); if(a>mx)mx=a; }
+    out.push(mx);
+  }
+  return out;
+}
+function encodeWav(channels,sampleRate,gainDb,trimStartSec,trimEndSec){
+  var gain=Math.pow(10,(gainDb||0)/20);
+  var from=Math.max(0,Math.floor((trimStartSec||0)*sampleRate));
+  var to=channels[0].length;
+  if(typeof trimEndSec==="number"&&trimEndSec>0) to=Math.min(to,Math.ceil(trimEndSec*sampleRate));
+  if(to<=from) throw new Error("Nothing left after trimming");
+  var ch=channels.length, frames=to-from, bytes=44+frames*ch*2;
+  var buf=new ArrayBuffer(bytes), dv=new DataView(buf);
+  function wstr(off,s){ for(var i=0;i<s.length;i++) dv.setUint8(off+i,s.charCodeAt(i)); }
+  wstr(0,"RIFF"); dv.setUint32(4,bytes-8,true); wstr(8,"WAVE"); wstr(12,"fmt ");
+  dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,ch,true);
+  dv.setUint32(24,sampleRate,true); dv.setUint32(28,sampleRate*ch*2,true);
+  dv.setUint16(32,ch*2,true); dv.setUint16(34,16,true);
+  wstr(36,"data"); dv.setUint32(40,frames*ch*2,true);
+  var off=44;
+  for(var i=from;i<to;i++) for(var c=0;c<ch;c++){
+    var v=Math.max(-1,Math.min(1,channels[c][i]*gain));
+    dv.setInt16(off,Math.round(v*32767),true); off+=2;
+  }
+  return buf;
+}
+function makeSample(sampleRate){
+  /* 1s silence, voice-like tone bursts, one clipped burst, 2s silence */
+  var dur=8, n=sampleRate*dur, data=new Float32Array(n);
+  function burst(t0,t1,freq,amp){
+    for(var i=Math.floor(t0*sampleRate);i<Math.floor(t1*sampleRate)&&i<n;i++){
+      var t=i/sampleRate, env=Math.min(1,(t-t0)*8,(t1-t)*8);
+      data[i]=Math.max(-1,Math.min(1,amp*env*(Math.sin(2*Math.PI*freq*t)+0.4*Math.sin(2*Math.PI*freq*2.7*t))));
+    }
+  }
+  burst(1,2.4,180,0.35); burst(2.7,4.0,150,0.3); burst(4.3,5.2,210,1.6); burst(5.5,6.0,170,0.32);
+  return [data];
+}
+function reportText(name,a,targetDb){
+  var v=verdictFor(a,targetDb), plan=gainPlan(a,targetDb);
+  var lines=["DTZ Audio Loudness Report — "+name,
+    v.title+" "+v.sub,
+    "Length "+fmtTime(a.duration)+" · "+a.channels+" channel(s) · "+a.sampleRate+" Hz",
+    "Loudness approx "+fmtDb(a.loudness)+" LUFS (target "+targetDb+") · Peak "+fmtDb(a.peakDb)+" dB · RMS "+fmtDb(a.rmsDb)+" dB",
+    "Clipping: "+a.clipSamples+" samples · Silence: "+fmtTime(a.silenceTotal)+" ("+Math.round(a.silencePct)+"%), start "+fmtTime(a.leadSilence)+", end "+fmtTime(a.trailSilence),
+    "Fix: apply "+(plan.gainDb>=0?"+":"")+fmtDb(plan.gainDb)+" dB gain. "+plan.note,
+    "Checked free at darktechzon.site/audio-loudness-checker-studio/"];
+  return lines.join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(x){return x&&typeof x.name==="string"&&isFinite(x.loudness);})
+    .slice(0,10).map(function(x){return {name:String(x.name).slice(0,80),loudness:Math.round(x.loudness*10)/10,
+      peakDb:isFinite(x.peakDb)?Math.round(x.peakDb*10)/10:null,duration:isFinite(x.duration)?Math.round(x.duration):0,
+      when:typeof x.when==="string"?x.when.slice(0,30):""};});
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={dbOf:dbOf,fmtDb:fmtDb,fmtTime:fmtTime,analyze:analyze,gainPlan:gainPlan,verdictFor:verdictFor,waveformPeaks:waveformPeaks,encodeWav:encodeWav,makeSample:makeSample,reportText:reportText,sanitizeRecent:sanitizeRecent};}
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state={name:"",channels:null,sampleRate:0,analysis:null,url:null,audio:null};
+function msg(t){$("msg").textContent=t||"";}
+function target(){return parseFloat($("target").value);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(t){msg(t);setTimeout(function(){if($("msg").textContent===t)msg("");},3500);}
+
+function stat(k,v,n,cls){return '<div class="stat"><div class="k">'+k+'</div><div class="v '+(cls||"")+'">'+v+'</div><div class="n">'+n+'</div></div>';}
+function render(){
+  if(!state.channels)return;
+  var a=analyze(state.channels,state.sampleRate,{silenceDb:parseFloat($("silDb").value)});
+  state.analysis=a;
+  var t=target(), v=verdictFor(a,t), plan=gainPlan(a,t);
+  $("resultCard").classList.remove("hidden");
+  $("verdict").textContent=v.title;
+  $("verdict").style.color=v.level==="good"?"var(--good)":(v.level==="bad"?"var(--bad)":"var(--warn)");
+  $("verdictSub").textContent=state.name+" — "+v.sub;
+  var loudCls=Math.abs(a.loudness-t)<=1.5?"good":(Math.abs(a.loudness-t)<=4?"warn":"bad");
+  var peakCls=a.peakDb<=-1?"good":(a.peakDb<=-0.3?"warn":"bad");
+  $("stats").innerHTML=
+    stat("Loudness (approx)",fmtDb(a.loudness)+" LUFS","target "+t+" LUFS",loudCls)+
+    stat("Peak",fmtDb(a.peakDb)+" dB","keep under -1 dB",peakCls)+
+    stat("Clipping",a.clipSamples.toLocaleString("en-US")+" samples",a.clipSamples?"recorded too loud":"no damage found",a.clipSamples?"bad":"good")+
+    stat("Silence",fmtTime(a.silenceTotal),Math.round(a.silencePct)+"% of "+fmtTime(a.duration),a.silencePct>=40?"warn":"")+
+    stat("Quiet start / end",fmtTime(a.leadSilence)+" / "+fmtTime(a.trailSilence),"trim cuts these","")+
+    stat("Length",fmtTime(a.duration),a.channels+" channel(s), "+a.sampleRate+" Hz","")+
+    stat("Dynamics",fmtDb(a.dynamics)+" dB","quiet-to-loud spread","")+
+    (a.balanceDb!==null?stat("Stereo balance",(a.balanceDb>=0?"R +":"L +")+fmtDb(Math.abs(a.balanceDb))+" dB",Math.abs(a.balanceDb)>3?"one side is much louder":"both sides close",Math.abs(a.balanceDb)>3?"warn":"good"):"");
+  $("fixNote").textContent="Normalized download applies "+(plan.gainDb>=0?"+":"")+fmtDb(plan.gainDb)+" dB. "+plan.note;
+  drawWave(a);
+  var sc=$("silCard");
+  if(a.silence.length){
+    sc.classList.remove("hidden");
+    var rows=a.silence.slice(0,30).map(function(s){return "<tr><td>"+fmtTime(s.start)+"</td><td>"+fmtTime(s.end)+"</td><td>"+fmtTime(s.length)+"</td></tr>";}).join("");
+    $("silBody").innerHTML="<table><tr><th>Starts</th><th>Ends</th><th>Length</th></tr>"+rows+"</table>"+
+      (a.silence.length>30?'<p class="note">Showing first 30 of '+a.silence.length+' silence parts.</p>':"");
+  }else{
+    sc.classList.remove("hidden");
+    $("silBody").innerHTML='<p class="note">No silence part of half a second or more at this threshold.</p>';
+  }
+}
+function drawWave(a){
+  var cv=$("wave"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var cs=getComputedStyle(document.documentElement);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=cs.getPropertyValue("--sil").trim()||"#3a4658";
+  a.silence.forEach(function(s){ctx.fillRect(s.start/a.duration*W,0,Math.max(2,(s.end-s.start)/a.duration*W),H);});
+  var peaks=waveformPeaks(state.channels,W);
+  ctx.fillStyle=cs.getPropertyValue("--wave").trim()||"#5ec8e6";
+  for(var x=0;x<W;x++){var h=Math.max(1,peaks[x]*(H-8));ctx.fillRect(x,(H-h)/2,1,h);}
+  ctx.fillStyle=cs.getPropertyValue("--acc").trim()||"#f5a623";
+  var py=(H-Math.min(1,a.peak)*(H-8))/2;
+  ctx.fillRect(0,py,W,1);ctx.fillRect(0,H-py,W,1);
+}
+function remember(){
+  try{
+    var list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-loud-recent")||"[]"));
+    list.unshift({name:state.name,loudness:state.analysis.loudness,peakDb:state.analysis.peakDb,
+      duration:state.analysis.duration,when:new Date().toISOString().slice(0,10)});
+    localStorage.setItem("dtz-loud-recent",JSON.stringify(sanitizeRecent(list)));
+  }catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=[];
+  try{list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-loud-recent")||"[]"));}catch(e){}
+  if(!list.length){$("recentCard").classList.add("hidden");return;}
+  $("recentCard").classList.remove("hidden");
+  $("recentBody").innerHTML="<table><tr><th>File</th><th>Loudness</th><th>Peak</th><th>Length</th><th>Date</th></tr>"+
+    list.map(function(x){return "<tr><td>"+esc(x.name)+"</td><td>"+fmtDb(x.loudness)+" LUFS</td><td>"+(x.peakDb===null?"-":fmtDb(x.peakDb)+" dB")+"</td><td>"+fmtTime(x.duration)+"</td><td>"+esc(x.when)+"</td></tr>";}).join("")+"</table>";
+}
+function setAudio(name,channels,sampleRate,url){
+  state.name=name;state.channels=channels;state.sampleRate=sampleRate;
+  if(state.url)URL.revokeObjectURL(state.url);
+  state.url=url||null;
+  if(state.audio){state.audio.pause();state.audio=null;$("playBtn").textContent="Play";}
+  render();remember();
+  toast("Checked: "+name);
+}
+function loadFile(f){
+  if(!f)return;
+  if(f.size>80*1024*1024){msg("That file is over 80 MB. Try a shorter clip or an MP3 version.");return;}
+  msg("Reading "+f.name+" ...");
+  f.arrayBuffer().then(function(buf){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){msg("This browser cannot decode audio. Try Chrome.");return;}
+    var ctx=new AC();
+    return ctx.decodeAudioData(buf).then(function(ab){
+      var chans=[];
+      for(var c=0;c<ab.numberOfChannels;c++)chans.push(ab.getChannelData(c).slice());
+      setAudio(f.name,chans,ab.sampleRate,URL.createObjectURL(f));
+      ctx.close();
+    });
+  }).catch(function(){msg("Could not read that file. It may be a video or a damaged audio file — try MP3, WAV, M4A or OGG.");});
+}
+$("drop").addEventListener("click",function(){$("file").click();});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+$("file").addEventListener("change",function(){loadFile(this.files[0]);this.value="";});
+["dragover","dragenter"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.remove("over");});});
+$("drop").addEventListener("drop",function(e){loadFile(e.dataTransfer.files[0]);});
+$("sampleBtn").addEventListener("click",function(){
+  var sr=44100, chans=makeSample(sr);
+  var blob=new Blob([encodeWav(chans,sr,0)],{type:"audio/wav"});
+  setAudio("Sample sound (quiet parts, one clipped burst, silence at both ends)",chans,sr,URL.createObjectURL(blob));
+});
+$("target").addEventListener("change",render);
+$("silDb").addEventListener("input",function(){$("silDbVal").textContent=this.value;render();});
+function download(buf,suffix){
+  var base=state.name.replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim()||"audio";
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+  a.download=base+"-"+suffix+".wav";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+$("normBtn").addEventListener("click",function(){
+  if(!state.analysis)return;
+  var plan=gainPlan(state.analysis,target());
+  download(encodeWav(state.channels,state.sampleRate,plan.gainDb),"normalized");
+  toast("Normalized WAV downloaded ("+(plan.gainDb>=0?"+":"")+fmtDb(plan.gainDb)+" dB).");
+});
+$("trimBtn").addEventListener("click",function(){
+  if(!state.analysis)return;
+  var a=state.analysis, start=a.leadSilence>0.15?a.leadSilence-0.1:0;
+  var end=a.trailSilence>0.15?a.duration-a.trailSilence+0.1:a.duration;
+  if(end-start<0.2){msg("Trimming would leave almost nothing — the file is nearly all silence.");return;}
+  download(encodeWav(state.channels,state.sampleRate,0,start,end),"trimmed");
+  toast("Trimmed WAV downloaded. New length about "+fmtTime(end-start)+".");
+});
+$("playBtn").addEventListener("click",function(){
+  if(!state.url){msg("Nothing to play yet.");return;}
+  if(state.audio&&!state.audio.paused){state.audio.pause();this.textContent="Play";return;}
+  if(!state.audio){state.audio=new Audio(state.url);state.audio.addEventListener("ended",function(){$("playBtn").textContent="Play";});}
+  state.audio.play();this.textContent="Pause";
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!state.analysis)return;
+  var text=reportText(state.name,state.analysis,target());
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Report copied.");},function(){msg(text);});
+  }else msg(text);
+});
+$("waBtn").addEventListener("click",function(){
+  if(!state.analysis)return;
+  window.open("https://wa.me/?text="+encodeURIComponent(reportText(state.name,state.analysis,target())),"_blank","noopener");
+});
+var clearArm=false;
+$("clearRecent").addEventListener("click",function(){
+  if(!clearArm){clearArm=true;this.textContent="Tap again to clear";return;}
+  try{localStorage.removeItem("dtz-loud-recent");}catch(e){}
+  clearArm=false;this.textContent="Clear recent checks";renderRecent();
+});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
