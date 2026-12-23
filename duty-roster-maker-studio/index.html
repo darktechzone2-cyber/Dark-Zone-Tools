@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duty Roster Maker Online Free - Staff Shift Schedule Generator | Dark Tech Zone</title>
+<meta name="description" content="Make a fair staff duty roster free in your browser: day and night shift rotation for guards, shops, clinics and teams, rest-day rules, WhatsApp sharing, CSV and print. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/duty-roster-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Duty Roster Maker Online Free | Dark Tech Zone">
+<meta property="og:description" content="Fair day and night shift roster for your team in seconds. Rest rules, swap shifts, send on WhatsApp. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/duty-roster-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Duty Roster Maker Studio","url":"https://www.darktechzon.site/duty-roster-maker-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: roster-ledger (warm paper, deep teal signal, night ink) · signature: the roster grid itself, day cells sun-tinted and night cells ink-tinted · stamp 2026-12-23 */
+/* critique: one job per screen, verdict first, grid is the product, no invented metrics */
+/* waive: splash snippet colours live outside tokens (shared DTZ splash, injected verbatim) */
+:root{--bg:#f4f1e8;--panel:#fffdf7;--panel2:#efe9da;--ink:#1d2422;--mut:#5d6a64;--line:#d9d2bf;--acc:#0b6e5d;--acc-ink:#f2fff9;--day:#fdf3d8;--day-line:#e3c96b;--night:#22304a;--night-ink:#dbe7ff;--good:#177245;--warn:#9a6206;--bad:#b3261e;--chip:#e7f2ee;--sel:#0b6e5d;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:50%}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.card h2{font-size:19px;margin:0 0 4px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{font-size:14px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
+textarea{font-family:var(--mono);font-size:13.5px;min-height:118px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:720px){.grid2,.grid4{grid-template-columns:1fr 1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:opacity .15s ease,transform .15s ease}
+button:hover{opacity:.88}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14.5px}
+.check input{width:auto}
+.verdict{font-size:19px;font-weight:700;margin:0}
+.verdict-sub{color:var(--mut);margin:4px 0 0}
+.warnbox{border:1px solid var(--day-line);background:var(--day);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14.5px;display:none}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font-weight:700}
+td.date{white-space:nowrap;font-weight:600}
+td.date small{display:block;color:var(--mut);font-weight:400}
+td.daycell{background:var(--day)}
+td.nightcell{background:var(--night);color:var(--night-ink)}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 3px 2px 0;cursor:pointer;font-size:13.5px;color:var(--ink)}
+td.nightcell .chip{background:var(--panel);color:var(--ink)}
+.chip.sel{background:var(--sel);color:var(--acc-ink);border-color:var(--sel)}
+.empty{color:var(--bad);font-weight:700;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--panel2);border-radius:10px;padding:12px}
+.stat b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:13px}
+.personrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
+.personrow:last-child{border-bottom:none}
+.personrow .nums{color:var(--mut);font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{color:var(--mut);font-size:13.5px;margin-top:26px}
+footer a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:var(--panel)}#setupCard,#actionsCard,#toast,header .sub{display:none}.card{border:none;margin-top:6px;padding:6px}.tablewrap{overflow:visible}table{min-width:0;font-size:12px}.chip{cursor:default}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>Duty Roster Maker</h1>
+<p class="sub">Fair day and night shift roster for guards, shops, clinics and teams. Rest rules built in, swap any two shifts, send it on WhatsApp. Free, no signup, data stays in your browser.</p>
+</div>
+</header>
+
+<section class="card" id="setupCard">
+<h2>1. Your team and shifts</h2>
+<p class="hint">One person per line: <b>Name | phone | off:Sun</b> - phone and off-day are optional. Off-days use Sun Mon Tue Wed Thu Fri Sat.</p>
+<label for="teamName">Team / place name</label>
+<input id="teamName" type="text" placeholder="e.g. Ahmed Security - Main Gate">
+<label for="staff">Staff list</label>
+<textarea id="staff" spellcheck="false" placeholder="Ali Raza | 0300-1234567&#10;Bilal Ahmed | 0321-7654321 | off:Fri&#10;Usman Tariq"></textarea>
+<div class="grid2">
+<div><label for="preset">Shift pattern</label>
+<select id="preset">
+<option value="12h">12-hour: Day + Night</option>
+<option value="8h">8-hour: Morning + Evening + Night</option>
+<option value="day">Day only (one shift)</option>
+<option value="custom">Custom shifts (write below)</option>
+</select></div>
+<div><label for="perShift">People needed per shift</label>
+<select id="perShift"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+</div>
+<div id="customWrap" style="display:none">
+<label for="customShifts">Custom shifts - one per line: Name | 07:00-19:00 | night (write night only for night shifts)</label>
+<textarea id="customShifts" spellcheck="false" style="min-height:76px">Day | 07:00-19:00
+Night | 19:00-07:00 | night</textarea>
+</div>
+<div class="grid4">
+<div><label for="startDate">Start date</label><input id="startDate" type="date"></div>
+<div><label for="days">Days</label><select id="days"><option>7</option><option selected>14</option><option>28</option><option>30</option></select></div>
+<div><label for="maxConsec">Max duty days in a row</label><select id="maxConsec"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+<div><label for="seed">Shuffle seed (same seed = same roster)</label><input id="seed" type="text" value="darktechzone"></div>
+</div>
+<label class="check"><input id="restAfterNight" type="checkbox" checked> Rest rule: no day duty right after a night duty</label>
+<div class="row">
+<button class="primary" id="makeBtn" type="button">Make roster</button>
+<button id="sampleBtn" type="button">Load sample team</button>
+<button id="clearBtn" class="danger" type="button">Clear all</button>
+</div>
+<p class="hint" id="msg" style="margin-top:10px"></p>
+</section>
+
+<section class="card" id="resultCard" style="display:none">
+<h2>2. Your roster</h2>
+<p class="verdict" id="verdict"></p>
+<p class="verdict-sub" id="verdictSub"></p>
+<div class="warnbox" id="warnBox"></div>
+<p class="hint" style="margin-top:12px">Tip: tap one name, then tap another name to swap their shifts.</p>
+<div class="tablewrap"><table id="rosterTable" aria-label="Duty roster"></table></div>
+<div class="stats" id="stats"></div>
+<h2 style="margin-top:20px">Fairness per person</h2>
+<div id="people"></div>
+</section>
+
+<section class="card" id="actionsCard" style="display:none">
+<h2>3. Share and save</h2>
+<div class="grid2">
+<div><label for="personSel">Send one person their own duties</label><select id="personSel"></select></div>
+<div><label>&nbsp;</label><div class="row" style="margin-top:0">
+<button id="personCopyBtn" type="button">Copy their duties</button>
+<button id="personWaBtn" type="button">WhatsApp them</button>
+</div></div>
+</div>
+<div class="row">
+<button class="primary" id="copyBtn" type="button">Copy full roster</button>
+<button id="waBtn" type="button">Share on WhatsApp</button>
+<button id="csvBtn" type="button">Download CSV</button>
+<button id="printBtn" type="button">Print roster</button>
+<button id="backupBtn" type="button">Download backup</button>
+<button id="restoreBtn" type="button">Restore backup</button>
+<input id="restoreFile" type="file" accept=".json,application/json" style="display:none">
+</div>
+<p class="hint" style="margin-top:12px">Honest limits: this makes the roster and the messages - it does not send anything by itself, and it lives in this browser only. Download a backup if the roster matters. Always read the final roster once before sending it to your team.</p>
+</section>
+
+<footer>Made by <a href="https://www.darktechzon.site/">Dark Tech Zone</a> - free tools, no signup. Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script id="core">
+"use strict";
+var DAYNAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function hashSeed(s){s=String(s||"");var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var a=hashSeed(seed)||1;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function parseStaff(text){
+  var out=[],errors=[],seen={};
+  String(text||"").split(/\r?\n/).forEach(function(line,idx){
+    line=line.trim();if(!line)return;
+    var parts=line.split("|").map(function(p){return p.trim();});
+    var name=parts[0];
+    if(!name){errors.push("Line "+(idx+1)+": name is missing.");return;}
+    var key=name.toLowerCase();
+    if(seen[key]){errors.push("Line "+(idx+1)+": "+name+" is already in the list, skipped.");return;}
+    seen[key]=1;
+    var phone="",off=[];
+    parts.slice(1).forEach(function(p){
+      if(/^off:/i.test(p)){p.slice(4).split(/[,\s]+/).forEach(function(d){var m=DAYNAMES.findIndex(function(x){return x.toLowerCase()===d.slice(0,3).toLowerCase();});if(m>=0&&off.indexOf(m)<0)off.push(m);});}
+      else if(p)phone=p;
+    });
+    out.push({name:name,phone:phone,off:off});
+  });
+  return{staff:out.slice(0,60),errors:errors};
+}
+function presetShifts(key){
+  if(key==="8h")return[{name:"Morning",time:"07:00-15:00",night:false},{name:"Evening",time:"15:00-23:00",night:false},{name:"Night",time:"23:00-07:00",night:true}];
+  if(key==="day")return[{name:"Day",time:"09:00-17:00",night:false}];
+  return[{name:"Day",time:"07:00-19:00",night:false},{name:"Night",time:"19:00-07:00",night:true}];
+}
+function parseShifts(text){
+  var out=[],errors=[];
+  String(text||"").split(/\r?\n/).forEach(function(line,idx){
+    line=line.trim();if(!line)return;
+    var parts=line.split("|").map(function(p){return p.trim();});
+    if(!parts[0]){errors.push("Shift line "+(idx+1)+": name is missing.");return;}
+    out.push({name:parts[0].slice(0,24),time:(parts[1]||"").slice(0,20),night:/night/i.test(parts[2]||"")});
+  });
+  return{shifts:out.slice(0,4),errors:errors};
+}
+function addDaysISO(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function weekdayOf(iso){return new Date(iso+"T12:00:00").getDay();}
+function fmtDate(iso){var d=new Date(iso+"T12:00:00");var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return DAYNAMES[d.getDay()]+" "+d.getDate()+" "+mon[d.getMonth()];}
+function clampInt(v,lo,hi,dflt){v=parseInt(v,10);if(isNaN(v))v=dflt;return Math.max(lo,Math.min(hi,v));}
+/* Fair greedy rotation: least duties first, nights balanced, rest rules hard. */
+function makeRoster(opts){
+  var staff=opts.staff,shifts=opts.shifts;
+  var days=clampInt(opts.days,1,31,14),per=clampInt(opts.perShift,1,6,1);
+  var maxConsec=clampInt(opts.maxConsec,1,14,5);
+  var restAfterNight=opts.restAfterNight!==false;
+  var rand=rng(opts.seed||"dtz");
+  var order=staff.map(function(_,i){return i;});
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var tmp=order[i];order[i]=order[j];order[j]=tmp;}
+  var tie={};order.forEach(function(idx,pos){tie[idx]=pos;});
+  var total=staff.map(function(){return 0;}),nights=staff.map(function(){return 0;});
+  var consec=staff.map(function(){return 0;}),lastNight=staff.map(function(){return -9;});
+  var grid=[],unfilled=0;
+  for(var d=0;d<days;d++){
+    var iso=addDaysISO(opts.startISO,d),wd=weekdayOf(iso);
+    var workedToday={},row=[];
+    /* fill night shifts first so rest rule protects the next morning */
+    var shiftOrder=shifts.map(function(s,si){return si;}).sort(function(a,b){return (shifts[b].night?1:0)-(shifts[a].night?1:0);});
+    var cells=shifts.map(function(){return [];});
+    shiftOrder.forEach(function(si){
+      var shift=shifts[si];
+      for(var slot=0;slot<per;slot++){
+        var best=-1,bestKey=null;
+        for(var p=0;p<staff.length;p++){
+          if(workedToday[p])continue;
+          if(staff[p].off.indexOf(wd)>=0)continue;
+          if(consec[p]>=maxConsec)continue;
+          if(restAfterNight&&!shift.night&&lastNight[p]===d-1)continue;
+          var key=[total[p],shift.night?nights[p]:0,tie[p]];
+          if(bestKey===null||key[0]<bestKey[0]||(key[0]===bestKey[0]&&(key[1]<bestKey[1]||(key[1]===bestKey[1]&&key[2]<bestKey[2])))){best=p;bestKey=key;}
+        }
+        if(best<0){unfilled++;cells[si].push(-1);}
+        else{cells[si].push(best);workedToday[best]=1;total[best]++;if(shift.night){nights[best]++;lastNight[best]=d;}}
+      }
+    });
+    for(var p2=0;p2<staff.length;p2++)consec[p2]=workedToday[p2]?consec[p2]+1:0;
+    grid.push({iso:iso,cells:cells});
+  }
+  return{grid:grid,unfilled:unfilled,total:total,nights:nights};
+}
+function rosterStats(staff,shifts,result,days){
+  var per=staff.map(function(s,i){return{name:s.name,total:result.total[i],nights:result.nights[i],rest:days-result.total[i]};});
+  var totals=result.total.slice();
+  var spread=staff.length?Math.max.apply(null,totals)-Math.min.apply(null,totals):0;
+  var slots=days*shifts.length;
+  return{per:per,spread:spread,slots:slots,filled:slots*1,unfilled:result.unfilled};
+}
+function verdictText(team,staff,shifts,result,days){
+  var st=rosterStats(staff,shifts,result,days);
+  var head=(team?team+": ":"")+days+"-day roster for "+staff.length+" people, "+shifts.length+" shift"+(shifts.length>1?"s":"")+" a day.";
+  var fair=st.spread<=1?"Duties are balanced (difference of at most "+st.spread+").":"Duty difference between busiest and lightest is "+st.spread+" - add people or allow more days in a row to balance it.";
+  var gap=result.unfilled>0?" "+result.unfilled+" slot"+(result.unfilled>1?"s are":" is")+" EMPTY - not enough people for the rules.":" Every slot is filled.";
+  return head+" "+fair+gap;
+}
+function rosterText(team,staff,shifts,result){
+  var lines=[(team||"Duty Roster"),"Made with Dark Tech Zone Duty Roster Maker",""];
+  result.grid.forEach(function(row){
+    lines.push(fmtDate(row.iso));
+    shifts.forEach(function(s,si){
+      var names=row.cells[si].map(function(p){return p<0?"EMPTY":staff[p].name;});
+      lines.push("  "+s.name+(s.time?" ("+s.time+")":"")+": "+names.join(", "));
+    });
+  });
+  lines.push("","darktechzon.site/duty-roster-maker-studio");
+  return lines.join("\n");
+}
+function personText(team,staff,shifts,result,idx){
+  var lines=["Assalam o Alaikum "+staff[idx].name+", your duties"+(team?" at "+team:"")+":"];
+  var count=0;
+  result.grid.forEach(function(row){
+    shifts.forEach(function(s,si){
+      if(row.cells[si].indexOf(idx)>=0){lines.push(fmtDate(row.iso)+" - "+s.name+(s.time?" ("+s.time+")":""));count++;}
+    });
+  });
+  if(!count)lines.push("No duties in this roster.");
+  lines.push("Total: "+count+" duties. Please reply to confirm.");
+  return lines.join("\n");
+}
+function csvText(staff,shifts,result){
+  function esc(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  var lines=["Date,Weekday,"+shifts.map(function(s){return esc(s.name+(s.time?" "+s.time:""));}).join(",")];
+  result.grid.forEach(function(row){
+    var cells=shifts.map(function(s,si){return esc(row.cells[si].map(function(p){return p<0?"EMPTY":staff[p].name;}).join(" + "));});
+    lines.push([row.iso,DAYNAMES[weekdayOf(row.iso)]].concat(cells).join(","));
+  });
+  return lines.join("\n");
+}
+function waNumber(phone){
+  var d=String(phone||"").replace(/\D/g,"");
+  if(d.indexOf("0092")===0)d=d.slice(2);
+  else if(d.indexOf("0")===0)d="92"+d.slice(1);
+  if(d.length<10||d.length>15)return "";
+  return d;
+}
+function swapCells(result,a,b){
+  /* a,b = {day,shift,slot}; returns error string or "" */
+  var pa=result.grid[a.day].cells[a.shift][a.slot];
+  var pb=result.grid[b.day].cells[b.shift][b.slot];
+  if(pa===pb)return "That is the same person.";
+  function clash(person,day,ignoreShift,ignoreSlot){
+    if(person<0)return false;
+    return result.grid[day].cells.some(function(cell,si){return cell.some(function(p,sl){return p===person&&!(si===ignoreShift&&sl===ignoreSlot);});});
+  }
+  if(clash(pa,b.day,b.shift,b.slot))return "Swap blocked: that person already has a duty that day.";
+  if(clash(pb,a.day,a.shift,a.slot))return "Swap blocked: that person already has a duty that day.";
+  result.grid[a.day].cells[a.shift][a.slot]=pb;
+  result.grid[b.day].cells[b.shift][b.slot]=pa;
+  return "";
+}
+function recount(staff,shifts,result){
+  result.total=staff.map(function(){return 0;});result.nights=staff.map(function(){return 0;});result.unfilled=0;
+  result.grid.forEach(function(row){shifts.forEach(function(s,si){row.cells[si].forEach(function(p){if(p<0)result.unfilled++;else{result.total[p]++;if(s.night)result.nights[p]++;}});});});
+  return result;
+}
+function sanitizeBackup(o){
+  if(!o||typeof o!=="object")return null;
+  var staff=parseStaff(String(o.staffText||"")).staff;
+  if(!staff.length)return null;
+  return{team:String(o.team||"").slice(0,80),staffText:String(o.staffText||"").slice(0,6000),
+    preset:["12h","8h","day","custom"].indexOf(o.preset)>=0?o.preset:"12h",
+    customShifts:String(o.customShifts||"").slice(0,600),
+    perShift:clampInt(o.perShift,1,4,1),days:clampInt(o.days,1,31,14),
+    maxConsec:clampInt(o.maxConsec,1,7,5),seed:String(o.seed||"darktechzone").slice(0,40),
+    startISO:/^\d{4}-\d{2}-\d{2}$/.test(o.startISO||"")?o.startISO:"",restAfterNight:o.restAfterNight!==false};
+}
+function sampleData(){
+  return{team:"Ahmed Security - Main Gate",
+    staffText:"Ali Raza | 0300-1234567\nBilal Ahmed | 0321-7654321 | off:Fri\nUsman Tariq | 0333-5550199\nHamza Sheikh | 0345-2223344 | off:Sun\nImran Khan | 0301-9998877\nShahid Mehmood | 0322-1112233",
+    preset:"12h",perShift:1,days:14,maxConsec:5,seed:"darktechzone"};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseStaff:parseStaff,presetShifts:presetShifts,parseShifts:parseShifts,addDaysISO:addDaysISO,weekdayOf:weekdayOf,fmtDate:fmtDate,makeRoster:makeRoster,rosterStats:rosterStats,verdictText:verdictText,rosterText:rosterText,personText:personText,csvText:csvText,waNumber:waNumber,swapCells:swapCells,recount:recount,sanitizeBackup:sanitizeBackup,sampleData:sampleData};}
+</script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state=null,selected=null,clearArmed=false;
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2600);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+$("startDate").value=todayISO();
+function currentShifts(){
+  if($("preset").value==="custom")return parseShifts($("customShifts").value);
+  return{shifts:presetShifts($("preset").value),errors:[]};
+}
+function saveDraft(){
+  try{localStorage.setItem("dtz-roster-draft",JSON.stringify({team:$("teamName").value,staffText:$("staff").value,preset:$("preset").value,customShifts:$("customShifts").value,perShift:$("perShift").value,days:$("days").value,maxConsec:$("maxConsec").value,seed:$("seed").value,startISO:$("startDate").value,restAfterNight:$("restAfterNight").checked}));}catch(e){}
+}
+function applyData(d){
+  $("teamName").value=d.team||"";$("staff").value=d.staffText||"";$("preset").value=d.preset||"12h";
+  if(d.customShifts)$("customShifts").value=d.customShifts;
+  $("perShift").value=String(d.perShift||1);$("days").value=String(d.days||14);
+  $("maxConsec").value=String(d.maxConsec||5);$("seed").value=d.seed||"darktechzone";
+  if(d.startISO)$("startDate").value=d.startISO;
+  $("restAfterNight").checked=d.restAfterNight!==false;
+  $("customWrap").style.display=$("preset").value==="custom"?"block":"none";
+}
+try{var draft=JSON.parse(localStorage.getItem("dtz-roster-draft")||"null");var clean=sanitizeBackup(draft);if(clean)applyData(clean);}catch(e){}
+$("preset").addEventListener("change",function(){$("customWrap").style.display=$("preset").value==="custom"?"block":"none";});
+function make(){
+  var parsed=parseStaff($("staff").value);
+  var sh=currentShifts();
+  var problems=parsed.errors.concat(sh.errors);
+  if(parsed.staff.length<2){$("msg").textContent="Add at least 2 people, one per line. "+problems.join(" ");return;}
+  if(!sh.shifts.length){$("msg").textContent="Add at least one shift.";return;}
+  var days=parseInt($("days").value,10),per=parseInt($("perShift").value,10);
+  var result=makeRoster({staff:parsed.staff,shifts:sh.shifts,startISO:$("startDate").value||todayISO(),days:days,perShift:per,maxConsec:parseInt($("maxConsec").value,10),restAfterNight:$("restAfterNight").checked,seed:$("seed").value});
+  state={team:$("teamName").value.trim(),staff:parsed.staff,shifts:sh.shifts,result:result,days:days};
+  selected=null;
+  $("msg").textContent=problems.length?problems.join(" "):"";
+  saveDraft();render();
+  $("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(){
+  if(!state)return;
+  recount(state.staff,state.shifts,state.result);
+  $("resultCard").style.display="block";$("actionsCard").style.display="block";
+  var v=verdictText(state.team,state.staff,state.shifts,state.result,state.days);
+  $("verdict").textContent=v;
+  $("verdictSub").textContent="Tap two names to swap their shifts. Same seed always makes the same roster.";
+  var wb=$("warnBox");
+  if(state.result.unfilled>0){wb.style.display="block";wb.textContent="Warning: "+state.result.unfilled+" slot(s) are empty. Add more people, reduce people per shift, or allow more duty days in a row.";}
+  else wb.style.display="none";
+  var html="<tr><th>Date</th>"+state.shifts.map(function(s){return "<th>"+esc(s.name)+(s.time?"<br><small>"+esc(s.time)+"</small>":"")+"</th>";}).join("")+"</tr>";
+  state.result.grid.forEach(function(row,d){
+    html+='<tr><td class="date">'+esc(fmtDate(row.iso))+"<small>"+esc(row.iso)+"</small></td>";
+    state.shifts.forEach(function(s,si){
+      html+='<td class="'+(s.night?"nightcell":"daycell")+'">';
+      row.cells[si].forEach(function(p,slot){
+        if(p<0)html+='<span class="empty">EMPTY</span> ';
+        else{
+          var sel=selected&&selected.day===d&&selected.shift===si&&selected.slot===slot;
+          html+='<button type="button" class="chip'+(sel?" sel":"")+'" data-d="'+d+'" data-s="'+si+'" data-slot="'+slot+'">'+esc(state.staff[p].name)+"</button>";
+        }
+      });
+      html+="</td>";
+    });
+    html+="</tr>";
+  });
+  $("rosterTable").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(ch){
+    ch.addEventListener("click",function(){
+      var cell={day:+ch.getAttribute("data-d"),shift:+ch.getAttribute("data-s"),slot:+ch.getAttribute("data-slot")};
+      if(!selected){selected=cell;render();toast("Now tap the name to swap with.");return;}
+      if(selected.day===cell.day&&selected.shift===cell.shift&&selected.slot===cell.slot){selected=null;render();return;}
+      var err=swapCells(state.result,selected,cell);
+      selected=null;render();
+      toast(err||"Shifts swapped.");
+    });
+  });
+  var st=rosterStats(state.staff,state.shifts,state.result,state.days);
+  var filled=state.days*state.shifts.length*state.result.grid[0].cells[0].length-state.result.unfilled;
+  $("stats").innerHTML=
+    '<div class="stat"><b>'+state.staff.length+"</b><span>people</span></div>"+
+    '<div class="stat"><b>'+filled+"</b><span>duties filled</span></div>"+
+    '<div class="stat"><b>'+state.result.unfilled+"</b><span>empty slots</span></div>"+
+    '<div class="stat"><b>'+st.spread+"</b><span>duty difference (fairness)</span></div>";
+  $("people").innerHTML=st.per.map(function(p){
+    return '<div class="personrow"><span><b>'+esc(p.name)+'</b></span><span class="nums">'+p.total+" duties · "+p.nights+" nights · "+p.rest+" rest days</span></div>";
+  }).join("");
+  $("personSel").innerHTML=state.staff.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+"</option>";}).join("");
+}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg);},function(){fallbackCopy(t,msg);});}
+  else fallbackCopy(t,msg);
+}
+function fallbackCopy(t,msg){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg);}catch(e){toast("Copy failed - select and copy manually.");}ta.remove();}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+$("makeBtn").addEventListener("click",make);
+$("sampleBtn").addEventListener("click",function(){var s=sampleData();s.startISO=todayISO();s.restAfterNight=true;applyData(s);make();toast("Sample team loaded - 6 guards, 12-hour shifts.");});
+$("clearBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;$("clearBtn").textContent="Tap again to clear everything";setTimeout(function(){clearArmed=false;$("clearBtn").textContent="Clear all";},3500);return;}
+  clearArmed=false;$("clearBtn").textContent="Clear all";
+  applyData({team:"",staffText:"",preset:"12h",perShift:1,days:14,maxConsec:5,seed:"darktechzone",startISO:todayISO(),restAfterNight:true});
+  state=null;$("resultCard").style.display="none";$("actionsCard").style.display="none";$("msg").textContent="";
+  try{localStorage.removeItem("dtz-roster-draft");}catch(e){}
+  toast("Cleared.");
+});
+$("copyBtn").addEventListener("click",function(){if(state)copyText(rosterText(state.team,state.staff,state.shifts,state.result),"Full roster copied.");});
+$("waBtn").addEventListener("click",function(){if(state)window.open("https://wa.me/?text="+encodeURIComponent(rosterText(state.team,state.staff,state.shifts,state.result)),"_blank");});
+$("personCopyBtn").addEventListener("click",function(){if(state)copyText(personText(state.team,state.staff,state.shifts,state.result,+$("personSel").value),"Their duties copied.");});
+$("personWaBtn").addEventListener("click",function(){
+  if(!state)return;var i=+$("personSel").value;var num=waNumber(state.staff[i].phone);
+  var text=encodeURIComponent(personText(state.team,state.staff,state.shifts,state.result,i));
+  window.open(num?"https://wa.me/"+num+"?text="+text:"https://wa.me/?text="+text,"_blank");
+  if(!num)toast("No valid phone for "+state.staff[i].name+" - pick the chat yourself.");
+});
+$("csvBtn").addEventListener("click",function(){if(state){download("duty-roster.csv",csvText(state.staff,state.shifts,state.result),"text/csv");toast("CSV downloaded.");}});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("backupBtn").addEventListener("click",function(){
+  download("duty-roster-backup.json",JSON.stringify({team:$("teamName").value,staffText:$("staff").value,preset:$("preset").value,customShifts:$("customShifts").value,perShift:$("perShift").value,days:$("days").value,maxConsec:$("maxConsec").value,seed:$("seed").value,startISO:$("startDate").value,restAfterNight:$("restAfterNight").checked},null,2),"application/json");
+  toast("Backup downloaded.");
+});
+$("restoreBtn").addEventListener("click",function(){$("restoreFile").click();});
+$("restoreFile").addEventListener("change",function(){
+  var f=$("restoreFile").files[0];if(!f)return;
+  f.text().then(function(t){
+    var clean=null;try{clean=sanitizeBackup(JSON.parse(t));}catch(e){}
+    if(!clean){toast("That backup file is not valid.");return;}
+    applyData(clean);make();toast("Backup restored.");
+  });
+});
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
