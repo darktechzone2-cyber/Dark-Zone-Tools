@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Search Puzzle Maker Online Free — Printable with Answer Key | Dark Tech Zone</title>
+<meta name="description" content="Make a printable word search puzzle free in your browser. Type your words or pick a theme, choose grid size and difficulty, play it on screen, print the worksheet and answer key. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/word-search-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Word Search Puzzle Maker Online Free | Dark Tech Zone">
+<meta property="og:description" content="Your words become a printable word search puzzle with an answer key in seconds. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/word-search-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Word Search Studio","url":"https://www.darktechzon.site/word-search-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf7;--ink:#1c2430;--mut:#68707d;--line:#e3ddcf;--acc:#0b6e4f;--acc2:#b7791f;--found:#ffe9a8;--sel:#bfe3d4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;gap:14px;align-items:center;margin:8px 0 4px}
+header img{width:52px;height:52px;border-radius:50%}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;margin:0;letter-spacing:.2px}
+.sub{color:var(--mut);margin:4px 0 18px;line-height:1.55;max-width:720px}
+.grid2{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(60,50,20,.06)}
+label{font-weight:600;font-size:13.5px;display:block;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],textarea,select{width:100%;padding:11px 12px;font-size:15px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:150px;resize:vertical;line-height:1.5;text-transform:uppercase}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;cursor:pointer;font-weight:600}
+.btn:hover{background:#095c42}.btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.small{padding:7px 12px;font-size:13px}
+.note{color:var(--mut);font-size:13px;line-height:1.6}
+#msg{font-size:13.5px;margin-top:10px;color:#9a3412;font-weight:600;min-height:18px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 18px;text-align:center}
+.sheet h2{font-family:Georgia,serif;margin:0 0 2px;font-size:23px}
+.sheet .meta{color:var(--mut);font-size:13px;margin-bottom:14px}
+#board{display:grid;gap:0;margin:0 auto;width:min(100%,560px);aspect-ratio:1;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;border:1px solid #efe9da;cursor:pointer;background:#fff}
+.cell:hover{background:#f3efe2}.cell.sel{background:var(--sel)}.cell.found{background:var(--found)}
+.cell.key{background:#fde68a}
+#words{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:1px}
+#words span.done{text-decoration:line-through;color:var(--mut)}
+#status{font-weight:700;margin-top:12px}
+h3{font-size:16px;margin:0 0 8px}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
+footer a{color:var(--acc)}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.noprint{display:none!important}.wrap{padding:0}.grid2{display:block}.sheet{border:0;box-shadow:none}.cell{cursor:default}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div><h1>DTZ Word Search Studio</h1></div>
+</header>
+<p class="sub">Type your own words — or pick a ready theme — and get a clean printable word search worksheet with an answer key. Play it right here on screen, print it for class or home, or share the link. Free, no signup, nothing is uploaded.</p>
+
+<div class="grid2">
+<div class="card noprint">
+<label for="title">Puzzle title</label>
+<input type="text" id="title" value="Animal Word Search" maxlength="60">
+<label for="wordsIn">Words (one per line, letters only)</label>
+<textarea id="wordsIn" spellcheck="false"></textarea>
+<div class="chips" id="themes"></div>
+<label for="size">Grid size</label>
+<select id="size"><option value="10">10 x 10 — small</option><option value="12" selected>12 x 12 — classic</option><option value="15">15 x 15 — large</option><option value="18">18 x 18 — extra large</option></select>
+<label for="level">Difficulty</label>
+<select id="level"><option value="easy">Easy — across and down only</option><option value="medium" selected>Medium — adds diagonals</option><option value="hard">Hard — adds backwards words</option></select>
+<div class="row"><button class="btn" id="make">Make puzzle</button><button class="btn ghost" id="shuffle">New layout</button></div>
+<div id="msg"></div>
+<p class="note">Words longer than the grid, duplicates and words under 3 letters are skipped and reported. Everything is generated in your browser.</p>
+</div>
+
+<div>
+<div class="sheet" id="sheet">
+<h2 id="sheetTitle">Animal Word Search</h2>
+<div class="meta" id="sheetMeta">Find all the hidden words.</div>
+<div id="board" aria-label="Word search grid"></div>
+<div id="words"></div>
+<div id="status" class="noprint"></div>
+</div>
+<div class="row noprint">
+<button class="btn small" id="printBtn">Print worksheet</button>
+<button class="btn small ghost" id="keyBtn">Show answer key</button>
+<button class="btn small ghost" id="pngBtn">Download PNG</button>
+<button class="btn small ghost" id="shareBtn">Copy share link</button>
+<button class="btn small ghost" id="hintBtn">Hint</button>
+</div>
+<p class="note noprint" style="margin-top:12px">How to play: tap the first letter of a word, then tap its last letter. Correct words stay highlighted. Teachers: print the worksheet, then use <b>Show answer key</b> and print again for the solved copy.</p>
+</div>
+</div>
+
+<div class="card noprint" style="margin-top:16px">
+<h3>Good uses</h3>
+<p class="note">Classroom worksheets and homework, spelling practice with this week's word list, kids' activity sheets for travel, party and mehndi games with family names, and printable puzzle pages for a book or channel. One link carries the whole puzzle — send it on WhatsApp and it opens ready to play.</p>
+</div>
+<footer>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a> — Learn. Build. Secure.</footer>
+</div>
+
+<script>
+//CORE START
+var THEMES={
+ Animals:["ELEPHANT","TIGER","GIRAFFE","PENGUIN","DOLPHIN","KANGAROO","OCTOPUS","BUTTERFLY","CHEETAH","ZEBRA","PANDA","EAGLE"],
+ Pakistan:["KARACHI","LAHORE","ISLAMABAD","PUNJAB","SINDH","QUETTA","PESHAWAR","MULTAN","FAISALABAD","RAWALPINDI","HYDERABAD","SIALKOT"],
+ Technology:["COMPUTER","INTERNET","KEYBOARD","SOFTWARE","BROWSER","PASSWORD","WEBSITE","ANDROID","LAPTOP","CAMERA","PRINTER","NETWORK"],
+ School:["PENCIL","NOTEBOOK","TEACHER","LIBRARY","SCIENCE","HISTORY","GEOGRAPHY","HOMEWORK","CLASSROOM","EXAM","READING","WRITING"],
+ Fruits:["MANGO","BANANA","ORANGE","APPLE","GRAPES","PEACH","MELON","GUAVA","PAPAYA","CHERRY","LEMON","APRICOT"],
+ Space:["PLANET","ROCKET","GALAXY","ASTRONAUT","TELESCOPE","COMET","ORBIT","ECLIPSE","SATURN","JUPITER","METEOR","UNIVERSE"]
+};
+function parseWords(text,size){
+ var seen={},ok=[],skipped=[];
+ String(text||"").split(/[\n,;]+/).forEach(function(raw){
+  var w=raw.toUpperCase().replace(/[^A-Z]/g,"");
+  if(!w)return;
+  if(w.length<3){skipped.push(w+" (too short)");return;}
+  if(w.length>size){skipped.push(w+" (longer than grid)");return;}
+  if(seen[w]){skipped.push(w+" (duplicate)");return;}
+  seen[w]=1;ok.push(w);
+ });
+ return{words:ok,skipped:skipped};
+}
+function dirsFor(level){
+ var d=[[0,1],[1,0]];
+ if(level==="medium"||level==="hard")d.push([1,1],[1,-1]);
+ if(level==="hard")d.push([0,-1],[-1,0],[-1,-1],[-1,1]);
+ return d;
+}
+function generatePuzzle(words,size,level,rng){
+ rng=rng||Math.random;
+ var dirs=dirsFor(level),sorted=words.slice().sort(function(a,b){return b.length-a.length;});
+ for(var attempt=0;attempt<60;attempt++){
+  var grid=[],r,c;
+  for(r=0;r<size;r++){grid.push([]);for(c=0;c<size;c++)grid[r].push("");}
+  var placed=[],failed=false;
+  for(var wi=0;wi<sorted.length;wi++){
+   var w=sorted[wi],done=false;
+   for(var t=0;t<300&&!done;t++){
+    var d=dirs[Math.floor(rng()*dirs.length)];
+    var r0=Math.floor(rng()*size),c0=Math.floor(rng()*size);
+    var r1=r0+d[0]*(w.length-1),c1=c0+d[1]*(w.length-1);
+    if(r1<0||r1>=size||c1<0||c1>=size)continue;
+    var fits=true;
+    for(var i=0;i<w.length;i++){var ch=grid[r0+d[0]*i][c0+d[1]*i];if(ch&&ch!==w[i]){fits=false;break;}}
+    if(!fits)continue;
+    var cells=[];
+    for(i=0;i<w.length;i++){var rr=r0+d[0]*i,cc=c0+d[1]*i;grid[rr][cc]=w[i];cells.push([rr,cc]);}
+    placed.push({word:w,cells:cells});done=true;
+   }
+   if(!done){failed=true;break;}
+  }
+  if(failed)continue;
+  var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for(r=0;r<size;r++)for(c=0;c<size;c++)if(!grid[r][c])grid[r][c]=letters[Math.floor(rng()*26)];
+  placed.sort(function(a,b){return words.indexOf(a.word)-words.indexOf(b.word);});
+  return{grid:grid,placed:placed,size:size};
+ }
+ return null;
+}
+function lineCells(a,b){
+ var dr=b[0]-a[0],dc=b[1]-a[1];
+ if(dr===0&&dc===0)return[a];
+ if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;
+ var steps=Math.max(Math.abs(dr),Math.abs(dc)),sr=dr===0?0:dr/Math.abs(dr),sc=dc===0?0:dc/Math.abs(dc),out=[];
+ for(var i=0;i<=steps;i++)out.push([a[0]+sr*i,a[1]+sc*i]);
+ return out;
+}
+function matchWord(placed,cells){
+ if(!cells)return null;
+ var key=cells.map(function(x){return x.join(",");}).join("|");
+ var rev=cells.slice().reverse().map(function(x){return x.join(",");}).join("|");
+ for(var i=0;i<placed.length;i++){
+  var k=placed[i].cells.map(function(x){return x.join(",");}).join("|");
+  if(k===key||k===rev)return placed[i].word;
+ }
+ return null;
+}
+function encodeShare(title,words,size,level){
+ return btoa(unescape(encodeURIComponent(JSON.stringify({t:title,w:words,s:size,l:level}))));
+}
+function decodeShare(s){
+ try{var o=JSON.parse(decodeURIComponent(escape(atob(s))));
+  if(!o||!Array.isArray(o.w))return null;return o;}catch(e){return null;}
+}
+//CORE END
+
+var $=function(id){return document.getElementById(id);};
+var puzzle=null,found={},selStart=null,showKey=false,startedAt=null,timer=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setTheme(name){
+ $("title").value=name+" Word Search";
+ $("wordsIn").value=THEMES[name].join("\n");
+ make();
+}
+Object.keys(THEMES).forEach(function(name){
+ var b=document.createElement("button");b.className="chip";b.textContent=name;
+ b.onclick=function(){setTheme(name);};$("themes").appendChild(b);
+});
+function make(){
+ var size=parseInt($("size").value,10),level=$("level").value;
+ var parsed=parseWords($("wordsIn").value,size);
+ if(parsed.words.length<3){$("msg").textContent="Add at least 3 valid words (3+ letters, no longer than the grid).";return;}
+ if(parsed.words.length>24){$("msg").textContent="Too many words for one puzzle — keep it to 24 or fewer.";return;}
+ var p=generatePuzzle(parsed.words,size,level);
+ if(!p){$("msg").textContent="Those words do not fit together — use a bigger grid or fewer long words.";return;}
+ puzzle=p;found={};selStart=null;showKey=false;$("keyBtn").textContent="Show answer key";
+ $("msg").textContent=parsed.skipped.length?("Skipped: "+parsed.skipped.join(", ")):"";
+ $("sheetTitle").textContent=$("title").value.trim()||"Word Search";
+ $("sheetMeta").textContent="Find all "+p.placed.length+" hidden words. Words can run "+(level==="easy"?"across and down":level==="medium"?"across, down and diagonally":"in any direction, even backwards")+".";
+ startedAt=Date.now();clearInterval(timer);
+ timer=setInterval(tick,1000);tick();render();
+}
+function tick(){
+ if(!puzzle)return;
+ var n=Object.keys(found).length,total=puzzle.placed.length;
+ var secs=startedAt?Math.floor((Date.now()-startedAt)/1000):0;
+ var mm=Math.floor(secs/60),ss=("0"+(secs%60)).slice(-2);
+ $("status").textContent=n===total?("Solved — all "+total+" words found in "+mm+":"+ss+"."):("Found "+n+" of "+total+"  ·  "+mm+":"+ss);
+ if(n===total)clearInterval(timer);
+}
+function render(){
+ var board=$("board");board.innerHTML="";
+ board.style.gridTemplateColumns="repeat("+puzzle.size+",1fr)";
+ var foundSet={},keySet={};
+ puzzle.placed.forEach(function(p){
+  if(found[p.word])p.cells.forEach(function(c){foundSet[c.join(",")]=1;});
+  if(showKey)p.cells.forEach(function(c){keySet[c.join(",")]=1;});
+ });
+ var fs=Math.max(11,Math.min(22,Math.floor(520/puzzle.size)));
+ for(var r=0;r<puzzle.size;r++)for(var c=0;c<puzzle.size;c++){
+  var d=document.createElement("div");d.className="cell";d.textContent=puzzle.grid[r][c];
+  d.style.fontSize=fs+"px";
+  if(foundSet[r+","+c])d.classList.add("found");
+  if(keySet[r+","+c])d.classList.add("key");
+  if(selStart&&selStart[0]===r&&selStart[1]===c)d.classList.add("sel");
+  (function(rr,cc){d.onclick=function(){tap(rr,cc);};})(r,c);
+  board.appendChild(d);
+ }
+ $("words").innerHTML=puzzle.placed.map(function(p){
+  return '<span class="'+(found[p.word]?"done":"")+'">'+esc(p.word)+"</span>";
+ }).join("");
+ tick();
+}
+function tap(r,c){
+ if(!selStart){selStart=[r,c];render();return;}
+ var cells=lineCells(selStart,[r,c]),w=matchWord(puzzle.placed,cells);
+ selStart=null;
+ if(w&&!found[w]){found[w]=1;}
+ render();
+}
+$("make").onclick=make;
+$("shuffle").onclick=make;
+$("printBtn").onclick=function(){window.print();};
+$("keyBtn").onclick=function(){showKey=!showKey;$("keyBtn").textContent=showKey?"Hide answer key":"Show answer key";render();};
+$("hintBtn").onclick=function(){
+ var left=puzzle.placed.filter(function(p){return !found[p.word];});
+ if(!left.length)return;
+ var p=left[Math.floor(Math.random()*left.length)];
+ $("msg").textContent="Hint: "+p.word+" starts at row "+(p.cells[0][0]+1)+", column "+(p.cells[0][1]+1)+".";
+};
+$("shareBtn").onclick=function(){
+ var size=parseInt($("size").value,10);
+ var parsed=parseWords($("wordsIn").value,size);
+ var url=location.origin+location.pathname+"#p="+encodeShare($("title").value.trim(),parsed.words,size,$("level").value);
+ function done(){$("msg").textContent="Share link copied — it opens this exact word list.";}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){prompt("Copy this link:",url);});
+ else prompt("Copy this link:",url);
+};
+$("pngBtn").onclick=function(){
+ var n=puzzle.size,cell=44,pad=30,head=90,foot=70+Math.ceil(puzzle.placed.length/4)*30;
+ var cv=document.createElement("canvas");cv.width=pad*2+cell*n;cv.height=head+cell*n+foot;
+ var x=cv.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,cv.width,cv.height);
+ x.fillStyle="#1c2430";x.textAlign="center";x.font="bold 30px Georgia,serif";
+ x.fillText($("sheetTitle").textContent,cv.width/2,48);
+ x.font="16px sans-serif";x.fillStyle="#68707d";
+ x.fillText("Find all "+puzzle.placed.length+" hidden words",cv.width/2,74);
+ x.font="bold 24px monospace";
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+  var px=pad+c*cell,py=head+r*cell;
+  x.strokeStyle="#e3ddcf";x.strokeRect(px,py,cell,cell);
+  x.fillStyle="#1c2430";x.fillText(puzzle.grid[r][c],px+cell/2,py+cell/2+8);
+ }
+ x.font="bold 17px monospace";x.fillStyle="#1c2430";
+ puzzle.placed.forEach(function(p,i){
+  x.fillText(p.word,pad+(i%4+0.5)*(cell*n/4),head+cell*n+40+Math.floor(i/4)*30);
+ });
+ var a=document.createElement("a");a.download="word-search.png";a.href=cv.toDataURL("image/png");a.click();
+};
+(function init(){
+ var m=location.hash.match(/#p=([A-Za-z0-9+/=]+)/);
+ if(m){var o=decodeShare(m[1]);
+  if(o){$("title").value=String(o.t||"Word Search").slice(0,60);
+   $("wordsIn").value=o.w.join("\n");
+   if([10,12,15,18].indexOf(o.s)>=0)$("size").value=String(o.s);
+   if(["easy","medium","hard"].indexOf(o.l)>=0)$("level").value=o.l;
+   make();return;}}
+ setTheme("Animals");
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
