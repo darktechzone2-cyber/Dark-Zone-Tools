@@ -439,9 +439,10 @@ function checkTron(hash){
     fetchJson(base+'/v1/transactions/'+hash+'/events').catch(function(){return null;}),
     fetchJson(base+'/wallet/gettransactioninfobyid?value='+hash).catch(function(){return null;}),
     fetchJson(base+'/walletsolidity/gettransactioninfobyid?value='+hash).catch(function(){return null;}),
-    fetchJson(base+'/wallet/getnowblock').catch(function(){return null;})
+    fetchJson(base+'/wallet/getnowblock').catch(function(){return null;}),
+    fetchJson(base+'/v1/contracts/'+T.TRON_USDT+'/events?event_name=Transfer&limit=1').catch(function(){return null;})
   ]).then(function(parts){
-    var events=parts[0],info=parts[1],solid=parts[2],now=parts[3];
+    var events=parts[0],info=parts[1],solid=parts[2],now=parts[3],latestEv=parts[4];
     var hasInfo=info&&info.id;
     var rawTransfers=T.parseTronEvents(events);
     if(!hasInfo&&!rawTransfers.length)return null;
@@ -456,6 +457,7 @@ function checkTron(hash){
     var block=info&&info.blockNumber?info.blockNumber:(rawTransfers[0]?rawTransfers[0].block:null);
     var ts=info&&info.blockTimeStamp?info.blockTimeStamp:(rawTransfers[0]?rawTransfers[0].ts:null);
     var nowBlock=now&&now.block_header&&now.block_header.raw_data?now.block_header.raw_data.number:null;
+    if(!nowBlock&&latestEv&&latestEv.data&&latestEv.data[0])nowBlock=latestEv.data[0].block_number;
     return {
       network:'tron',hash:hash,
       status:receipt.result==='SUCCESS'?'SUCCESS':(receipt.result?'FAILED':'SUCCESS'),
@@ -572,7 +574,7 @@ function render(result){
     [off.length?T.fmtAmount(off[0].value,off[0].decimals)+' USDT':'-', 'USDT amount'],
     [result.network==='tron'?'TRON TRC20':'BNB BEP20','Network'],
     [result.status,'Status'],
-    [result.confirmations!=null?String(result.confirmations):'-','Confirmations'],
+    [result.confirmations!=null?result.confirmations.toLocaleString():'-','Confirmations'],
     [result.ts?T.ageText(result.ts,Date.now()):'-','When']
   ];
   $('stats').innerHTML=stats.map(function(s){
