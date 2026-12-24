@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Label Maker Online Free - COD Parcel Labels with Barcode | Dark Tech Zone</title>
+<meta name="description" content="Make courier shipping labels free in your browser for online orders: sender and receiver details, COD amount, order barcode, bulk orders, 4x6 thermal and A4 print. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/shipping-label-maker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shipping Label Maker Online Free | Dark Tech Zone">
+<meta property="og:description" content="Print COD parcel labels with barcodes for your online store orders. Bulk paste, thermal and A4 sizes, dispatch list. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/shipping-label-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Shipping Label Maker Studio","url":"https://www.darktechzon.site/shipping-label-maker-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark - genre: modern-minimal - theme: dispatch-desk (kraft paper, ink navy, courier orange signal) - signature: the printable label itself, barcode-first - stamp 2026-12-24 */
+:root{--bg:#f3efe6;--panel:#fffdf8;--panel2:#ece4d3;--ink:#1c2430;--mut:#5f6a72;--line:#d8cdb4;--acc:#c2410c;--acc-ink:#fff7ed;--good:#177245;--warn:#9a6206;--bad:#b3261e;--chip:#fdeeda;--label:#ffffff;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;gap:14px;align-items:center}header img{width:52px;height:52px;border-radius:50%}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--mut);margin:6px 0 0;max-width:64ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.card h2{font-size:19px;margin:0 0 4px}.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{font-size:14px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
+textarea{font-family:var(--mono);font-size:13.5px;min-height:104px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:720px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button:hover{opacity:.88}button:active{transform:translateY(1px)}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.danger{color:var(--bad)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14.5px}.check input{width:auto}
+.verdict{font-size:19px;font-weight:700;margin:0}.verdict-sub{color:var(--mut);margin:4px 0 0}
+.warnbox{border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14.5px;display:none;white-space:pre-wrap}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 14px;min-width:118px}.stat b{display:block;font-size:19px}.stat span{color:var(--mut);font-size:13px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:720px){.labels{grid-template-columns:1fr}}
+.labels.thermal{grid-template-columns:1fr;max-width:430px}
+.plabel{background:var(--label);color:#111;border:2px solid #111;border-radius:6px;padding:14px;font-size:14px}
+.plabel .top{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #111;padding-bottom:8px}
+.plabel .courier{font-weight:800;font-size:18px;text-transform:uppercase}
+.plabel .cod{background:#111;color:#fff;font-weight:800;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.plabel h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#444}
+.plabel .who{font-size:19px;font-weight:800;line-height:1.25}
+.plabel .addr{white-space:pre-wrap;overflow-wrap:break-word}
+.plabel .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.plabel .meta span{border:1px solid #111;border-radius:4px;padding:2px 8px;font-weight:700;font-size:12.5px}
+.plabel .from{border-top:1px dashed #666;margin-top:10px;padding-top:8px;font-size:13px}
+.barcode{display:flex;align-items:stretch;height:54px;margin-top:12px;background:#fff}
+.barcode i{display:block;background:#111}
+.barcode b{display:block;background:#fff}
+.barcode-text{text-align:center;font-family:var(--mono);font-weight:700;letter-spacing:2px}
+.order-row{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--panel)}
+.order-row small{color:var(--mut);display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 18px;border-radius:999px;font-weight:600;display:none;z-index:50;max-width:92vw;text-align:center}
+footer{color:var(--mut);font-size:14px;margin-top:26px}
+@media print{
+ body{background:#fff}.wrap>*{display:none}.wrap>#printCard{display:block;border:0;padding:0;margin:0}
+ #printCard h2,#printCard .hint,#printCard .row{display:none}
+ .labels{grid-template-columns:1fr 1fr}.labels.thermal{grid-template-columns:1fr;max-width:none}
+ .plabel{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone">
+<div>
+<h1>DTZ Shipping Label Maker Studio</h1>
+<p class="sub">Make courier parcel labels for your online orders, free in your browser. COD amount, order barcode, bulk orders and print-ready sizes. Your customer details never leave this phone. No signup, no upload.</p>
+</div>
+</header>
+
+<section class="card">
+<h2>Today dispatch</h2>
+<p class="verdict" id="verdict">Add an order to start.</p>
+<p class="verdict-sub" id="verdictSub"></p>
+<div class="stats" id="stats"></div>
+<div class="warnbox" id="warnings"></div>
+</section>
+
+<section class="card">
+<h2>1. Your shop (sender)</h2>
+<p class="hint">This prints on every label as the return address. Saved in this browser only.</p>
+<div class="grid2">
+<div><label for="shopName">Shop name</label><input id="shopName" placeholder="Ahmed Online Store"></div>
+<div><label for="shopPhone">Shop phone / WhatsApp</label><input id="shopPhone" placeholder="0300 1234567"></div>
+</div>
+<label for="shopAddress">Shop address</label>
+<input id="shopAddress" placeholder="Shop 12, Main Bazaar, Lahore">
+<div class="grid3">
+<div><label for="courier">Courier name on label</label><input id="courier" placeholder="TCS / Leopards / PostEx"></div>
+<div><label for="currency">Currency</label><input id="currency" value="Rs"></div>
+<div><label for="labelSize">Label size</label>
+<select id="labelSize">
+<option value="a4-2">A4 sheet, 2 labels per page</option>
+<option value="a4-4">A4 sheet, 4 labels per page</option>
+<option value="thermal">4 x 6 inch thermal, 1 per page</option>
+</select></div>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Add one parcel</h2>
+<div class="grid2">
+<div><label for="custName">Customer name</label><input id="custName" placeholder="Fatima Noor"></div>
+<div><label for="custPhone">Customer phone</label><input id="custPhone" placeholder="0321 7654321"></div>
+</div>
+<label for="custAddress">Customer address</label>
+<textarea id="custAddress" style="min-height:64px" placeholder="House 4, Street 9, Gulberg III"></textarea>
+<div class="grid4">
+<div><label for="custCity">City</label><input id="custCity" placeholder="Karachi"></div>
+<div><label for="orderId">Order ID (barcode)</label><input id="orderId" placeholder="DTZ-1001"></div>
+<div><label for="cod">COD amount to collect</label><input id="cod" type="number" min="0" step="1" placeholder="2450"></div>
+<div><label for="weight">Weight / pieces</label><input id="weight" placeholder="0.5 kg, 1 pc"></div>
+</div>
+<label for="note">Delivery note (optional)</label>
+<input id="note" placeholder="Call before delivery">
+<div class="row">
+<label class="check"><input type="checkbox" id="fragile"> Fragile</label>
+<label class="check"><input type="checkbox" id="keepDry"> Keep dry</label>
+<label class="check"><input type="checkbox" id="openParcel"> Allow open parcel</label>
+</div>
+<div class="row">
+<button class="primary" id="addBtn">Add parcel label</button>
+<button id="sampleBtn">Load sample orders</button>
+<button id="clearBtn" class="danger">Clear all</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Or paste many orders at once</h2>
+<p class="hint">One order per line: Name | phone | address | city | COD | order ID. Address commas are fine, only the | sign separates fields.</p>
+<textarea id="bulk" placeholder="Fatima Noor | 0321 7654321 | House 4, Street 9, Gulberg III | Karachi | 2450 | DTZ-1001"></textarea>
+<div class="row"><button class="primary" id="bulkBtn">Add pasted orders</button></div>
+<div class="warnbox" id="bulkMsg"></div>
+</section>
+
+<section class="card" id="printCard">
+<h2>3. Labels ready to print</h2>
+<p class="hint">Check every phone number before printing. The barcode carries the order ID for your own scanning.</p>
+<div id="orderList"></div>
+<div class="labels" id="labels"></div>
+<div class="row">
+<button class="primary" id="printBtn">Print labels</button>
+<button id="copyBtn">Copy dispatch list</button>
+<button id="waBtn">Share on WhatsApp</button>
+<button id="csvBtn">Download CSV</button>
+<button id="backupBtn">Download backup</button>
+<button id="restoreBtn">Restore backup</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</div>
+</section>
+
+<section class="card">
+<h2>Honest limits</h2>
+<p class="hint">This makes your own dispatch labels. It does not book a courier, create a tracking number, or connect to TCS, Leopards, PostEx or any courier account, so use the courier booking slip or tracking sticker your courier gives you as well. The barcode is a standard Code 128 of your order ID. Data stays in this browser, so download a backup before clearing browser data.</p>
+</section>
+
+<footer>Dark Tech Zone - Learn. Build. Secure. Free tools at darktechzon.site</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="core">
+"use strict";
+var C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function cleanText(v,max){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||200);}
+function cleanAddr(v){return String(v==null?"":v).replace(/\r/g,"").split("\n").map(function(s){return s.trim();}).filter(Boolean).join("\n").slice(0,300);}
+function money(n){n=Math.round(Number(n)||0);return n.toLocaleString("en-US");}
+function parseAmount(v){var n=Number(String(v==null?"":v).replace(/[^0-9.\-]/g,""));return isFinite(n)?Math.max(0,Math.round(n)):0;}
+function normPhone(v){
+ var d=String(v||"").replace(/\D/g,"");
+ if(d.indexOf("0092")===0)d="0"+d.slice(4);
+ else if(d.indexOf("92")===0&&d.length===12)d="0"+d.slice(2);
+ return d;
+}
+function phoneOk(v){var d=normPhone(v);return /^03\d{9}$/.test(d)||/^\d{7,15}$/.test(d);}
+function code128Values(text){
+ var t=String(text||"").replace(/[^\x20-\x7E]/g,"").slice(0,40)||"DTZ";
+ var vals=[104],sum=104;
+ for(var i=0;i<t.length;i++){var c=t.charCodeAt(i)-32;vals.push(c);sum+=(i+1)*c;}
+ vals.push(sum%103);vals.push(106);
+ return vals;
+}
+function code128Bars(text){
+ var vals=code128Values(text),bars=[];
+ vals.forEach(function(v){var p=C128[v];for(var i=0;i<p.length;i++)bars.push({w:Number(p[i]),black:i%2===0});});
+ return bars;
+}
+function sanitizeOrder(o){
+ o=o||{};
+ return {
+  name:cleanText(o.name,80),phone:cleanText(o.phone,24),address:cleanAddr(o.address),
+  city:cleanText(o.city,60),orderId:cleanText(o.orderId,40).replace(/[^\x20-\x7E]/g,""),
+  cod:parseAmount(o.cod),weight:cleanText(o.weight,40),note:cleanText(o.note,120),
+  fragile:!!o.fragile,keepDry:!!o.keepDry,openParcel:!!o.openParcel
+ };
+}
+function validateOrders(orders){
+ var warns=[],seen={};
+ orders.forEach(function(o,i){
+  var label=o.orderId||("parcel "+(i+1));
+  if(!o.name)warns.push(label+": customer name is missing.");
+  if(!o.phone)warns.push(label+": phone is missing, courier cannot call.");
+  else if(!phoneOk(o.phone))warns.push(label+": phone looks wrong ("+o.phone+").");
+  if(!o.address)warns.push(label+": address is missing.");
+  if(!o.city)warns.push(label+": city is missing.");
+  if(o.orderId){var k=o.orderId.toLowerCase();if(seen[k])warns.push(label+": duplicate order ID.");seen[k]=1;}
+ });
+ return warns;
+}
+function parseBulk(text){
+ var orders=[],errors=[];
+ String(text||"").split(/\n/).forEach(function(line,idx){
+  if(!line.trim())return;
+  var p=line.split("|").map(function(s){return s.trim();});
+  if(p.length<3){errors.push("Line "+(idx+1)+": needs at least Name | phone | address.");return;}
+  var o=sanitizeOrder({name:p[0],phone:p[1],address:p[2],city:p[3]||"",cod:p[4]||0,orderId:p[5]||"",weight:p[6]||""});
+  if(!o.name){errors.push("Line "+(idx+1)+": name is missing.");return;}
+  orders.push(o);
+ });
+ return {orders:orders,errors:errors};
+}
+function sampleOrders(){
+ return [
+  sanitizeOrder({name:"Fatima Noor",phone:"0321 7654321",address:"House 4, Street 9, Gulberg III",city:"Karachi",cod:2450,orderId:"DTZ-1001",weight:"0.5 kg, 1 pc",note:"Call before delivery"}),
+  sanitizeOrder({name:"Usman Tariq",phone:"0300 9876543",address:"Flat 12-B, Block C, Johar Town",city:"Lahore",cod:0,orderId:"DTZ-1002",weight:"1 kg, 2 pcs",fragile:true}),
+  sanitizeOrder({name:"Ayesha Khan",phone:"0333 1122334",address:"Main Bazaar, near Post Office",city:"Multan",cod:5100,orderId:"DTZ-1003",weight:"2 kg, 1 pc",keepDry:true})
+ ];
+}
+function dispatchStats(orders){
+ var cod=0,cities={},codParcels=0;
+ orders.forEach(function(o){cod+=o.cod;if(o.cod>0)codParcels++;if(o.city)cities[o.city.toLowerCase()]=o.city;});
+ return {parcels:orders.length,codTotal:cod,codParcels:codParcels,cities:Object.keys(cities).length};
+}
+function verdictText(orders,currency){
+ if(!orders.length)return "Add an order to start.";
+ var s=dispatchStats(orders);
+ return s.parcels+(s.parcels===1?" parcel":" parcels")+" ready, collect "+currency+" "+money(s.codTotal)+" COD across "+s.cities+(s.cities===1?" city.":" cities.");
+}
+function dispatchList(orders,shop,currency){
+ var s=dispatchStats(orders),lines=[];
+ lines.push("Dispatch list - "+(shop.name||"My shop"));
+ orders.forEach(function(o,i){
+  lines.push((i+1)+". "+(o.orderId||"No ID")+" - "+o.name+", "+o.city+" - "+o.phone+" - COD "+currency+" "+money(o.cod));
+ });
+ lines.push("Total: "+s.parcels+" parcels, COD "+currency+" "+money(s.codTotal));
+ return lines.join("\n");
+}
+function csvText(orders){
+ function esc(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+ var rows=[["order_id","customer","phone","address","city","cod","weight","note"].join(",")];
+ orders.forEach(function(o){rows.push([o.orderId,o.name,o.phone,o.address.replace(/\n/g,", "),o.city,o.cod,o.weight,o.note].map(esc).join(","));});
+ return rows.join("\n");
+}
+function sanitizeState(d){
+ d=d||{};
+ return {
+  shop:{name:cleanText(d.shop&&d.shop.name,80),phone:cleanText(d.shop&&d.shop.phone,24),address:cleanText(d.shop&&d.shop.address,200),courier:cleanText(d.shop&&d.shop.courier,40),currency:cleanText(d.shop&&d.shop.currency,12)||"Rs",size:["a4-2","a4-4","thermal"].indexOf(d.shop&&d.shop.size)>=0?d.shop.size:"a4-2"},
+  orders:(Array.isArray(d.orders)?d.orders:[]).slice(0,200).map(sanitizeOrder)
+ };
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={C128:C128,money:money,parseAmount:parseAmount,normPhone:normPhone,phoneOk:phoneOk,code128Values:code128Values,code128Bars:code128Bars,sanitizeOrder:sanitizeOrder,validateOrders:validateOrders,parseBulk:parseBulk,sampleOrders:sampleOrders,dispatchStats:dispatchStats,verdictText:verdictText,dispatchList:dispatchList,csvText:csvText,sanitizeState:sanitizeState};}
+</script>
+
+<script>
+"use strict";
+var KEY="dtz-shipping-labels-v1";
+var state=sanitizeState({shop:{name:"",phone:"",address:"",courier:"",currency:"Rs",size:"a4-2"},orders:[]});
+try{var saved=localStorage.getItem(KEY);if(saved)state=sanitizeState(JSON.parse(saved));}catch(e){}
+var clearArmed=false;
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none";},2400);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function readShop(){
+ state.shop=sanitizeState({shop:{name:$("shopName").value,phone:$("shopPhone").value,address:$("shopAddress").value,courier:$("courier").value,currency:$("currency").value,size:$("labelSize").value},orders:[]}).shop;
+}
+function barcodeHtml(orderId){
+ var bars=code128Bars(orderId||"DTZ"),total=bars.reduce(function(a,b){return a+b.w;},0);
+ return '<div class="barcode" aria-label="Barcode for '+esc(orderId)+'">'+bars.map(function(b){
+  return '<'+(b.black?"i":"b")+' style="width:'+(b.w/total*100)+'%"></'+(b.black?"i":"b")+'>';
+ }).join("")+'</div><div class="barcode-text">'+esc(orderId||"NO ORDER ID")+'</div>';
+}
+function labelHtml(o){
+ var shop=state.shop,tags=[];
+ if(o.weight)tags.push(o.weight);
+ if(o.fragile)tags.push("FRAGILE");
+ if(o.keepDry)tags.push("KEEP DRY");
+ if(o.openParcel)tags.push("OPEN PARCEL ALLOWED");
+ return '<article class="plabel">'+
+ '<div class="top"><span class="courier">'+esc(shop.courier||"Courier")+'</span>'+
+ (o.cod>0?'<span class="cod">COD '+esc(shop.currency)+' '+money(o.cod)+'</span>':'<span class="cod">PREPAID</span>')+'</div>'+
+ '<h3>Deliver to</h3><div class="who">'+esc(o.name||"Customer name missing")+'</div>'+
+ '<div><strong>'+esc(o.phone)+'</strong></div>'+
+ '<div class="addr">'+esc(o.address)+'</div>'+
+ '<div><strong>'+esc(o.city)+'</strong></div>'+
+ (o.note?'<div>Note: '+esc(o.note)+'</div>':'')+
+ (tags.length?'<div class="meta">'+tags.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+'</div>':'')+
+ barcodeHtml(o.orderId)+
+ '<div class="from"><strong>From:</strong> '+esc(shop.name||"My shop")+(shop.phone?" - "+esc(shop.phone):"")+(shop.address?"<br>"+esc(shop.address):"")+'</div>'+
+ '</article>';
+}
+function render(){
+ readShop();
+ $("verdict").textContent=verdictText(state.orders,state.shop.currency);
+ var s=dispatchStats(state.orders);
+ $("verdictSub").textContent=state.orders.length?"Print the labels, stick one on each parcel, and keep the dispatch list for the courier rider.":"Load the sample orders to see a finished label, or add your first parcel below.";
+ $("stats").innerHTML=
+  '<div class="stat"><b>'+s.parcels+'</b><span>Parcels</span></div>'+
+  '<div class="stat"><b>'+esc(state.shop.currency)+' '+money(s.codTotal)+'</b><span>Total COD</span></div>'+
+  '<div class="stat"><b>'+s.codParcels+'</b><span>COD parcels</span></div>'+
+  '<div class="stat"><b>'+s.cities+'</b><span>Cities</span></div>';
+ var warns=validateOrders(state.orders);
+ $("warnings").style.display=warns.length?"block":"none";
+ $("warnings").textContent=warns.length?("Check before printing:\n"+warns.join("\n")):"";
+ $("orderList").innerHTML=state.orders.map(function(o,i){
+  return '<div class="order-row"><div><strong>'+esc(o.orderId||"No ID")+" - "+esc(o.name)+'</strong><small>'+esc(o.city)+" - "+esc(o.phone)+" - COD "+esc(state.shop.currency)+" "+money(o.cod)+'</small></div><button data-del="'+i+'" class="danger">Remove</button></div>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(btn){
+  btn.addEventListener("click",function(){state.orders.splice(Number(btn.getAttribute("data-del")),1);save();render();toast("Parcel removed");});
+ });
+ var box=$("labels");
+ box.className="labels"+(state.shop.size==="thermal"?" thermal":"");
+ box.innerHTML=state.orders.length?state.orders.map(labelHtml).join(""):'<p class="hint">No labels yet.</p>';
+ save();
+}
+function fillShop(){
+ $("shopName").value=state.shop.name;$("shopPhone").value=state.shop.phone;$("shopAddress").value=state.shop.address;
+ $("courier").value=state.shop.courier;$("currency").value=state.shop.currency;$("labelSize").value=state.shop.size;
+}
+["shopName","shopPhone","shopAddress","courier","currency","labelSize"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+$("addBtn").addEventListener("click",function(){
+ var o=sanitizeOrder({name:$("custName").value,phone:$("custPhone").value,address:$("custAddress").value,city:$("custCity").value,orderId:$("orderId").value,cod:$("cod").value,weight:$("weight").value,note:$("note").value,fragile:$("fragile").checked,keepDry:$("keepDry").checked,openParcel:$("openParcel").checked});
+ if(!o.name){toast("Customer name likho pehle");return;}
+ state.orders.push(o);
+ ["custName","custPhone","custAddress","custCity","orderId","cod","weight","note"].forEach(function(id){$(id).value="";});
+ $("fragile").checked=false;$("keepDry").checked=false;$("openParcel").checked=false;
+ render();toast("Label added: "+(o.orderId||o.name));
+});
+$("sampleBtn").addEventListener("click",function(){
+ if(!state.shop.name){$("shopName").value="Ahmed Online Store";$("shopPhone").value="0300 1234567";$("shopAddress").value="Shop 12, Main Bazaar, Lahore";$("courier").value="PostEx";}
+ state.orders=sampleOrders();render();toast("Sample orders loaded");
+});
+$("clearBtn").addEventListener("click",function(){
+ if(!clearArmed){clearArmed=true;$("clearBtn").textContent="Tap again to clear all";setTimeout(function(){clearArmed=false;$("clearBtn").textContent="Clear all";},3000);return;}
+ state.orders=[];clearArmed=false;$("clearBtn").textContent="Clear all";render();toast("All parcels cleared");
+});
+$("bulkBtn").addEventListener("click",function(){
+ var r=parseBulk($("bulk").value);
+ state.orders=state.orders.concat(r.orders).slice(0,200);
+ var msg=r.orders.length+" orders added."+(r.errors.length?"\n"+r.errors.join("\n"):"");
+ $("bulkMsg").style.display="block";$("bulkMsg").textContent=msg;
+ if(r.orders.length)$("bulk").value="";
+ render();toast(r.orders.length+" labels added");
+});
+$("printBtn").addEventListener("click",function(){if(!state.orders.length){toast("Pehle ek parcel add karo");return;}window.print();});
+function copyText(text,msg){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){toast("Copy failed, select and copy manually");});}
+ else toast("Copy not supported in this browser");
+}
+$("copyBtn").addEventListener("click",function(){copyText(dispatchList(state.orders,state.shop,state.shop.currency),"Dispatch list copied");});
+$("waBtn").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(dispatchList(state.orders,state.shop,state.shop.currency)),"_blank","noopener");});
+function download(name,text,type){
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+$("csvBtn").addEventListener("click",function(){download("dtz-dispatch-list.csv",csvText(state.orders),"text/csv");toast("CSV downloaded");});
+$("backupBtn").addEventListener("click",function(){readShop();download("dtz-shipping-labels-backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup downloaded");});
+$("restoreBtn").addEventListener("click",function(){$("restoreFile").click();});
+$("restoreFile").addEventListener("change",function(){
+ var f=$("restoreFile").files[0];if(!f)return;
+ f.text().then(function(t){state=sanitizeState(JSON.parse(t));fillShop();render();toast("Backup restored");}).catch(function(){toast("Backup file read nahi hui");});
+});
+fillShop();render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
