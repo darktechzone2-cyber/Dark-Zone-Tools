@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT Transaction Checker - Verify TRC20 and BEP20 Payment by TxID | Dark Tech Zone</title>
+<meta name="description" content="Check a USDT payment free by transaction ID: TRON TRC20 and BNB Chain BEP20 amount, sender, receiver, confirmations and fake-token warning. No signup, no wallet connect.">
+<link rel="canonical" href="https://www.darktechzon.site/usdt-payment-checker-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USDT Transaction Checker Free | Dark Tech Zone">
+<meta property="og:description" content="Paste a TxID and verify a USDT TRC20 or BEP20 payment: real amount, receiver, confirmations and fake USDT warning. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/usdt-payment-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ USDT Payment Checker Studio","url":"https://www.darktechzon.site/usdt-payment-checker-studio/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark - genre: modern-minimal - theme: ledger terminal (warm paper, deep green ink, teal signal) - signature: the verdict stamp - stamp 2026-12-24 */
+:root{--bg:#f2f0e7;--panel:#fffdf6;--panel2:#e7e9dc;--ink:#17251f;--mut:#5c6a62;--line:#cfd4c2;--acc:#0b6e5d;--acc-ink:#f2fff9;--good:#14713c;--warn:#7a4d06;--bad:#b3261e;--chip:#e2f0e6;--warnchip:#f7ead2;--badchip:#f9e3e1;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;gap:14px;align-items:center}header img{width:52px;height:52px;border-radius:50%}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.sub{color:var(--mut);margin:6px 0 0;max-width:66ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.card h2{font-size:19px;margin:0 0 4px}.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{font-size:14px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
+textarea{font-family:var(--mono);font-size:13.5px;min-height:58px;resize:vertical;word-break:break-all}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button:hover{opacity:.88}button:active{transform:translateY(1px)}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.danger{color:var(--bad)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.verdict{font-size:20px;font-weight:800;margin:0;overflow-wrap:break-word}
+.verdict-sub{color:var(--mut);margin:4px 0 0}
+.stamp{display:inline-block;border:3px solid var(--good);color:var(--good);font-weight:900;letter-spacing:1px;padding:4px 14px;border-radius:8px;transform:rotate(-2deg);margin-bottom:10px}
+.stamp.warn{border-color:var(--warn);color:var(--warn)}
+.stamp.bad{border-color:var(--bad);color:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 14px;min-width:128px}
+.stat b{display:block;font-size:18px;overflow-wrap:break-word}.stat span{color:var(--mut);font-size:13px}
+.warnbox{border:1px solid var(--line);background:var(--warnchip);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14.5px;white-space:pre-wrap}
+.badbox{background:var(--badchip)}
+.okbox{background:var(--chip)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;width:150px}
+td{word-break:break-all}
+.mono{font-family:var(--mono);font-size:13px}
+.transfer{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--panel)}
+.transfer .amt{font-size:20px;font-weight:800}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;background:var(--chip);color:var(--good);margin-left:8px;vertical-align:middle}
+.pill.warn{background:var(--warnchip);color:var(--warn)}
+.pill.bad{background:var(--badchip);color:var(--bad)}
+.recent-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--panel);cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink)}
+.small{font-size:13.5px;color:var(--mut)}
+ol.steps{margin:8px 0 0;padding-left:22px}
+ol.steps li{margin-top:6px}
+footer{margin-top:26px;color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.stamp{transform:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>USDT Payment Checker Studio</h1>
+<p class="sub">Paste a transaction ID and verify a USDT payment on TRON (TRC20) or BNB Chain (BEP20): real amount, sender, receiver, confirmations and a fake-token warning. Free, no signup, no wallet connect.</p>
+</div>
+</header>
+
+<section class="card">
+<h2>Check a payment</h2>
+<p class="hint">Ask the sender for the TxID (transaction hash) as text. A screenshot is not proof: anyone can edit a picture, nobody can edit the blockchain.</p>
+<label for="network">Network</label>
+<select id="network">
+<option value="auto">Auto detect</option>
+<option value="tron">TRON - USDT TRC20</option>
+<option value="bsc">BNB Chain - USDT BEP20</option>
+</select>
+<label for="txid">Transaction ID (TxID / hash)</label>
+<textarea id="txid" placeholder="Paste the 64-character TxID here. A full explorer link also works." spellcheck="false"></textarea>
+<div class="grid2">
+<div>
+<label for="expAmount">Expected amount in USDT (optional)</label>
+<input id="expAmount" inputmode="decimal" placeholder="Example: 25.50">
+</div>
+<div>
+<label for="expReceiver">Expected receiver wallet (optional)</label>
+<input id="expReceiver" placeholder="Your T... or 0x... wallet address" spellcheck="false">
+</div>
+</div>
+<div class="row">
+<button id="checkBtn" class="primary">Check payment</button>
+<button id="sampleBtn">Sample TRON payment</button>
+<button id="clearBtn">Clear</button>
+</div>
+<p id="status" class="small" role="status"></p>
+</section>
+
+<section class="card" id="resultCard" hidden>
+<div id="stamp" class="stamp">Confirmed</div>
+<p id="verdict" class="verdict"></p>
+<p id="verdictSub" class="verdict-sub"></p>
+<div id="matchBox"></div>
+<div class="stats" id="stats"></div>
+<div id="transfers"></div>
+<div id="warnings"></div>
+<table id="details"></table>
+<div class="row">
+<button id="copyBtn">Copy report</button>
+<button id="waBtn">WhatsApp share</button>
+<button id="dlBtn">Download report</button>
+<a id="explorerLink" href="#" target="_blank" rel="noopener"><button type="button">Open in explorer</button></a>
+</div>
+</section>
+
+<section class="card">
+<h2>How to verify safely</h2>
+<ol class="steps">
+<li>Get the TxID as text from the sender, then check it here before you deliver anything.</li>
+<li>Match three things: the amount, the receiver wallet (your own), and the confirmed status.</li>
+<li>Check the token contract. Real USDT on TRON is <span class="mono">TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</span>. A token with the same name from any other contract is fake, even if your wallet shows it.</li>
+<li>On BNB Chain the usual USDT is Binance-Peg BSC-USD at <span class="mono">0x55d398326f99059fF775485246999027B3197955</span>. This tool flags transfers from any other contract.</li>
+<li>Never trust a payment screenshot, and never send a "verification fee" to release a payment. That is a common scam.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Recent checks</h2>
+<p class="hint">Saved only in this browser. Tap one to check it again.</p>
+<div id="recentList"><p class="small">No checks yet.</p></div>
+<div class="row"><button id="clearRecentBtn" class="danger">Clear recent checks</button></div>
+</section>
+
+<footer>
+<p>Honest limits: this tool reads public blockchain data through TronGrid and public BNB Chain nodes. It cannot reverse a payment, speed it up, or prove who owns a wallet. A confirmed transfer to the wrong address is still confirmed. Always match the receiver address character by character before delivering goods or credit.</p>
+<p><a href="https://www.darktechzon.site/">More free tools by Dark Tech Zone</a> - Learn. Build. Secure.</p>
+</footer>
+</div>
+<script id="core">
+(function(){
+'use strict';
+var TRON_USDT='TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
+var TRON_USDT_HEX='41a614f803b6fd780986a42c78ec9c7f77e6ded13c';
+var BSC_USDT='0x55d398326f99059ff775485246999027b3197955';
+var TRANSFER_TOPIC='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+var SAMPLE_TRON_TX='1d4dc4b79421bdcc5a3affb1ee9248c1e4da860d840d7aee651dfc30b263993b';
+
+function normalizeTxid(input){
+  if(!input)return null;
+  var m=String(input).match(/(0x)?[0-9a-fA-F]{64}/);
+  if(!m)return null;
+  return {hash:m[0].replace(/^0x/i,'').toLowerCase(),has0x:/^0x/i.test(m[0])};
+}
+function detectNetwork(norm,hint){
+  if(hint==='tron'||hint==='bsc')return hint;
+  return norm&&norm.has0x?'bsc':'tron';
+}
+function fmtAmount(raw,decimals){
+  var s=String(raw==null?'0':raw).replace(/^0+(?=\d)/,'');
+  if(!/^\d+$/.test(s))return '0';
+  if(decimals===0)return s;
+  while(s.length<=decimals)s='0'+s;
+  var whole=s.slice(0,s.length-decimals),frac=s.slice(s.length-decimals).replace(/0+$/,'');
+  whole=whole.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return frac?whole+'.'+frac:whole;
+}
+function parseDecimal(str){
+  if(str==null)return null;
+  var s=String(str).trim().replace(/,/g,'');
+  if(!/^\d+(\.\d+)?$/.test(s))return null;
+  var parts=s.split('.'),frac=(parts[1]||'').slice(0,18);
+  while(frac.length<18)frac+='0';
+  return BigInt(parts[0])*BigInt('1000000000000000000')+BigInt(frac||'0');
+}
+function rawToScaled(raw,decimals){
+  var v=BigInt(String(raw||'0'));
+  if(decimals===18)return v;
+  if(decimals<18)return v*BigInt(10)**BigInt(18-decimals);
+  return v/BigInt(10)**BigInt(decimals-18);
+}
+/* SHA-256 (pure JS, for TRON base58check addresses) */
+function sha256(bytes){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var msg=bytes.slice(),bitLen=bytes.length*8;
+  msg.push(0x80);
+  while(msg.length%64!==56)msg.push(0);
+  for(var i=7;i>=0;i--)msg.push(Math.floor(bitLen/Math.pow(2,i*8))&0xff);
+  function rr(x,n){return (x>>>n)|(x<<(32-n));}
+  var w=new Array(64);
+  for(var b=0;b<msg.length;b+=64){
+    var t;
+    for(t=0;t<16;t++)w[t]=(msg[b+t*4]<<24)|(msg[b+t*4+1]<<16)|(msg[b+t*4+2]<<8)|msg[b+t*4+3];
+    for(t=16;t<64;t++){
+      var s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+      var s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g);
+      var temp1=(h+S1+ch+K[t]+w[t])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22),maj=(a&bb)^(a&c)^(bb&c);
+      var temp2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=bb;bb=a;a=(temp1+temp2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  var out=[];
+  H.forEach(function(x){out.push((x>>>24)&0xff,(x>>>16)&0xff,(x>>>8)&0xff,x&0xff);});
+  return out;
+}
+function hexToBytes(hex){
+  hex=String(hex).replace(/^0x/i,'');
+  var out=[];
+  for(var i=0;i+1<hex.length;i+=2)out.push(parseInt(hex.substr(i,2),16));
+  return out;
+}
+function bytesToHex(bytes){
+  return bytes.map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+}
+var B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function base58Encode(bytes){
+  var zeros=0;
+  while(zeros<bytes.length&&bytes[zeros]===0)zeros++;
+  var digits=[0];
+  for(var i=zeros;i<bytes.length;i++){
+    var carry=bytes[i];
+    for(var j=0;j<digits.length;j++){carry+=digits[j]<<8;digits[j]=carry%58;carry=(carry/58)|0;}
+    while(carry){digits.push(carry%58);carry=(carry/58)|0;}
+  }
+  var s='';
+  for(var z=0;z<zeros;z++)s+='1';
+  for(var k=digits.length-1;k>=0;k--)s+=B58[digits[k]];
+  return s;
+}
+function base58Decode(str){
+  var zeros=0;
+  while(zeros<str.length&&str[zeros]==='1')zeros++;
+  var bytes=[0];
+  for(var i=zeros;i<str.length;i++){
+    var v=B58.indexOf(str[i]);
+    if(v<0)return null;
+    var carry=v;
+    for(var j=0;j<bytes.length;j++){carry+=bytes[j]*58;bytes[j]=carry&0xff;carry>>=8;}
+    while(carry){bytes.push(carry&0xff);carry>>=8;}
+  }
+  var out=[];
+  for(var z=0;z<zeros;z++)out.push(0);
+  for(var k=bytes.length-1;k>=0;k--)out.push(bytes[k]);
+  return out;
+}
+function tronHexToBase58(hex){
+  var h=String(hex||'').replace(/^0x/i,'').toLowerCase();
+  if(h.length===40)h='41'+h;
+  if(!/^41[0-9a-f]{40}$/.test(h))return null;
+  var payload=hexToBytes(h);
+  var check=sha256(sha256(payload)).slice(0,4);
+  return base58Encode(payload.concat(check));
+}
+function tronBase58ToHex(addr){
+  if(!isTronAddress(addr))return null;
+  var bytes=base58Decode(addr);
+  if(!bytes||bytes.length!==25)return null;
+  var payload=bytes.slice(0,21),check=bytes.slice(21);
+  var expect=sha256(sha256(payload)).slice(0,4);
+  for(var i=0;i<4;i++)if(check[i]!==expect[i])return null;
+  if(payload[0]!==0x41)return null;
+  return bytesToHex(payload);
+}
+function isTronAddress(a){return typeof a==='string'&&/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a.trim())&&!!tronBase58ToHexLoose(a.trim());}
+function tronBase58ToHexLoose(addr){
+  var bytes=base58Decode(addr);
+  if(!bytes||bytes.length!==25)return null;
+  var payload=bytes.slice(0,21),check=bytes.slice(21);
+  var expect=sha256(sha256(payload)).slice(0,4);
+  for(var i=0;i<4;i++)if(check[i]!==expect[i])return null;
+  return payload[0]===0x41?bytesToHex(payload):null;
+}
+function isBscAddress(a){return typeof a==='string'&&/^0x[0-9a-fA-F]{40}$/.test(a.trim());}
+function shortAddr(a){
+  if(!a)return '';
+  return a.length>18?a.slice(0,8)+'...'+a.slice(-6):a;
+}
+function parseTronEvents(json){
+  var out=[];
+  var data=(json&&json.data)||[];
+  data.forEach(function(ev){
+    if(ev.event_name!=='Transfer')return;
+    var r=ev.result||{};
+    out.push({
+      contract:ev.contract_address||'',
+      fromHex:String(r.from||'').replace(/^0x/i,''),
+      toHex:String(r.to||'').replace(/^0x/i,''),
+      value:String(r.value||'0'),
+      block:ev.block_number||null,
+      ts:ev.block_timestamp||null
+    });
+  });
+  return out;
+}
+function parseBscReceipt(receipt,tx){
+  var transfers=[];
+  ((receipt&&receipt.logs)||[]).forEach(function(log){
+    if(!log.topics||log.topics.length<3)return;
+    if(String(log.topics[0]).toLowerCase()!==TRANSFER_TOPIC)return;
+    transfers.push({
+      contract:String(log.address||'').toLowerCase(),
+      from:'0x'+String(log.topics[1]).slice(-40).toLowerCase(),
+      to:'0x'+String(log.topics[2]).slice(-40).toLowerCase(),
+      value:BigInt(log.data&&log.data!=='0x'?log.data:'0').toString()
+    });
+  });
+  return {
+    status:receipt?(receipt.status==='0x1'?'SUCCESS':'FAILED'):null,
+    block:receipt?parseInt(receipt.blockNumber,16):null,
+    gasUsed:receipt?parseInt(receipt.gasUsed,16):null,
+    from:tx?tx.from:null,
+    to:tx?tx.to:null,
+    bnbValue:tx?BigInt(tx.value||'0').toString():'0',
+    transfers:transfers
+  };
+}
+function officialTransfers(result){
+  return result.transfers.filter(function(t){return t.official;});
+}
+function matchCheck(result,expAmount,expReceiver){
+  var out={amount:null,receiver:null,any:false};
+  var off=officialTransfers(result);
+  var pool=off.length?off:result.transfers;
+  if(expAmount!=null&&String(expAmount).trim()!==''){
+    out.any=true;
+    var want=parseDecimal(expAmount);
+    out.amount=want!==null&&pool.some(function(t){return rawToScaled(t.value,t.decimals)===want;});
+  }
+  if(expReceiver&&String(expReceiver).trim()!==''){
+    out.any=true;
+    var recv=String(expReceiver).trim();
+    out.receiver=pool.some(function(t){
+      if(result.network==='tron'){
+        var hex=tronBase58ToHex(recv);
+        if(hex)return ('41'+t.toHex.replace(/^41/,'')).toLowerCase()===hex.toLowerCase();
+        return t.to===recv;
+      }
+      return t.to.toLowerCase()===recv.toLowerCase();
+    });
+  }
+  return out;
+}
+function verdictFor(result){
+  var off=officialTransfers(result);
+  if(result.status==='FAILED')return {stamp:'Failed',cls:'bad',title:'Transaction failed on chain',sub:'The network rejected this transaction. No USDT moved, whatever the screenshot says.'};
+  if(off.length&&result.confirmed)return {stamp:'Confirmed',cls:'',title:fmtAmount(off[0].value,off[0].decimals)+' USDT confirmed on '+(result.network==='tron'?'TRON (TRC20)':'BNB Chain (BEP20)'),sub:'Real USDT contract, successful transfer, confirmed in block '+result.block+'. Match the receiver and amount below before delivering.'};
+  if(off.length)return {stamp:'Pending',cls:'warn',title:fmtAmount(off[0].value,off[0].decimals)+' USDT found, waiting for full confirmation',sub:'The transfer is in a block but not fully confirmed yet. Wait a minute and check again before delivering.'};
+  if(result.transfers.length)return {stamp:'Fake token',cls:'bad',title:'Not official USDT',sub:'This transaction moved a token from a different contract. Same name does not mean real USDT. Do not deliver against it.'};
+  if(result.native&&result.native.value!=='0')return {stamp:'Native coin',cls:'warn',title:fmtAmount(result.native.value,result.native.decimals)+' '+result.native.symbol+' transferred, not USDT',sub:'This transaction sent the network coin, not USDT. Check the network and coin with the sender.'};
+  return {stamp:'No transfer',cls:'warn',title:'No USDT transfer in this transaction',sub:'The transaction exists but moved no USDT. It may be a contract call, an approval, or the wrong TxID.'};
+}
+function ageText(ts,now){
+  if(!ts)return '';
+  var s=Math.max(0,Math.floor((now-ts)/1000));
+  if(s<60)return s+' seconds ago';
+  if(s<3600)return Math.floor(s/60)+' minutes ago';
+  if(s<86400)return Math.floor(s/3600)+' hours ago';
+  return Math.floor(s/86400)+' days ago';
+}
+function reportText(result,match){
+  var v=verdictFor(result);
+  var lines=['USDT payment check - Dark Tech Zone','Verdict: '+v.title];
+  lines.push('Network: '+(result.network==='tron'?'TRON (TRC20)':'BNB Chain (BEP20)'));
+  lines.push('TxID: '+(result.network==='bsc'?'0x':'')+result.hash);
+  lines.push('Status: '+result.status+(result.confirmed?', confirmed':', not fully confirmed'));
+  if(result.block)lines.push('Block: '+result.block+(result.confirmations!=null?' ('+result.confirmations+' confirmations)':''));
+  if(result.ts)lines.push('Time: '+new Date(result.ts).toISOString());
+  result.transfers.forEach(function(t){
+    lines.push((t.official?'USDT':'Other token')+': '+fmtAmount(t.value,t.decimals)+' from '+t.from+' to '+t.to);
+    lines.push('Contract: '+t.contract);
+  });
+  if(result.native&&result.native.value!=='0')lines.push(result.native.symbol+': '+fmtAmount(result.native.value,result.native.decimals));
+  if(match&&match.any){
+    if(match.amount!==null)lines.push('Expected amount match: '+(match.amount?'YES':'NO'));
+    if(match.receiver!==null)lines.push('Expected receiver match: '+(match.receiver?'YES':'NO'));
+  }
+  lines.push('Explorer: '+result.explorer);
+  lines.push('Checked free at https://www.darktechzon.site/usdt-payment-checker-studio/');
+  return lines.join('\n');
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){return x&&typeof x.hash==='string'&&/^[0-9a-f]{64}$/.test(x.hash);})
+    .slice(0,10).map(function(x){
+      return {hash:x.hash,network:x.network==='bsc'?'bsc':'tron',
+        amount:String(x.amount||'').slice(0,40),verdict:String(x.verdict||'').slice(0,80),
+        ts:Number(x.ts)||0};
+    });
+}
+var api={TRON_USDT:TRON_USDT,TRON_USDT_HEX:TRON_USDT_HEX,BSC_USDT:BSC_USDT,TRANSFER_TOPIC:TRANSFER_TOPIC,
+SAMPLE_TRON_TX:SAMPLE_TRON_TX,normalizeTxid:normalizeTxid,detectNetwork:detectNetwork,
+fmtAmount:fmtAmount,parseDecimal:parseDecimal,rawToScaled:rawToScaled,sha256:sha256,
+hexToBytes:hexToBytes,bytesToHex:bytesToHex,tronHexToBase58:tronHexToBase58,
+tronBase58ToHex:tronBase58ToHex,isTronAddress:isTronAddress,isBscAddress:isBscAddress,
+shortAddr:shortAddr,parseTronEvents:parseTronEvents,parseBscReceipt:parseBscReceipt,
+officialTransfers:officialTransfers,matchCheck:matchCheck,verdictFor:verdictFor,
+ageText:ageText,reportText:reportText,sanitizeRecent:sanitizeRecent};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.DTZ188=api;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var T=window.DTZ188;
+var $=function(id){return document.getElementById(id);};
+var lastResult=null,lastMatch=null,clearArmed=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function setStatus(msg){$('status').textContent=msg||'';}
+function fetchJson(url,opts){
+  var ctl=new AbortController();
+  var timer=setTimeout(function(){ctl.abort();},18000);
+  opts=opts||{};opts.signal=ctl.signal;
+  return fetch(url,opts).then(function(r){
+    clearTimeout(timer);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).catch(function(e){clearTimeout(timer);throw e;});
+}
+function checkTron(hash){
+  var base='https://api.trongrid.io';
+  return Promise.all([
+    fetchJson(base+'/v1/transactions/'+hash+'/events').catch(function(){return null;}),
+    fetchJson(base+'/wallet/gettransactioninfobyid?value='+hash).catch(function(){return null;}),
+    fetchJson(base+'/walletsolidity/gettransactioninfobyid?value='+hash).catch(function(){return null;}),
+    fetchJson(base+'/wallet/getnowblock').catch(function(){return null;})
+  ]).then(function(parts){
+    var events=parts[0],info=parts[1],solid=parts[2],now=parts[3];
+    var hasInfo=info&&info.id;
+    var rawTransfers=T.parseTronEvents(events);
+    if(!hasInfo&&!rawTransfers.length)return null;
+    var transfers=rawTransfers.map(function(t){
+      return {contract:t.contract,official:t.contract===T.TRON_USDT,
+        from:T.tronHexToBase58(t.fromHex)||t.fromHex,
+        to:T.tronHexToBase58(t.toHex)||t.toHex,
+        fromHex:t.fromHex,toHex:t.toHex,
+        value:t.value,decimals:t.contract===T.TRON_USDT?6:6};
+    });
+    var receipt=(info&&info.receipt)||{};
+    var block=info&&info.blockNumber?info.blockNumber:(rawTransfers[0]?rawTransfers[0].block:null);
+    var ts=info&&info.blockTimeStamp?info.blockTimeStamp:(rawTransfers[0]?rawTransfers[0].ts:null);
+    var nowBlock=now&&now.block_header&&now.block_header.raw_data?now.block_header.raw_data.number:null;
+    return {
+      network:'tron',hash:hash,
+      status:receipt.result==='SUCCESS'?'SUCCESS':(receipt.result?'FAILED':'SUCCESS'),
+      confirmed:!!(solid&&solid.id),
+      block:block,ts:ts,
+      confirmations:(nowBlock&&block)?Math.max(0,nowBlock-block+1):null,
+      fee:info&&info.fee!=null?T.fmtAmount(String(info.fee),6)+' TRX':null,
+      transfers:transfers,
+      native:null,
+      explorer:'https://tronscan.org/#/transaction/'+hash
+    };
+  });
+}
+var BSC_RPCS=['https://bsc-dataseed.binance.org/','https://bsc-dataseed1.defibit.io/','https://bsc-rpc.publicnode.com'];
+function bscRpc(method,params,idx){
+  idx=idx||0;
+  if(idx>=BSC_RPCS.length)return Promise.reject(new Error('All BNB Chain nodes unreachable'));
+  return fetchJson(BSC_RPCS[idx],{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params})})
+    .then(function(j){
+      if(j&&j.error)throw new Error(j.error.message||'RPC error');
+      return j?j.result:null;
+    })
+    .catch(function(e){
+      if(idx+1<BSC_RPCS.length)return bscRpc(method,params,idx+1);
+      throw e;
+    });
+}
+function checkBsc(hash){
+  var h='0x'+hash;
+  return Promise.all([
+    bscRpc('eth_getTransactionReceipt',[h]),
+    bscRpc('eth_getTransactionByHash',[h]),
+    bscRpc('eth_blockNumber',[])
+  ]).then(function(parts){
+    var receipt=parts[0],tx=parts[1],latest=parts[2]?parseInt(parts[2],16):null;
+    if(!receipt&&!tx)return null;
+    if(!receipt)return {network:'bsc',hash:hash,status:'PENDING',confirmed:false,block:null,ts:null,
+      confirmations:0,fee:null,transfers:[],native:null,explorer:'https://bscscan.com/tx/'+h};
+    var parsed=T.parseBscReceipt(receipt,tx);
+    var transfers=parsed.transfers.map(function(t){
+      return {contract:t.contract,official:t.contract===T.BSC_USDT,from:t.from,to:t.to,
+        value:t.value,decimals:t.contract===T.BSC_USDT?18:18};
+    });
+    var confirmations=latest&&parsed.block?Math.max(0,latest-parsed.block+1):null;
+    return bscRpc('eth_getBlockByNumber',[receipt.blockNumber,false]).catch(function(){return null;})
+      .then(function(blk){
+        return {
+          network:'bsc',hash:hash,status:parsed.status,
+          confirmed:confirmations!==null&&confirmations>=15,
+          block:parsed.block,
+          ts:blk&&blk.timestamp?parseInt(blk.timestamp,16)*1000:null,
+          confirmations:confirmations,
+          fee:parsed.gasUsed?parsed.gasUsed.toLocaleString()+' gas':null,
+          transfers:transfers,
+          native:{symbol:'BNB',value:parsed.bnbValue,decimals:18},
+          explorer:'https://bscscan.com/tx/'+h
+        };
+      });
+  });
+}
+function loadRecent(){
+  try{return T.sanitizeRecent(JSON.parse(localStorage.getItem('dtz188_recent')||'[]'));}
+  catch(e){return [];}
+}
+function saveRecent(result){
+  var v=T.verdictFor(result);
+  var off=T.officialTransfers(result);
+  var list=loadRecent().filter(function(x){return x.hash!==result.hash;});
+  list.unshift({hash:result.hash,network:result.network,
+    amount:off.length?T.fmtAmount(off[0].value,off[0].decimals)+' USDT':'',
+    verdict:v.stamp,ts:Date.now()});
+  try{localStorage.setItem('dtz188_recent',JSON.stringify(T.sanitizeRecent(list)));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=loadRecent();
+  var box=$('recentList');
+  if(!list.length){box.innerHTML='<p class="small">No checks yet.</p>';return;}
+  box.innerHTML='';
+  list.forEach(function(x){
+    var b=document.createElement('button');
+    b.className='recent-row';
+    b.innerHTML='<span><b>'+esc(x.amount||x.verdict)+'</b> <span class="small">'+esc(x.network==='tron'?'TRON':'BNB Chain')+' - '+esc(x.verdict)+'</span><br><span class="mono small">'+esc(T.shortAddr(x.hash))+'</span></span><span class="small">'+esc(T.ageText(x.ts,Date.now()))+'</span>';
+    b.addEventListener('click',function(){
+      $('txid').value=(x.network==='bsc'?'0x':'')+x.hash;
+      $('network').value=x.network;
+      runCheck();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    box.appendChild(b);
+  });
+}
+function render(result){
+  lastResult=result;
+  lastMatch=T.matchCheck(result,$('expAmount').value,$('expReceiver').value);
+  var v=T.verdictFor(result);
+  $('resultCard').hidden=false;
+  var stamp=$('stamp');
+  stamp.textContent=v.stamp;
+  stamp.className='stamp'+(v.cls?' '+v.cls:'');
+  $('verdict').textContent=v.title;
+  $('verdictSub').textContent=v.sub;
+  var mb=$('matchBox');
+  if(lastMatch.any){
+    var parts=[];
+    if(lastMatch.amount!==null)parts.push(lastMatch.amount?'Amount matches what you expected.':'Amount does NOT match what you expected.');
+    if(lastMatch.receiver!==null)parts.push(lastMatch.receiver?'Receiver matches your wallet.':'Receiver does NOT match your wallet. Do not deliver.');
+    var ok=(lastMatch.amount!==false&&lastMatch.receiver!==false);
+    mb.innerHTML='<div class="warnbox '+(ok?'okbox':'badbox')+'">'+esc(parts.join(' '))+'</div>';
+  }else mb.innerHTML='';
+  var off=T.officialTransfers(result);
+  var stats=[
+    [off.length?T.fmtAmount(off[0].value,off[0].decimals)+' USDT':'-', 'USDT amount'],
+    [result.network==='tron'?'TRON TRC20':'BNB BEP20','Network'],
+    [result.status,'Status'],
+    [result.confirmations!=null?String(result.confirmations):'-','Confirmations'],
+    [result.ts?T.ageText(result.ts,Date.now()):'-','When']
+  ];
+  $('stats').innerHTML=stats.map(function(s){
+    return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';
+  }).join('');
+  $('transfers').innerHTML=result.transfers.map(function(t){
+    var pill=t.official?'<span class="pill">Official USDT</span>':'<span class="pill bad">Other contract</span>';
+    return '<div class="transfer"><div class="amt">'+esc(T.fmtAmount(t.value,t.decimals))+' '+(t.official?'USDT':'tokens')+pill+'</div>'+
+      '<div class="small">From</div><div class="mono">'+esc(t.from)+'</div>'+
+      '<div class="small">To</div><div class="mono">'+esc(t.to)+'</div>'+
+      '<div class="small">Token contract</div><div class="mono">'+esc(t.contract)+'</div></div>';
+  }).join('');
+  var warns=[];
+  if(result.transfers.some(function(t){return !t.official;}))
+    warns.push('Warning: a token transfer from a non-official contract is in this transaction. Fake USDT copies the name and logo. Only the contract address proves the real token.');
+  if(off.length&&!result.confirmed)
+    warns.push('Not fully confirmed yet. Wait, then check again. Delivering before confirmation is how fake-payment scams work.');
+  if(result.network==='bsc'&&off.length)
+    warns.push('BNB Chain USDT is Binance-Peg BSC-USD, issued by Binance against USDT reserves. It is the normal USDT on this network, but it is not issued by Tether directly.');
+  $('warnings').innerHTML=warns.map(function(w){return '<div class="warnbox">'+esc(w)+'</div>';}).join('');
+  var rows=[
+    ['TxID',(result.network==='bsc'?'0x':'')+result.hash],
+    ['Block',result.block?String(result.block):'-'],
+    ['Time',result.ts?new Date(result.ts).toLocaleString():'-'],
+    ['Network fee',result.fee||'-'],
+    ['Official contract',result.network==='tron'?T.TRON_USDT:'0x55d398326f99059fF775485246999027B3197955']
+  ];
+  if(result.native&&result.native.value!=='0')
+    rows.push([result.native.symbol+' sent',T.fmtAmount(result.native.value,result.native.decimals)+' '+result.native.symbol]);
+  $('details').innerHTML=rows.map(function(r){
+    return '<tr><th>'+esc(r[0])+'</th><td class="mono">'+esc(r[1])+'</td></tr>';
+  }).join('');
+  $('explorerLink').href=result.explorer;
+}
+function runCheck(){
+  var norm=T.normalizeTxid($('txid').value);
+  if(!norm){
+    setStatus('That does not look like a TxID. It should be 64 characters of letters and numbers, with 0x in front on BNB Chain.');
+    return;
+  }
+  var hint=$('network').value;
+  var first=T.detectNetwork(norm,hint);
+  var second=first==='tron'?'bsc':'tron';
+  $('checkBtn').disabled=true;
+  setStatus('Checking the blockchain...');
+  var attempt=function(net){
+    return net==='tron'?checkTron(norm.hash):checkBsc(norm.hash);
+  };
+  attempt(first).then(function(result){
+    if(result)return result;
+    if(hint!=='auto')return null;
+    setStatus('Not found on '+(first==='tron'?'TRON':'BNB Chain')+'. Trying the other network...');
+    return attempt(second);
+  }).then(function(result){
+    $('checkBtn').disabled=false;
+    if(!result){
+      $('resultCard').hidden=true;
+      setStatus('Transaction not found. It may still be pending, the TxID may have a missing character, or it belongs to another network. Wait a minute and try again.');
+      return;
+    }
+    setStatus('Done. Data read live from the public blockchain.');
+    render(result);
+    saveRecent(result);
+  }).catch(function(e){
+    $('checkBtn').disabled=false;
+    setStatus('Could not reach the blockchain right now ('+e.message+'). Check your internet and try again.');
+  });
+}
+function toast(msg){setStatus(msg);}
+$('checkBtn').addEventListener('click',runCheck);
+$('sampleBtn').addEventListener('click',function(){
+  $('network').value='tron';
+  $('txid').value=T.SAMPLE_TRON_TX;
+  $('expAmount').value='60.1';
+  $('expReceiver').value='';
+  runCheck();
+});
+$('clearBtn').addEventListener('click',function(){
+  $('txid').value='';$('expAmount').value='';$('expReceiver').value='';
+  $('resultCard').hidden=true;setStatus('');
+});
+$('copyBtn').addEventListener('click',function(){
+  if(!lastResult)return;
+  var text=T.reportText(lastResult,lastMatch);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('Report copied.');},
+      function(){toast('Copy failed. Use Download report instead.');});
+  }else toast('Copy is not available in this browser. Use Download report.');
+});
+$('waBtn').addEventListener('click',function(){
+  if(!lastResult)return;
+  window.open('https://wa.me/?text='+encodeURIComponent(T.reportText(lastResult,lastMatch)),'_blank');
+});
+$('dlBtn').addEventListener('click',function(){
+  if(!lastResult)return;
+  var blob=new Blob([T.reportText(lastResult,lastMatch)],{type:'text/plain'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='usdt-payment-check-'+lastResult.hash.slice(0,10)+'.txt';
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+$('clearRecentBtn').addEventListener('click',function(){
+  if(!clearArmed){
+    clearArmed=true;
+    $('clearRecentBtn').textContent='Tap again to clear';
+    setTimeout(function(){clearArmed=false;$('clearRecentBtn').textContent='Clear recent checks';},3000);
+    return;
+  }
+  try{localStorage.removeItem('dtz188_recent');}catch(e){}
+  clearArmed=false;
+  $('clearRecentBtn').textContent='Clear recent checks';
+  renderRecent();
+});
+try{
+  var savedNet=localStorage.getItem('dtz188_network');
+  if(savedNet)$('network').value=savedNet;
+}catch(e){}
+$('network').addEventListener('change',function(){
+  try{localStorage.setItem('dtz188_network',$('network').value);}catch(e){}
+});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
