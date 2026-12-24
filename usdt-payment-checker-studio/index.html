@@ -365,6 +365,9 @@ function verdictFor(result){
   if(result.native&&result.native.value!=='0')return {stamp:'Native coin',cls:'warn',title:fmtAmount(result.native.value,result.native.decimals)+' '+result.native.symbol+' transferred, not USDT',sub:'This transaction sent the network coin, not USDT. Check the network and coin with the sender.'};
   return {stamp:'No transfer',cls:'warn',title:'No USDT transfer in this transaction',sub:'The transaction exists but moved no USDT. It may be a contract call, an approval, or the wrong TxID.'};
 }
+function tronConfirmed(solidFound,confirmations){
+  return !!solidFound||(confirmations!=null&&confirmations>=20);
+}
 function ageText(ts,now){
   if(!ts)return '';
   var s=Math.max(0,Math.floor((now-ts)/1000));
@@ -409,7 +412,7 @@ fmtAmount:fmtAmount,parseDecimal:parseDecimal,rawToScaled:rawToScaled,sha256:sha
 hexToBytes:hexToBytes,bytesToHex:bytesToHex,tronHexToBase58:tronHexToBase58,
 tronBase58ToHex:tronBase58ToHex,isTronAddress:isTronAddress,isBscAddress:isBscAddress,
 shortAddr:shortAddr,parseTronEvents:parseTronEvents,parseBscReceipt:parseBscReceipt,
-officialTransfers:officialTransfers,matchCheck:matchCheck,verdictFor:verdictFor,
+officialTransfers:officialTransfers,matchCheck:matchCheck,verdictFor:verdictFor,tronConfirmed:tronConfirmed,
 ageText:ageText,reportText:reportText,sanitizeRecent:sanitizeRecent};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.DTZ188=api;
@@ -458,12 +461,13 @@ function checkTron(hash){
     var ts=info&&info.blockTimeStamp?info.blockTimeStamp:(rawTransfers[0]?rawTransfers[0].ts:null);
     var nowBlock=now&&now.block_header&&now.block_header.raw_data?now.block_header.raw_data.number:null;
     if(!nowBlock&&latestEv&&latestEv.data&&latestEv.data[0])nowBlock=latestEv.data[0].block_number;
+    var confirmations=(nowBlock&&block)?Math.max(0,nowBlock-block+1):null;
     return {
       network:'tron',hash:hash,
       status:receipt.result==='SUCCESS'?'SUCCESS':(receipt.result?'FAILED':'SUCCESS'),
-      confirmed:!!(solid&&solid.id),
+      confirmed:T.tronConfirmed(!!(solid&&solid.id),confirmations),
       block:block,ts:ts,
-      confirmations:(nowBlock&&block)?Math.max(0,nowBlock-block+1):null,
+      confirmations:confirmations,
       fee:info&&info.fee!=null?T.fmtAmount(String(info.fee),6)+' TRX':null,
       transfers:transfers,
       native:null,
