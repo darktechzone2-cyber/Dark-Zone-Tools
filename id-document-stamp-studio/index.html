@@ -17,10 +17,10 @@
 <style>
 /* Hallmark · genre: editorial · theme: official-stamp paper · signature: red purpose stamp across the document preview */
 :root{
---paper:#f4efe4;--paper2:var(--field)df6;--ink:#1d2733;--muted:#5d6a76;--line:#ddd2ba;
---stamp:#b42318;--blue:#175cd3;--black:#222222;--teal:#0b6e5d;--warn-bg:var(--field)4e5;--warn:#8a5a00;
+--paper:#f4efe4;--paper2:#fffdf6;--ink:#1d2733;--muted:#5d6a76;--line:#ddd2ba;
+--stamp:#b42318;--blue:#175cd3;--black:#222222;--teal:#0b6e5d;--warn-bg:#fff4e5;--warn:#8a5a00;
 --ok-bg:#e7f4ee;--radius:14px;--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
---on-dark:var(--field)df6;--field:var(--field)df6;--shadow:0 10px 28px rgba(29,39,51,.10);
+--on-dark:#fffdf6;--field:#fffdf6;--shadow:0 10px 28px rgba(29,39,51,.10);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -260,7 +260,7 @@ function summaryText(s){
 }
 function verdictText(s,isSample){
   var purpose=purposeOf(s);
-  if(isSample)return "Sample document loaded. Change the purpose, then download your stamped copy.";
+  if(isSample)return purpose?("Sample document: stamped only for "+purpose+(cleanText(s.org,60)?", given to "+cleanText(s.org,60):"")+". Load your own document when ready."):"Sample document loaded. Change the purpose, then download your stamped copy.";
   if(!purpose)return "Your document is loaded. Write the purpose so the stamp can protect it.";
   return "Ready: this copy is stamped only for "+purpose+(cleanText(s.org,60)?", given to "+cleanText(s.org,60):"")+(fmtDate(s.date)?", dated "+fmtDate(s.date):"")+". Download it and send this stamped copy, not the plain photo.";
 }
