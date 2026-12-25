@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Document Stamp Online Free - Protect CNIC Copy | Dark Tech Zone</title>
+<meta name="description" content="Stamp your CNIC, passport or licence copy with its purpose and date before sending it, so it cannot be reused elsewhere. Free in your browser, no upload, no signup.">
+<link rel="canonical" href="https://www.darktechzon.site/id-document-stamp-studio/">
+<link rel="icon" type="image/jpeg" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:title" content="DTZ ID Document Stamp Studio - Protect Your CNIC Copy">
+<meta property="og:description" content="Add a purpose and date stamp across your ID copy before sending it. Free, private, no upload, no signup.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/id-document-stamp-studio/">
+<meta name="theme-color" content="#f4efe4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ ID Document Stamp Studio","url":"https://www.darktechzon.site/id-document-stamp-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Stamp an ID document copy with its purpose and date in the browser. No upload, no signup."}</script>
+<style>
+/* Hallmark · genre: editorial · theme: official-stamp paper · signature: red purpose stamp across the document preview */
+:root{
+--paper:#f4efe4;--paper2:var(--field)df6;--ink:#1d2733;--muted:#5d6a76;--line:#ddd2ba;
+--stamp:#b42318;--blue:#175cd3;--black:#222222;--teal:#0b6e5d;--warn-bg:var(--field)4e5;--warn:#8a5a00;
+--ok-bg:#e7f4ee;--radius:14px;--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--on-dark:var(--field)df6;--field:var(--field)df6;--shadow:0 10px 28px rgba(29,39,51,.10);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;padding:8px 0 18px;border-bottom:2px solid var(--ink)}
+header.top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink)}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand small{display:block;font-weight:600;color:var(--muted)}
+h1{text-wrap:balance;font-size:clamp(28px,5vw,44px);line-height:1.12;margin:26px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);max-width:68ch;margin:0 0 18px}
+.verdict{background:var(--ok-bg);border:1px solid var(--teal);border-radius:var(--radius);padding:14px 16px;font-weight:650;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:20px}
+label{display:block;font-weight:650;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit}
+textarea{min-height:64px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--stamp)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;background:var(--field);cursor:pointer}
+.drop.over{border-color:var(--stamp)}
+.drop strong{display:block;font-size:17px}
+.drop span{color:var(--muted);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--ink);padding:11px 16px;cursor:pointer;background:var(--field);color:var(--ink)}
+button.primary{background:var(--stamp);border-color:var(--stamp);color:var(--on-dark)}
+button.dark{background:var(--ink);color:var(--on-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.swatches{display:flex;gap:10px}
+.swatch{width:44px;height:44px;border-radius:50%;padding:0}
+.swatch[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.sw-red{background:var(--stamp)}.sw-blue{background:var(--blue)}.sw-black{background:var(--black)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:14px}
+.check input{width:20px;height:20px;accent-color:var(--stamp);margin-top:2px}
+canvas#preview{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.meta{color:var(--muted);font-size:14px;margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn);color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:14px}
+.warn:empty{display:none}
+ul.plain{margin:8px 0;padding-left:20px}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:12px}
+.recent small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-dark);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.val{font-weight:700;color:var(--stamp)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Stamp your ID copy before you send it</h1>
+<p class="lede">Sending a CNIC, passport or licence photo for a bank account, SIM, job or rent agreement? Write its purpose and date across the copy first, so the same photo cannot quietly be reused somewhere else. Everything happens in your browser. Your document is never uploaded.</p>
+
+<div class="verdict" id="verdict" role="status">Sample document loaded. Change the purpose, then download your stamped copy.</div>
+
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="docH">
+<h2 id="docH">1. Your document</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a document image">
+<strong>Drop the ID photo here, or tap to choose</strong>
+<span>JPG, PNG or WebP. You can also paste an image. It stays on this device.</span>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="btns">
+<button type="button" id="sampleBtn">Use sample document</button>
+<button type="button" id="pasteBtn">Paste image</button>
+</div>
+<p class="meta" id="docMeta">Sample document, 1200 x 760. No real person, no real number.</p>
+</section>
+
+<section class="card" aria-labelledby="stampH">
+<h2 id="stampH">2. The stamp</h2>
+<label for="purpose">This copy is only for</label>
+<select id="purpose">
+<option>Bank account opening</option>
+<option>SIM registration</option>
+<option>Job application</option>
+<option>Rent agreement</option>
+<option>Hotel booking</option>
+<option>Vehicle purchase</option>
+<option>School admission</option>
+<option value="custom">Custom purpose</option>
+</select>
+<label for="customPurpose">Custom purpose</label>
+<input type="text" id="customPurpose" maxlength="60" placeholder="Example: JazzCash account verification">
+<div class="row">
+<div>
+<label for="org">Given to (company or person)</label>
+<input type="text" id="org" maxlength="60" placeholder="Example: Ahmed Mobile Shop">
+</div>
+<div>
+<label for="date">Date</label>
+<input type="date" id="date">
+</div>
+</div>
+<label for="extra">Extra line (optional)</label>
+<input type="text" id="extra" maxlength="70" placeholder="Example: Not valid for any other use">
+<div class="row">
+<div>
+<label for="style">Stamp style</label>
+<select id="style">
+<option value="repeat">Repeated across the copy</option>
+<option value="single">One big stamp in the middle</option>
+</select>
+</div>
+<div>
+<label>Stamp colour</label>
+<div class="swatches" role="group" aria-label="Stamp colour">
+<button type="button" class="swatch sw-red" data-color="#b42318" aria-pressed="true" aria-label="Red stamp"></button>
+<button type="button" class="swatch sw-blue" data-color="#175cd3" aria-pressed="false" aria-label="Blue stamp"></button>
+<button type="button" class="swatch sw-black" data-color="#222222" aria-pressed="false" aria-label="Black stamp"></button>
+</div>
+</div>
+</div>
+<label for="opacity">Stamp strength <span class="val" id="opacityVal">42%</span></label>
+<input type="range" id="opacity" min="15" max="80" value="42">
+<label for="size">Stamp size <span class="val" id="sizeVal">100%</span></label>
+<input type="range" id="size" min="60" max="170" value="100">
+<label for="angle">Stamp angle <span class="val" id="angleVal">-24 degrees</span></label>
+<input type="range" id="angle" min="-45" max="45" value="-24">
+<label class="check"><input type="checkbox" id="gray"> Make the copy black and white (harder to pass off as the original)</label>
+<label class="check"><input type="checkbox" id="strip" checked> Add a note strip under the copy with purpose and date</label>
+<div class="warn" id="warn" role="alert"></div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="prevH">
+<h2 id="prevH">3. Preview and download</h2>
+<canvas id="preview" width="1200" height="760" aria-label="Preview of your stamped document copy"></canvas>
+<p class="meta">Check two things before sending: the stamp is readable, and your name and number are still readable under it. If not, lower the stamp strength.</p>
+<div class="btns">
+<button type="button" class="primary" id="downloadPng">Download PNG</button>
+<button type="button" class="dark" id="downloadJpg">Download JPG</button>
+<button type="button" id="copyImg">Copy image</button>
+</div>
+<div class="btns">
+<button type="button" id="copySummary">Copy sending note</button>
+<button type="button" id="waSummary">Share note on WhatsApp</button>
+</div>
+</section>
+
+<section class="card" aria-labelledby="recentH">
+<h2 id="recentH">Recent stamps on this device</h2>
+<p class="meta">Only the purpose, receiver and date are remembered here. Never the document image.</p>
+<ul class="recent" id="recent"></ul>
+<div class="btns"><button type="button" id="clearRecent">Clear recent stamps</button></div>
+</section>
+</div>
+</div>
+
+<section class="card" aria-labelledby="howH">
+<h2 id="howH">Why stamp an ID copy?</h2>
+<ul class="plain">
+<li>A plain CNIC photo can be reused to open accounts or register SIMs in your name. A purpose stamp makes that reuse obvious at a glance.</li>
+<li>Write who it is for and the date. A copy stamped for one shop, on one day, looks wrong anywhere else.</li>
+<li>Send the stamped copy, never the plain photo, and only to a receiver you trust. Ask why they need it first.</li>
+<li>This tool re-saves the image in your browser, which also removes hidden photo location data from the file you send.</li>
+</ul>
+<p class="meta">Honest limits: a stamp cannot legally stop misuse and a determined person can edit an image. It makes misuse visible and gives you proof of what you sent, to whom, and when. If your CNIC copy is ever misused, report it to the FIA Cyber Crime Wing and the organisation involved.</p>
+</section>
+
+<footer>
+<p>DTZ ID Document Stamp Studio, a free tool by Dark Tech Zone. No upload, no signup, no watermark of ours on your copy.</p>
+<p><a href="https://www.darktechzon.site/">More free Dark Tech Zone tools</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/*CORE-START*/
+function cleanText(v,max){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0,max||80);}
+function purposeOf(s){return s.purpose==="custom"?cleanText(s.customPurpose,60):cleanText(s.purpose,60);}
+function fmtDate(iso){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||""));
+  if(!m)return "";
+  var months=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var mo=parseInt(m[2],10),d=parseInt(m[3],10);
+  if(mo<1||mo>12||d<1||d>31)return "";
+  return d+" "+months[mo-1]+" "+m[1];
+}
+function buildStampLines(s){
+  var purpose=purposeOf(s),org=cleanText(s.org,60),extra=cleanText(s.extra,70),date=fmtDate(s.date);
+  var lines=[];
+  lines.push(purpose?("ONLY FOR "+purpose.toUpperCase()):"ONLY FOR THE STATED PURPOSE");
+  var second=[];
+  if(org)second.push("GIVEN TO "+org.toUpperCase());
+  if(date)second.push(date);
+  if(second.length)lines.push(second.join("  -  "));
+  if(extra)lines.push(extra.toUpperCase());
+  return lines;
+}
+function validateSettings(s,todayIso){
+  var warnings=[];
+  if(!purposeOf(s))warnings.push("Write the purpose. A stamp without a purpose protects nothing.");
+  if(!cleanText(s.org,60))warnings.push("Add who you are giving it to, so the copy is tied to one receiver.");
+  if(!fmtDate(s.date))warnings.push("Pick the date you are sending it.");
+  else if(todayIso&&s.date>todayIso)warnings.push("That date is in the future. Use the day you actually send the copy.");
+  else if(todayIso){
+    var days=(Date.parse(todayIso)-Date.parse(s.date))/86400000;
+    if(days>30)warnings.push("That date is over a month old. A fresh date proves when you sent this copy.");
+  }
+  if(Number(s.opacity)>65)warnings.push("Stamp strength is very high. Make sure your name and number are still readable.");
+  if(Number(s.opacity)<22)warnings.push("Stamp strength is very low. It may be too faint to notice.");
+  return warnings;
+}
+function tilePositions(w,h,stepX,stepY){
+  var pts=[],diag=Math.ceil(Math.sqrt(w*w+h*h));
+  for(var y=-diag;y<=diag;y+=stepY)for(var x=-diag;x<=diag;x+=stepX)pts.push([x,y]);
+  return pts;
+}
+function stampFilename(s,ext){
+  var base=(purposeOf(s)||"id-copy").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"id-copy";
+  return "dtz-stamped-"+base+(s.date?"-"+s.date:"")+"."+ext;
+}
+function summaryText(s){
+  var purpose=purposeOf(s)||"the stated purpose",org=cleanText(s.org,60),date=fmtDate(s.date);
+  var t="Assalamualaikum. I am sending my ID copy only for "+purpose;
+  if(org)t+=" to "+org;
+  if(date)t+=" on "+date;
+  t+=". Please do not use it for any other purpose. The copy is stamped for this use only.";
+  return t;
+}
+function verdictText(s,isSample){
+  var purpose=purposeOf(s);
+  if(isSample)return "Sample document loaded. Change the purpose, then download your stamped copy.";
+  if(!purpose)return "Your document is loaded. Write the purpose so the stamp can protect it.";
+  return "Ready: this copy is stamped only for "+purpose+(cleanText(s.org,60)?", given to "+cleanText(s.org,60):"")+(fmtDate(s.date)?", dated "+fmtDate(s.date):"")+". Download it and send this stamped copy, not the plain photo.";
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  var out=[];
+  for(var i=0;i<list.length&&out.length<10;i++){
+    var r=list[i]||{};
+    var purpose=cleanText(r.purpose,60);
+    if(!purpose)continue;
+    out.push({purpose:purpose,org:cleanText(r.org,60),date:fmtDate(r.date)?r.date:""});
+  }
+  return out;
+}
+/*CORE-END*/
+
+var $=function(id){return document.getElementById(id);};
+var state={source:null,isSample:true,color:"#b42318",recent:[],clearArm:false};
+try{state.recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-id-stamp-recent")||"[]"));}catch(e){state.recent=[];}
+
+function settings(){
+  return {purpose:$("purpose").value,customPurpose:$("customPurpose").value,org:$("org").value,
+    date:$("date").value,extra:$("extra").value,style:$("style").value,color:state.color,
+    opacity:Number($("opacity").value),size:Number($("size").value),angle:Number($("angle").value),
+    gray:$("gray").checked,strip:$("strip").checked};
+}
+function todayIso(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+
+function makeSample(){
+  var c=document.createElement("canvas");c.width=1200;c.height=760;
+  var x=c.getContext("2d");
+  x.fillStyle="#e8f0e6";x.fillRect(0,0,1200,760);
+  x.fillStyle="#14532d";x.fillRect(0,0,1200,110);
+  x.fillStyle="#ffffff";x.font="bold 44px Arial";x.textAlign="left";
+  x.fillText("SAMPLE IDENTITY CARD",48,70);
+  x.font="24px Arial";x.fillText("Not a real document. For trying the stamp only.",48,100);
+  x.fillStyle="#c9d6c5";x.fillRect(48,150,300,380);
+  x.fillStyle="#7d9279";x.beginPath();x.arc(198,300,78,0,7);x.fill();
+  x.beginPath();x.arc(198,520,120,Math.PI,0);x.fill();
+  x.fillStyle="#1d2733";x.font="26px Arial";
+  var rows=[["Name","AHMED SAMPLE"],["Father name","SAMPLE FATHER"],["Identity number","35202-0000000-0 (SAMPLE)"],["Date of birth","01 JAN 1990 (SAMPLE)"],["City","SAMPLE CITY"]];
+  rows.forEach(function(r,i){x.fillStyle="#5d6a76";x.font="22px Arial";x.fillText(r[0],400,205+i*88);x.fillStyle="#1d2733";x.font="bold 34px Arial";x.fillText(r[1],400,245+i*88);});
+  x.strokeStyle="#14532d";x.lineWidth=6;x.strokeRect(14,14,1172,732);
+  return c;
+}
+
+function render(){
+  var s=settings(),src=state.source;
+  if(!src)return;
+  var scale=Math.min(1,2000/Math.max(src.width,src.height));
+  var w=Math.round(src.width*scale),h=Math.round(src.height*scale);
+  var stripH=s.strip?Math.max(54,Math.round(h*0.09)):0;
+  var canvas=$("preview");canvas.width=w;canvas.height=h+stripH;
+  var x=canvas.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,w,h+stripH);
+  if(s.gray)x.filter="grayscale(1) contrast(1.05)";
+  x.drawImage(src,0,0,w,h);
+  x.filter="none";
+  var lines=buildStampLines(s);
+  var base=Math.max(20,Math.min(w,h)*0.052)*(s.size/100);
+  x.save();
+  x.translate(w/2,h/2);
+  x.rotate(s.angle*Math.PI/180);
+  x.globalAlpha=s.opacity/100;
+  x.fillStyle=s.color;
+  x.textAlign="center";x.textBaseline="middle";
+  function drawStamp(cx,cy,scaleF){
+    lines.forEach(function(line,i){
+      var fs=(i===0?base:base*0.72)*scaleF;
+      x.font="800 "+fs+"px Arial, sans-serif";
+      x.fillText(line,cx,cy+(i-(lines.length-1)/2)*fs*1.35);
+    });
+  }
+  if(s.style==="single"){
+    drawStamp(0,0,1.7);
+  }else{
+    x.font="800 "+base+"px Arial, sans-serif";
+    var widest=0;
+    lines.forEach(function(line,i){x.font="800 "+(i===0?base:base*0.72)+"px Arial, sans-serif";widest=Math.max(widest,x.measureText(line).width);});
+    var stepX=widest+base*2.2,stepY=base*(lines.length*1.5+2.4);
+    tilePositions(w,h,stepX,stepY).forEach(function(p){drawStamp(p[0],p[1],1);});
+  }
+  x.restore();
+  if(s.strip){
+    x.fillStyle="#1d2733";x.fillRect(0,h,w,stripH);
+    x.fillStyle="#ffffff";x.textAlign="center";x.textBaseline="middle";
+    x.font="700 "+Math.max(15,stripH*0.34)+"px Arial, sans-serif";
+    var note="Stamped copy only for "+(purposeOf(s)||"the stated purpose")+(cleanText(s.org,60)?" - given to "+cleanText(s.org,60):"")+(fmtDate(s.date)?" - "+fmtDate(s.date):"");
+    x.fillText(note,w/2,h+stripH/2,w-24);
+  }
+  $("verdict").textContent=verdictText(s,state.isSample);
+  var warnings=validateSettings(s,todayIso());
+  $("warn").textContent=warnings.length?warnings.join(" "):"";
+  $("opacityVal").textContent=s.opacity+"%";
+  $("sizeVal").textContent=s.size+"%";
+  $("angleVal").textContent=s.angle+" degrees";
+}
+
+function renderRecent(){
+  var ul=$("recent");ul.innerHTML="";
+  if(!state.recent.length){ul.innerHTML="<li><span>No stamps yet.</span></li>";return;}
+  state.recent.forEach(function(r){
+    var li=document.createElement("li");
+    var left=document.createElement("span");left.textContent=r.purpose+(r.org?" - "+r.org:"");
+    var right=document.createElement("small");right.textContent=fmtDate(r.date);
+    li.appendChild(left);li.appendChild(right);ul.appendChild(li);
+  });
+}
+function remember(){
+  var s=settings();
+  if(state.isSample||!purposeOf(s))return;
+  state.recent=sanitizeRecent([{purpose:purposeOf(s),org:s.org,date:s.date}].concat(state.recent));
+  try{localStorage.setItem("dtz-id-stamp-recent",JSON.stringify(state.recent));}catch(e){}
+  renderRecent();
+}
+function download(ext){
+  var s=settings();
+  if(!purposeOf(s)){toast("Write the purpose first, then download.");$("customPurpose").focus();return;}
+  $("preview").toBlob(function(blob){
+    if(!blob){toast("Download failed in this browser. Try Copy image.");return;}
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=stampFilename(s,ext);
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    remember();
+    toast("Stamped copy downloaded. Send this file, not the plain photo.");
+  },ext==="jpg"?"image/jpeg":"image/png",0.92);
+}
+function loadFile(file){
+  if(!file||!/^image\//.test(file.type)){toast("Choose an image file of your document.");return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    state.source=img;state.isSample=false;
+    $("docMeta").textContent="Your document, "+img.naturalWidth+" x "+img.naturalHeight+". It has not left this device.";
+    URL.revokeObjectURL(url);render();
+    toast("Document loaded. Now set the purpose and download.");
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);toast("That image could not be opened. Try a JPG or PNG photo.");};
+  img.src=url;
+}
+
+$("date").value=todayIso();
+state.source=makeSample();
+["purpose","customPurpose","org","date","extra","style","opacity","size","angle","gray","strip"].forEach(function(id){
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+document.querySelectorAll(".swatch").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.color=b.getAttribute("data-color");
+    document.querySelectorAll(".swatch").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+    render();
+  });
+});
+$("drop").addEventListener("click",function(){$("file").click();});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+$("file").addEventListener("change",function(){loadFile($("file").files[0]);$("file").value="";});
+["dragover","dragleave","drop"].forEach(function(ev){
+  $("drop").addEventListener(ev,function(e){
+    e.preventDefault();
+    $("drop").classList.toggle("over",ev==="dragover");
+    if(ev==="drop"&&e.dataTransfer.files.length)loadFile(e.dataTransfer.files[0]);
+  });
+});
+document.addEventListener("paste",function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile());break;}
+});
+$("pasteBtn").addEventListener("click",function(){
+  if(!navigator.clipboard||!navigator.clipboard.read){toast("Paste is not available here. Use Ctrl+V or choose the file.");return;}
+  navigator.clipboard.read().then(function(items){
+    for(var i=0;i<items.length;i++){
+      var type=items[i].types.filter(function(t){return /^image\//.test(t);})[0];
+      if(type){items[i].getType(type).then(function(b){loadFile(new File([b],"pasted.png",{type:b.type}));});return;}
+    }
+    toast("No image found on the clipboard.");
+  }).catch(function(){toast("Clipboard blocked. Use Ctrl+V or choose the file.");});
+});
+$("sampleBtn").addEventListener("click",function(){
+  state.source=makeSample();state.isSample=true;
+  $("docMeta").textContent="Sample document, 1200 x 760. No real person, no real number.";
+  render();
+});
+$("downloadPng").addEventListener("click",function(){download("png");});
+$("downloadJpg").addEventListener("click",function(){download("jpg");});
+$("copyImg").addEventListener("click",function(){
+  if(!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write){toast("Copy image is not supported here. Download the PNG instead.");return;}
+  $("preview").toBlob(function(blob){
+    navigator.clipboard.write([new ClipboardItem({"image/png":blob})]).then(function(){remember();toast("Stamped image copied.");})
+    .catch(function(){toast("Copy blocked. Download the PNG instead.");});
+  },"image/png");
+});
+function copyText(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg);}).catch(function(){toast("Copy blocked in this browser.");});
+  }else toast("Copy is not available in this browser.");
+}
+$("copySummary").addEventListener("click",function(){copyText(summaryText(settings()),"Sending note copied.");});
+$("waSummary").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(summaryText(settings())),"_blank","noopener");
+});
+$("clearRecent").addEventListener("click",function(){
+  if(!state.clearArm){state.clearArm=true;$("clearRecent").textContent="Tap again to clear";setTimeout(function(){state.clearArm=false;$("clearRecent").textContent="Clear recent stamps";},3500);return;}
+  state.recent=[];state.clearArm=false;$("clearRecent").textContent="Clear recent stamps";
+  try{localStorage.removeItem("dtz-id-stamp-recent");}catch(e){}
+  renderRecent();toast("Recent stamps cleared.");
+});
+renderRecent();
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
