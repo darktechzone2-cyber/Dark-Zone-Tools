@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo to Coloring Page Maker Online Free | Dark Tech Zone</title>
+<meta name="description" content="Turn any photo into a printable black and white coloring page in your browser. Adjust detail and line thickness, add a title, download PNG or print A4. Free, no upload, no signup, no watermark.">
+<link rel="canonical" href="https://www.darktechzon.site/coloring-page-maker-studio/">
+<link rel="icon" type="image/jpeg" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:title" content="DTZ Coloring Page Maker Studio - Photo to Coloring Page">
+<meta property="og:description" content="Make a printable coloring page from any photo, free in your browser. No upload, no signup, no watermark.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/coloring-page-maker-studio/">
+<meta name="theme-color" content="#fff8ec">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Coloring Page Maker Studio","url":"https://www.darktechzon.site/coloring-page-maker-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Turn a photo into a printable coloring page in the browser. No upload, no signup."}</script>
+<style>
+/* Hallmark · genre: playful · theme: crayon paper sheet · signature: the white page itself, framed like a worksheet on a desk */
+:root{
+--desk:#f3e7cf;--paper:#fffdf7;--ink:#263238;--muted:#68737a;--line:#e2d5b8;
+--crayon-red:#d64541;--crayon-blue:#2471a3;--crayon-green:#1e8449;--crayon-yellow:#b7950b;
+--field:#fffdf7;--on-accent:#fffdf7;--shadow:0 14px 34px rgba(84,62,20,.16);--radius:16px;
+--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;padding:6px 0 16px}
+header.top img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink)}
+.brand{font-weight:800}
+.brand small{display:block;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:10px 0 8px;overflow-wrap:break-word}
+.lede{max-width:64ch;color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:14px}
+.sheet canvas{width:100%;height:auto;display:block;background:var(--paper)}
+.drop{border:2px dashed var(--crayon-blue);border-radius:var(--radius);padding:22px;text-align:center;background:var(--paper);cursor:pointer}
+.drop.over{border-color:var(--crayon-red);background:var(--desk)}
+.drop strong{display:block;font-size:18px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--crayon-red)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 0}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-top:12px}
+.check input{width:18px;height:18px;accent-color:var(--crayon-green)}
+button{font:inherit;font-weight:700;border-radius:12px;border:2px solid var(--ink);padding:11px 16px;cursor:pointer;background:var(--paper);color:var(--ink)}
+button.primary{background:var(--crayon-red);border-color:var(--crayon-red);color:var(--on-accent)}
+button.blue{background:var(--crayon-blue);border-color:var(--crayon-blue);color:var(--on-accent)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--crayon-yellow);outline-offset:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{padding:8px 12px;font-size:14px;border-width:1px}
+.presets button.on{background:var(--ink);color:var(--paper)}
+.actions{display:grid;gap:10px;margin-top:18px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.stat{font-size:14px;font-weight:650;margin-top:10px}
+section.info{margin-top:34px;max-width:72ch}
+section.info h2{font-size:22px}
+section.info p,section.info li{color:var(--muted)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--crayon-blue)}
+@media print{body{background:var(--paper)}header.top,.lede,.panel,section.info,footer,.drop{display:none}.wrap{padding:0}.sheet{border:0;box-shadow:none;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Photo to Coloring Page Maker</h1>
+<p class="lede">Turn a family photo, a pet, a car or a classroom picture into a clean black and white coloring page. Everything happens in your browser — the photo is never uploaded. Download the PNG or print it on A4 for kids to color.</p>
+
+<div class="grid">
+<div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a photo">
+<strong>Drop a photo here, paste it, or tap to choose</strong>
+<span>JPG, PNG or WebP. The photo stays on your device.</span>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="sheet" style="margin-top:16px"><canvas id="page" width="1240" height="1754"></canvas></div>
+<p class="stat" id="stat">Sample page loaded. Add your own photo to replace it.</p>
+</div>
+
+<aside class="panel">
+<h2>Page settings</h2>
+<label>Style preset</label>
+<div class="presets" id="presets">
+<button type="button" data-preset="kids" class="on">Bold kids lines</button>
+<button type="button" data-preset="balanced">Balanced</button>
+<button type="button" data-preset="detailed">Detailed</button>
+</div>
+<label for="detail">Detail <span id="detailVal"></span></label>
+<input type="range" id="detail" min="20" max="220" value="90">
+<label for="thick">Line thickness <span id="thickVal"></span></label>
+<input type="range" id="thick" min="0" max="3" step="1" value="1">
+<label for="smooth">Smoothness <span id="smoothVal"></span></label>
+<input type="range" id="smooth" min="0" max="4" step="1" value="2">
+<label for="title">Page title</label>
+<input type="text" id="title" value="My Coloring Page" maxlength="60">
+<label for="paper">Paper shape</label>
+<select id="paper">
+<option value="a4p" selected>A4 portrait</option>
+<option value="a4l">A4 landscape</option>
+<option value="square">Square</option>
+</select>
+<label class="check"><input type="checkbox" id="nameline" checked> Name line at the top</label>
+<label class="check"><input type="checkbox" id="border" checked> Border frame</label>
+<label class="check"><input type="checkbox" id="guide"> Light grey guide shading</label>
+<div class="actions">
+<button type="button" class="primary" id="download">Download PNG</button>
+<button type="button" class="blue" id="print">Print page</button>
+<button type="button" id="sample">Use sample picture</button>
+<button type="button" id="hold">Hold to see original</button>
+</div>
+<p class="note">Tip: clear photos with one main subject make the best coloring pages. If the page looks too busy, lower Detail. If lines break up, raise Smoothness.</p>
+</aside>
+</div>
+
+<section class="info">
+<h2>How it works</h2>
+<p>The tool reads your photo on your own device, finds the edges of shapes with an edge-detection pass, and draws those edges as clean black lines on a white sheet. No account, no upload, no watermark — the printed page is yours.</p>
+<h2>Good uses</h2>
+<ul>
+<li>Teachers: turn a lesson picture into a coloring worksheet in seconds.</li>
+<li>Parents: make a coloring page from a child's own pet or family photo.</li>
+<li>Shops and creators: prepare printable activity pages for customers.</li>
+</ul>
+</section>
+
+<footer>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a> — Learn. Build. Secure.</footer>
+</div>
+
+<script>
+"use strict";
+/*CORE*/
+function toGray(rgba,w,h){var g=new Float32Array(w*h);for(var i=0,p=0;i<g.length;i++,p+=4){g[i]=0.299*rgba[p]+0.587*rgba[p+1]+0.114*rgba[p+2];}return g;}
+function boxBlur(src,w,h,r){if(r<1)return src.slice();var tmp=new Float32Array(w*h),out=new Float32Array(w*h),x,y,k,sum,count;
+for(y=0;y<h;y++){for(x=0;x<w;x++){sum=0;count=0;for(k=-r;k<=r;k++){var xx=x+k;if(xx<0||xx>=w)continue;sum+=src[y*w+xx];count++;}tmp[y*w+x]=sum/count;}}
+for(y=0;y<h;y++){for(x=0;x<w;x++){sum=0;count=0;for(k=-r;k<=r;k++){var yy=y+k;if(yy<0||yy>=h)continue;sum+=tmp[yy*w+x];count++;}out[y*w+x]=sum/count;}}
+return out;}
+function sobelMag(g,w,h){var m=new Float32Array(w*h);for(var y=1;y<h-1;y++){for(var x=1;x<w-1;x++){var i=y*w+x;
+var gx=-g[i-w-1]-2*g[i-1]-g[i+w-1]+g[i-w+1]+2*g[i+1]+g[i+w+1];
+var gy=-g[i-w-1]-2*g[i-w]-g[i-w+1]+g[i+w-1]+2*g[i+w]+g[i+w+1];
+m[i]=Math.sqrt(gx*gx+gy*gy);}}return m;}
+function thresholdDilate(mag,w,h,threshold,passes){var cur=new Uint8Array(w*h),i,x,y,p;
+for(i=0;i<cur.length;i++)cur[i]=mag[i]>threshold?1:0;
+for(p=0;p<passes;p++){var nxt=cur.slice();
+for(y=0;y<h;y++){for(x=0;x<w;x++){i=y*w+x;if(cur[i])continue;
+if((x>0&&cur[i-1])||(x<w-1&&cur[i+1])||(y>0&&cur[i-w])||(y<h-1&&cur[i+w]))nxt[i]=1;}}
+cur=nxt;}
+return cur;}
+function coverage(lines){var n=0;for(var i=0;i<lines.length;i++)if(lines[i])n++;return lines.length?n/lines.length:0;}
+/*/CORE*/
+
+var $=function(id){return document.getElementById(id);};
+var page=$("page"),ctx=page.getContext("2d");
+var source=document.createElement("canvas");
+var hasPhoto=false,showingOriginal=false;
+
+function drawSample(){
+  source.width=900;source.height=700;
+  var c=source.getContext("2d");
+  c.fillStyle="#aee2ff";c.fillRect(0,0,900,700);
+  c.fillStyle="#7ec850";c.fillRect(0,520,900,180);
+  c.fillStyle="#ffd93b";c.beginPath();c.arc(760,120,70,0,7);c.fill();
+  c.fillStyle="#ffffff";c.beginPath();c.ellipse(200,110,110,45,0,0,7);c.ellipse(290,95,80,38,0,0,7);c.fill();
+  c.fillStyle="#f6e3c5";c.fillRect(300,330,300,220);
+  c.fillStyle="#d64541";c.beginPath();c.moveTo(270,335);c.lineTo(450,200);c.lineTo(630,335);c.closePath();c.fill();
+  c.fillStyle="#8a5a2b";c.fillRect(415,430,70,120);
+  c.fillStyle="#2471a3";c.fillRect(335,375,60,60);c.fillRect(505,375,60,60);
+  c.fillStyle="#8a5a2b";c.fillRect(130,400,26,130);
+  c.fillStyle="#1e8449";c.beginPath();c.arc(143,340,85,0,7);c.fill();
+  c.fillStyle="#f39c12";c.beginPath();c.ellipse(720,600,55,32,0,0,7);c.fill();
+  c.beginPath();c.arc(772,575,26,0,7);c.fill();
+  c.beginPath();c.moveTo(752,555);c.lineTo(742,528);c.lineTo(764,545);c.closePath();c.fill();
+  c.beginPath();c.moveTo(786,552);c.lineTo(792,525);c.lineTo(802,550);c.closePath();c.fill();
+  hasPhoto=false;
+}
+
+function paperSize(){
+  var v=$("paper").value;
+  if(v==="a4l")return{w:1754,h:1240};
+  if(v==="square")return{w:1400,h:1400};
+  return{w:1240,h:1754};
+}
+
+function render(){
+  var size=paperSize();
+  page.width=size.w;page.height=size.h;
+  ctx.fillStyle="#fffdf7";ctx.fillRect(0,0,size.w,size.h);
+  var margin=70,headerH=170,footerH=70;
+  var title=($("title").value||"My Coloring Page").trim();
+  ctx.fillStyle="#263238";ctx.textAlign="center";
+  ctx.font="700 54px 'Segoe UI',Arial,sans-serif";
+  ctx.fillText(title,size.w/2,margin+58,size.w-margin*2);
+  if($("nameline").checked){
+    ctx.font="400 34px 'Segoe UI',Arial,sans-serif";ctx.textAlign="left";
+    ctx.fillText("Name:",margin,margin+128);
+    ctx.strokeStyle="#263238";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(margin+118,margin+132);ctx.lineTo(margin+520,margin+132);ctx.stroke();
+    ctx.fillText("Date:",size.w-margin-330,margin+128);
+    ctx.beginPath();ctx.moveTo(size.w-margin-228,margin+132);ctx.lineTo(size.w-margin,margin+132);ctx.stroke();
+  }
+  var boxX=margin,boxY=headerH,boxW=size.w-margin*2,boxH=size.h-headerH-footerH;
+  if($("border").checked){
+    ctx.strokeStyle="#263238";ctx.lineWidth=4;
+    ctx.strokeRect(boxX-18,boxY-18,boxW+36,boxH+36);
+  }
+  var scale=Math.min(boxW/source.width,boxH/source.height);
+  var dw=Math.round(source.width*scale),dh=Math.round(source.height*scale);
+  var dx=boxX+Math.round((boxW-dw)/2),dy=boxY+Math.round((boxH-dh)/2);
+
+  if(showingOriginal){
+    ctx.drawImage(source,dx,dy,dw,dh);
+    $("stat").textContent="Showing the original picture. Release to see the coloring page.";
+    return;
+  }
+
+  var work=document.createElement("canvas");work.width=dw;work.height=dh;
+  var wc=work.getContext("2d",{willReadFrequently:true});
+  wc.drawImage(source,0,0,dw,dh);
+  var img=wc.getImageData(0,0,dw,dh);
+  var gray=toGray(img.data,dw,dh);
+  var smooth=parseInt($("smooth").value,10);
+  var blurred=boxBlur(gray,dw,dh,smooth);
+  var mag=sobelMag(blurred,dw,dh);
+  var detail=parseInt($("detail").value,10);
+  var thick=parseInt($("thick").value,10);
+  var lines=thresholdDilate(mag,dw,dh,detail,thick);
+  var out=wc.createImageData(dw,dh);
+  var guide=$("guide").checked;
+  for(var i=0,p=0;i<lines.length;i++,p+=4){
+    if(lines[i]){out.data[p]=20;out.data[p+1]=24;out.data[p+2]=28;}
+    else if(guide){var gv=235-Math.round((255-blurred[i])*0.35);out.data[p]=gv;out.data[p+1]=gv;out.data[p+2]=gv;}
+    else{out.data[p]=255;out.data[p+1]=253;out.data[p+2]=247;}
+    out.data[p+3]=255;
+  }
+  wc.putImageData(out,0,0);
+  ctx.drawImage(work,dx,dy);
+  ctx.fillStyle="#68737a";ctx.textAlign="center";
+  ctx.font="400 28px 'Segoe UI',Arial,sans-serif";
+  ctx.fillText("Made free at darktechzon.site — Dark Tech Zone",size.w/2,size.h-38);
+  var pct=(coverage(lines)*100).toFixed(1);
+  $("stat").textContent=(hasPhoto?"Your photo":"Sample picture")+" converted. Line coverage "+pct+"%. "+
+    (pct>14?"That is a lot of lines — try lower Detail for younger kids.":pct<1.5?"Very few lines — try higher Detail or a clearer photo.":"Good balance for coloring.");
+  $("detailVal").textContent="("+detail+")";
+  $("thickVal").textContent="("+thick+")";
+  $("smoothVal").textContent="("+smooth+")";
+}
+
+function loadFile(file){
+  if(!file||!/^image\//.test(file.type))return;
+  var url=URL.createObjectURL(file);
+  var im=new Image();
+  im.onload=function(){
+    var maxSide=1600,sc=Math.min(1,maxSide/Math.max(im.naturalWidth,im.naturalHeight));
+    source.width=Math.max(2,Math.round(im.naturalWidth*sc));
+    source.height=Math.max(2,Math.round(im.naturalHeight*sc));
+    source.getContext("2d").drawImage(im,0,0,source.width,source.height);
+    URL.revokeObjectURL(url);
+    hasPhoto=true;render();
+  };
+  im.src=url;
+}
+
+var drop=$("drop"),fileInput=$("file");
+drop.addEventListener("click",function(){fileInput.click();});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click();}});
+fileInput.addEventListener("change",function(){loadFile(fileInput.files[0]);});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){loadFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile());break;}}
+});
+
+var presets={kids:{detail:130,thick:2,smooth:3},balanced:{detail:90,thick:1,smooth:2},detailed:{detail:45,thick:0,smooth:1}};
+$("presets").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-preset]");if(!b)return;
+  var p=presets[b.getAttribute("data-preset")];
+  $("detail").value=p.detail;$("thick").value=p.thick;$("smooth").value=p.smooth;
+  Array.prototype.forEach.call($("presets").children,function(x){x.classList.toggle("on",x===b);});
+  render();
+});
+["detail","thick","smooth","title","paper","nameline","border","guide"].forEach(function(id){
+  $(id).addEventListener("input",render);
+  $(id).addEventListener("change",render);
+});
+$("download").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.download="coloring-page-dark-tech-zone.png";
+  a.href=page.toDataURL("image/png");
+  a.click();
+});
+$("print").addEventListener("click",function(){window.print();});
+$("sample").addEventListener("click",function(){drawSample();render();});
+var hold=$("hold");
+function holdOn(e){e.preventDefault();showingOriginal=true;render();}
+function holdOff(){if(showingOriginal){showingOriginal=false;render();}}
+hold.addEventListener("pointerdown",holdOn);
+hold.addEventListener("pointerup",holdOff);
+hold.addEventListener("pointerleave",holdOff);
+
+$("detail").value=presets.kids.detail;$("thick").value=presets.kids.thick;$("smooth").value=presets.kids.smooth;
+drawSample();render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
