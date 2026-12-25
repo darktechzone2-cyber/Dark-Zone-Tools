@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPUB Book Maker Online Free - Make an Ebook from Text | Dark Tech Zone</title>
+<meta name="description" content="Turn your chapters into a real EPUB ebook free in your browser. Add title, author and a cover, split chapters with headings, and download an EPUB for phone, tablet and Send to Kindle. No signup, no upload, no watermark.">
+<meta name="keywords" content="epub maker, ebook maker, make epub online, text to epub, epub creator free, publish ebook, send to kindle epub">
+<link rel="canonical" href="https://www.darktechzon.site/epub-book-maker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EPUB Book Maker Studio - Dark Tech Zone">
+<meta property="og:description" content="Make a real EPUB ebook from your chapters, free in your browser. Cover, table of contents and chapters included. No signup, no upload.">
+<meta property="og:url" content="https://www.darktechzon.site/epub-book-maker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ EPUB Book Maker Studio","url":"https://www.darktechzon.site/epub-book-maker-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a real EPUB ebook from your chapters free in your browser, with cover and table of contents."}</script>
+<style>
+/* hallmark: genre=editorial theme=book-desk stamp=tokens signature=live-book-cover-and-chapter-shelf critique=P5 H4 E4 S4 R4 V4 */
+/* waive: shared DTZ splash snippet keeps its own colours and animation by standing order */
+:root{
+--paper:#f6f1e7;--surface:#fffdf7;--ink:#20242b;--muted:#6b6a61;--line:#ddd3bd;
+--accent:#0f6f5c;--accent-ink:#ffffff;--accent-soft:#e2efe9;--warn:#9a4b12;--warn-soft:#fbeedd;
+--bad:#a4262c;--bad-soft:#fbe9e7;--cover-a:#0f6f5c;--cover-b:#123c33;--gold:#c99a2e;--sw1:#0f6f5c;--sw2:#1d3a6e;--sw3:#6e1d2a;--sw4:#2b2b2b;
+--font:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--radius:14px;--shadow:0 10px 30px rgba(32,36,43,.10)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+header{padding:26px 0 8px}
+.brand{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+h1{text-wrap:balance;font-family:var(--font);font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.25em 0 .3em;overflow-wrap:break-word;min-width:0}
+.lede{font-size:1.05rem;color:var(--muted);max-width:44em;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-family:var(--font);font-size:1.25rem;margin:0 0 12px}
+label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 5px}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+textarea{min-height:300px;resize:vertical;font-family:var(--font);font-size:1rem}
+textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:11px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .15s ease,transform .15s ease}
+.btn:hover{opacity:.92}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn.small{padding:8px 12px;font-size:.9rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font-size:.88rem;color:var(--muted)}
+canvas#coverCanvas{width:100%;max-width:300px;aspect-ratio:2/3;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:0 auto;background:var(--cover-b)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+#verdict{border-radius:10px;padding:12px 14px;background:var(--accent-soft);font-weight:600}
+#verdict.warn{background:var(--warn-soft);color:var(--warn)}
+#warnings{margin:10px 0 0;padding-left:20px;color:var(--warn);font-size:.92rem}
+ol#chapterList{margin:8px 0 0;padding-left:22px}
+ol#chapterList li{margin:5px 0}
+ol#chapterList .words{color:var(--muted);font-size:.85rem}
+.swatches{display:flex;gap:10px;margin-top:8px}
+.swatch{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw1{background:var(--sw1)}.sw2{background:var(--sw2)}.sw3{background:var(--sw3)}.sw4{background:var(--sw4)}
+.swatch[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--gold)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:30px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">Dark Tech Zone free tools</div>
+<h1>EPUB Book Maker Studio</h1>
+<p class="lede">Turn your chapters into a real EPUB ebook for phone, tablet and Send to Kindle. Your book is made inside your browser and never uploaded.</p>
+</header>
+
+<div class="grid">
+<section class="card" aria-label="Book details and manuscript">
+<h2>1. Your book</h2>
+<label for="bookTitle">Book title</label>
+<input type="text" id="bookTitle" maxlength="120" placeholder="The Lantern Keeper">
+<div class="row">
+<div><label for="bookAuthor">Author name</label><input type="text" id="bookAuthor" maxlength="80" placeholder="Your name"></div>
+<div><label for="bookLang">Language</label>
+<select id="bookLang"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option></select></div>
+</div>
+<div class="row">
+<div><label for="bookPublisher">Publisher (optional)</label><input type="text" id="bookPublisher" maxlength="80" placeholder="Dark Tech Zone"></div>
+<div><label for="bookSubject">Subject (optional)</label><input type="text" id="bookSubject" maxlength="60" placeholder="Story, notes, guide"></div>
+</div>
+<label for="bookDesc">Short description (optional)</label>
+<input type="text" id="bookDesc" maxlength="240" placeholder="One line about this book">
+
+<h2 style="margin-top:24px">2. Your chapters</h2>
+<p class="hint">Start each chapter with a line like <b># Chapter 1: The Beginning</b>. Blank lines make new paragraphs. You can also open a .txt or .md file from your phone.</p>
+<label for="manuscript">Manuscript</label>
+<textarea id="manuscript" placeholder="# Chapter 1: The Beginning&#10;&#10;Write or paste your first chapter here..."></textarea>
+<div class="actions">
+<button class="btn ghost small" id="sampleBtn" type="button">Load sample book</button>
+<label class="btn ghost small" for="fileInput" style="margin:0">Open .txt / .md file</label>
+<input type="file" id="fileInput" accept=".txt,.md,text/plain,text/markdown" hidden>
+<button class="btn ghost small" id="clearBtn" type="button">Clear draft</button>
+</div>
+<p class="hint">Your draft is saved only in this browser on this device, so a closed tab does not lose your book. Clear it above when you are done.</p>
+</section>
+
+<aside>
+<section class="card" aria-label="Cover and download">
+<h2>3. Cover and download</h2>
+<canvas id="coverCanvas" width="600" height="900" aria-label="Book cover preview"></canvas>
+<label>Cover colour</label>
+<div class="swatches" id="swatches">
+<button class="swatch sw1" type="button" data-theme="0" aria-pressed="true" aria-label="Deep green cover"></button>
+<button class="swatch sw2" type="button" data-theme="1" aria-pressed="false" aria-label="Midnight blue cover"></button>
+<button class="swatch sw3" type="button" data-theme="2" aria-pressed="false" aria-label="Maroon cover"></button>
+<button class="swatch sw4" type="button" data-theme="3" aria-pressed="false" aria-label="Charcoal cover"></button>
+</div>
+<div class="actions">
+<label class="btn ghost small" for="coverInput" style="margin:0">Use my own cover image</label>
+<input type="file" id="coverInput" accept="image/*" hidden>
+<button class="btn ghost small" id="coverResetBtn" type="button" hidden>Back to made cover</button>
+</div>
+<div class="stats">
+<div class="stat"><b id="statChapters">0</b><span>chapters</span></div>
+<div class="stat"><b id="statWords">0</b><span>words</span></div>
+<div class="stat"><b id="statMinutes">0</b><span>min read</span></div>
+</div>
+<div id="verdict">Add a title and at least one chapter to make your EPUB.</div>
+<ul id="warnings"></ul>
+<div class="actions">
+<button class="btn" id="downloadBtn" type="button">Download EPUB</button>
+<button class="btn ghost" id="copyBtn" type="button">Copy book summary</button>
+<a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+</div>
+<h2 style="margin-top:22px">Chapters in this book</h2>
+<ol id="chapterList"></ol>
+</section>
+</aside>
+</div>
+
+<section class="card" style="margin-top:18px" aria-label="How to use your EPUB">
+<h2>Reading your EPUB</h2>
+<p>Open the downloaded file in Apple Books, Google Play Books, or any EPUB reader app. For Kindle, use Amazon Send to Kindle, which accepts EPUB files. This maker builds a standard EPUB 3 book with a cover page and a table of contents.</p>
+<p class="hint">Honest limits: chapters are text only, so pictures inside chapters are not embedded; the cover image is included. There is no DRM or copy protection. Long books stay on your device, so keep a backup of your manuscript text as well.</p>
+</section>
+
+<footer>Made by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. Free tools, no signup. Learn. Build. Secure.</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* DTZ EPUB core: pure functions, also tested in Node */
+var DTZ_EPUB = (function(){
+  var CRC_TABLE = null;
+  function crc32(bytes){
+    if(!CRC_TABLE){ CRC_TABLE = []; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++){ c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); } CRC_TABLE[n]=c>>>0; } }
+    var crc = 0xFFFFFFFF;
+    for(var i=0;i<bytes.length;i++){ crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc>>>8); }
+    return (crc ^ 0xFFFFFFFF)>>>0;
+  }
+  function utf8(str){ return new TextEncoder().encode(str); }
+  function zipStore(files){
+    var chunks=[], central=[], offset=0;
+    function u16(v){ return [v&255,(v>>8)&255]; }
+    function u32(v){ return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255]; }
+    files.forEach(function(f){
+      var name = utf8(f.name), data = f.data, crc = crc32(data);
+      var local = [].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+      chunks.push(new Uint8Array(local), name, data);
+      var cen = [].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+      central.push(new Uint8Array(cen), name);
+      offset += local.length + name.length + data.length;
+    });
+    var centralSize = central.reduce(function(s,c){return s+c.length;},0);
+    var end = new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(offset),u16(0)));
+    var all = chunks.concat(central,[end]);
+    var total = all.reduce(function(s,c){return s+c.length;},0);
+    var out = new Uint8Array(total), pos=0;
+    all.forEach(function(c){ out.set(c,pos); pos+=c.length; });
+    return out;
+  }
+  function escapeXml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function slugify(s){ var t=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); return t||'my-book'; }
+  function wordCount(s){ var m=String(s||'').trim().match(/\S+/g); return m?m.length:0; }
+  function parseManuscript(text){
+    var lines=String(text||'').replace(/\r\n?/g,'\n').split('\n'), chapters=[], cur=null;
+    lines.forEach(function(line){
+      var m=line.match(/^#\s+(.+?)\s*$/);
+      if(m){ cur={title:m[1].trim(), paragraphs:[], buf:[]}; chapters.push(cur); return; }
+      if(!cur){ if(line.trim()){ cur={title:'Chapter 1',paragraphs:[],buf:[]}; chapters.push(cur); } else return; }
+      if(line.trim()===''){ if(cur.buf.length){ cur.paragraphs.push(cur.buf.join(' ')); cur.buf=[]; } }
+      else cur.buf.push(line.trim());
+    });
+    chapters.forEach(function(c){ if(c.buf.length) c.paragraphs.push(c.buf.join(' ')); delete c.buf; c.words=wordCount(c.paragraphs.join(' ')); });
+    return chapters.filter(function(c){ return c.title || c.paragraphs.length; });
+  }
+  function chapterXhtml(ch, lang){
+    var body=ch.paragraphs.map(function(p){return '    <p>'+escapeXml(p)+'</p>';}).join('\n');
+    return '<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="'+escapeXml(lang)+'">\n<head><title>'+escapeXml(ch.title)+'</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body>\n<h1>'+escapeXml(ch.title)+'</h1>\n'+body+'\n</body>\n</html>\n';
+  }
+  function buildEpubFiles(meta, chapters, cover){
+    var lang=meta.lang||'en', id='urn:uuid:dtz-'+slugify(meta.title)+'-'+chapters.length+'-'+wordCount(chapters.map(function(c){return c.paragraphs.join(' ');}).join(' '));
+    var files=[{name:'mimetype',data:utf8('application/epub+zip')}];
+    files.push({name:'META-INF/container.xml',data:utf8('<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>\n')});
+    var manifest='', spine='';
+    if(cover){ manifest+='    <item id="cover-img" href="cover.'+cover.ext+'" media-type="'+cover.type+'" properties="cover-image"/>\n    <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>\n'; spine+='    <itemref idref="cover"/>\n'; }
+    manifest+='    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>\n    <item id="css" href="style.css" media-type="text/css"/>\n';
+    chapters.forEach(function(c,i){ manifest+='    <item id="ch'+(i+1)+'" href="chapter-'+(i+1)+'.xhtml" media-type="application/xhtml+xml"/>\n'; spine+='    <itemref idref="ch'+(i+1)+'"/>\n'; });
+    var opf='<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">\n  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+      +'    <dc:identifier id="bookid">'+escapeXml(id)+'</dc:identifier>\n'
+      +'    <dc:title>'+escapeXml(meta.title)+'</dc:title>\n'
+      +'    <dc:creator>'+escapeXml(meta.author||'Unknown author')+'</dc:creator>\n'
+      +'    <dc:language>'+escapeXml(lang)+'</dc:language>\n'
+      +(meta.publisher?'    <dc:publisher>'+escapeXml(meta.publisher)+'</dc:publisher>\n':'')
+      +(meta.subject?'    <dc:subject>'+escapeXml(meta.subject)+'</dc:subject>\n':'')
+      +(meta.description?'    <dc:description>'+escapeXml(meta.description)+'</dc:description>\n':'')
+      +'    <meta property="dcterms:modified">2026-01-01T00:00:00Z</meta>\n  </metadata>\n  <manifest>\n'+manifest+'  </manifest>\n  <spine>\n'+spine+'  </spine>\n</package>\n';
+    files.push({name:'OEBPS/content.opf',data:utf8(opf)});
+    var navItems=chapters.map(function(c,i){return '      <li><a href="chapter-'+(i+1)+'.xhtml">'+escapeXml(c.title)+'</a></li>';}).join('\n');
+    files.push({name:'OEBPS/nav.xhtml',data:utf8('<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="'+escapeXml(lang)+'">\n<head><title>Contents</title></head>\n<body>\n<nav epub:type="toc"><h1>Contents</h1><ol>\n'+navItems+'\n</ol></nav>\n</body>\n</html>\n')});
+    files.push({name:'OEBPS/style.css',data:utf8('body{font-family:Georgia,serif;line-height:1.6;margin:5%}h1{font-size:1.5em;margin-bottom:1em}p{margin:0 0 .8em;text-align:justify}\n')});
+    if(cover){
+      files.push({name:'OEBPS/cover.'+cover.ext,data:cover.data});
+      files.push({name:'OEBPS/cover.xhtml',data:utf8('<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Cover</title></head><body style="margin:0;text-align:center"><img src="cover.'+cover.ext+'" alt="Cover" style="max-width:100%"/></body></html>\n')});
+    }
+    chapters.forEach(function(c,i){ files.push({name:'OEBPS/chapter-'+(i+1)+'.xhtml',data:utf8(chapterXhtml(c,lang))}); });
+    return files;
+  }
+  function validateBook(meta, chapters){
+    var warnings=[];
+    if(!String(meta.title||'').trim()) warnings.push('Add a book title.');
+    if(!String(meta.author||'').trim()) warnings.push('Add an author name so readers know whose book it is.');
+    if(!chapters.length) warnings.push('Add at least one chapter starting with # Chapter title.');
+    chapters.forEach(function(c){ if(c.words===0) warnings.push('"'+c.title+'" has no text yet.'); if(c.words>8000) warnings.push('"'+c.title+'" is very long ('+c.words+' words). Splitting it helps readers.'); });
+    return warnings;
+  }
+  function summaryText(meta, chapters){
+    var words=chapters.reduce(function(s,c){return s+c.words;},0);
+    return meta.title+' by '+(meta.author||'Unknown author')+' - '+chapters.length+' chapters, '+words+' words, about '+Math.max(1,Math.round(words/200))+' minutes to read. Made free with DTZ EPUB Book Maker Studio: https://www.darktechzon.site/epub-book-maker-studio/';
+  }
+  return {crc32:crc32,zipStore:zipStore,escapeXml:escapeXml,slugify:slugify,wordCount:wordCount,parseManuscript:parseManuscript,buildEpubFiles:buildEpubFiles,validateBook:validateBook,summaryText:summaryText,utf8:utf8};
+})();
+if(typeof module!=='undefined' && module.exports){ module.exports=DTZ_EPUB; }
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var THEMES=[['#0f6f5c','#123c33','#c99a2e'],['#1d3a6e','#101f3c','#d9b45b'],['#6e1d2a','#3c1018','#d9b45b'],['#2b2b2b','#141414','#c99a2e']];
+var theme=0, customCover=null, clearArmed=false;
+var SAMPLE={title:'The Lantern Keeper',author:'Hassnain Ali',publisher:'Dark Tech Zone',subject:'Short story',desc:'A keeper, a dark road, and one lamp that must not go out.',
+text:'# Chapter 1: The Dark Road\n\nEvery evening, Ahmed walked the old road with a lantern in his hand. Travellers said the road forgot its way after sunset, so someone had to remember it for them.\n\nHe lit the lamp at the first bend, where the stones were white, and he did not stop until the last house showed its window.\n\n# Chapter 2: The Night the Wind Came\n\nOne winter night the wind tried every trick it knew. It pushed, it whispered, it threw dust at the glass. Ahmed cupped his hand around the flame and kept walking, one slow step at a time.\n\nBy morning, three travellers had found their way home by that small light.\n\n# Chapter 3: Passing the Lantern\n\nWhen Ahmed grew old, he gave the lantern to his daughter. "The light is not the hard part," he said. "Walking every evening is the hard part."\n\nShe nodded, lit the lamp, and walked the dark road as if she had always known the way.'};
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},2600); }
+function meta(){ return {title:$('bookTitle').value.trim(),author:$('bookAuthor').value.trim(),lang:$('bookLang').value,publisher:$('bookPublisher').value.trim(),subject:$('bookSubject').value.trim(),description:$('bookDesc').value.trim()}; }
+function chapters(){ return DTZ_EPUB.parseManuscript($('manuscript').value); }
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+  var words=text.split(/\s+/),line='',lines=0;
+  for(var i=0;i<words.length;i++){ var test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,y); y+=lineH; lines++; if(lines>=maxLines) return y; line=words[i]; } else line=test; }
+  if(line && lines<maxLines){ ctx.fillText(line,x,y); y+=lineH; } return y;
+}
+function drawCover(){
+  var cv=$('coverCanvas'),ctx=cv.getContext('2d'),m=meta(),th=THEMES[theme];
+  if(customCover){ var img=new Image(); img.onload=function(){ ctx.fillStyle=th[1]; ctx.fillRect(0,0,600,900); var s=Math.max(600/img.width,900/img.height); var w=img.width*s,h=img.height*s; ctx.drawImage(img,(600-w)/2,(900-h)/2,w,h); }; img.src=customCover.url; return; }
+  var g=ctx.createLinearGradient(0,0,0,900); g.addColorStop(0,th[0]); g.addColorStop(1,th[1]);
+  ctx.fillStyle=g; ctx.fillRect(0,0,600,900);
+  ctx.strokeStyle=th[2]; ctx.lineWidth=4; ctx.strokeRect(36,36,528,828);
+  ctx.fillStyle=th[2]; ctx.beginPath(); ctx.arc(300,240,54,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=th[1]; ctx.beginPath(); ctx.arc(300,240,38,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=th[2]; ctx.beginPath(); ctx.arc(300,240,16,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#ffffff'; ctx.textAlign='center';
+  ctx.font='bold 54px Georgia,serif';
+  var y=wrapText(ctx,m.title||'Your Book Title',300,400,470,64,4);
+  ctx.fillStyle=th[2]; ctx.fillRect(240,y+6,120,4);
+  ctx.fillStyle='#ffffff'; ctx.font='30px Georgia,serif';
+  wrapText(ctx,m.author||'Your Name',300,y+66,470,38,2);
+  ctx.font='22px Georgia,serif'; ctx.fillStyle='rgba(255,255,255,.85)';
+  if(m.publisher) ctx.fillText(m.publisher,300,812);
+}
+function refresh(){
+  var m=meta(),chs=chapters(),words=chs.reduce(function(s,c){return s+c.words;},0);
+  $('statChapters').textContent=chs.length; $('statWords').textContent=words.toLocaleString();
+  $('statMinutes').textContent=words?Math.max(1,Math.round(words/200)):0;
+  var warnings=DTZ_EPUB.validateBook(m,chs);
+  var ready=m.title && chs.length && chs.some(function(c){return c.words>0;});
+  $('downloadBtn').disabled=!ready;
+  var v=$('verdict');
+  if(ready){ v.textContent='Ready: "'+m.title+'" with '+chs.length+' chapter'+(chs.length>1?'s':'')+' and '+words.toLocaleString()+' words. Download your EPUB below.'; v.className=''; }
+  else { v.textContent='Add a title and at least one chapter with text to make your EPUB.'; v.className='warn'; }
+  $('warnings').innerHTML=warnings.map(function(w){return '<li>'+DTZ_EPUB.escapeXml(w)+'</li>';}).join('');
+  $('chapterList').innerHTML=chs.length?chs.map(function(c){return '<li>'+DTZ_EPUB.escapeXml(c.title)+' <span class="words">'+c.words+' words</span></li>';}).join(''):'<li class="hint">No chapters yet. Start a line with # Chapter 1</li>';
+  $('waBtn').href='https://wa.me/?text='+encodeURIComponent(ready?DTZ_EPUB.summaryText(m,chs):'Make a free EPUB ebook from your chapters: https://www.darktechzon.site/epub-book-maker-studio/');
+  drawCover(); saveDraft();
+}
+function saveDraft(){
+  try{ localStorage.setItem('dtz-epub-draft',JSON.stringify({meta:meta(),text:$('manuscript').value,theme:theme})); }catch(e){}
+}
+function loadDraft(){
+  try{ var d=JSON.parse(localStorage.getItem('dtz-epub-draft')||'null'); if(!d) return;
+    $('bookTitle').value=d.meta.title||''; $('bookAuthor').value=d.meta.author||''; $('bookLang').value=d.meta.lang||'en';
+    $('bookPublisher').value=d.meta.publisher||''; $('bookSubject').value=d.meta.subject||''; $('bookDesc').value=d.meta.description||'';
+    $('manuscript').value=d.text||''; theme=d.theme||0;
+    document.querySelectorAll('.swatch').forEach(function(b){ b.setAttribute('aria-pressed',String(Number(b.dataset.theme)===theme)); });
+  }catch(e){}
+}
+['bookTitle','bookAuthor','bookLang','bookPublisher','bookSubject','bookDesc','manuscript'].forEach(function(id){ $(id).addEventListener('input',refresh); });
+document.querySelectorAll('.swatch').forEach(function(b){ b.addEventListener('click',function(){ theme=Number(b.dataset.theme); document.querySelectorAll('.swatch').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); refresh(); }); });
+$('sampleBtn').addEventListener('click',function(){
+  $('bookTitle').value=SAMPLE.title; $('bookAuthor').value=SAMPLE.author; $('bookPublisher').value=SAMPLE.publisher;
+  $('bookSubject').value=SAMPLE.subject; $('bookDesc').value=SAMPLE.desc; $('manuscript').value=SAMPLE.text; refresh(); toast('Sample book loaded. Press Download EPUB to try it.');
+});
+$('fileInput').addEventListener('change',function(){
+  var f=this.files[0]; if(!f) return;
+  if(f.size>5*1024*1024){ toast('That file is over 5 MB. Please open a smaller text file.'); return; }
+  f.text().then(function(t){ $('manuscript').value=t; refresh(); toast('File opened: '+f.name); }).catch(function(){ toast('Could not read that file.'); });
+  this.value='';
+});
+$('coverInput').addEventListener('change',function(){
+  var f=this.files[0]; if(!f) return;
+  if(f.size>8*1024*1024){ toast('Cover image is over 8 MB. Please pick a smaller one.'); return; }
+  f.arrayBuffer().then(function(buf){
+    var ext=(f.type==='image/png')?'png':(f.type==='image/webp')?'webp':'jpg';
+    var type=(ext==='png')?'image/png':(ext==='webp')?'image/webp':'image/jpeg';
+    customCover={data:new Uint8Array(buf),ext:ext,type:type,url:URL.createObjectURL(f)};
+    $('coverResetBtn').hidden=false; refresh(); toast('Your cover image will be inside the EPUB.');
+  });
+  this.value='';
+});
+$('coverResetBtn').addEventListener('click',function(){ customCover=null; this.hidden=true; refresh(); toast('Back to the made cover.'); });
+$('clearBtn').addEventListener('click',function(){
+  if(!clearArmed){ clearArmed=true; this.textContent='Tap again to clear everything'; setTimeout(function(){clearArmed=false;$('clearBtn').textContent='Clear draft';},4000); return; }
+  clearArmed=false; this.textContent='Clear draft';
+  ['bookTitle','bookAuthor','bookPublisher','bookSubject','bookDesc','manuscript'].forEach(function(id){$(id).value='';});
+  customCover=null; $('coverResetBtn').hidden=true;
+  try{localStorage.removeItem('dtz-epub-draft');}catch(e){}
+  refresh(); toast('Draft cleared from this browser.');
+});
+$('copyBtn').addEventListener('click',function(){
+  var text=DTZ_EPUB.summaryText(meta(),chapters());
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){toast('Book summary copied.');},function(){toast(text);}); }
+  else toast(text);
+});
+$('downloadBtn').addEventListener('click',function(){
+  var m=meta(),chs=chapters();
+  function finish(cover){
+    var bytes=DTZ_EPUB.zipStore(DTZ_EPUB.buildEpubFiles(m,chs,cover));
+    var blob=new Blob([bytes],{type:'application/epub+zip'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=DTZ_EPUB.slugify(m.title)+'.epub';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    toast('EPUB downloaded: '+a.download+' ('+Math.max(1,Math.round(bytes.length/1024))+' KB)');
+  }
+  if(customCover){ finish(customCover); return; }
+  drawCover();
+  $('coverCanvas').toBlob(function(blob){
+    if(!blob){ finish(null); return; }
+    blob.arrayBuffer().then(function(buf){ finish({data:new Uint8Array(buf),ext:'png',type:'image/png'}); });
+  },'image/png');
+});
+loadDraft(); refresh();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
