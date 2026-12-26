@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SVG Icon Studio - Clean, Recolor and Export SVG to PNG | Dark Tech Zone</title>
+<meta name="description" content="Free online SVG editor. Open any SVG icon, remove unsafe scripts and editor junk, recolor it, preview on light and dark, and export PNG in any size or copy clean SVG code. No upload, no account, no watermark.">
+<link rel="canonical" href="https://www.darktechzon.site/svg-icon-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free SVG Icon Studio - Clean, Recolor, Export PNG | Dark Tech Zone">
+<meta property="og:description" content="Open an SVG icon, clean unsafe code, change its colours and download PNG or clean SVG. 100% free, no upload, no account.">
+<meta property="og:url" content="https://www.darktechzon.site/svg-icon-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ SVG Icon Studio","url":"https://www.darktechzon.site/svg-icon-studio/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Clean, recolor and export SVG icons to PNG free in your browser. No upload, no account."}
+</script>
+<style>
+/* Hallmark v2.0.0 | genre: modern-minimal | theme: drafting-table (warm paper, ink, signal orange) | shape: workbench | signature: live icon stage with background switcher | waive: splash colours live in shared DTZ snippet; sample icon artwork colours are content, not UI tokens */
+:root{
+  --paper:#f5f1e8; --surface:#fffdf7; --surface-2:#efe8d8; --ink:#1c2430; --muted:#5d6675;
+  --line:#ddd3bd; --accent:#a84307; --accent-ink:#fff7ed; --good:#1e7a46; --warn:#9a6206;
+  --stage-dark:#141a22; --stage-brand:#0b3b4d; --checker-a:#ffffff; --checker-b:#d8d8d8;
+  --font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --radius:14px; --radius-s:9px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;padding:10px 0 18px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:1.05rem}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+h1{text-wrap:balance;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:1.05rem;margin:0 0 12px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px 14px;text-align:center;color:var(--muted);background:var(--surface)}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:var(--radius-s);padding:10px;font-family:var(--font-mono);font-size:.8rem;background:var(--surface);color:var(--ink)}
+label{display:block;font-size:.88rem;font-weight:600;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;font-weight:650;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;transition:opacity .15s ease,transform .15s ease}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stage{border:1px solid var(--line);border-radius:var(--radius);min-height:300px;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .2s ease}
+.stage.checker{background:repeating-conic-gradient(var(--checker-b) 0% 25%,var(--checker-a) 0% 50%) 0 0/24px 24px}
+.stage.light{background:var(--surface)}
+.stage.dark{background:var(--stage-dark)}
+.stage.brand{background:var(--stage-brand)}
+.stage svg{max-width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface-2);border-radius:var(--radius-s);padding:10px 12px}
+.stat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stat span{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted)}
+.verdict{border-left:4px solid var(--good);background:var(--surface-2);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:10px 14px;margin:14px 0}
+.verdict.warn{border-left-color:var(--warn)}
+ul.notes{margin:8px 0;padding-left:20px;color:var(--muted);font-size:.92rem}
+ul.notes li{margin:4px 0}
+.color-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.color-row code{font-family:var(--font-mono);font-size:.85rem}
+.color-row .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem;margin-left:auto}
+input[type="color"]{width:44px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface);cursor:pointer}
+input[type="range"]{width:100%}
+select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink)}
+.samples button{font-size:.88rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:.88rem;margin-top:28px}
+.recent{font-size:.9rem;color:var(--muted)}
+.recent li{margin:3px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+  <div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>SVG Icon Studio</h1>
+<p class="lede">Open any SVG icon, strip unsafe scripts and editor junk, change its colours, and export a clean SVG or PNG in the exact size you need. Your file never leaves this browser. No account, no watermark.</p>
+
+<div class="grid">
+<section class="card" aria-label="Open an SVG">
+  <h2>1. Open your SVG</h2>
+  <div class="drop" id="dropZone">
+    <p><strong>Drop an .svg file here</strong><br>or paste SVG code anywhere on this page</p>
+    <button type="button" id="pickBtn">Choose SVG file</button>
+    <input type="file" id="fileInput" accept=".svg,image/svg+xml" hidden>
+  </div>
+  <label for="codeInput">Or paste SVG code</label>
+  <textarea id="codeInput" spellcheck="false" placeholder="Paste &lt;svg ...&gt; code here, then press Load code"></textarea>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="loadCodeBtn">Load code</button>
+  </div>
+  <label>Try a sample icon</label>
+  <div class="row samples" id="sampleRow"></div>
+
+  <h2 style="margin-top:22px">2. Colours</h2>
+  <div id="colorList"><p class="recent">Load an icon and its colours will appear here.</p></div>
+  <label>Make it one colour</label>
+  <div class="row">
+    <button type="button" data-onecolor="#1c2430">Ink</button>
+    <button type="button" data-onecolor="#ffffff">White</button>
+    <button type="button" data-onecolor="#00a8cc">DTZ cyan</button>
+    <button type="button" data-onecolor="#c4500a">Signal orange</button>
+  </div>
+  <label for="strokeRange">Stroke thickness <span id="strokeVal">100%</span></label>
+  <input type="range" id="strokeRange" min="40" max="260" value="100" step="5">
+</section>
+
+<section class="card" aria-label="Preview and export">
+  <h2>Preview</h2>
+  <div class="stage checker" id="stage" role="img" aria-label="SVG preview"></div>
+  <label>Preview background</label>
+  <div class="row" id="bgRow">
+    <button type="button" data-bg="checker" aria-pressed="true">Transparent</button>
+    <button type="button" data-bg="light" aria-pressed="false">Light</button>
+    <button type="button" data-bg="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-bg="brand" aria-pressed="false">Brand</button>
+  </div>
+  <label for="sizeRange">Preview size <span id="sizeVal">220px</span></label>
+  <input type="range" id="sizeRange" min="48" max="420" value="220" step="4">
+
+  <div class="stats">
+    <div class="stat"><b id="statSize">-</b><span>Clean size</span></div>
+    <div class="stat"><b id="statSaved">-</b><span>Size saved</span></div>
+    <div class="stat"><b id="statPaths">-</b><span>Shapes</span></div>
+    <div class="stat"><b id="statColors">-</b><span>Colours</span></div>
+  </div>
+  <div class="verdict" id="verdict">Load an SVG to see its safety and size report.</div>
+  <ul class="notes" id="notes"></ul>
+
+  <h2 style="margin-top:20px">3. Export</h2>
+  <label for="pngSize">PNG size</label>
+  <div class="row">
+    <select id="pngSize">
+      <option>16</option><option>32</option><option>64</option><option>128</option>
+      <option selected>256</option><option>512</option><option>1024</option>
+    </select>
+    <button type="button" class="primary" id="pngBtn">Download PNG</button>
+    <button type="button" id="svgBtn">Download clean SVG</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" id="copySvgBtn">Copy SVG code</button>
+    <button type="button" id="copyCssBtn">Copy CSS background</button>
+    <button type="button" id="shareBtn">Share on WhatsApp</button>
+  </div>
+
+  <h2 style="margin-top:22px">Recent icons</h2>
+  <ul class="recent" id="recentList"></ul>
+  <button type="button" id="clearRecentBtn">Clear recent list</button>
+</section>
+</div>
+
+<footer>
+<p>Honest limits: this tool cleans and recolours vector icons. It does not redraw artwork, convert photos to vectors, or fix broken paths. Text inside an SVG can look different on a device without that font. Always keep your original file.</p>
+<p>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. Your SVG is processed only in your browser and is never uploaded.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="core">
+"use strict";
+var NAMED = {black:"#000000",white:"#ffffff",red:"#ff0000",green:"#008000",blue:"#0000ff",yellow:"#ffff00",orange:"#ffa500",purple:"#800080",pink:"#ffc0cb",gray:"#808080",grey:"#808080",cyan:"#00ffff",magenta:"#ff00ff",brown:"#a52a2a",navy:"#000080",teal:"#008080",lime:"#00ff00",maroon:"#800000",olive:"#808000",silver:"#c0c0c0",gold:"#ffd700"};
+
+function fmtBytes(n){
+  if(!isFinite(n)||n<0) return "-";
+  if(n<1024) return n+" B";
+  if(n<1024*1024) return (n/1024).toFixed(1).replace(/\.0$/,"")+" KB";
+  return (n/(1024*1024)).toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+" MB";
+}
+function byteLen(s){ return unescape(encodeURIComponent(s)).length; }
+
+function normalizeColor(raw){
+  if(!raw) return null;
+  var v = String(raw).trim().toLowerCase();
+  if(v==="none"||v==="transparent"||v==="currentcolor"||v.indexOf("url(")===0) return null;
+  if(NAMED[v]) return NAMED[v];
+  var m = v.match(/^#([0-9a-f]{3,8})$/);
+  if(m){
+    var h=m[1];
+    if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    if(h.length===4) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    if(h.length===8) h=h.slice(0,6);
+    if(h.length===6) return "#"+h;
+    return null;
+  }
+  m = v.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if(m){
+    function hex(n){ n=Math.max(0,Math.min(255,parseInt(n,10))); return ("0"+n.toString(16)).slice(-2); }
+    return "#"+hex(m[1])+hex(m[2])+hex(m[3]);
+  }
+  return null;
+}
+
+function extractSvg(text){
+  if(!text) return null;
+  var start = text.search(/<svg[\s>]/i);
+  if(start<0) return null;
+  var end = text.toLowerCase().lastIndexOf("</svg>");
+  if(end<0) return null;
+  return text.slice(start, end+6);
+}
+
+function sanitizeSvg(input){
+  var removed = {scripts:0, handlers:0, externalRefs:0, comments:0, metadata:0, editorAttrs:0};
+  var svg = extractSvg(input);
+  if(!svg) return {ok:false, error:"No <svg> element found. Paste the full SVG code or choose an .svg file.", removed:removed};
+  svg = svg.replace(/<!--[\s\S]*?-->/g, function(){ removed.comments++; return ""; });
+  svg = svg.replace(/<\?xml[\s\S]*?\?>/gi, "");
+  svg = svg.replace(/<!DOCTYPE[\s\S]*?>/gi, "");
+  svg = svg.replace(/<(script|foreignObject|iframe|object|embed|audio|video|link|base)\b[\s\S]*?<\/\1\s*>/gi, function(){ removed.scripts++; return ""; });
+  svg = svg.replace(/<(script|foreignObject|iframe|object|embed|link|base)\b[^>]*\/?>/gi, function(){ removed.scripts++; return ""; });
+  svg = svg.replace(/<metadata\b[\s\S]*?<\/metadata\s*>/gi, function(){ removed.metadata++; return ""; });
+  svg = svg.replace(/<(sodipodi|inkscape):[^>]*>[\s\S]*?<\/\1:[^>]*>/gi, function(){ removed.metadata++; return ""; });
+  svg = svg.replace(/\s(?:inkscape|sodipodi|sketch|figma|adobe|serif):[a-zA-Z-]+="[^"]*"/g, function(){ removed.editorAttrs++; return ""; });
+  svg = svg.replace(/\son[a-zA-Z]+\s*=\s*("[^"]*"|'[^']*')/g, function(){ removed.handlers++; return ""; });
+  svg = svg.replace(/\s(?:xlink:href|href|src)\s*=\s*("([^"]*)"|'([^']*)')/gi, function(all, q, dq, sq){
+    var v = (dq!==undefined?dq:sq)||"";
+    if(v.charAt(0)==="#") return all;
+    removed.externalRefs++; return "";
+  });
+  svg = svg.replace(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, function(all, css){
+    if(/url\s*\(|@import|expression\s*\(/i.test(css)){ removed.externalRefs++; return ""; }
+    return all;
+  });
+  svg = svg.replace(/\sstyle\s*=\s*("([^"]*)"|'([^']*)')/gi, function(all, q, dq, sq){
+    var v = (dq!==undefined?dq:sq)||"";
+    if(/url\s*\(|expression\s*\(|javascript:/i.test(v)){ removed.externalRefs++; return ""; }
+    return all;
+  });
+  svg = svg.replace(/javascript:/gi, function(){ removed.handlers++; return "blocked:"; });
+  svg = svg.replace(/>\s+</g, "><").trim();
+  if(!/<svg[\s>]/i.test(svg)) return {ok:false, error:"That file does not contain a usable SVG.", removed:removed};
+  return {ok:true, svg:svg, removed:removed};
+}
+
+function ensureViewBox(svg){
+  if(/viewBox\s*=/i.test(svg)) return {svg:svg, added:false};
+  var open = svg.match(/<svg[^>]*>/i);
+  if(!open) return {svg:svg, added:false};
+  var w = open[0].match(/\swidth\s*=\s*"([\d.]+)/i);
+  var h = open[0].match(/\sheight\s*=\s*"([\d.]+)/i);
+  var width = w?parseFloat(w[1]):24, height = h?parseFloat(h[1]):24;
+  if(!(width>0)) width=24; if(!(height>0)) height=24;
+  var fixed = svg.replace(/<svg/i, '<svg viewBox="0 0 '+width+' '+height+'"');
+  return {svg:fixed, added:true};
+}
+
+function extractColors(svg){
+  var counts = {}, order = [];
+  var re = /(?:fill|stroke|stop-color|color)\s*[:=]\s*"?\s*([^";\s}]+)/gi, m;
+  while((m = re.exec(svg)) !== null){
+    var c = normalizeColor(m[1]);
+    if(!c) continue;
+    if(!counts[c]){ counts[c]=0; order.push(c); }
+    counts[c]++;
+  }
+  return order.map(function(c){ return {color:c, count:counts[c]}; });
+}
+
+function replaceColor(svg, from, to){
+  var target = normalizeColor(from), dest = normalizeColor(to);
+  if(!target || !dest || target===dest) return svg;
+  return svg.replace(/(fill|stroke|stop-color|color)(\s*[:=]\s*"?\s*)([^";\s}]+)/gi, function(all, prop, sep, val){
+    return normalizeColor(val)===target ? prop+sep+dest : all;
+  });
+}
+
+function makeOneColor(svg, to){
+  var dest = normalizeColor(to);
+  if(!dest) return svg;
+  var out = svg;
+  extractColors(svg).forEach(function(c){ out = replaceColor(out, c.color, dest); });
+  return out;
+}
+
+function scaleStroke(svg, percent){
+  var f = percent/100;
+  if(!(f>0)) return svg;
+  return svg.replace(/stroke-width(\s*[:=]\s*"?\s*)([\d.]+)/gi, function(all, sep, val){
+    var n = parseFloat(val)*f;
+    return "stroke-width"+sep+(Math.round(n*100)/100);
+  });
+}
+
+function svgStats(svg){
+  var shapes = (svg.match(/<(path|circle|rect|ellipse|line|polyline|polygon)\b/gi)||[]).length;
+  var elements = (svg.match(/<[a-zA-Z][^>]*>/g)||[]).length;
+  var vb = svg.match(/viewBox\s*=\s*"([^"]+)"/i);
+  return {
+    bytes: byteLen(svg), shapes: shapes, elements: elements,
+    colors: extractColors(svg).length,
+    viewBox: vb? vb[1] : null,
+    hasText: /<text\b/i.test(svg),
+    hasImage: /<image\b/i.test(svg),
+    hasGradient: /<(linearGradient|radialGradient)\b/i.test(svg),
+    hasStroke: /stroke\s*[:=]/i.test(svg)
+  };
+}
+
+function warningsFor(svg, removed, viewBoxAdded){
+  var w = [], st = svgStats(svg);
+  if(removed.scripts>0) w.push(removed.scripts+" unsafe element(s) removed (script or embedded content).");
+  if(removed.handlers>0) w.push(removed.handlers+" click/event handler(s) removed.");
+  if(removed.externalRefs>0) w.push(removed.externalRefs+" external reference(s) removed, so nothing loads from the internet.");
+  if(viewBoxAdded) w.push("No viewBox was found, so one was added from the width and height. Check the preview is not cropped.");
+  if(st.hasText) w.push("This SVG contains text. It can look different on devices without that font.");
+  if(st.hasImage) w.push("This SVG contains a raster image inside it, so PNG export will not get sharper at big sizes.");
+  if(st.shapes===0) w.push("No shapes were found. This may be an empty or broken SVG.");
+  if(st.bytes>512*1024) w.push("This is a large SVG ("+fmtBytes(st.bytes)+"). It may slow a web page down.");
+  return w;
+}
+
+function dataUri(svg){
+  return "data:image/svg+xml,"+encodeURIComponent(svg).replace(/'/g,"%27").replace(/"/g,"%22");
+}
+function cssBackground(svg){
+  return 'background-image: url("'+dataUri(svg)+'");';
+}
+function fileSlug(name){
+  var s = String(name||"icon").toLowerCase().replace(/\.svg$/,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s||"icon";
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(r){ return r && typeof r.name==="string"; })
+    .slice(0,10)
+    .map(function(r){ return {name:String(r.name).slice(0,80), size:fmtBytes(Number(r.bytes)||0), at:String(r.at||"").slice(0,30)}; });
+}
+if(typeof module!=="undefined" && module.exports){
+  module.exports = {fmtBytes:fmtBytes, byteLen:byteLen, normalizeColor:normalizeColor, extractSvg:extractSvg,
+    sanitizeSvg:sanitizeSvg, ensureViewBox:ensureViewBox, extractColors:extractColors, replaceColor:replaceColor,
+    makeOneColor:makeOneColor, scaleStroke:scaleStroke, svgStats:svgStats, warningsFor:warningsFor,
+    dataUri:dataUri, cssBackground:cssBackground, fileSlug:fileSlug, sanitizeRecent:sanitizeRecent};
+}
+</script>
+
+<script>
+"use strict";
+var SAMPLES = [
+  {name:"shield", label:"Shield", svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0b3b4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke="#c4500a"/></svg>'},
+  {name:"bolt", label:"Bolt", svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="#e8a00c" stroke="#8a5a00" stroke-width="0.8" stroke-linejoin="round"/></svg>'},
+  {name:"chat", label:"Chat", svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e7a46" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r="0.6" fill="#1e7a46"/><circle cx="12.5" cy="12" r="0.6" fill="#1e7a46"/><circle cx="16.5" cy="12" r="0.6" fill="#1e7a46"/></svg>'},
+  {name:"play", label:"Play button", svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#141a22"/><path d="M10 8l6 4-6 4V8z" fill="#ffffff"/></svg>'}
+];
+var state = {name:"shield", originalBytes:0, cleanSvg:"", removed:null, viewBoxAdded:false, strokeBase:""};
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+function currentSvg(){
+  var pct = Number($("strokeRange").value)||100;
+  return pct===100 ? state.cleanSvg : scaleStroke(state.cleanSvg, pct);
+}
+function render(){
+  var stage=$("stage"), svg=currentSvg();
+  if(!svg){ stage.innerHTML=""; return; }
+  var size=Number($("sizeRange").value)||220;
+  $("sizeVal").textContent=size+"px";
+  var sized = svg.replace(/<svg/i, '<svg width="'+size+'"');
+  stage.innerHTML=sized;
+  var st=svgStats(svg);
+  $("statSize").textContent=fmtBytes(st.bytes);
+  var saved = state.originalBytes>0 ? Math.max(0, Math.round((1-st.bytes/state.originalBytes)*100)) : 0;
+  $("statSaved").textContent=saved+"%";
+  $("statPaths").textContent=st.shapes;
+  $("statColors").textContent=st.colors;
+  var warns=warningsFor(svg, state.removed||{scripts:0,handlers:0,externalRefs:0}, state.viewBoxAdded);
+  var v=$("verdict");
+  if(st.shapes===0){ v.className="verdict warn"; v.textContent="This SVG has no shapes. Try another file."; }
+  else if(warns.length){ v.className="verdict warn"; v.textContent="Cleaned and ready. "+warns.length+" thing(s) to check below."; }
+  else { v.className="verdict"; v.textContent="Clean and ready. No unsafe code, no external loads."; }
+  $("notes").innerHTML=warns.map(function(w){ return "<li>"+w.replace(/</g,"&lt;")+"</li>"; }).join("");
+  renderColors();
+}
+function renderColors(){
+  var list=extractColors(state.cleanSvg), box=$("colorList");
+  if(!list.length){ box.innerHTML='<p class="recent">No fixed colours found. This icon may use currentColor, so it takes the colour of the page around it.</p>'; return; }
+  box.innerHTML="";
+  list.forEach(function(c){
+    var row=document.createElement("div"); row.className="color-row";
+    var input=document.createElement("input"); input.type="color"; input.value=c.color;
+    input.setAttribute("aria-label","Change colour "+c.color);
+    var code=document.createElement("code"); code.textContent=c.color;
+    var count=document.createElement("span"); count.className="count"; count.textContent=c.count+" use"+(c.count===1?"":"s");
+    input.addEventListener("input", function(){
+      state.cleanSvg=replaceColor(state.cleanSvg, c.color, input.value);
+      code.textContent=input.value; render();
+    });
+    row.appendChild(input); row.appendChild(code); row.appendChild(count);
+    box.appendChild(row);
+  });
+}
+function loadSvg(text, name){
+  var res=sanitizeSvg(text);
+  if(!res.ok){ toast(res.error); return; }
+  var vb=ensureViewBox(res.svg);
+  state.name=fileSlug(name);
+  state.originalBytes=byteLen(text);
+  state.cleanSvg=vb.svg; state.removed=res.removed; state.viewBoxAdded=vb.added;
+  $("strokeRange").value=100; $("strokeVal").textContent="100%";
+  render(); saveRecent();
+  toast("Loaded "+state.name+".svg - "+fmtBytes(svgStats(vb.svg).bytes)+" clean");
+}
+function saveRecent(){
+  var list=[];
+  try{ list=JSON.parse(localStorage.getItem("dtz-svg-recent")||"[]"); }catch(e){ list=[]; }
+  list.unshift({name:state.name+".svg", bytes:svgStats(state.cleanSvg).bytes, at:new Date().toISOString().slice(0,10)});
+  list=sanitizeRecent(list);
+  try{ localStorage.setItem("dtz-svg-recent", JSON.stringify(list)); }catch(e){}
+  renderRecent(list);
+}
+function renderRecent(list){
+  if(!list){ try{ list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-svg-recent")||"[]")); }catch(e){ list=[]; } }
+  $("recentList").innerHTML=list.length
+    ? list.map(function(r){ return "<li>"+r.name.replace(/</g,"&lt;")+" - "+r.size+" - "+r.at+"</li>"; }).join("")
+    : "<li>No icons yet. Only names and sizes are remembered, never the artwork.</li>";
+}
+function download(blob, filename){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+}
+function copyText(text, msg){
+  function done(){ toast(msg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy failed. Select the code manually."); }
+    ta.remove();
+  }
+}
+
+SAMPLES.forEach(function(s){
+  var b=document.createElement("button"); b.type="button"; b.textContent=s.label;
+  b.addEventListener("click", function(){ loadSvg(s.svg, s.name); });
+  $("sampleRow").appendChild(b);
+});
+$("pickBtn").addEventListener("click", function(){ $("fileInput").click(); });
+$("fileInput").addEventListener("change", function(){
+  var f=this.files[0]; if(!f) return;
+  if(f.size>5*1024*1024){ toast("That file is over 5 MB. Icons should be far smaller."); return; }
+  f.text().then(function(t){ loadSvg(t, f.name); });
+});
+var drop=$("dropZone");
+["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop", function(e){
+  var f=e.dataTransfer.files[0]; if(!f) return;
+  f.text().then(function(t){ loadSvg(t, f.name); });
+});
+document.addEventListener("paste", function(e){
+  if(document.activeElement===$("codeInput")) return;
+  var t=(e.clipboardData||window.clipboardData).getData("text");
+  if(t && /<svg[\s>]/i.test(t)) loadSvg(t, "pasted-icon");
+});
+$("loadCodeBtn").addEventListener("click", function(){
+  var t=$("codeInput").value.trim();
+  if(!t){ toast("Paste SVG code first, or try a sample icon."); return; }
+  loadSvg(t, "pasted-icon");
+});
+document.querySelectorAll("[data-onecolor]").forEach(function(b){
+  b.addEventListener("click", function(){
+    if(!state.cleanSvg){ toast("Load an icon first."); return; }
+    state.cleanSvg=makeOneColor(state.cleanSvg, b.getAttribute("data-onecolor"));
+    render(); toast("Icon is now one colour.");
+  });
+});
+$("strokeRange").addEventListener("input", function(){
+  $("strokeVal").textContent=this.value+"%"; render();
+});
+$("sizeRange").addEventListener("input", render);
+document.querySelectorAll("#bgRow button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#bgRow button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    $("stage").className="stage "+b.getAttribute("data-bg");
+  });
+});
+$("svgBtn").addEventListener("click", function(){
+  if(!state.cleanSvg){ toast("Load an icon first."); return; }
+  download(new Blob([currentSvg()],{type:"image/svg+xml"}), state.name+".svg");
+  toast("Clean SVG downloaded.");
+});
+$("pngBtn").addEventListener("click", function(){
+  if(!state.cleanSvg){ toast("Load an icon first."); return; }
+  var size=Number($("pngSize").value)||256;
+  var svg=currentSvg();
+  var st=svgStats(svg), ratio=1;
+  if(st.viewBox){
+    var p=st.viewBox.trim().split(/[\s,]+/).map(Number);
+    if(p.length===4 && p[2]>0 && p[3]>0) ratio=p[3]/p[2];
+  }
+  var w=size, h=Math.max(1, Math.round(size*ratio));
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement("canvas"); c.width=w; c.height=h;
+    c.getContext("2d").drawImage(img,0,0,w,h);
+    c.toBlob(function(blob){
+      if(blob){ download(blob, state.name+"-"+w+"x"+h+".png"); toast("PNG downloaded: "+w+"x"+h); }
+      else toast("PNG export failed in this browser.");
+    },"image/png");
+  };
+  img.onerror=function(){ toast("PNG export failed. The SVG may use features this browser cannot draw."); };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+});
+$("copySvgBtn").addEventListener("click", function(){
+  if(!state.cleanSvg){ toast("Load an icon first."); return; }
+  copyText(currentSvg(), "Clean SVG code copied.");
+});
+$("copyCssBtn").addEventListener("click", function(){
+  if(!state.cleanSvg){ toast("Load an icon first."); return; }
+  copyText(cssBackground(currentSvg()), "CSS background copied.");
+});
+$("shareBtn").addEventListener("click", function(){
+  var text="Free SVG Icon Studio - clean, recolor and export SVG icons to PNG, no upload: https://www.darktechzon.site/svg-icon-studio/";
+  window.open("https://wa.me/?text="+encodeURIComponent(text), "_blank", "noopener");
+});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click", function(){
+  if(!clearArmed){ clearArmed=true; this.textContent="Tap again to clear"; return; }
+  clearArmed=false; this.textContent="Clear recent list";
+  try{ localStorage.removeItem("dtz-svg-recent"); }catch(e){}
+  renderRecent([]); toast("Recent list cleared.");
+});
+renderRecent();
+loadSvg(SAMPLES[0].svg, SAMPLES[0].name);
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
