@@ -339,7 +339,7 @@ function sanitizeRecent(list){
   if(!Array.isArray(list)) return [];
   return list.filter(function(r){ return r && typeof r.name==="string"; })
     .slice(0,10)
-    .map(function(r){ return {name:String(r.name).slice(0,80), size:fmtBytes(Number(r.bytes)||0), at:String(r.at||"").slice(0,30)}; });
+    .map(function(r){ return {name:String(r.name).slice(0,80), bytes:Number(r.bytes)||0, size:fmtBytes(Number(r.bytes)||0), at:String(r.at||"").slice(0,30)}; });
 }
 if(typeof module!=="undefined" && module.exports){
   module.exports = {fmtBytes:fmtBytes, byteLen:byteLen, normalizeColor:normalizeColor, extractSvg:extractSvg,
