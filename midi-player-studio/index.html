@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free MIDI Player Online - Play .mid Files, Piano Roll and WAV Export | Dark Tech Zone</title>
+<meta name="description" content="Free online MIDI player. Open any .mid file in your browser to see its piano roll, play it with a built-in synth, mute channels, change tempo and export WAV. No upload, no account, no watermark.">
+<link rel="canonical" href="https://www.darktechzon.site/midi-player-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free MIDI Player Online - Piano Roll and WAV Export | Dark Tech Zone">
+<meta property="og:description" content="Open a .mid file, watch the piano roll, play it in your browser and export WAV. 100% free, no upload, no account.">
+<meta property="og:url" content="https://www.darktechzon.site/midi-player-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ MIDI Player Studio","url":"https://www.darktechzon.site/midi-player-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free MIDI player with piano roll, channel mutes, tempo control and WAV export, fully in the browser."}
+</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: warm ivory / ink / amber stage · signature: live piano roll */
+:root{
+--paper:#f4efe4; --paper-2:#eae1cd; --card:#fbf8ef; --ink:#211a10; --muted:#6d6046;
+--amber:#b45f06; --amber-2:#e08a1e; --red:#b3372a; --teal:#17685c; --line:#d8cbae;
+--stage:#171208; --stage-2:#241b0d; --on-amber:#ffffff; --grid:rgba(244,239,228,.08);
+--font-display:Georgia,"Times New Roman",serif;
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+a{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber-2);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 20px}
+header img{width:46px;height:46px;border-radius:50%}
+header .brand{font-weight:800;letter-spacing:.02em}
+header .brand small{display:block;font-weight:600;color:var(--muted)}
+h1{font-family:var(--font-display);font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:8px 0 12px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);max-width:640px;margin:0 0 20px}
+.drop{border:2px dashed var(--amber);background:var(--card);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer}
+.drop.over{background:var(--paper-2)}
+.drop strong{font-size:18px}
+.drop p{margin:8px 0 0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+button,.btn{background:var(--ink);color:var(--card);border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+h1,h2{text-wrap:balance}
+.stage{background:var(--stage);border-radius:var(--radius);padding:16px;color:var(--paper)}
+.stage canvas{width:100%;height:340px;display:block;background:var(--stage-2);border-radius:8px;cursor:pointer}
+.transport{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.transport button{background:var(--amber);color:var(--on-amber)}
+.transport button.secondary{background:transparent;color:var(--paper);border:1px solid var(--muted)}
+.transport label{font-size:14px;color:var(--paper-2)}
+input[type=range]{accent-color:var(--amber-2)}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.chan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.chan small{display:block;color:var(--muted)}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:8px}
+h2{font-family:var(--font-display);margin:32px 0 8px}
+.note{color:var(--muted);max-width:680px}
+#status{font-weight:700}
+footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>Play any MIDI file, right here.</h1>
+<p class="lede">Open a .mid file to see its piano roll, hear it on a built-in synth, mute channels, bend the tempo and export a WAV. Your file never leaves this page.</p>
+
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a MIDI file">
+<strong>Drop a .mid file here, or tap to choose</strong>
+<p>Standard MIDI files (format 0 and 1). Nothing is uploaded.</p>
+</div>
+<input type="file" id="file" accept=".mid,.midi,audio/midi" hidden>
+<div class="row">
+<button class="secondary" id="sampleBtn" type="button">Load the sample song</button>
+<span id="status">Sample song loaded. Press play.</span>
+</div>
+
+<section class="stage" aria-label="Piano roll player">
+<canvas id="roll" width="1000" height="340"></canvas>
+<div class="transport">
+<button id="playBtn" type="button">Play</button>
+<button id="stopBtn" class="secondary" type="button">Stop</button>
+<label>Time <span id="clock">0:00 / 0:00</span></label>
+<label>Tempo <input type="range" id="tempo" min="50" max="150" value="100"> <span id="tempoVal">100%</span></label>
+<label>Sound
+<select id="wave">
+<option value="triangle">Soft keys</option>
+<option value="sine">Pure sine</option>
+<option value="square">Retro square</option>
+<option value="sawtooth">Bright saw</option>
+</select></label>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+</div>
+</section>
+
+<div class="stats" id="stats"></div>
+
+<h2>Channels</h2>
+<p class="note">Mute a channel to hear the rest of the arrangement on its own. Channel 10 is the drum channel in most MIDI files.</p>
+<div class="channels" id="channels"></div>
+
+<div class="row">
+<button id="wavBtn" type="button">Export WAV</button>
+<button id="csvBtn" class="secondary" type="button">Download note list (CSV)</button>
+</div>
+
+<h2>What this player does</h2>
+<p class="note">It reads the real note, tempo and track data inside your MIDI file, not a recording, so the piano roll, the channel list and the WAV export all come from the file itself. Click anywhere on the piano roll to jump to that point in the song. Ringtones, karaoke files, piano lessons and game soundtracks in .mid form all work.</p>
+<p class="note">Free forever, no account, no watermark. More free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a>.</p>
+
+<footer>DTZ MIDI Player Studio, a free Dark Tech Zone tool. Files are processed only in your browser.</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- MIDI parsing (pure, testable) ---------- */
+function parseMidi(buf){
+  var d=new Uint8Array(buf), p=0;
+  function str(n){var s="";for(var i=0;i<n;i++)s+=String.fromCharCode(d[p++]);return s;}
+  function u32(){var v=(d[p]<<24)|(d[p+1]<<16)|(d[p+2]<<8)|d[p+3];p+=4;return v>>>0;}
+  function u16(){var v=(d[p]<<8)|d[p+1];p+=2;return v;}
+  if(str(4)!=="MThd") throw new Error("Not a MIDI file (missing MThd header).");
+  var hlen=u32(), format=u16(), ntrks=u16(), division=u16();
+  p+=hlen-6;
+  if(division&0x8000) throw new Error("SMPTE time division is not supported.");
+  var ppq=division||480, tempoEvents=[{tick:0,us:500000}], notes=[], tracks=[], maxTick=0;
+  for(var t=0;t<ntrks;t++){
+    if(p+8>d.length) break;
+    var id=str(4), len=u32(), end=Math.min(d.length,p+len);
+    if(id!=="MTrk"){p=end;continue;}
+    var tick=0, running=0, name="", open={}, programs={};
+    while(p<end){
+      var delta=0,b;
+      do{b=d[p++];delta=(delta<<7)|(b&0x7f);}while(b&0x80);
+      tick+=delta; if(tick>maxTick)maxTick=tick;
+      var st=d[p];
+      if(st&0x80){p++;running=st;} else st=running;
+      if(st===0xFF){
+        var type=d[p++], mlen=0;
+        do{b=d[p++];mlen=(mlen<<7)|(b&0x7f);}while(b&0x80);
+        if(type===0x51&&mlen===3){tempoEvents.push({tick:tick,us:(d[p]<<16)|(d[p+1]<<8)|d[p+2]});}
+        else if(type===0x03){name="";for(var i=0;i<mlen;i++)name+=String.fromCharCode(d[p+i]);}
+        p+=mlen; running=0;
+      }else if(st===0xF0||st===0xF7){
+        var slen=0; do{b=d[p++];slen=(slen<<7)|(b&0x7f);}while(b&0x80);
+        p+=slen; running=0;
+      }else{
+        var hi=st&0xF0, ch=st&0x0F, d1=d[p++], d2=(hi===0xC0||hi===0xD0)?0:d[p++];
+        if(hi===0x90&&d2>0){
+          (open[ch+":"+d1]=open[ch+":"+d1]||[]).push({tick:tick,vel:d2,ch:ch,pitch:d1,track:t,program:programs[ch]||0});
+        }else if(hi===0x80||(hi===0x90&&d2===0)){
+          var q=open[ch+":"+d1];
+          if(q&&q.length){var n=q.shift();n.endTick=Math.max(tick,n.tick+1);notes.push(n);}
+        }else if(hi===0xC0){programs[ch]=d1;}
+      }
+    }
+    Object.keys(open).forEach(function(k){open[k].forEach(function(n){n.endTick=Math.max(maxTick,n.tick+ppq);notes.push(n);});});
+    tracks.push({name:name||("Track "+(t+1))});
+    p=end;
+  }
+  tempoEvents.sort(function(a,b){return a.tick-b.tick;});
+  function tickToSec(tick){
+    var sec=0,prev=tempoEvents[0];
+    for(var i=1;i<tempoEvents.length;i++){
+      var e=tempoEvents[i];
+      if(e.tick>=tick)break;
+      sec+=(e.tick-prev.tick)*prev.us/1e6/ppq; prev=e;
+    }
+    return sec+(tick-prev.tick)*prev.us/1e6/ppq;
+  }
+  notes.forEach(function(n){n.start=tickToSec(n.tick);n.end=tickToSec(n.endTick);n.dur=Math.max(0.05,n.end-n.start);});
+  notes.sort(function(a,b){return a.start-b.start||a.pitch-b.pitch;});
+  var duration=notes.reduce(function(m,n){return Math.max(m,n.end);},0);
+  var bpm=Math.round(60000000/(tempoEvents[tempoEvents.length-1].us||500000));
+  return {format:format,ppq:ppq,tracks:tracks,notes:notes,duration:duration,bpm:bpm};
+}
+function makeSampleMidi(){
+  /* Original 8-bar sample built as real MIDI bytes: melody + bass + chords. */
+  var ppq=480, events=[];
+  function ev(tick,bytes){events.push({tick:tick,bytes:bytes});}
+  var melody=[[72,0,1],[76,1,1],[79,2,1],[76,3,1],[81,4,2],[79,6,1],[76,7,1],[74,8,1],[72,9,1],[74,10,1],[76,11,1],[72,12,2],[69,14,2],[72,16,1],[76,17,1],[79,18,1],[84,19,1],[81,20,2],[79,22,1],[76,23,1],[77,24,1],[76,25,1],[74,26,1],[71,27,1],[72,28,4]];
+  var bass=[48,45,41,43,48,45,41,43];
+  var chords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62],[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+  melody.forEach(function(n){ev(n[1]*ppq,[0x90,n[0],96]);ev((n[1]+n[2])*ppq-10,[0x80,n[0],0]);});
+  bass.forEach(function(p,i){ev(i*4*ppq,[0x91,p,88]);ev((i*4+3.8)*ppq,[0x81,p,0]);});
+  chords.forEach(function(c,i){c.forEach(function(p){ev(i*4*ppq,[0x92,p,52]);ev((i*4+3.8)*ppq,[0x82,p,0]);});});
+  for(var beat=0;beat<32;beat++){ev(beat*ppq,[0x99,beat%4===0?36:42,80]);ev(beat*ppq+60,[0x89,beat%4===0?36:42,0]);}
+  events.sort(function(a,b){return a.tick-b.tick;});
+  var track=[0x00,0xFF,0x51,0x03,0x07,0xA1,0x20]; /* 500000 us = 120 BPM */
+  var last=0;
+  function vlq(v){var a=[v&0x7f];v>>=7;while(v){a.unshift((v&0x7f)|0x80);v>>=7;}return a;}
+  events.forEach(function(e){track=track.concat(vlq(e.tick-last),e.bytes);last=e.tick;});
+  track=track.concat([0x00,0xFF,0x2F,0x00]);
+  var out=[0x4D,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(ppq>>8)&255,ppq&255,
+           0x4D,0x54,0x72,0x6B,(track.length>>>24)&255,(track.length>>>16)&255,(track.length>>>8)&255,track.length&255];
+  return new Uint8Array(out.concat(track)).buffer;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseMidi:parseMidi,makeSampleMidi:makeSampleMidi};}
+
+/* ---------- Player UI ---------- */
+if(typeof document!=="undefined"){
+var COLORS=["#e08a1e","#3fa7a0","#c65d8f","#7a9e43","#5b8dd9","#b3372a","#9d7bd8","#d9b23c","#4db37a","#888888","#e06c4f","#4f7de0","#a0b33c","#c94f7c","#3c9db3","#b38a3c"];
+var song=null, songName="Sample song", muted={}, ctx=null, master=null;
+var playing=false, startAt=0, offset=0, timer=null, nextIdx=0, raf=0;
+var $=function(id){return document.getElementById(id);};
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function tempoScale(){return 100/Number($("tempo").value);}
+function pos(){return playing?offset+(ctx.currentTime-startAt)/tempoScale():offset;}
+function load(buf,name){
+  stop();
+  song=parseMidi(buf); songName=name; muted={}; offset=0;
+  if(!song.notes.length) throw new Error("No notes found in this file.");
+  $("status").textContent=name+" loaded. Press play.";
+  renderStats(); renderChannels(); draw();
+}
+function renderStats(){
+  var pitches=song.notes.map(function(n){return n.pitch;});
+  var names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  function pn(p){return names[p%12]+(Math.floor(p/12)-1);}
+  var chans={}; song.notes.forEach(function(n){chans[n.ch]=1;});
+  var items=[[fmt(song.duration),"duration"],[song.bpm+" BPM","tempo"],[song.notes.length,"notes"],
+             [Object.keys(chans).length,"channels used"],[song.tracks.length,"tracks"],
+             [pn(Math.min.apply(null,pitches))+" - "+pn(Math.max.apply(null,pitches)),"pitch range"]];
+  $("stats").innerHTML=items.map(function(i){return '<div class="stat"><b>'+i[0]+"</b><span>"+i[1]+"</span></div>";}).join("");
+  $("clock").textContent="0:00 / "+fmt(song.duration);
+}
+function renderChannels(){
+  var counts={};
+  song.notes.forEach(function(n){counts[n.ch]=(counts[n.ch]||0)+1;});
+  $("channels").innerHTML=Object.keys(counts).sort(function(a,b){return a-b;}).map(function(ch){
+    return '<div class="chan"><div><span class="dot" style="background:'+COLORS[ch]+'"></span><strong>Channel '+(Number(ch)+1)+(ch==="9"?" (drums)":"")+"</strong><small>"+counts[ch]+" notes</small></div>"+
+      '<button type="button" class="secondary" data-ch="'+ch+'">Mute</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ch]"),function(btn){
+    btn.addEventListener("click",function(){
+      var ch=btn.getAttribute("data-ch");
+      muted[ch]=!muted[ch]; btn.textContent=muted[ch]?"Unmute":"Mute"; draw();
+    });
+  });
+}
+function draw(){
+  var c=$("roll"), g=c.getContext("2d"), W=c.width, H=c.height;
+  var cs=getComputedStyle(document.documentElement);g.fillStyle=cs.getPropertyValue("--stage-2"); g.fillRect(0,0,W,H);
+  if(!song)return;
+  var lo=127,hi=0;
+  song.notes.forEach(function(n){lo=Math.min(lo,n.pitch);hi=Math.max(hi,n.pitch);});
+  lo=Math.max(0,lo-2); hi=Math.min(127,hi+2);
+  var span=Math.max(12,hi-lo), dur=Math.max(1,song.duration);
+  g.strokeStyle=cs.getPropertyValue("--grid");
+  for(var s=0;s<=dur;s+=Math.max(1,Math.round(dur/16))){var x=s/dur*W;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  song.notes.forEach(function(n){
+    if(muted[n.ch])return;
+    var x=n.start/dur*W, w=Math.max(2,n.dur/dur*W);
+    var y=H-((n.pitch-lo+1)/span)*H, h=Math.max(3,H/span-1);
+    g.fillStyle=COLORS[n.ch]; g.globalAlpha=0.45+0.55*(n.vel/127);
+    g.fillRect(x,y,w,h);
+  });
+  g.globalAlpha=1;
+  var px=pos()/dur*W;
+  g.fillStyle=cs.getPropertyValue("--paper"); g.fillRect(px-1,0,2,H);
+  $("clock").textContent=fmt(pos())+" / "+fmt(song.duration);
+}
+function ensureCtx(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);}
+  master.gain.value=Number($("vol").value)/100*0.9;
+  if(ctx.state==="suspended")ctx.resume();
+}
+function voice(dest,when,n,scale,wave){
+  var dur=Math.max(0.08,n.dur*scale);
+  if(n.ch===9){
+    var o=dest.context.createOscillator(),g=dest.context.createGain();
+    o.type="triangle"; o.frequency.setValueAtTime(n.pitch<=38?120:6000,when);
+    o.frequency.exponentialRampToValueAtTime(45,when+0.12);
+    g.gain.setValueAtTime(n.vel/127*0.5,when);
+    g.gain.exponentialRampToValueAtTime(0.001,when+0.14);
+    o.connect(g); g.connect(dest); o.start(when); o.stop(when+0.16); return;
+  }
+  var osc=dest.context.createOscillator(), gain=dest.context.createGain();
+  osc.type=wave; osc.frequency.value=440*Math.pow(2,(n.pitch-69)/12);
+  var peak=n.vel/127*0.22;
+  gain.gain.setValueAtTime(0.0001,when);
+  gain.gain.exponentialRampToValueAtTime(peak,when+0.015);
+  gain.gain.setValueAtTime(peak,when+Math.max(0.02,dur-0.05));
+  gain.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  osc.connect(gain); gain.connect(dest); osc.start(when); osc.stop(when+dur+0.05);
+}
+function schedule(){
+  var scale=tempoScale(), horizon=pos()+0.35;
+  while(nextIdx<song.notes.length&&song.notes[nextIdx].start<horizon){
+    var n=song.notes[nextIdx++];
+    if(n.start<offset-0.01||muted[n.ch])continue;
+    voice(master,startAt+(n.start-offset)*scale,n,scale,$("wave").value);
+  }
+  if(pos()>=song.duration+0.2){stop();offset=0;draw();return;}
+  draw();
+}
+function play(){
+  if(!song)return;
+  ensureCtx();
+  if(offset>=song.duration)offset=0;
+  playing=true; startAt=ctx.currentTime+0.06;
+  nextIdx=song.notes.findIndex(function(n){return n.start>=offset-0.01;});
+  if(nextIdx<0)nextIdx=song.notes.length;
+  $("playBtn").textContent="Pause";
+  timer=setInterval(schedule,80); schedule();
+}
+function pause(){offset=pos();playing=false;clearInterval(timer);$("playBtn").textContent="Play";draw();}
+function stop(){playing=false;clearInterval(timer);offset=0;var b=$("playBtn");if(b)b.textContent="Play";if(song)draw();}
+$("playBtn").addEventListener("click",function(){playing?pause():play();});
+$("stopBtn").addEventListener("click",stop);
+$("tempo").addEventListener("input",function(){
+  $("tempoVal").textContent=$("tempo").value+"%";
+  if(playing){var p=pos();pause();offset=p;play();}
+});
+$("vol").addEventListener("input",function(){if(master)master.gain.value=Number($("vol").value)/100*0.9;});
+$("roll").addEventListener("click",function(e){
+  if(!song)return;
+  var r=e.target.getBoundingClientRect();
+  var t=(e.clientX-r.left)/r.width*song.duration, was=playing;
+  if(playing)pause();
+  offset=Math.max(0,Math.min(song.duration,t)); draw();
+  if(was)play();
+});
+function openFile(f){
+  if(!f)return;
+  f.arrayBuffer().then(function(buf){
+    try{load(buf,f.name);}catch(err){$("status").textContent="Could not read that file: "+err.message;}
+  });
+}
+$("drop").addEventListener("click",function(){$("file").click();});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")$("file").click();});
+$("file").addEventListener("change",function(){openFile(this.files[0]);});
+["dragover","dragleave","drop"].forEach(function(ev){
+  $("drop").addEventListener(ev,function(e){
+    e.preventDefault();
+    $("drop").classList.toggle("over",ev==="dragover");
+    if(ev==="drop")openFile(e.dataTransfer.files[0]);
+  });
+});
+$("sampleBtn").addEventListener("click",function(){load(makeSampleMidi(),"Sample song");});
+function download(blob,name){
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+$("csvBtn").addEventListener("click",function(){
+  if(!song)return;
+  var rows=["start_sec,end_sec,channel,pitch,velocity,track"];
+  song.notes.forEach(function(n){rows.push([n.start.toFixed(3),n.end.toFixed(3),n.ch+1,n.pitch,n.vel,n.track+1].join(","));});
+  download(new Blob([rows.join("\n")],{type:"text/csv"}),"midi-notes.csv");
+});
+$("wavBtn").addEventListener("click",function(){
+  if(!song)return;
+  var scale=tempoScale(), dur=Math.min(600,song.duration*scale+0.3), sr=44100;
+  $("status").textContent="Rendering WAV...";
+  var off=new OfflineAudioContext(2,Math.ceil(dur*sr),sr);
+  var comp=off.createDynamicsCompressor(); comp.connect(off.destination);
+  song.notes.forEach(function(n){if(!muted[n.ch]&&n.start*scale<dur)voice(comp,n.start*scale+0.02,n,scale,$("wave").value);});
+  off.startRendering().then(function(buffer){
+    var ch0=buffer.getChannelData(0), ch1=buffer.numberOfChannels>1?buffer.getChannelData(1):ch0;
+    var bytes=44+ch0.length*4, ab=new ArrayBuffer(bytes), v=new DataView(ab);
+    function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+    ws(0,"RIFF");v.setUint32(4,bytes-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);
+    v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);
+    v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);
+    ws(36,"data");v.setUint32(40,ch0.length*4,true);
+    for(var i=0;i<ch0.length;i++){
+      v.setInt16(44+i*4,Math.max(-1,Math.min(1,ch0[i]))*32767,true);
+      v.setInt16(46+i*4,Math.max(-1,Math.min(1,ch1[i]))*32767,true);
+    }
+    download(new Blob([ab],{type:"audio/wav"}),songName.replace(/\.[^.]+$/,"")+".wav");
+    $("status").textContent="WAV exported.";
+  });
+});
+load(makeSampleMidi(),"Sample song");
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
