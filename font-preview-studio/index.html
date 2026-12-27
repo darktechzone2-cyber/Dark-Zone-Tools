@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Preview Studio - Test TTF, OTF, WOFF Fonts Free Online | Dark Tech Zone</title>
+<meta name="description" content="Preview any TTF, OTF, WOFF or WOFF2 font free in your browser. Type your own text, check every character, read font details and export a specimen image. No upload, no signup.">
+<meta name="keywords" content="font preview, test font online, ttf viewer, otf viewer, woff preview, font specimen, glyph checker">
+<link rel="canonical" href="https://www.darktechzon.site/font-preview-studio/">
+<meta property="og:title" content="Font Preview Studio - Dark Tech Zone">
+<meta property="og:description" content="Drop a font file and see it live: your text, full character set, font details and a specimen PNG. Free, in-browser, no upload.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.darktechzon.site/font-preview-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Font Preview Studio","url":"https://www.darktechzon.site/font-preview-studio/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark stamp: genre editorial, specimen-sheet workbench, paper and ink, one teal signal. Critique: type is the material, so the specimen leads and controls stay quiet. */
+:root{
+  --paper:#f6f3ec; --sheet:#fffdf7; --ink:#1c1a16; --muted:#6d675c; --line:#ddd5c4;
+  --accent:#0b6e5d; --accent-ink:#ffffff; --warn:#9a3b26; --dark-sheet:#171512; --dark-ink:#f3eee2;
+  --font-ui:"Segoe UI",system-ui,Arial,sans-serif; --font-mono:Consolas,"Courier New",monospace;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:2px solid var(--ink)}
+header.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:26px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:640px;margin:0 0 22px}
+.drop{border:2px dashed var(--accent);border-radius:var(--radius);background:var(--sheet);padding:26px 18px;text-align:center;cursor:pointer}
+.drop.over{background:var(--paper)}
+.drop strong{font-size:19px}
+.drop p{margin:6px 0 0;color:var(--muted)}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+button{font-family:var(--font-ui);font-size:15px;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button.primary:hover{color:var(--accent-ink);opacity:.92}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{margin:14px 0 0;font-weight:600}
+.status.err{color:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{margin:0 0 12px;font-size:19px}
+.specimen{border:1px solid var(--line);border-radius:10px;padding:22px 18px;min-height:190px;overflow-wrap:break-word;white-space:pre-wrap;background:var(--sheet);color:var(--ink)}
+.specimen.dark{background:var(--dark-sheet);color:var(--dark-ink)}
+textarea,input[type=text]{width:100%;font-family:var(--font-ui);font-size:16px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--sheet);color:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.controls label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
+.controls output{font-family:var(--font-mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{width:100%;font-size:15px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.swatches{display:flex;gap:8px}
+.swatch{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.swatch.on{border-color:var(--accent)}
+.glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.glyph{border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:8px 2px 5px;text-align:center;cursor:pointer;color:var(--ink)}
+.glyph:hover{border-color:var(--accent)}
+.glyph .ch{display:block;font-size:26px;line-height:1.25}
+.glyph .code{display:block;font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+table.meta{width:100%;border-collapse:collapse;font-size:14px}
+table.meta td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+table.meta td:first-child{color:var(--muted);width:42%}
+pre.css{background:var(--dark-sheet);color:var(--dark-ink);border-radius:10px;padding:14px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;white-space:pre}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.note{color:var(--muted);font-size:14px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+  </header>
+
+  <h1>See your font before you use it.</h1>
+  <p class="lede">Drop a TTF, OTF, WOFF or WOFF2 file and preview it with your own words, inspect every character, and export a specimen image. The file never leaves your device.</p>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a font file">
+    <strong>Drop a font file here, or tap to choose</strong>
+    <p>TTF, OTF, WOFF, WOFF2. Free, no account, nothing uploaded.</p>
+    <input type="file" id="file" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
+  </div>
+  <div class="samples" id="samples" aria-label="Try a built-in font"></div>
+  <p class="status" id="status">Showing a built-in font. Drop your own file to test it.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Specimen</h2>
+      <div class="specimen" id="specimen">Dark Tech Zone
+The quick brown fox jumps over the lazy dog.
+0123456789</div>
+      <div style="height:14px"></div>
+      <label for="text" class="note">Your preview text</label>
+      <textarea id="text" rows="3">Dark Tech Zone
+The quick brown fox jumps over the lazy dog.
+0123456789</textarea>
+      <div class="controls">
+        <div><label>Size <output id="sizeOut">56px</output></label><input type="range" id="size" min="18" max="140" value="56"></div>
+        <div><label>Weight <output id="weightOut">400</output></label><input type="range" id="weight" min="100" max="900" step="50" value="400"></div>
+        <div><label>Letter spacing <output id="spacingOut">0px</output></label><input type="range" id="spacing" min="-4" max="16" step="0.5" value="0"></div>
+        <div><label>Line height <output id="lhOut">1.25</output></label><input type="range" id="lh" min="0.9" max="2" step="0.05" value="1.25"></div>
+        <div><label>Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
+        <div><label>Text colour</label><div class="swatches" id="swatches"></div></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="exportPng" type="button">Download specimen PNG</button>
+        <button id="toggleDark" type="button">Dark sheet</button>
+        <button id="copyText" type="button">Copy preview text</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Font details</h2>
+      <table class="meta" id="meta"><tbody>
+        <tr><td>Font</td><td id="mName">Built-in sample</td></tr>
+        <tr><td>File</td><td id="mFile">None loaded yet</td></tr>
+      </tbody></table>
+      <h2 style="margin-top:22px">Use it on a website</h2>
+      <pre class="css" id="cssOut">Load a font file to get its CSS.</pre>
+      <div class="actions"><button id="copyCss" type="button">Copy CSS</button></div>
+      <p class="note">Put the font file beside your page, paste this CSS, then set font-family on your text.</p>
+    </aside>
+  </div>
+
+  <section class="panel" style="margin-top:18px">
+    <h2>Character set</h2>
+    <p class="note">Tap any character to copy it. Missing characters fall back to a system font, so compare shapes carefully.</p>
+    <div class="glyphs" id="glyphs"></div>
+  </section>
+
+  <footer>DTZ Font Preview Studio, a free tool by Dark Tech Zone. Fonts you open stay on your device; check the font licence before using it in a product.</footer>
+</div>
+
+<script>
+"use strict";
+/* Pure font-file parser (also unit-tested in Node). Reads sfnt tables only. */
+function parseFont(buf){
+  var v=new DataView(buf), u8=new Uint8Array(buf);
+  function tag(o){return String.fromCharCode(u8[o],u8[o+1],u8[o+2],u8[o+3]);}
+  if(buf.byteLength<12) throw new Error("File is too small to be a font.");
+  var sig=tag(0), format;
+  if(sig==="wOFF") format="WOFF";
+  else if(sig==="wOF2") format="WOFF2";
+  else if(sig==="OTTO") format="OTF (CFF)";
+  else if(sig==="true"||sig==="typ1"||v.getUint32(0)===0x00010000) format="TTF";
+  else if(sig==="ttcf") throw new Error("This is a font collection (.ttc). Extract a single font first.");
+  else throw new Error("Not a recognised font file (TTF, OTF, WOFF or WOFF2).");
+  var out={format:format,family:"",subfamily:"",fullName:"",version:"",designer:"",manufacturer:"",license:"",unitsPerEm:null,glyphCount:null,weightClass:null,widthClass:null,italic:false,bold:false,monospace:false,tables:[]};
+  if(format==="WOFF"||format==="WOFF2") return out; /* preview still works via FontFace */
+  var numTables=v.getUint16(4), tables={};
+  for(var i=0;i<numTables;i++){
+    var o=12+i*16, t=tag(o);
+    tables[t]={offset:v.getUint32(o+8),length:v.getUint32(o+12)};
+    out.tables.push(t);
+  }
+  function decode(bytes,utf16){
+    var s="";
+    if(utf16){for(var j=0;j+1<bytes.length;j+=2)s+=String.fromCharCode((bytes[j]<<8)|bytes[j+1]);}
+    else{for(var k=0;k<bytes.length;k++)s+=String.fromCharCode(bytes[k]);}
+    return s.replace(/\0+$/,"").trim();
+  }
+  if(tables.name){
+    var no=tables.name.offset, count=v.getUint16(no+2), storage=no+v.getUint16(no+4), best={};
+    for(var n=0;n<count;n++){
+      var r=no+6+n*12, platform=v.getUint16(r), enc=v.getUint16(r+2), lang=v.getUint16(r+4),
+          id=v.getUint16(r+6), len=v.getUint16(r+8), off=storage+v.getUint16(r+10);
+      if(off+len>buf.byteLength) continue;
+      var score=(platform===3&&enc===1)?3:(platform===0)?2:(platform===1)?1:0;
+      if(lang===0x0409) score+=1;
+      if(!best[id]||score>best[id].score)
+        best[id]={score:score,text:decode(u8.subarray(off,off+len),platform!==1)};
+    }
+    var get=function(id){return best[id]?best[id].text:"";};
+    out.family=get(16)||get(1); out.subfamily=get(17)||get(2); out.fullName=get(4);
+    out.version=get(5); out.manufacturer=get(8); out.designer=get(9); out.license=get(13);
+  }
+  if(tables.head&&tables.head.length>=46){
+    out.unitsPerEm=v.getUint16(tables.head.offset+18);
+    var mac=v.getUint16(tables.head.offset+44);
+    out.bold=!!(mac&1); out.italic=!!(mac&2);
+  }
+  if(tables.maxp&&tables.maxp.length>=6) out.glyphCount=v.getUint16(tables.maxp.offset+4);
+  if(tables["OS/2"]&&tables["OS/2"].length>=64){
+    var oo=tables["OS/2"].offset;
+    out.weightClass=v.getUint16(oo+4); out.widthClass=v.getUint16(oo+6);
+    var fs=v.getUint16(oo+62); out.italic=out.italic||!!(fs&1); out.bold=out.bold||!!(fs&32);
+  }
+  if(tables.post&&tables.post.length>=16) out.monospace=v.getUint32(tables.post.offset+12)!==0;
+  return out;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseFont:parseFont};}
+
+if(typeof document!=="undefined"){
+(function(){
+  var specimen=document.getElementById("specimen"), status=document.getElementById("status");
+  var currentFamily="Georgia, serif", currentName="Georgia (built-in)", fileName="", loadCount=0;
+  var SAMPLES=[["Georgia","Georgia, serif"],["Arial","Arial, sans-serif"],["Courier","'Courier New', monospace"],["Verdana","Verdana, sans-serif"],["Times","'Times New Roman', serif"]];
+  var samplesBox=document.getElementById("samples");
+  SAMPLES.forEach(function(s){
+    var b=document.createElement("button"); b.type="button"; b.textContent="Try "+s[0];
+    b.addEventListener("click",function(){ setFont(s[1],s[0]+" (built-in)","",null); });
+    samplesBox.appendChild(b);
+  });
+
+  var COLORS=["#1c1a16","#0b6e5d","#9a3b26","#274b8f","#f3eee2"];
+  var sw=document.getElementById("swatches"), ink=COLORS[0];
+  COLORS.forEach(function(c,i){
+    var b=document.createElement("button"); b.type="button"; b.className="swatch"+(i===0?" on":"");
+    b.style.background=c; b.setAttribute("aria-label","Text colour "+c);
+    b.addEventListener("click",function(){
+      ink=c; specimen.style.color=c;
+      sw.querySelectorAll(".swatch").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+    });
+    sw.appendChild(b);
+  });
+
+  var CHARS="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?@#$%&*()_+-=[]{}:;'\"/\\|<>~`";
+  var glyphBox=document.getElementById("glyphs");
+  CHARS.split("").forEach(function(ch){
+    var b=document.createElement("button"); b.type="button"; b.className="glyph";
+    b.innerHTML='<span class="ch"></span><span class="code">U+'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")+"</span>";
+    b.querySelector(".ch").textContent=ch;
+    b.addEventListener("click",function(){
+      if(navigator.clipboard) navigator.clipboard.writeText(ch);
+      status.textContent="Copied character: "+ch; status.className="status";
+    });
+    glyphBox.appendChild(b);
+  });
+
+  function applyStyle(){
+    var size=+document.getElementById("size").value, weight=+document.getElementById("weight").value,
+        spacing=+document.getElementById("spacing").value, lh=+document.getElementById("lh").value;
+    document.getElementById("sizeOut").textContent=size+"px";
+    document.getElementById("weightOut").textContent=weight;
+    document.getElementById("spacingOut").textContent=spacing+"px";
+    document.getElementById("lhOut").textContent=lh.toFixed(2);
+    specimen.style.fontFamily=currentFamily; specimen.style.fontSize=size+"px";
+    specimen.style.fontWeight=weight; specimen.style.letterSpacing=spacing+"px";
+    specimen.style.lineHeight=lh; specimen.style.textAlign=document.getElementById("align").value;
+    glyphBox.querySelectorAll(".ch").forEach(function(el){ el.style.fontFamily=currentFamily; el.style.fontWeight=weight; });
+  }
+  ["size","weight","spacing","lh","align"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",applyStyle);
+  });
+  document.getElementById("text").addEventListener("input",function(e){ specimen.textContent=e.target.value; });
+
+  function cssFor(name,file){
+    if(!file) return "Load a font file to get its CSS.";
+    var fam=(name||file.replace(/\.[^.]+$/,"")).replace(/"/g,"");
+    var fmt=/\.woff2$/i.test(file)?"woff2":/\.woff$/i.test(file)?"woff":/\.otf$/i.test(file)?"opentype":"truetype";
+    return '@font-face {\n  font-family: "'+fam+'";\n  src: url("'+file+'") format("'+fmt+'");\n  font-display: swap;\n}\n\nbody {\n  font-family: "'+fam+'", sans-serif;\n}';
+  }
+  function setMeta(meta){
+    var rows=[["Font",currentName],["File",fileName||"None loaded yet"]];
+    if(meta){
+      rows.push(["Format",meta.format]);
+      if(meta.family)rows.push(["Family",meta.family]);
+      if(meta.subfamily)rows.push(["Style",meta.subfamily]);
+      if(meta.version)rows.push(["Version",meta.version]);
+      if(meta.designer)rows.push(["Designer",meta.designer]);
+      if(meta.manufacturer)rows.push(["Maker",meta.manufacturer]);
+      if(meta.glyphCount!=null)rows.push(["Glyphs",String(meta.glyphCount)]);
+      if(meta.unitsPerEm)rows.push(["Units per em",String(meta.unitsPerEm)]);
+      if(meta.weightClass)rows.push(["Weight class",String(meta.weightClass)]);
+      rows.push(["Traits",[meta.bold?"Bold":null,meta.italic?"Italic":null,meta.monospace?"Monospace":null].filter(Boolean).join(", ")||"Regular"]);
+      if(meta.license)rows.push(["Licence note",meta.license.slice(0,220)]);
+      if(meta.format==="WOFF"||meta.format==="WOFF2")rows.push(["Details","Compressed web font: preview works, internal details are not read."]);
+    }
+    var tb=document.querySelector("#meta tbody"); tb.innerHTML="";
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      var a=document.createElement("td"); a.textContent=r[0];
+      var b=document.createElement("td"); b.textContent=r[1];
+      tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
+    });
+    document.getElementById("cssOut").textContent=cssFor(meta&&meta.family,fileName);
+  }
+  function setFont(family,name,file,meta){
+    currentFamily=family; currentName=name; fileName=file||"";
+    applyStyle(); setMeta(meta);
+    status.textContent="Now previewing: "+name; status.className="status";
+  }
+
+  function loadFile(file){
+    if(!file) return;
+    if(file.size>30*1024*1024){ status.textContent="That file is over 30 MB. Pick a single font file."; status.className="status err"; return; }
+    file.arrayBuffer().then(function(buf){
+      var meta;
+      try{ meta=parseFont(buf); }
+      catch(e){ status.textContent=e.message; status.className="status err"; return; }
+      var family="DTZPreview"+(++loadCount);
+      var face=new FontFace(family,buf);
+      return face.load().then(function(loaded){
+        document.fonts.add(loaded);
+        setFont("'"+family+"'",meta.fullName||meta.family||file.name,file.name,meta);
+      }).catch(function(){
+        status.textContent="The browser could not load that font. It may be damaged or an unsupported variant.";
+        status.className="status err";
+      });
+    }).catch(function(){ status.textContent="Could not read that file."; status.className="status err"; });
+  }
+  var drop=document.getElementById("drop"), input=document.getElementById("file");
+  drop.addEventListener("click",function(){ input.click(); });
+  drop.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } });
+  input.addEventListener("change",function(){ loadFile(input.files[0]); input.value=""; });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop",function(e){ loadFile(e.dataTransfer.files[0]); });
+
+  document.getElementById("toggleDark").addEventListener("click",function(){
+    var dark=specimen.classList.toggle("dark");
+    specimen.style.color=dark&&ink==="#1c1a16"?"#f3eee2":ink;
+    this.textContent=dark?"Light sheet":"Dark sheet";
+  });
+  document.getElementById("copyText").addEventListener("click",function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById("text").value);
+    status.textContent="Preview text copied."; status.className="status";
+  });
+  document.getElementById("copyCss").addEventListener("click",function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById("cssOut").textContent);
+    status.textContent="CSS copied."; status.className="status";
+  });
+  document.getElementById("exportPng").addEventListener("click",function(){
+    var lines=document.getElementById("text").value.split("\n").filter(function(l){return l.trim();});
+    if(!lines.length) lines=["Dark Tech Zone"];
+    var size=+document.getElementById("size").value, weight=+document.getElementById("weight").value;
+    var scale=2, W=1200, pad=70, lh=size*1.3;
+    var H=Math.ceil(pad*2+lh*lines.length+90);
+    var c=document.createElement("canvas"); c.width=W*scale; c.height=H*scale;
+    var x=c.getContext("2d"); x.scale(scale,scale);
+    var dark=specimen.classList.contains("dark");
+    x.fillStyle=dark?"#171512":"#fffdf7"; x.fillRect(0,0,W,H);
+    x.fillStyle=dark?"#f3eee2":ink; x.textBaseline="top";
+    x.font=weight+" "+size+"px "+currentFamily;
+    lines.forEach(function(line,i){ x.fillText(line,pad,pad+i*lh,W-pad*2); });
+    x.font="20px "+'"Segoe UI", Arial, sans-serif'; x.fillStyle=dark?"#b8b0a0":"#6d675c";
+    x.fillText(currentName+"  |  Dark Tech Zone Font Preview Studio",pad,H-58,W-pad*2);
+    var a=document.createElement("a");
+    a.download=(currentName.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"font")+"-specimen.png";
+    a.href=c.toDataURL("image/png"); a.click();
+    status.textContent="Specimen PNG downloaded."; status.className="status";
+  });
+
+  applyStyle(); setMeta(null);
+})();
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
