@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookmark Manager Studio: Import, Clean and Export Browser Bookmarks Free, Dark Tech Zone</title>
+<meta name="description" content="Free bookmark manager in your browser: import Chrome, Edge or Firefox bookmarks HTML, find duplicates, strip tracking links, search, organize by folder and export clean HTML, JSON, CSV or Markdown. No account, nothing uploaded.">
+<meta name="keywords" content="bookmark manager, import bookmarks html, remove duplicate bookmarks, clean bookmarks, export bookmarks, chrome bookmarks organizer, free bookmark tool">
+<link rel="canonical" href="https://www.darktechzon.site/bookmark-manager-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bookmark Manager Studio — Dark Tech Zone">
+<meta property="og:description" content="Import your browser bookmarks, remove duplicates, strip tracking parameters and export a clean collection. Free, private, in your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/bookmark-manager-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Bookmark Manager Studio","url":"https://www.darktechzon.site/bookmark-manager-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Dark Tech Zone"}}</script>
+<style>
+/* hallmark: warm paper ledger, one job per screen, tokens only */
+:root{--paper:#f6f1e7;--card:#fffdf7;--ink:#1d1a14;--muted:#6d6455;--line:#ddd2bd;--accent:#0b6e5d;--accent-ink:#ffffff;--warn:#b45309;--bad:#b42318;--tile:#efe6d2;--focus:#0b6e5d;--font:"Segoe UI",system-ui,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+header.top .brand{font-weight:800;letter-spacing:.04em}
+header.top .brand span{color:var(--accent)}
+h1{font-family:var(--serif);font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel p.hint{color:var(--muted);margin:0 0 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+button.small{padding:6px 10px;font-size:13px;border-radius:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label{font-size:13px;color:var(--muted);display:block;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;margin:0 0 6px}
+.stat{background:var(--tile);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:0 0 12px}
+@media(max-width:700px){.toolbar{grid-template-columns:1fr}}
+.item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.tile{flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:var(--tile);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent)}
+.item .main{min-width:0;flex:1}
+.item .title{font-weight:700;overflow-wrap:anywhere}
+.item .url{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--tile);border-radius:999px;padding:1px 9px;font-size:12px;margin:4px 4px 0 0;color:var(--muted)}
+.tag.dup{background:var(--warn);color:var(--accent-ink)}
+.msg{border-radius:10px;padding:12px 14px;margin:0 0 14px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--tile)}
+.msg.err{background:var(--tile);color:var(--bad)}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">DARK TECH <span>ZONE</span></div>
+</header>
+
+<h1>Bookmark Manager Studio</h1>
+<p class="lede">Your browser bookmarks, cleaned up. Import the bookmarks file from Chrome, Edge or Firefox, remove duplicates, strip tracking junk from links, then export a tidy collection you can import anywhere. Everything stays in this browser — nothing is uploaded, no account needed.</p>
+
+<div class="msg" id="msg" role="status"></div>
+
+<section class="panel" aria-labelledby="h-import">
+<h2 id="h-import">1. Bring your bookmarks in</h2>
+<p class="hint">In Chrome or Edge: Bookmark Manager, three-dot menu, Export bookmarks. In Firefox: Manage bookmarks, Import and Backup, Export Bookmarks to HTML. Then drop that file here. Big favicon data inside the file is ignored, so imports stay light.</p>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose bookmarks HTML file">Drop your bookmarks .html file here, or tap to choose it</div>
+<input type="file" id="file" accept=".html,.htm,text/html" hidden>
+<div class="row" style="margin-top:12px">
+<button type="button" class="ghost" id="sampleBtn">Load sample collection</button>
+<button type="button" class="danger" id="clearBtn">Clear everything</button>
+</div>
+<div style="margin-top:16px">
+<label for="pasteBox">Or paste links, one per line (a title before the link is kept)</label>
+<textarea id="pasteBox" placeholder="Dark Tech Zone https://www.darktechzon.site/&#10;https://example.com/useful-page"></textarea>
+<div class="row" style="margin-top:10px"><button type="button" id="pasteBtn">Add pasted links</button></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h-add">
+<h2 id="h-add">Add one bookmark by hand</h2>
+<div class="grid">
+<div><label for="fTitle">Title</label><input id="fTitle" placeholder="My shop page"></div>
+<div><label for="fUrl">Link</label><input id="fUrl" placeholder="https://example.com"></div>
+<div><label for="fFolder">Folder</label><input id="fFolder" placeholder="Work"></div>
+<div><label for="fTags">Tags, separated by commas</label><input id="fTags" placeholder="shop, daily"></div>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" id="addBtn">Add bookmark</button></div>
+</section>
+
+<section class="panel" aria-labelledby="h-clean">
+<h2 id="h-clean">2. Clean the collection</h2>
+<div class="stats" id="stats"></div>
+<p class="hint" id="cleanHint">Import bookmarks to see duplicate and tracking-link counts here.</p>
+<div class="row">
+<button type="button" id="dedupeBtn">Remove duplicates, keep first</button>
+<button type="button" class="ghost" id="stripBtn">Strip tracking parameters</button>
+<button type="button" class="ghost" id="reportBtn">Copy summary report</button>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h-list">
+<h2 id="h-list">3. Search and export</h2>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search title, link, folder or tag" aria-label="Search bookmarks">
+<select id="folderFilter" aria-label="Filter by folder"><option value="">All folders</option></select>
+<select id="sortSel" aria-label="Sort bookmarks">
+<option value="added-desc">Newest first</option>
+<option value="added-asc">Oldest first</option>
+<option value="title">Title A to Z</option>
+<option value="domain">Domain A to Z</option>
+</select>
+</div>
+<div class="row" style="margin-bottom:8px">
+<button type="button" id="expHtml">Export bookmarks HTML</button>
+<button type="button" class="ghost" id="expMd">Export Markdown</button>
+<button type="button" class="ghost" id="expJson">Export JSON</button>
+<button type="button" class="ghost" id="expCsv">Export CSV</button>
+</div>
+<p class="hint">The HTML export imports straight back into Chrome, Edge and Firefox, folders included. Exports use your current search and folder filter, so you can export one folder at a time.</p>
+<div id="list"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-how">
+<h2 id="h-how">Good to know</h2>
+<p class="hint" style="margin:0">Duplicates are matched after ignoring www, trailing slashes and tracking parameters, so the same page saved twice with different campaign links still counts once. Your collection is saved only in this browser on this device. Clearing browser data clears it, so keep an HTML export as your backup. More free tools: <a href="https://www.darktechzon.site/link-in-bio-studio/">Link in Bio Studio</a>, <a href="https://www.darktechzon.site/duplicate-file-finder-studio/">Duplicate File Finder</a>, <a href="https://www.darktechzon.site/">all Dark Tech Zone tools</a>.</p>
+</section>
+
+<footer>Dark Tech Zone — Learn. Build. Secure. Free tools, no account, no watermark. <a href="https://www.darktechzon.site/">darktechzon.site</a></footer>
+</div>
+
+<script>
+"use strict";
+/* Core logic: pure functions, also exercised by the Node test suite. */
+var TRACKING_PARAMS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","fbclid","gclid","dclid","msclkid","mc_cid","mc_eid","igshid","ref_src","_ga","yclid","twclid"];
+function decodeEntities(s){return String(s||"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&#(\d+);/g,function(m,n){return String.fromCharCode(+n)}).replace(/&nbsp;/g," ").trim()}
+function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function domainOf(url){try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return ""}}
+function stripTracking(url){
+  try{var u=new URL(url);var removed=0;
+    TRACKING_PARAMS.forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);removed++}});
+    return {url:u.toString(),removed:removed};
+  }catch(e){return {url:url,removed:0}}
+}
+function normalizeUrl(url){
+  try{var u=new URL(stripTracking(url).url);
+    u.hostname=u.hostname.replace(/^www\./,"").toLowerCase();
+    u.hash="";
+    if(u.pathname.length>1)u.pathname=u.pathname.replace(/\/+$/,"");
+    var keys=[];u.searchParams.forEach(function(v,k){keys.push(k)});keys.sort();
+    var qs=keys.map(function(k){return k+"="+u.searchParams.get(k)}).join("&");
+    return u.protocol+"//"+u.hostname+(u.port?":"+u.port:"")+u.pathname+(qs?"?"+qs:"");
+  }catch(e){return String(url||"").trim().toLowerCase()}
+}
+function parseBookmarks(html){
+  var out=[],stack=[],pendingFolder="";
+  var token=/<(\/?)(DL|DT|H3|A)\b([^>]*)>|([^<]+)/gi,m,current=null,mode=null;
+  function folderPath(){return stack.filter(Boolean).join(" / ")}
+  while((m=token.exec(html))!==null){
+    if(m[4]!==undefined){
+      var text=decodeEntities(m[4]);
+      if(mode==="h3"&&text)pendingFolder=text;
+      else if(mode==="a"&&current)current.title=(current.title+" "+text).trim();
+      continue;
+    }
+    var closing=m[1]==="/",tag=m[2].toUpperCase(),attrs=m[3]||"";
+    if(tag==="DL"&&!closing){stack.push(pendingFolder);pendingFolder=""}
+    else if(tag==="DL"&&closing){stack.pop()}
+    else if(tag==="H3"){mode=closing?null:"h3";if(!closing)pendingFolder=""}
+    else if(tag==="A"&&!closing){
+      var href=/HREF\s*=\s*"([^"]*)"/i.exec(attrs)||/HREF\s*=\s*'([^']*)'/i.exec(attrs);
+      var date=/ADD_DATE\s*=\s*"(\d+)"/i.exec(attrs);
+      current={title:"",url:href?decodeEntities(href[1]):"",folder:folderPath(),tags:[],added:date?+date[1]*1000:0};
+      mode="a";
+    }else if(tag==="A"&&closing){
+      if(current&&/^https?:\/\//i.test(current.url)){
+        if(!current.title)current.title=domainOf(current.url)||current.url;
+        out.push(current);
+      }
+      current=null;mode=null;
+    }
+  }
+  return out;
+}
+function parsePasted(text){
+  var out=[];
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    var m=/(https?:\/\/[^\s<>"']+)/.exec(line);if(!m)return;
+    var url=m[1].replace(/[),.]+$/,"");
+    var title=line.replace(m[1],"").replace(/[-–—|:]+$/,"").trim();
+    out.push({title:title||domainOf(url)||url,url:url,folder:"Pasted links",tags:[],added:Date.now()});
+  });
+  return out;
+}
+function findDuplicates(items){
+  var seen={},groups=[];
+  items.forEach(function(it,i){var k=normalizeUrl(it.url);(seen[k]=seen[k]||[]).push(i)});
+  Object.keys(seen).forEach(function(k){if(seen[k].length>1)groups.push({key:k,indexes:seen[k]})});
+  return groups;
+}
+function dedupe(items){
+  var seen={},kept=[],removed=0;
+  items.forEach(function(it){var k=normalizeUrl(it.url);if(seen[k]){removed++}else{seen[k]=1;kept.push(it)}});
+  return {kept:kept,removed:removed};
+}
+function exportNetscape(items){
+  var byFolder={},order=[];
+  items.forEach(function(it){var f=it.folder||"Bookmarks";if(!byFolder[f]){byFolder[f]=[];order.push(f)}byFolder[f].push(it)});
+  var lines=["<!DOCTYPE NETSCAPE-Bookmark-file-1>","<!-- Exported by DTZ Bookmark Manager Studio -->",'<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',"<TITLE>Bookmarks</TITLE>","<H1>Bookmarks</H1>","<DL><p>"];
+  order.forEach(function(f){
+    lines.push("    <DT><H3>"+escHtml(f)+"</H3>","    <DL><p>");
+    byFolder[f].forEach(function(it){
+      var d=it.added?Math.floor(it.added/1000):Math.floor(Date.now()/1000);
+      lines.push('        <DT><A HREF="'+escHtml(it.url)+'" ADD_DATE="'+d+'">'+escHtml(it.title)+"</A>");
+    });
+    lines.push("    </DL><p>");
+  });
+  lines.push("</DL><p>","");
+  return lines.join("\n");
+}
+function exportMarkdown(items){
+  var byFolder={},order=[];
+  items.forEach(function(it){var f=it.folder||"Bookmarks";if(!byFolder[f]){byFolder[f]=[];order.push(f)}byFolder[f].push(it)});
+  var out=["# My bookmarks",""];
+  order.forEach(function(f){out.push("## "+f,"");byFolder[f].forEach(function(it){out.push("- ["+it.title.replace(/[\[\]]/g,"")+"]("+it.url+")")});out.push("")});
+  return out.join("\n");
+}
+function csvCell(s){s=String(s==null?"":s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function exportCsv(items){
+  var rows=[["title","url","folder","tags","added"].join(",")];
+  items.forEach(function(it){rows.push([it.title,it.url,it.folder||"", (it.tags||[]).join("; "), it.added?new Date(it.added).toISOString():""].map(csvCell).join(","))});
+  return rows.join("\n")+"\n";
+}
+function collectionStats(items){
+  var folders={},domains={},tracking=0,http=0;
+  items.forEach(function(it){
+    if(it.folder)folders[it.folder]=1;
+    var d=domainOf(it.url);if(d)domains[d]=1;
+    if(stripTracking(it.url).removed>0)tracking++;
+    if(/^http:\/\//i.test(it.url))http++;
+  });
+  var dupExtra=findDuplicates(items).reduce(function(n,g){return n+g.indexes.length-1},0);
+  return {total:items.length,folders:Object.keys(folders).length,domains:Object.keys(domains).length,duplicates:dupExtra,tracking:tracking,http:http};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseBookmarks:parseBookmarks,parsePasted:parsePasted,normalizeUrl:normalizeUrl,stripTracking:stripTracking,findDuplicates:findDuplicates,dedupe:dedupe,exportNetscape:exportNetscape,exportMarkdown:exportMarkdown,exportCsv:exportCsv,collectionStats:collectionStats,domainOf:domainOf}}
+</script>
+<script>
+"use strict";
+var KEY="dtz-bookmarks-v1",items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+function $(id){return document.getElementById(id)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function msg(text,err){var el=$("msg");el.textContent=text;el.className="msg show "+(err?"err":"ok");clearTimeout(msg.t);msg.t=setTimeout(function(){el.className="msg"},6000)}
+function visible(){
+  var q=$("search").value.trim().toLowerCase(),f=$("folderFilter").value,sort=$("sortSel").value;
+  var list=items.filter(function(it){
+    if(f&&it.folder!==f)return false;
+    if(!q)return true;
+    return (it.title+" "+it.url+" "+(it.folder||"")+" "+(it.tags||[]).join(" ")).toLowerCase().indexOf(q)>-1;
+  });
+  list=list.slice();
+  if(sort==="title")list.sort(function(a,b){return a.title.localeCompare(b.title)});
+  else if(sort==="domain")list.sort(function(a,b){return domainOf(a.url).localeCompare(domainOf(b.url))});
+  else if(sort==="added-asc")list.sort(function(a,b){return (a.added||0)-(b.added||0)});
+  else list.sort(function(a,b){return (b.added||0)-(a.added||0)});
+  return list;
+}
+function render(){
+  var st=collectionStats(items);
+  $("stats").innerHTML=[["Bookmarks",st.total],["Folders",st.folders],["Websites",st.domains],["Duplicates",st.duplicates],["Tracking links",st.tracking],["Old http links",st.http]].map(function(p){return '<div class="stat"><b>'+p[1]+"</b><span>"+p[0]+"</span></div>"}).join("");
+  $("cleanHint").textContent=st.total===0?"Import bookmarks to see duplicate and tracking-link counts here.":
+    st.duplicates+" duplicate cop"+(st.duplicates===1?"y":"ies")+" and "+st.tracking+" link"+(st.tracking===1?"":"s")+" with tracking parameters found in "+st.total+" bookmarks.";
+  $("dedupeBtn").disabled=st.duplicates===0;
+  $("stripBtn").disabled=st.tracking===0;
+  var folders=[];items.forEach(function(it){if(it.folder&&folders.indexOf(it.folder)<0)folders.push(it.folder)});folders.sort();
+  var cur=$("folderFilter").value;
+  $("folderFilter").innerHTML='<option value="">All folders</option>'+folders.map(function(f){return '<option value="'+escHtml(f)+'">'+escHtml(f)+"</option>"}).join("");
+  $("folderFilter").value=folders.indexOf(cur)>-1?cur:"";
+  var dupKeys={};findDuplicates(items).forEach(function(g){dupKeys[g.key]=g.indexes.length});
+  var list=visible();
+  if(!list.length){$("list").innerHTML='<div class="empty">'+(items.length?"Nothing matches this search or folder.":"No bookmarks yet. Import a file, paste links, or load the sample collection.")+"</div>";return}
+  $("list").innerHTML=list.map(function(it){
+    var idx=items.indexOf(it),d=domainOf(it.url),isDup=dupKeys[normalizeUrl(it.url)];
+    var tags=(it.folder?'<span class="tag">'+escHtml(it.folder)+"</span>":"")+(it.tags||[]).map(function(t){return '<span class="tag">'+escHtml(t)+"</span>"}).join("")+(isDup?'<span class="tag dup">duplicate x'+isDup+"</span>":"");
+    return '<div class="item"><div class="tile">'+escHtml((d||it.title||"?").charAt(0).toUpperCase())+'</div><div class="main"><div class="title"><a href="'+escHtml(it.url)+'" target="_blank" rel="noopener noreferrer">'+escHtml(it.title)+'</a></div><div class="url">'+escHtml(it.url)+'</div><div>'+tags+'</div></div><button type="button" class="ghost small" data-del="'+idx+'">Delete</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(){var gone=items.splice(+b.getAttribute("data-del"),1)[0];save();render();msg("Deleted: "+gone.title)});
+  });
+}
+function addItems(newOnes,source){
+  if(!newOnes.length){msg("No usable http or https links found in "+source+".",true);return}
+  items=items.concat(newOnes);save();render();
+  msg("Added "+newOnes.length+" bookmark"+(newOnes.length===1?"":"s")+" from "+source+". Total now "+items.length+".");
+}
+function readFile(file){
+  if(!file)return;
+  if(file.size>25*1024*1024){msg("That file is over 25 MB. Export bookmarks again without favicons if your browser offers it.",true);return}
+  var r=new FileReader();
+  r.onload=function(){addItems(parseBookmarks(String(r.result||"")),file.name)};
+  r.onerror=function(){msg("Could not read that file.",true)};
+  r.readAsText(file);
+}
+$("drop").addEventListener("click",function(){$("file").click()});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}});
+$("file").addEventListener("change",function(){readFile($("file").files[0]);$("file").value=""});
+["dragover","dragleave","drop"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.toggle("over",ev==="dragover");if(ev==="drop")readFile(e.dataTransfer.files[0])})});
+$("pasteBtn").addEventListener("click",function(){addItems(parsePasted($("pasteBox").value),"pasted links");$("pasteBox").value=""});
+$("addBtn").addEventListener("click",function(){
+  var url=$("fUrl").value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+  if(!domainOf(url)){msg("Enter a valid link first.",true);return}
+  addItems([{title:$("fTitle").value.trim()||domainOf(url),url:url,folder:$("fFolder").value.trim()||"Bookmarks",tags:$("fTags").value.split(",").map(function(s){return s.trim()}).filter(Boolean),added:Date.now()}],"the form");
+  $("fTitle").value="";$("fUrl").value="";$("fTags").value="";
+});
+$("sampleBtn").addEventListener("click",function(){
+  var now=Date.now();
+  addItems([
+    {title:"Dark Tech Zone — free tools",url:"https://www.darktechzon.site/",folder:"Tech",tags:["tools"],added:now-86400000*30},
+    {title:"Dark Tech Zone (saved again with campaign link)",url:"https://darktechzon.site/?utm_source=whatsapp&utm_medium=share",folder:"Tech / Later",tags:[],added:now-86400000*2},
+    {title:"MDN Web Docs",url:"https://developer.mozilla.org/",folder:"Learn",tags:["coding"],added:now-86400000*20},
+    {title:"MDN JavaScript guide",url:"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",folder:"Learn",tags:["coding"],added:now-86400000*19},
+    {title:"Example shop page",url:"https://example.com/shop?fbclid=abc123",folder:"Work",tags:["shop"],added:now-86400000*5},
+    {title:"Old http page",url:"http://example.org/old-page",folder:"Work",tags:[],added:now-86400000*90}
+  ],"the sample collection");
+});
+var clearArmed=false;
+$("clearBtn").addEventListener("click",function(){
+  if(!items.length){msg("Nothing to clear.");return}
+  if(!clearArmed){clearArmed=true;$("clearBtn").textContent="Tap again to delete all "+items.length;setTimeout(function(){clearArmed=false;$("clearBtn").textContent="Clear everything"},4000);return}
+  items=[];clearArmed=false;$("clearBtn").textContent="Clear everything";save();render();msg("Collection cleared from this browser.");
+});
+$("dedupeBtn").addEventListener("click",function(){
+  var r=dedupe(items);items=r.kept;save();render();
+  msg("Removed "+r.removed+" duplicate"+(r.removed===1?"":"s")+". "+items.length+" bookmarks remain.");
+});
+$("stripBtn").addEventListener("click",function(){
+  var changed=0;items=items.map(function(it){var r=stripTracking(it.url);if(r.removed)changed++;return {title:it.title,url:r.url,folder:it.folder,tags:it.tags,added:it.added}});
+  save();render();msg("Cleaned tracking parameters from "+changed+" link"+(changed===1?"":"s")+".");
+});
+function download(name,text,type){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function exportGuard(){var list=visible();if(!list.length)msg("Nothing to export with the current search or folder filter.",true);return list}
+$("expHtml").addEventListener("click",function(){var l=exportGuard();if(l.length){download("dtz-bookmarks.html",exportNetscape(l),"text/html");msg("Exported "+l.length+" bookmarks as importable HTML.")}});
+$("expMd").addEventListener("click",function(){var l=exportGuard();if(l.length)download("dtz-bookmarks.md",exportMarkdown(l),"text/markdown")});
+$("expJson").addEventListener("click",function(){var l=exportGuard();if(l.length)download("dtz-bookmarks.json",JSON.stringify(l,null,2),"application/json")});
+$("expCsv").addEventListener("click",function(){var l=exportGuard();if(l.length)download("dtz-bookmarks.csv",exportCsv(l),"text/csv")});
+$("reportBtn").addEventListener("click",function(){
+  var st=collectionStats(items);
+  var text="My bookmarks, cleaned with DTZ Bookmark Manager Studio\nBookmarks: "+st.total+"\nFolders: "+st.folders+"\nWebsites: "+st.domains+"\nDuplicates: "+st.duplicates+"\nTracking links: "+st.tracking+"\nFree tool: https://www.darktechzon.site/bookmark-manager-studio/";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg("Summary report copied. Paste it anywhere.")},function(){msg(text)})}
+  else msg(text);
+});
+["search","folderFilter","sortSel"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
