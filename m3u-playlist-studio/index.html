@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M3U Playlist Studio: Free M3U Playlist Checker, Cleaner and Editor | Dark Tech Zone</title>
+<meta name="description" content="Open any .m3u or .m3u8 playlist free in your browser: check channels and groups, find duplicates, missing logos and broken links, clean the list and export a tidy M3U, CSV or JSON. No upload, no signup.">
+<meta name="keywords" content="m3u playlist checker, m3u editor, m3u cleaner, iptv playlist checker, m3u8 playlist viewer, remove duplicate channels m3u, free m3u tool">
+<link rel="canonical" href="https://www.darktechzon.site/m3u-playlist-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M3U Playlist Studio: Free M3U Playlist Checker, Cleaner and Editor">
+<meta property="og:description" content="Check, clean and export any M3U playlist in your browser. Duplicates, missing logos, groups and broken links found instantly. Free, no upload, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/m3u-playlist-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ M3U Playlist Studio","url":"https://www.darktechzon.site/m3u-playlist-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free in-browser M3U playlist checker, cleaner and editor. Find duplicate channels, missing logos and broken links, then export a tidy M3U, CSV or JSON. Files never leave your device."}
+</script>
+<style>
+/* Hallmark · genre: atmospheric · theme: broadcast-desk (charcoal + amber signal) · signature: channel-guide rows with verdict stamp · nav: wordmark bar · footer: plain links */
+:root{
+  --bg:#101014; --panel:#17171d; --panel2:#1e1e26; --ink:#f2efe6; --muted:#a49f92;
+  --line:#2b2b35; --amber:#f5b73d; --amber-ink:#1a1405; --teal:#2dd4bf; --red:#f26d6d;
+  --radius:14px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bar img{width:42px;height:42px;border-radius:50%}
+.bar .brand{font-weight:700;letter-spacing:.02em}
+.bar .brand small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+.bar nav{margin-left:auto;display:flex;gap:16px;font-size:.92rem}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--amber)}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:34px 0 10px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:44rem;margin:0 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+.badges span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.badges b{color:var(--teal);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:18px 0}
+.panel h2{margin:0 0 6px;font-size:1.25rem}
+.panel p.hint{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+.drop{border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--panel2)}
+.drop.over{border-color:var(--amber);color:var(--ink)}
+.drop svg{display:block;margin:0 auto 8px;color:var(--amber)}
+textarea{width:100%;min-height:130px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.85rem;resize:vertical}
+input[type=text],input[type=search],select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font-family:var(--font);font-size:.95rem;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+button.primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.stat.warn b{color:var(--amber)} .stat.bad b{color:var(--red)} .stat.good b{color:var(--teal)}
+.stamp{display:inline-block;border:2px solid var(--teal);color:var(--teal);border-radius:8px;padding:4px 14px;font-weight:800;transform:rotate(-2deg)}
+.stamp.warn{border-color:var(--amber);color:var(--amber)}
+.stamp.bad{border-color:var(--red);color:var(--red)}
+.warnlist{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.warnlist li{margin:4px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls input[type=search]{flex:1 1 200px}
+.guide{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ch{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.ch:last-child{border-bottom:0}
+.ch .num{font-family:var(--mono);color:var(--muted);min-width:3ch;text-align:right}
+.ch .logo{width:44px;height:44px;border-radius:8px;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--amber);font-weight:800;flex:none;overflow:hidden}
+.ch .logo img{width:100%;height:100%;object-fit:contain}
+.ch .meta{min-width:0;flex:1}
+.ch .name{font-weight:600;overflow-wrap:break-word}
+.ch .sub{color:var(--muted);font-size:.83rem;font-family:var(--mono);overflow-wrap:anywhere}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted);margin-right:6px}
+.tag.dup{border-color:var(--red);color:var(--red)}
+.tag.http{border-color:var(--amber);color:var(--amber)}
+.ch .acts{display:flex;gap:6px;flex:none}
+.ch .acts button{padding:6px 10px;font-size:.85rem}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.groups button{padding:5px 12px;border-radius:999px;font-size:.88rem}
+.groups button.on{background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-weight:700}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.recent{list-style:none;margin:10px 0 0;padding:0;color:var(--muted);font-size:.92rem}
+.recent li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--amber);color:var(--amber-ink);font-weight:700;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:14px}
+footer a{color:var(--muted)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.stamp{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+    <nav><a href="https://www.darktechzon.site/">All free tools</a><a href="https://t.me/DarkTechZone2">Telegram</a></nav>
+  </header>
+
+  <h1>M3U Playlist Studio</h1>
+  <p class="lede">Open any .m3u or .m3u8 playlist and see exactly what is inside: channels, groups, duplicates, missing logos and broken links. Clean the list, then export a tidy playlist your player will love.</p>
+  <div class="badges"><span><b>100% free</b></span><span>No signup</span><span>File never leaves your device</span><span>Works on phone</span></div>
+
+  <section class="panel" aria-label="Open playlist">
+    <h2>Open your playlist</h2>
+    <p class="hint">Drop a .m3u / .m3u8 file, choose one, or paste the playlist text below. Everything is read locally in this tab. Nothing is uploaded.</p>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="Drop playlist file here or tap to choose">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+      Drop your .m3u file here, or tap to choose
+    </div>
+    <input type="file" id="file" accept=".m3u,.m3u8,.txt,text/plain" class="hidden">
+    <div class="row"><label for="paste" style="color:var(--muted)">Or paste playlist text:</label></div>
+    <textarea id="paste" placeholder="#EXTM3U&#10;#EXTINF:-1 tvg-id=&quot;news&quot; group-title=&quot;News&quot;,My Channel&#10;https://example.com/stream.m3u8" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="primary" id="analyzeBtn">Check playlist</button>
+      <button id="sampleBtn">Try the sample playlist</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="resultPanel" aria-label="Playlist report">
+    <h2>Playlist report</h2>
+    <p class="hint" id="reportSub"></p>
+    <span class="stamp" id="verdict">Clean</span>
+    <div class="stats" id="stats"></div>
+    <ul class="warnlist" id="warnings"></ul>
+    <div class="row">
+      <button id="dedupeBtn">Remove duplicate channels</button>
+      <button id="copyReportBtn">Copy report</button>
+      <button id="waBtn">Share on WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="listPanel" aria-label="Channels">
+    <h2>Channels</h2>
+    <p class="hint">Search, filter by group, delete the junk, then export. Export uses the channels currently shown.</p>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search channel name or link..." aria-label="Search channels">
+      <select id="sortSel" aria-label="Sort channels">
+        <option value="original">Original order</option>
+        <option value="name">Name A to Z</option>
+        <option value="group">Group, then name</option>
+      </select>
+    </div>
+    <div class="groups" id="groupChips"></div>
+    <div class="guide" id="guide"></div>
+    <p class="hint" id="listNote" style="margin-top:10px"></p>
+    <div class="row">
+      <button class="primary" id="exportM3uBtn">Download cleaned .m3u</button>
+      <button id="exportCsvBtn">Download CSV</button>
+      <button id="exportJsonBtn">Download JSON</button>
+      <button id="copyM3uBtn">Copy M3U text</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Add a channel">
+    <h2>Add a channel by hand</h2>
+    <p class="hint">Building a playlist from scratch? Add channels one by one, then export above.</p>
+    <div class="addgrid">
+      <input type="text" id="addName" placeholder="Channel name" aria-label="Channel name">
+      <input type="text" id="addUrl" placeholder="Stream link (https://...)" aria-label="Stream link">
+      <input type="text" id="addGroup" placeholder="Group (optional)" aria-label="Group">
+      <input type="text" id="addLogo" placeholder="Logo link (optional)" aria-label="Logo link">
+    </div>
+    <div class="row"><button id="addBtn">Add channel</button></div>
+  </section>
+
+  <section class="panel" aria-label="Recent playlists">
+    <h2>Recent checks</h2>
+    <p class="hint">Only the file name, channel count and date are remembered on this device. Never the playlist itself.</p>
+    <ul class="recent" id="recentList"></ul>
+    <div class="row"><button id="clearRecentBtn">Clear history</button></div>
+  </section>
+
+  <section class="panel" aria-label="How it works">
+    <h2>Good to know</h2>
+    <ul class="warnlist">
+      <li>This tool reads and cleans playlist files. It does not provide any channels or streams, and it does not play video.</li>
+      <li>A link marked valid only means the address is written correctly. Whether a stream is online can only be tested inside your player.</li>
+      <li>Plain http links often fail in modern players that require https. They are flagged so you can spot them.</li>
+      <li>Your file is processed in this browser tab only. Close the tab and it is gone.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Dark Tech Zone. Learn. Build. Secure.</span>
+    <a href="https://www.darktechzon.site/">All free tools</a>
+    <a href="https://t.me/DarkTechZone2">Telegram channel</a>
+    <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z">WhatsApp channel</a>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/*CORE-START*/
+function parseAttrs(s){
+  var out={}, re=/([A-Za-z0-9_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s,]+))/g, m;
+  while((m=re.exec(s))!==null){ out[m[1].toLowerCase()] = m[2]!==undefined?m[2]:(m[3]!==undefined?m[3]:m[4]); }
+  return out;
+}
+function splitExtinf(line){
+  var rest=line.slice(8), inQ=false, idx=-1;
+  for(var i=0;i<rest.length;i++){
+    var c=rest[i];
+    if(c==='"') inQ=!inQ;
+    else if(c===','&&!inQ){ idx=i; break; }
+  }
+  if(idx<0) return {head:rest.trim(), name:""};
+  return {head:rest.slice(0,idx).trim(), name:rest.slice(idx+1).trim()};
+}
+function nameFromUrl(url){
+  try{
+    var u=new URL(url), parts=u.pathname.split("/").filter(Boolean);
+    var last=parts.length?parts[parts.length-1]:"";
+    last=decodeURIComponent(last).replace(/\.(m3u8?|mp4|ts|mkv|mp3)$/i,"").replace(/[-_]+/g," ").trim();
+    return last||u.hostname;
+  }catch(e){ return url.slice(0,60); }
+}
+function parseM3U(text){
+  var entries=[], header={}, orphans=0, pending=null, pendingGroup="", pendingOpts=[];
+  var lines=String(text||"").replace(/^\uFEFF/,"").split(/\r?\n/);
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    if(!line) continue;
+    if(line.indexOf("#EXTM3U")===0){ header=parseAttrs(line.slice(7)); continue; }
+    if(line.indexOf("#EXTINF")===0){
+      if(pending) orphans++;
+      var sp=splitExtinf(line);
+      var durMatch=sp.head.match(/^(-?\d+(?:\.\d+)?)/);
+      var attrs=parseAttrs(sp.head);
+      pending={
+        name:sp.name||"Untitled channel",
+        duration:durMatch?parseFloat(durMatch[1]):-1,
+        tvgId:attrs["tvg-id"]||"", logo:attrs["tvg-logo"]||"",
+        group:attrs["group-title"]||pendingGroup||"", attrs:attrs
+      };
+      continue;
+    }
+    if(line.indexOf("#EXTGRP:")===0){ pendingGroup=line.slice(8).trim(); if(pending&&!pending.group)pending.group=pendingGroup; continue; }
+    if(line.indexOf("#EXTVLCOPT:")===0){ pendingOpts.push(line.slice(11).trim()); continue; }
+    if(line.charAt(0)==="#") continue;
+    var url=line;
+    if(pending){
+      pending.url=url; pending.opts=pendingOpts; entries.push(pending);
+      pending=null; pendingOpts=[]; pendingGroup="";
+    }else{
+      entries.push({name:nameFromUrl(url),duration:-1,tvgId:"",logo:"",group:pendingGroup||"",attrs:{},url:url,opts:pendingOpts});
+      pendingOpts=[]; pendingGroup="";
+    }
+  }
+  if(pending) orphans++;
+  return {entries:entries, header:header, orphans:orphans};
+}
+function urlKind(url){
+  if(/^https:\/\//i.test(url)) return "https";
+  if(/^http:\/\//i.test(url)) return "http";
+  if(/^(rtmps?|rtsp|udp|rtp):\/\//i.test(url)) return "stream";
+  return "invalid";
+}
+function analyze(entries, orphans){
+  var groups={}, seenUrl={}, seenName={}, dupUrl=0, dupName=0;
+  var missingLogo=0, missingId=0, missingGroup=0, http=0, https=0, invalid=0, live=0, vod=0;
+  entries.forEach(function(e){
+    var g=e.group||"(No group)"; groups[g]=(groups[g]||0)+1;
+    var uk=e.url.trim().toLowerCase();
+    if(seenUrl[uk]){ dupUrl++; e.duplicate=true; } else { seenUrl[uk]=1; e.duplicate=false; }
+    var nk=e.name.trim().toLowerCase();
+    if(seenName[nk]) dupName++; else seenName[nk]=1;
+    if(!e.logo) missingLogo++;
+    if(!e.tvgId) missingId++;
+    if(!e.group) missingGroup++;
+    var k=urlKind(e.url);
+    if(k==="http")http++; else if(k==="https")https++; else if(k==="invalid")invalid++;
+    if(e.duration>0)vod++; else live++;
+  });
+  var warnings=[];
+  if(dupUrl) warnings.push(dupUrl+" duplicate channel link"+(dupUrl>1?"s":"")+" found. One click below removes the copies and keeps the first of each.");
+  if(invalid) warnings.push(invalid+" link"+(invalid>1?"s are":" is")+" not a valid stream address and will not play in any player.");
+  if(http) warnings.push(http+" channel"+(http>1?"s use":" uses")+" plain http. Many modern players block http streams; https versions work more often.");
+  if(missingLogo) warnings.push(missingLogo+" channel"+(missingLogo>1?"s have":" has")+" no logo (tvg-logo), so players will show a blank tile.");
+  if(missingGroup) warnings.push(missingGroup+" channel"+(missingGroup>1?"s have":" has")+" no group, so they land in one big unsorted pile.");
+  if(missingId) warnings.push(missingId+" channel"+(missingId>1?"s have":" has")+" no tvg-id, so TV guides (EPG) cannot match them.");
+  if(orphans) warnings.push(orphans+" channel name"+(orphans>1?"s have":" has")+" no stream link under it and was skipped.");
+  var verdict="Clean", level="good";
+  if(invalid||dupUrl){ verdict="Needs cleanup"; level="bad"; }
+  else if(http||missingLogo||missingGroup||orphans){ verdict="Check warnings"; level="warn"; }
+  return {total:entries.length, groups:groups, groupCount:Object.keys(groups).length,
+    dupUrl:dupUrl, dupName:dupName, missingLogo:missingLogo, missingId:missingId,
+    missingGroup:missingGroup, http:http, https:https, invalid:invalid,
+    live:live, vod:vod, orphans:orphans||0, warnings:warnings, verdict:verdict, level:level};
+}
+function dedupeEntries(entries){
+  var seen={}, out=[], removed=0;
+  entries.forEach(function(e){
+    var k=e.url.trim().toLowerCase();
+    if(seen[k]){ removed++; return; }
+    seen[k]=1; out.push(e);
+  });
+  return {entries:out, removed:removed};
+}
+function filterEntries(entries, query, group, sort){
+  var q=(query||"").trim().toLowerCase();
+  var out=entries.filter(function(e){
+    if(group&&group!=="__all"&&(e.group||"(No group)")!==group) return false;
+    if(q&&e.name.toLowerCase().indexOf(q)<0&&e.url.toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  if(sort==="name") out=out.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+  if(sort==="group") out=out.slice().sort(function(a,b){
+    return (a.group||"").localeCompare(b.group||"")||a.name.localeCompare(b.name);});
+  return out;
+}
+function escAttr(s){ return String(s||"").replace(/"/g,"'"); }
+function buildM3U(entries, header){
+  var lines=["#EXTM3U"];
+  if(header&&(header["x-tvg-url"]||header["url-tvg"])){
+    lines[0]+=' x-tvg-url="'+escAttr(header["x-tvg-url"]||header["url-tvg"])+'"';
+  }
+  entries.forEach(function(e){
+    var parts=["#EXTINF:"+(e.duration===undefined?-1:e.duration)];
+    if(e.tvgId) parts.push('tvg-id="'+escAttr(e.tvgId)+'"');
+    if(e.logo) parts.push('tvg-logo="'+escAttr(e.logo)+'"');
+    if(e.group) parts.push('group-title="'+escAttr(e.group)+'"');
+    lines.push(parts.join(" ")+","+e.name);
+    (e.opts||[]).forEach(function(o){ lines.push("#EXTVLCOPT:"+o); });
+    lines.push(e.url);
+  });
+  return lines.join("\n")+"\n";
+}
+function csvCell(s){ s=String(s===undefined||s===null?"":s); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function buildCSV(entries){
+  var rows=[["name","group","tvg-id","logo","duration","url"].join(",")];
+  entries.forEach(function(e){
+    rows.push([e.name,e.group,e.tvgId,e.logo,e.duration,e.url].map(csvCell).join(","));
+  });
+  return rows.join("\n")+"\n";
+}
+function summaryReport(name, a){
+  var L=["DTZ M3U Playlist Studio report"];
+  if(name) L.push("Playlist: "+name);
+  L.push("Verdict: "+a.verdict);
+  L.push("Channels: "+a.total+" in "+a.groupCount+" group"+(a.groupCount===1?"":"s")+" ("+a.live+" live, "+a.vod+" on-demand)");
+  L.push("Duplicate links: "+a.dupUrl+" | Broken links: "+a.invalid+" | Plain http: "+a.http);
+  L.push("Missing logo: "+a.missingLogo+" | Missing group: "+a.missingGroup+" | Missing tvg-id: "+a.missingId);
+  var gs=Object.keys(a.groups).sort(function(x,y){return a.groups[y]-a.groups[x];});
+  if(gs.length) L.push("Groups: "+gs.map(function(g){return g+" ("+a.groups[g]+")";}).join(", "));
+  L.push("Checked free at darktechzon.site/m3u-playlist-studio/");
+  return L.join("\n");
+}
+function recentPush(list, item, cap){
+  var out=[item].concat((list||[]).filter(function(x){return x.name!==item.name;}));
+  return out.slice(0,cap||10);
+}
+var SAMPLE=[
+"#EXTM3U x-tvg-url=\"https://example.com/guide.xml\"",
+"#EXTINF:-1 tvg-id=\"dtz-news\" tvg-logo=\"https://example.com/logos/news.png\" group-title=\"News\",DTZ News HD",
+"https://example.com/live/news.m3u8",
+"#EXTINF:-1 tvg-id=\"dtz-sports\" tvg-logo=\"https://example.com/logos/sports.png\" group-title=\"Sports\",DTZ Sports",
+"https://example.com/live/sports.m3u8",
+"#EXTINF:-1 group-title=\"Sports\",DTZ Sports Backup",
+"https://example.com/live/sports.m3u8",
+"#EXTINF:-1 tvg-id=\"dtz-movies\" group-title=\"Movies\",DTZ Movies",
+"http://example.com/live/movies.m3u8",
+"#EXTINF:5400 tvg-id=\"film-one\" tvg-logo=\"https://example.com/logos/film.png\" group-title=\"Movies\",Sample Film (2026)",
+"https://example.com/vod/sample-film.mp4",
+"#EXTINF:-1,No Group Channel",
+"https://example.com/live/misc.m3u8",
+"#EXTINF:-1 group-title=\"Kids\",Broken Link Channel",
+"not-a-real-link",
+"#EXTINF:-1 tvg-id=\"dtz-kids\" tvg-logo=\"https://example.com/logos/kids.png\" group-title=\"Kids\",DTZ Kids",
+"https://example.com/live/kids.m3u8"
+].join("\n");
+/*CORE-END*/
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state={entries:[],header:{},orphans:0,name:"",group:"__all",analysis:null};
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+function copyText(text,msg){
+  function done(){toast(msg||"Copied");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed, select and copy by hand");}ta.remove();}
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function loadRecent(){try{return JSON.parse(localStorage.getItem("dtz-m3u-recent")||"[]");}catch(e){return[];}}
+function renderRecent(){
+  var list=loadRecent(), ul=$("recentList");
+  if(!list.length){ul.innerHTML="<li>No playlists checked yet on this device.</li>";return;}
+  ul.innerHTML=list.map(function(r){
+    return "<li><span>"+esc(r.name)+"</span><span>"+r.count+" channels · "+esc(r.date)+"</span></li>";
+  }).join("");
+}
+function saveRecent(name,count){
+  var item={name:name||"Pasted playlist",count:count,date:new Date().toLocaleDateString("en-GB")};
+  try{localStorage.setItem("dtz-m3u-recent",JSON.stringify(recentPush(loadRecent(),item,10)));}catch(e){}
+  renderRecent();
+}
+function statCard(value,label,cls){return '<div class="stat '+(cls||"")+'"><b>'+value+'</b><span>'+label+'</span></div>';}
+function render(){
+  var has=state.entries.length>0;
+  $("resultPanel").classList.toggle("hidden",!has);
+  $("listPanel").classList.toggle("hidden",!has);
+  if(!has)return;
+  var a=analyze(state.entries,state.orphans);state.analysis=a;
+  $("reportSub").textContent=(state.name?state.name+" · ":"")+a.total+" channels found. The file stayed on your device.";
+  var v=$("verdict");v.textContent=a.verdict;v.className="stamp"+(a.level==="warn"?" warn":a.level==="bad"?" bad":"");
+  $("stats").innerHTML=
+    statCard(a.total,"Channels")+
+    statCard(a.groupCount,"Groups")+
+    statCard(a.live,"Live")+
+    statCard(a.vod,"On-demand")+
+    statCard(a.dupUrl,"Duplicate links",a.dupUrl?"bad":"good")+
+    statCard(a.invalid,"Broken links",a.invalid?"bad":"good")+
+    statCard(a.http,"Plain http",a.http?"warn":"good")+
+    statCard(a.missingLogo,"Missing logo",a.missingLogo?"warn":"good");
+  $("warnings").innerHTML=a.warnings.length?a.warnings.map(function(w){return "<li>"+esc(w)+"</li>";}).join(""):"<li>Nothing to fix. This playlist is tidy and ready for any player.</li>";
+  $("dedupeBtn").disabled=!a.dupUrl;
+  var gs=Object.keys(a.groups).sort();
+  var chips=['<button data-group="__all" class="'+(state.group==="__all"?"on":"")+'">All ('+a.total+")</button>"];
+  gs.forEach(function(g){chips.push('<button data-group="'+esc(g)+'" class="'+(state.group===g?"on":"")+'">'+esc(g)+" ("+a.groups[g]+")</button>");});
+  $("groupChips").innerHTML=chips.join("");
+  Array.prototype.forEach.call($("groupChips").querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){state.group=b.getAttribute("data-group");render();});
+  });
+  var shown=filterEntries(state.entries,$("search").value,state.group,$("sortSel").value);
+  var cap=300, slice=shown.slice(0,cap);
+  $("guide").innerHTML=slice.map(function(e,i){
+    var initial=esc((e.name||"?").trim().charAt(0).toUpperCase()||"?");
+    var logo=e.logo?'<img src="'+esc(e.logo)+'" alt="" loading="lazy" onerror="this.remove()">':initial;
+    var tags="";
+    if(e.group)tags+='<span class="tag">'+esc(e.group)+"</span>";
+    if(e.duplicate)tags+='<span class="tag dup">duplicate</span>';
+    var k=urlKind(e.url);
+    if(k==="http")tags+='<span class="tag http">http</span>';
+    if(k==="invalid")tags+='<span class="tag dup">broken link</span>';
+    if(e.duration>0)tags+='<span class="tag">'+Math.round(e.duration/60)+" min</span>";
+    var idx=state.entries.indexOf(e);
+    return '<div class="ch"><span class="num">'+(i+1)+'</span><span class="logo">'+logo+'</span>'+
+      '<span class="meta"><span class="name">'+esc(e.name)+'</span><br>'+tags+
+      '<span class="sub">'+esc(e.url)+'</span></span>'+
+      '<span class="acts"><button data-copy="'+idx+'">Copy link</button><button data-del="'+idx+'">Delete</button></span></div>';
+  }).join("")||'<div class="ch">No channels match this search.</div>';
+  $("listNote").textContent="Showing "+slice.length+" of "+shown.length+" channels"+(shown.length>cap?" (first "+cap+" shown, export still includes all "+shown.length+")":"")+".";
+  Array.prototype.forEach.call($("guide").querySelectorAll("[data-copy]"),function(b){
+    b.addEventListener("click",function(){copyText(state.entries[+b.getAttribute("data-copy")].url,"Stream link copied");});
+  });
+  Array.prototype.forEach.call($("guide").querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(){
+      var removed=state.entries.splice(+b.getAttribute("data-del"),1)[0];
+      toast("Deleted "+(removed?removed.name:"channel"));render();
+    });
+  });
+}
+function loadText(text,name){
+  var parsed=parseM3U(text);
+  if(!parsed.entries.length){toast("No channels found. Is this an M3U playlist?");return;}
+  state.entries=parsed.entries;state.header=parsed.header;state.orphans=parsed.orphans;
+  state.name=name||"";state.group="__all";$("search").value="";
+  render();saveRecent(name,parsed.entries.length);
+  toast(parsed.entries.length+" channels loaded");
+  $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function readFile(file){
+  if(!file)return;
+  if(file.size>25*1024*1024){toast("File is over 25 MB, too large for this tool");return;}
+  var reader=new FileReader();
+  reader.onload=function(){loadText(String(reader.result||""),file.name);};
+  reader.onerror=function(){toast("Could not read that file");};
+  reader.readAsText(file);
+}
+var drop=$("drop");
+drop.addEventListener("click",function(){$("file").click();});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){readFile(e.dataTransfer.files[0]);});
+$("file").addEventListener("change",function(){readFile(this.files[0]);this.value="";});
+$("analyzeBtn").addEventListener("click",function(){
+  var t=$("paste").value.trim();
+  if(!t){toast("Paste playlist text first, or drop a file");return;}
+  loadText(t,"Pasted playlist");
+});
+$("sampleBtn").addEventListener("click",function(){$("paste").value=SAMPLE;loadText(SAMPLE,"Sample playlist");});
+$("clearBtn").addEventListener("click",function(){
+  state.entries=[];state.header={};state.orphans=0;state.name="";$("paste").value="";render();toast("Cleared");
+});
+$("search").addEventListener("input",render);
+$("sortSel").addEventListener("change",render);
+$("dedupeBtn").addEventListener("click",function(){
+  var r=dedupeEntries(state.entries);state.entries=r.entries;render();
+  toast(r.removed+" duplicate"+(r.removed===1?"":"s")+" removed");
+});
+function shownEntries(){return filterEntries(state.entries,$("search").value,state.group,$("sortSel").value);}
+$("exportM3uBtn").addEventListener("click",function(){
+  download("dtz-cleaned-playlist.m3u",buildM3U(shownEntries(),state.header),"audio/x-mpegurl;charset=utf-8");
+  toast("Cleaned playlist downloaded");
+});
+$("exportCsvBtn").addEventListener("click",function(){download("dtz-playlist.csv",buildCSV(shownEntries()),"text/csv;charset=utf-8");toast("CSV downloaded");});
+$("exportJsonBtn").addEventListener("click",function(){
+  download("dtz-playlist.json",JSON.stringify(shownEntries(),null,2),"application/json;charset=utf-8");toast("JSON downloaded");
+});
+$("copyM3uBtn").addEventListener("click",function(){copyText(buildM3U(shownEntries(),state.header),"M3U text copied");});
+$("copyReportBtn").addEventListener("click",function(){copyText(summaryReport(state.name,state.analysis),"Report copied");});
+$("waBtn").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(summaryReport(state.name,state.analysis)),"_blank","noopener");
+});
+$("addBtn").addEventListener("click",function(){
+  var name=$("addName").value.trim(), url=$("addUrl").value.trim();
+  if(!name||!url){toast("Channel name and stream link are both needed");return;}
+  state.entries.push({name:name,url:url,group:$("addGroup").value.trim(),logo:$("addLogo").value.trim(),tvgId:"",duration:-1,attrs:{},opts:[]});
+  $("addName").value="";$("addUrl").value="";$("addGroup").value="";$("addLogo").value="";
+  render();toast("Channel added: "+name);
+});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear history";return;}
+  clearArmed=false;this.textContent="Clear history";
+  try{localStorage.removeItem("dtz-m3u-recent");}catch(e){}
+  renderRecent();toast("History cleared");
+});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
