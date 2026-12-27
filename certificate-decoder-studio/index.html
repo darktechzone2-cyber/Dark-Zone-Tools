@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Decoder Online Free - Decode X.509 SSL Certificate | Dark Tech Zone</title>
+<meta name="description" content="Decode an X.509 SSL certificate free in your browser. Paste a PEM or drop a .crt, .cer or .pem file to see expiry, issuer, SAN domains, key size, fingerprint and warnings. No upload, no signup.">
+<meta name="keywords" content="certificate decoder, x509 decoder, ssl certificate checker, pem decoder, crt viewer, certificate expiry checker, san checker, dark tech zone">
+<link rel="canonical" href="https://www.darktechzon.site/certificate-decoder-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Certificate Decoder Studio - Decode X.509 SSL Certificates Free">
+<meta property="og:description" content="Paste a PEM or drop a certificate file and read expiry, issuer, SAN domains, key strength and SHA-256 fingerprint. The file never leaves your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/certificate-decoder-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Certificate Decoder Studio","url":"https://www.darktechzon.site/certificate-decoder-studio/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free in-browser X.509 certificate decoder: expiry, issuer, SAN domains, key size, fingerprints and safety warnings. No upload, no signup."}</script>
+<style>
+/* Hallmark stamp: genre modern-minimal, seal-ledger workbench, paper and ink, one teal signal. Critique: the expiry verdict stamp leads, evidence table stays quiet. */
+:root{
+--paper:#f6f2e9;--surface:#fffdf7;--surface2:#efe9db;--ink:#1d2622;--muted:#5c6a63;
+--line:#d8d0bd;--accent:#0f766e;--accent-ink:#ffffff;--accent-soft:#dff0ec;
+--warn:#9a6206;--warn-soft:#fbf0d3;--bad:#b3261e;--bad-soft:#fbe3e1;--good:#166534;--good-soft:#dcf2e2;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--radius:14px;--radius-s:9px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+.brand{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand b{font-size:17px;letter-spacing:.4px}
+.brand span{display:block;font-size:13px;color:var(--muted)}
+h1{text-wrap:balance;font-size:clamp(26px,5vw,38px);line-height:1.15;margin:10px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 16px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;background:var(--surface2);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;font-size:17px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);padding:11px 12px;font-size:15px;font-family:var(--mono)}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-s);padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--sans)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.verdict{border-radius:var(--radius);padding:16px 18px;margin:0 0 16px;border:1px solid var(--line);background:var(--surface)}
+.verdict .stamp{display:inline-block;font-weight:800;letter-spacing:.2px;border:3px solid currentColor;border-radius:8px;padding:4px 12px;transform:rotate(-2deg);font-size:15px}
+.verdict.good{color:var(--good);background:var(--good-soft)}
+.verdict.warn{color:var(--warn);background:var(--warn-soft)}
+.verdict.bad{color:var(--bad);background:var(--bad-soft)}
+.verdict p{color:var(--ink);margin:10px 0 0}
+.cert{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px;margin:0 0 16px}
+.cert h2{margin:0 0 2px;font-size:20px;overflow-wrap:break-word}
+.cert .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px;border-top:1px solid var(--line)}
+th{width:34%;color:var(--muted);font-weight:600}
+td{overflow-wrap:anywhere}
+.mono{font-family:var(--mono);font-size:13.5px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13.5px}
+.warnlist{margin:12px 0 0;padding:12px 14px;border-radius:var(--radius-s);background:var(--warn-soft);color:var(--ink);font-size:14.5px}
+.warnlist.bad{background:var(--bad-soft)}
+.warnlist b{display:block;margin-bottom:4px}
+.warnlist ul{margin:0;padding-left:18px}
+.meter{height:10px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.hostresult{margin-top:10px;font-weight:600}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-top:1px solid var(--line);font-size:14.5px}
+.recent span{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:99px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+.faq h2{font-size:20px;margin:0 0 10px}
+.faq h3{font-size:16px;margin:16px 0 4px}
+.faq p{margin:0;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.verdict .stamp{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div><b>Dark Tech Zone</b><span>Learn. Build. Secure.</span></div>
+</header>
+<h1>Certificate Decoder Studio</h1>
+<p class="lede">Paste an SSL certificate or drop the file, and read who issued it, which domains it covers, how strong the key is and exactly when it expires. Everything is decoded inside your browser.</p>
+
+<section class="panel" aria-label="Decode a certificate">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a certificate file">
+<b>Drop a certificate file here</b>
+<span>.pem, .crt, .cer or .der - a full chain bundle works too. Tap to choose. The file is never uploaded.</span>
+</div>
+<input type="file" id="fileInput" accept=".pem,.crt,.cer,.der,.txt" hidden>
+<label for="pemInput">Or paste the certificate text (PEM)</label>
+<textarea id="pemInput" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;MII...&#10;-----END CERTIFICATE-----"></textarea>
+<div class="row">
+<button class="primary" id="decodeBtn" type="button">Decode certificate</button>
+<button id="sampleBtn" type="button">Try the sample chain</button>
+<button id="clearInputBtn" type="button">Clear</button>
+</div>
+<p class="note">Never paste a private key anywhere. This tool only needs the public certificate, and it will refuse a private key block if you paste one by mistake.</p>
+</section>
+
+<div id="result"></div>
+
+<section class="panel" id="hostPanel" hidden>
+<h2 style="margin:0 0 4px;font-size:19px">Does this certificate cover my domain?</h2>
+<p class="note" style="margin-top:0">Type a hostname and it is checked against the SAN list of the first certificate, including wildcards like *.example.com.</p>
+<label for="hostInput">Hostname</label>
+<input type="text" id="hostInput" placeholder="www.example.com" autocomplete="off">
+<div class="row"><button id="hostBtn" type="button">Check hostname</button></div>
+<p class="hostresult" id="hostResult" role="status"></p>
+</section>
+
+<section class="panel" id="actionsPanel" hidden>
+<div class="row" style="margin-top:0">
+<button id="copyBtn" type="button">Copy report</button>
+<button id="downloadBtn" type="button">Download report</button>
+<button id="shareBtn" type="button">Share on WhatsApp</button>
+</div>
+</section>
+
+<section class="panel" id="recentPanel" hidden>
+<h2 style="margin:0 0 6px;font-size:19px">Recent checks</h2>
+<p class="note" style="margin-top:0">Only the name and expiry are kept, in this browser only. The certificate itself is never stored.</p>
+<ul class="recent" id="recentList"></ul>
+<div class="row"><button id="clearRecentBtn" type="button">Clear recent checks</button></div>
+</section>
+
+<section class="panel faq">
+<h2>How this decoder works</h2>
+<h3>What does this decoder show?</h3>
+<p>Subject and issuer names, validity dates with days left, SAN domains, key usage, signature algorithm, public key type and size, serial number, and SHA-256 and SHA-1 fingerprints. A bundle with several certificates is decoded in order and the chain links are checked.</p>
+<h3>Is my certificate uploaded?</h3>
+<p>No. Parsing happens in this page with no network call. A public certificate is not secret, but it still never leaves your device here.</p>
+<h3>Does a good result mean the site is trustworthy?</h3>
+<p>No. This tool reads what the certificate says. It does not verify the signature chain against a trust store and it does not check revocation, so it cannot prove a browser will trust the certificate.</p>
+<h3>What is the difference between PEM and DER?</h3>
+<p>PEM is the text form between BEGIN CERTIFICATE and END CERTIFICATE lines. DER is the same certificate as a binary file, often named .cer or .der. Both work here.</p>
+</section>
+<footer>Dark Tech Zone - free tools, no signup. <a href="https://www.darktechzon.site/">All tools</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* DTZ Certificate Decoder core - pure functions, tested in Node */
+function b64ToBytes(b64){
+  const clean=String(b64).replace(/[^A-Za-z0-9+/=]/g,"");
+  if(typeof Buffer!=="undefined") return new Uint8Array(Buffer.from(clean,"base64"));
+  const bin=atob(clean);const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
+function bytesToHex(bytes,sep){
+  const parts=[];for(let i=0;i<bytes.length;i++) parts.push(bytes[i].toString(16).padStart(2,"0").toUpperCase());
+  return parts.join(sep||"");
+}
+function pemBlocks(text){
+  const blocks=[];const re=/-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/g;let m;
+  while((m=re.exec(String(text)))!==null){
+    blocks.push({label:m[1].trim(),der:b64ToBytes(m[2])});
+  }
+  return blocks;
+}
+function readTLV(bytes,offset){
+  if(offset>=bytes.length) throw new Error("Unexpected end of certificate data.");
+  const first=bytes[offset];
+  const cls=first>>6, constructed=(first&0x20)!==0;
+  let tagNum=first&0x1f,pos=offset+1;
+  if(tagNum===0x1f){
+    tagNum=0;let b;
+    do{ if(pos>=bytes.length) throw new Error("Truncated tag."); b=bytes[pos++]; tagNum=(tagNum<<7)|(b&0x7f); }while(b&0x80);
+  }
+  if(pos>=bytes.length) throw new Error("Truncated length.");
+  let len=bytes[pos++];
+  if(len&0x80){
+    const n=len&0x7f;
+    if(n===0) throw new Error("Indefinite length is not valid in a certificate.");
+    if(n>4||pos+n>bytes.length) throw new Error("Invalid length in certificate data.");
+    len=0;for(let i=0;i<n;i++) len=(len<<8)|bytes[pos++];
+  }
+  if(pos+len>bytes.length) throw new Error("Certificate data is truncated.");
+  return {cls:cls,constructed:constructed,tag:tagNum,start:offset,contentStart:pos,length:len,end:pos+len};
+}
+function children(bytes,node){
+  const out=[];let pos=node.contentStart;
+  while(pos<node.end){ const child=readTLV(bytes,pos); out.push(child); pos=child.end; }
+  if(pos!==node.end) throw new Error("Malformed certificate structure.");
+  return out;
+}
+function content(bytes,node){ return bytes.subarray(node.contentStart,node.end); }
+function oidToString(bytes){
+  if(!bytes.length) return "";
+  const first=bytes[0];
+  const parts=[Math.min(2,Math.floor(first/40)), first<80?first%40:first-80];
+  let val=0;
+  for(let i=1;i<bytes.length;i++){
+    val=(val<<7)|(bytes[i]&0x7f);
+    if(!(bytes[i]&0x80)){ parts.push(val); val=0; }
+  }
+  return parts.join(".");
+}
+function decodeString(bytes,node){
+  const c=content(bytes,node);
+  if(node.tag===30){ /* BMPString UTF-16BE */
+    let s="";for(let i=0;i+1<c.length;i+=2) s+=String.fromCharCode((c[i]<<8)|c[i+1]);
+    return s;
+  }
+  if(node.tag===28){ /* UniversalString UTF-32BE, rare */
+    let s="";for(let i=0;i+3<c.length;i+=4) s+=String.fromCodePoint((c[i]<<24)|(c[i+1]<<16)|(c[i+2]<<8)|c[i+3]);
+    return s;
+  }
+  return new TextDecoder("utf-8").decode(c);
+}
+const NAME_OIDS={"2.5.4.3":"CN","2.5.4.4":"surname","2.5.4.5":"serialNumber","2.5.4.6":"C","2.5.4.7":"L","2.5.4.8":"ST","2.5.4.9":"street","2.5.4.10":"O","2.5.4.11":"OU","2.5.4.12":"title","2.5.4.17":"postalCode","2.5.4.42":"givenName","0.9.2342.19200300.100.1.25":"DC","0.9.2342.19200300.100.1.1":"UID","1.2.840.113549.1.9.1":"emailAddress"};
+function parseName(bytes,node){
+  const attrs=[];
+  for(const rdn of children(bytes,node)){
+    for(const pair of children(bytes,rdn)){
+      const parts=children(bytes,pair);
+      if(parts.length<2) continue;
+      const oid=oidToString(content(bytes,parts[0]));
+      attrs.push({oid:oid,name:NAME_OIDS[oid]||oid,value:decodeString(bytes,parts[1])});
+    }
+  }
+  return attrs;
+}
+function dnToString(attrs){ return attrs.map(a=>a.name+"="+a.value).join(", "); }
+function parseTime(bytes,node){
+  const s=new TextDecoder("ascii").decode(content(bytes,node)).trim();
+  let m;
+  if(node.tag===23){ /* UTCTime */
+    m=s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(Z|[+-]\d{4})?$/);
+    if(!m) throw new Error("Unreadable validity date: "+s);
+    let year=parseInt(m[1],10); year+= year<50?2000:1900;
+    return Date.UTC(year,+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))-tzOffsetMs(m[7]);
+  }
+  m=s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(\.\d+)?(Z|[+-]\d{4})?$/);
+  if(!m) throw new Error("Unreadable validity date: "+s);
+  return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))-tzOffsetMs(m[8]);
+}
+function tzOffsetMs(tz){
+  if(!tz||tz==="Z") return 0;
+  const sign=tz[0]==="+"?1:-1;
+  return sign*((+tz.slice(1,3))*60+(+tz.slice(3,5)))*60000;
+}
+const SIG_ALGS={"1.2.840.113549.1.1.4":"MD5 with RSA","1.2.840.113549.1.1.5":"SHA-1 with RSA","1.2.840.113549.1.1.11":"SHA-256 with RSA","1.2.840.113549.1.1.12":"SHA-384 with RSA","1.2.840.113549.1.1.13":"SHA-512 with RSA","1.2.840.113549.1.1.14":"SHA-224 with RSA","1.2.840.113549.1.1.10":"RSA-PSS","1.2.840.10045.4.1":"ECDSA with SHA-1","1.2.840.10045.4.3.1":"ECDSA with SHA-224","1.2.840.10045.4.3.2":"ECDSA with SHA-256","1.2.840.10045.4.3.3":"ECDSA with SHA-384","1.2.840.10045.4.3.4":"ECDSA with SHA-512","1.3.101.112":"Ed25519","1.3.101.113":"Ed448","2.16.840.1.101.3.4.3.2":"DSA with SHA-256"};
+const KEY_ALGS={"1.2.840.113549.1.1.1":"RSA","1.2.840.10045.2.1":"EC","1.3.101.112":"Ed25519","1.3.101.113":"Ed448","1.2.840.10040.4.1":"DSA","1.2.840.113549.1.1.10":"RSA-PSS"};
+const CURVES={"1.2.840.10045.3.1.7":"P-256","1.3.132.0.34":"P-384","1.3.132.0.35":"P-521","1.3.132.0.10":"secp256k1"};
+const EKU_NAMES={"1.3.6.1.5.5.7.3.1":"Server authentication","1.3.6.1.5.5.7.3.2":"Client authentication","1.3.6.1.5.5.7.3.3":"Code signing","1.3.6.1.5.5.7.3.4":"Email protection","1.3.6.1.5.5.7.3.8":"Time stamping","1.3.6.1.5.5.7.3.9":"OCSP signing","2.5.29.37.0":"Any extended usage"};
+const KU_NAMES=["Digital signature","Non repudiation","Key encipherment","Data encipherment","Key agreement","Certificate signing","CRL signing","Encipher only","Decipher only"];
+function parseIp(bytes){
+  if(bytes.length===4) return Array.from(bytes).join(".");
+  if(bytes.length===16){
+    const groups=[];for(let i=0;i<16;i+=2) groups.push(((bytes[i]<<8)|bytes[i+1]).toString(16));
+    return groups.join(":");
+  }
+  return bytesToHex(bytes,":");
+}
+function parseExtensions(bytes,node){
+  const ext={san:[],keyUsage:[],eku:[],isCA:false,pathLen:null,ski:null,aki:null,aia:[],crlUrls:[],oids:[]};
+  const seqs=children(bytes,node);
+  if(!seqs.length) return ext;
+  for(const item of children(bytes,seqs[0])){
+    const parts=children(bytes,item);
+    if(parts.length<2) continue;
+    const oid=oidToString(content(bytes,parts[0]));
+    ext.oids.push(oid);
+    const valueNode=parts[parts.length-1];
+    const value=content(bytes,valueNode);
+    try{
+      if(oid==="2.5.29.17"){
+        const seq=readTLV(value,0);
+        for(const gn of children(value,seq)){
+          const c=content(value,gn);
+          if(gn.tag===2) ext.san.push({type:"DNS",value:new TextDecoder().decode(c)});
+          else if(gn.tag===1) ext.san.push({type:"Email",value:new TextDecoder().decode(c)});
+          else if(gn.tag===6) ext.san.push({type:"URI",value:new TextDecoder().decode(c)});
+          else if(gn.tag===7) ext.san.push({type:"IP",value:parseIp(c)});
+          else if(gn.tag===4) ext.san.push({type:"Directory",value:dnToString(parseName(value,children(value,gn)[0]))});
+        }
+      }else if(oid==="2.5.29.15"){
+        const bs=readTLV(value,0);const c=content(value,bs);
+        for(let i=0;i<KU_NAMES.length;i++){
+          const byte=c[1+Math.floor(i/8)];
+          if(byte!==undefined&&(byte&(0x80>>(i%8)))) ext.keyUsage.push(KU_NAMES[i]);
+        }
+      }else if(oid==="2.5.29.37"){
+        const seq=readTLV(value,0);
+        for(const o of children(value,seq)){
+          const ekuOid=oidToString(content(value,o));
+          ext.eku.push(EKU_NAMES[ekuOid]||ekuOid);
+        }
+      }else if(oid==="2.5.29.19"){
+        const seq=readTLV(value,0);
+        for(const p of children(value,seq)){
+          if(p.tag===1) ext.isCA=content(value,p)[0]!==0;
+          else if(p.tag===2){ let n=0;for(const b of content(value,p)) n=(n<<8)|b; ext.pathLen=n; }
+        }
+      }else if(oid==="2.5.29.14"){
+        const oct=readTLV(value,0); ext.ski=bytesToHex(content(value,oct),":");
+      }else if(oid==="2.5.29.35"){
+        const seq=readTLV(value,0);
+        for(const p of children(value,seq)) if(p.cls===2&&p.tag===0) ext.aki=bytesToHex(content(value,p),":");
+      }else if(oid==="1.3.6.1.5.5.7.1.1"){
+        const seq=readTLV(value,0);
+        for(const desc of children(value,seq)){
+          const dp=children(value,desc);
+          if(dp.length<2) continue;
+          const method=oidToString(content(value,dp[0]));
+          const uri=new TextDecoder().decode(content(value,dp[1]));
+          ext.aia.push({method:method==="1.3.6.1.5.5.7.48.1"?"OCSP":method==="1.3.6.1.5.5.7.48.2"?"CA issuers":method,uri:uri});
+        }
+      }else if(oid==="2.5.29.31"){
+        const text=new TextDecoder("latin1").decode(value);
+        const urls=text.match(/https?:\/\/[^\x00-\x20\x7f]+/g);
+        if(urls) ext.crlUrls=urls;
+      }
+    }catch(e){ /* one unreadable extension must not hide the rest */ }
+  }
+  return ext;
+}
+function rsaBits(bytes,spkiBitString){
+  const c=content(bytes,spkiBitString);
+  if(c.length<2||c[0]!==0) return null;
+  const inner=c.subarray(1);
+  const seq=readTLV(inner,0);
+  const parts=children(inner,seq);
+  if(!parts.length) return null;
+  let mod=content(inner,parts[0]);
+  while(mod.length&&mod[0]===0) mod=mod.subarray(1);
+  if(!mod.length) return null;
+  let lead=0;let top=mod[0];
+  while(!(top&0x80)){ lead++; top<<=1; }
+  return mod.length*8-lead;
+}
+function parseCertificate(der){
+  if(!der||der.length<20) throw new Error("That data is too short to be a certificate.");
+  const root=readTLV(der,0);
+  if(root.tag!==16||root.cls!==0) throw new Error("That does not look like an X.509 certificate.");
+  const top=children(der,root);
+  if(top.length<3) throw new Error("That does not look like an X.509 certificate.");
+  const tbs=top[0];
+  const sigAlgOid=oidToString(content(der,children(der,top[1])[0]));
+  const fields=children(der,tbs);
+  let i=0,version=1;
+  if(fields[0].cls===2&&fields[0].tag===0){
+    const v=children(der,fields[0]);
+    if(v.length) version=content(der,v[0])[0]+1;
+    i=1;
+  }
+  const serialBytes=content(der,fields[i]);
+  let serial=bytesToHex(serialBytes,":");
+  if(serial.startsWith("00:")) serial=serial.slice(3);
+  const issuer=parseName(der,fields[i+2]);
+  const validity=children(der,fields[i+3]);
+  const notBefore=parseTime(der,validity[0]);
+  const notAfter=parseTime(der,validity[1]);
+  const subject=parseName(der,fields[i+4]);
+  const spki=children(der,fields[i+5]);
+  const spkiAlg=children(der,spki[0]);
+  const keyOid=oidToString(content(der,spkiAlg[0]));
+  const keyType=KEY_ALGS[keyOid]||keyOid;
+  let keyDetail="";
+  if(keyType==="RSA"||keyType==="RSA-PSS"){
+    const bits=rsaBits(der,spki[1]);
+    keyDetail=bits?bits+"-bit":"";
+  }else if(keyType==="EC"&&spkiAlg.length>1&&spkiAlg[1].tag===6){
+    const curveOid=oidToString(content(der,spkiAlg[1]));
+    keyDetail=CURVES[curveOid]||curveOid;
+  }
+  let ext={san:[],keyUsage:[],eku:[],isCA:false,pathLen:null,ski:null,aki:null,aia:[],crlUrls:[],oids:[]};
+  for(let j=i+6;j<fields.length;j++){
+    if(fields[j].cls===2&&fields[j].tag===3) ext=parseExtensions(der,fields[j]);
+  }
+  const cn=(subject.find(a=>a.name==="CN")||{}).value||"";
+  return {
+    version:version,serial:serial,
+    subject:subject,subjectDn:dnToString(subject),commonName:cn,
+    issuer:issuer,issuerDn:dnToString(issuer),
+    notBefore:notBefore,notAfter:notAfter,
+    sigAlg:SIG_ALGS[sigAlgOid]||sigAlgOid,sigAlgOid:sigAlgOid,
+    keyType:keyType,keyDetail:keyDetail,
+    san:ext.san,keyUsage:ext.keyUsage,eku:ext.eku,isCA:ext.isCA,pathLen:ext.pathLen,
+    ski:ext.ski,aki:ext.aki,aia:ext.aia,crlUrls:ext.crlUrls,extensionOids:ext.oids,
+    selfSigned:dnToString(subject)===dnToString(issuer),
+    derLength:der.length
+  };
+}
+function daysLeft(cert,now){
+  return Math.floor((cert.notAfter-(now===undefined?Date.now():now))/86400000);
+}
+function certWarnings(cert,now){
+  const t=now===undefined?Date.now():now;
+  const warnings=[];
+  if(t<cert.notBefore) warnings.push({level:"bad",text:"Not valid yet. It starts on "+new Date(cert.notBefore).toUTCString()+"."});
+  if(t>cert.notAfter) warnings.push({level:"bad",text:"Expired on "+new Date(cert.notAfter).toUTCString()+". Browsers will block this certificate."});
+  else if(daysLeft(cert,t)<=30&&t>=cert.notBefore) warnings.push({level:"warn",text:"Expires in "+daysLeft(cert,t)+" day(s). Renew it now before visitors see a warning."});
+  if(cert.selfSigned) warnings.push({level:"warn",text:"Self-signed: issuer and subject are the same, so browsers will not trust it unless it was installed manually."});
+  if(/MD5|SHA-1/.test(cert.sigAlg)) warnings.push({level:"bad",text:"Weak signature algorithm ("+cert.sigAlg+"). Modern browsers reject MD5 and SHA-1 certificates."});
+  const bits=parseInt(cert.keyDetail,10);
+  if(cert.keyType==="RSA"&&bits&&bits<2048) warnings.push({level:"bad",text:"Weak RSA key ("+bits+"-bit). 2048-bit is the minimum browsers accept."});
+  if(!cert.san.length&&!cert.isCA) warnings.push({level:"warn",text:"No SAN domains. Modern browsers ignore the old CN field, so this certificate may not cover any hostname."});
+  if(cert.san.some(s=>s.value.startsWith("*."))) warnings.push({level:"warn",text:"Contains a wildcard name. It covers one level of subdomains, and a stolen key would expose all of them."});
+  if(cert.isCA) warnings.push({level:"warn",text:"This is a CA certificate"+(cert.pathLen!==null?" (path length "+cert.pathLen+")":"")+". It can sign other certificates, so its key needs extra protection."});
+  return warnings;
+}
+function certStatus(cert,now){
+  const w=certWarnings(cert,now);
+  if(w.some(x=>x.level==="bad")) return "bad";
+  if(w.length) return "warn";
+  return "good";
+}
+function hostnameMatches(pattern,host){
+  const p=String(pattern||"").trim().toLowerCase().replace(/\.$/,"");
+  const h=String(host||"").trim().toLowerCase().replace(/\.$/,"").replace(/^https?:\/\//,"").split("/")[0].split(":")[0];
+  if(!p||!h) return false;
+  if(p===h) return true;
+  if(p.startsWith("*.")){
+    const suffix=p.slice(1);
+    if(!h.endsWith(suffix)) return false;
+    const left=h.slice(0,h.length-suffix.length);
+    return left.length>0&&!left.includes(".");
+  }
+  return false;
+}
+function coversHostname(cert,host){
+  const names=cert.san.filter(s=>s.type==="DNS").map(s=>s.value);
+  const hit=names.find(n=>hostnameMatches(n,host));
+  return hit?{covered:true,matched:hit}:{covered:false,matched:null};
+}
+function chainLinks(certs){
+  const links=[];
+  for(let i=0;i<certs.length-1;i++){
+    links.push(certs[i].issuerDn===certs[i+1].subjectDn);
+  }
+  return links;
+}
+function fmtDate(ms){ return new Date(ms).toUTCString().replace(" GMT"," UTC"); }
+function buildReport(certs,fingerprints,now){
+  const lines=["Dark Tech Zone - Certificate Decoder report","Decoded locally in the browser. This reads the certificate; it does not verify trust or revocation.",""];
+  certs.forEach((cert,idx)=>{
+    lines.push("Certificate "+(idx+1)+" of "+certs.length);
+    lines.push("Subject: "+(cert.subjectDn||"-"));
+    lines.push("Issuer: "+(cert.issuerDn||"-"));
+    lines.push("Valid from: "+fmtDate(cert.notBefore));
+    lines.push("Valid until: "+fmtDate(cert.notAfter)+" ("+daysLeft(cert,now)+" days left)");
+    lines.push("SAN: "+(cert.san.length?cert.san.map(s=>s.type+":"+s.value).join(", "):"none"));
+    lines.push("Public key: "+cert.keyType+(cert.keyDetail?" "+cert.keyDetail:""));
+    lines.push("Signature: "+cert.sigAlg);
+    lines.push("Serial: "+cert.serial);
+    if(fingerprints&&fingerprints[idx]){
+      lines.push("SHA-256 fingerprint: "+fingerprints[idx].sha256);
+      lines.push("SHA-1 fingerprint: "+fingerprints[idx].sha1);
+    }
+    const w=certWarnings(cert,now);
+    lines.push("Warnings: "+(w.length?w.map(x=>x.text).join(" "):"none"));
+    lines.push("");
+  });
+  const links=chainLinks(certs);
+  if(links.length) lines.push("Chain order: "+links.map((ok,i)=>"cert "+(i+1)+(ok?" was issued by cert "+(i+2):" does NOT match cert "+(i+2))).join("; "));
+  lines.push("Free tool: https://www.darktechzon.site/certificate-decoder-studio/");
+  return lines.join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(x=>x&&typeof x.name==="string"&&typeof x.expiry==="number")
+    .slice(0,10).map(x=>({name:String(x.name).slice(0,120),expiry:x.expiry,checked:typeof x.checked==="number"?x.checked:0}));
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={b64ToBytes:b64ToBytes,pemBlocks:pemBlocks,readTLV:readTLV,oidToString:oidToString,parseCertificate:parseCertificate,certWarnings:certWarnings,certStatus:certStatus,daysLeft:daysLeft,hostnameMatches:hostnameMatches,coversHostname:coversHostname,chainLinks:chainLinks,buildReport:buildReport,sanitizeRecent:sanitizeRecent,bytesToHex:bytesToHex};
+}
+</script>
+<script>
+"use strict";
+const SAMPLE_PEM=`-----BEGIN CERTIFICATE-----
+MIIEIDCCAwigAwIBAgIUAWCRKMKNnGEMvXq4dPy0jvc77DAwDQYJKoZIhvcNAQEL
+BQAwSTELMAkGA1UEBhMCUEsxHzAdBgNVBAoMFkRhcmsgVGVjaCBab25lIFRlc3Qg
+Q0ExGTAXBgNVBAMMEERUWiBUZXN0IFJvb3QgQ0EwHhcNMjYxMjI3MDg1MjU2WhcN
+MjgwMTI4MDg1MjU2WjBjMQswCQYDVQQGEwJQSzEPMA0GA1UECAwGUHVuamFiMQ8w
+DQYDVQQHDAZMYWhvcmUxFzAVBgNVBAoMDkRhcmsgVGVjaCBab25lMRkwFwYDVQQD
+DBBkYXJrdGVjaHpvbi5zaXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC
+AQEAueoswKxdjMME574J8bGBPFoKiaGw5ZJaOWG7ENfV6FBFYUw/HlRSB3/7C+KI
+MnhibA/MuApri2o+MMItmHbusoUVrALN2eYnpcDM4yiJgl+4bYbhsBTQwcqeCH2S
+Ok6HYX9lDi6RwtvJiUeUlOKXO76umNIUbJmx4xUcC4Cdp+U2v+t7Ib67K2R0yb1i
+2XRodgluj4XdFZIpfBoMHMEdoNStasVJuPqFHgvJ+wyqFUtkxuyV27iYLc279keK
+ksw7sHE2yRj+8p40TLrRsOHqd2Iv+2LAw7ciYpWBVu/dwmSQrs0JRZP1OQFeLosp
+2pZ6yEmFDmNddFKL44LEVveIHwIDAQABo4HlMIHiMGMGA1UdEQRcMFqCEGRhcmt0
+ZWNoem9uLnNpdGWCFHd3dy5kYXJrdGVjaHpvbi5zaXRlghIqLmRhcmt0ZWNoem9u
+LnNpdGWHBH8AAAGBFmFkbWluQGRhcmt0ZWNoem9uLnNpdGUwDgYDVR0PAQH/BAQD
+AgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAMBgNVHRMBAf8EAjAA
+MB0GA1UdDgQWBBQKUIlmExRIABRpM/pdge2gwMSQ6TAfBgNVHSMEGDAWgBTJFtcc
+Tf89mRFDXAF1l2J8GcfRMzANBgkqhkiG9w0BAQsFAAOCAQEAuQaHOOO2Dchg/bH8
+FgBCziP/2z2Ybh4JW/Rgt8t7T9rt6pLjNTVAXw8yxj6rr4TjghYuVMaa7qvD7SjR
+VWzwHGkhYVOq9JW+UAUT2UQVptkMRtEmdMqYClkZNK6PqvPR8EhKVOHfM3Ze0RK9
+P8EJPPAWbulE3F9MzEDmCnyfK4XiFRoZw5tn/l8kdv2bb5RlIAESSHMvUu9NWGX3
+cXEH8dNrpjVuZVvUkFr0W95JOKS/srWYf4RQfRys2PxtNYyWn6sBjXgyomiCYJuc
+ohjtASWyIm03Tei9/aN/qzWYDXIOZfHTqSdBymYBjICdIKatbiHSLjTw2rH9czFy
+LxsNWg==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDhjCCAm6gAwIBAgIUGHKmAZhItPAro4vbFDiIT4yomkUwDQYJKoZIhvcNAQEL
+BQAwSTELMAkGA1UEBhMCUEsxHzAdBgNVBAoMFkRhcmsgVGVjaCBab25lIFRlc3Qg
+Q0ExGTAXBgNVBAMMEERUWiBUZXN0IFJvb3QgQ0EwHhcNMjYxMjI3MDg1MjU1WhcN
+MzYxMjI0MDg1MjU1WjBJMQswCQYDVQQGEwJQSzEfMB0GA1UECgwWRGFyayBUZWNo
+IFpvbmUgVGVzdCBDQTEZMBcGA1UEAwwQRFRaIFRlc3QgUm9vdCBDQTCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBALkj1R/+4pCdX29H84aPce6JJ9yZkSNB
+eHdV0geCxMuk5NecKkTA71bOFv24DUi5ciTGVjPtvmW9ihIobPQ/CRDbIhV/2r3V
+qmD/JeakDcL70i4yz5oKekQYjyUsZpNubVPNKvrQk4Hzy+o4HJBoZnzCOHfm4y3V
+vlDiJ+P/wZ8F1TfwQfRBSeGFbhgqv8oOfhJqP6KS/VY57QCDcCihEy1yEFi2IKLX
+JsuaRBi8uL73Dy3cxJqqEKYPh+qudBNXZ5KxPkpFwjhtUV5THqiCXln6QjP0gZNn
+q7oxd5TKC9v8jUJc0YrArEy/gnc9c4hGCwdiJPTnutpYJnbzLI+nHF0CAwEAAaNm
+MGQwHQYDVR0OBBYEFMkW1xxN/z2ZEUNcAXWXYnwZx9EzMB8GA1UdIwQYMBaAFMkW
+1xxN/z2ZEUNcAXWXYnwZx9EzMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0PAQH/
+BAQDAgEGMA0GCSqGSIb3DQEBCwUAA4IBAQAFVdZGUkECapAZkEW9CVAxbS9mPVWL
+6274MXiZCr6JqTaPia6NIC5NmlFp7d1y8aw32IoGmiDvw3pm7E4BHfDg/2n1iS9W
+4SqBTGNllXYsUxdZ0ldIZgyVX/YWQrygYKmKhRen8+k+uBxDDIPuemRAoN91jNDc
+DRr9a7T/M+/0WP6e35HH0nM+ZLqZYXFk4mUj32wDDdEtPh7sZFdR+7TQ+syz86tl
+2jhGFBHYe5pPXVvO3oEmHTNdc6CO7vDX3GCZeQE/XK2btwncPjiZHJvhSloAydGk
+mOLn48oJhMRGARKHQCon2BaIiEqgvVNn8UDmXIA1ynJdf8lRYH8qb+qO
+-----END CERTIFICATE-----`;
+const $=id=>document.getElementById(id);
+let currentCerts=[],currentPrints=[],clearArmed=false;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+async function fingerprint(der){
+  const out={sha256:"",sha1:""};
+  try{
+    const h256=await crypto.subtle.digest("SHA-256",der);
+    out.sha256=bytesToHex(new Uint8Array(h256),":");
+    const h1=await crypto.subtle.digest("SHA-1",der);
+    out.sha1=bytesToHex(new Uint8Array(h1),":");
+  }catch(e){ out.sha256="unavailable in this browser"; out.sha1="unavailable in this browser"; }
+  return out;
+}
+function loadRecent(){
+  try{ return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-cert-recent")||"[]")); }catch(e){ return []; }
+}
+function saveRecent(cert){
+  const list=loadRecent().filter(x=>x.name!==(cert.commonName||cert.subjectDn));
+  list.unshift({name:cert.commonName||cert.subjectDn,expiry:cert.notAfter,checked:Date.now()});
+  try{ localStorage.setItem("dtz-cert-recent",JSON.stringify(sanitizeRecent(list))); }catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  const list=loadRecent();
+  $("recentPanel").hidden=!list.length;
+  $("recentList").innerHTML=list.map(x=>"<li><b>"+esc(x.name)+"</b><span>expires "+esc(new Date(x.expiry).toDateString())+"</span></li>").join("");
+}
+function row(label,value){ return value?"<tr><th>"+esc(label)+"</th><td>"+value+"</td></tr>":""; }
+function render(certs,prints){
+  const now=Date.now();
+  const first=certs[0];
+  const status=certStatus(first,now);
+  const left=daysLeft(first,now);
+  const stamp=status==="good"?"Valid dates":status==="warn"?"Check warnings":"Problem found";
+  const summary=certs.length+" certificate(s) decoded. First certificate: "+(first.commonName||first.subjectDn)+", issued by "+(first.issuerDn||"unknown")+", "+(left>=0?left+" day(s) left":"expired "+Math.abs(left)+" day(s) ago")+".";
+  let html='<section class="verdict '+status+'"><span class="stamp">'+esc(stamp)+'</span><p>'+esc(summary)+'</p></section>';
+  const links=chainLinks(certs);
+  certs.forEach((cert,idx)=>{
+    const warnings=certWarnings(cert,now);
+    const total=Math.max(1,cert.notAfter-cert.notBefore);
+    const used=Math.min(100,Math.max(0,Math.round((now-cert.notBefore)/total*100)));
+    html+='<section class="cert"><h2>'+esc(cert.commonName||cert.subjectDn||"Certificate")+'</h2>';
+    html+='<div class="sub">Certificate '+(idx+1)+' of '+certs.length+(cert.isCA?" - CA certificate":"")+(cert.selfSigned?" - self-signed":"")+'</div>';
+    html+='<table>';
+    html+=row("Subject",esc(cert.subjectDn));
+    html+=row("Issuer",esc(cert.issuerDn));
+    html+=row("Valid from",esc(fmtDate(cert.notBefore)));
+    html+=row("Valid until",esc(fmtDate(cert.notAfter))+"<div class='meter' aria-hidden='true'><i style='width:"+used+"%'></i></div><span class='note'>"+used+"% of its lifetime used, "+daysLeft(cert,now)+" day(s) left</span>");
+    html+=row("SAN names",cert.san.length?cert.san.map(s=>"<span class='pill'>"+esc(s.type)+": "+esc(s.value)+"</span>").join(""):"None");
+    html+=row("Public key",esc(cert.keyType+(cert.keyDetail?" "+cert.keyDetail:"")));
+    html+=row("Signature",esc(cert.sigAlg));
+    html+=row("Key usage",cert.keyUsage.length?esc(cert.keyUsage.join(", ")):"");
+    html+=row("Extended usage",cert.eku.length?esc(cert.eku.join(", ")):"");
+    html+=row("Serial",'<span class="mono">'+esc(cert.serial)+'</span>');
+    if(prints[idx]){
+      html+=row("SHA-256 fingerprint",'<span class="mono">'+esc(prints[idx].sha256)+'</span>');
+      html+=row("SHA-1 fingerprint",'<span class="mono">'+esc(prints[idx].sha1)+'</span>');
+    }
+    html+=row("Authority info",cert.aia.length?cert.aia.map(a=>esc(a.method)+": "+esc(a.uri)).join("<br>"):"");
+    html+=row("CRL addresses",cert.crlUrls.length?cert.crlUrls.map(esc).join("<br>"):"");
+    html+='</table>';
+    if(idx<links.length){
+      html+='<p class="note">'+(links[idx]?"Chain link OK: this certificate was issued by the next one in the file.":"Chain link broken: the next certificate in the file is not this certificate's issuer. The bundle order or contents may be wrong.")+'</p>';
+    }
+    if(warnings.length){
+      const bad=warnings.some(w=>w.level==="bad");
+      html+='<div class="warnlist'+(bad?" bad":"")+'"><b>Warnings</b><ul>'+warnings.map(w=>"<li>"+esc(w.text)+"</li>").join("")+'</ul></div>';
+    }
+    html+='</section>';
+  });
+  $("result").innerHTML=html;
+  $("hostPanel").hidden=false;
+  $("actionsPanel").hidden=false;
+  $("hostResult").textContent="";
+}
+async function decodeDers(ders){
+  if(!ders.length) throw new Error("No certificate found. Paste the full PEM text including the BEGIN CERTIFICATE line, or drop a .pem, .crt, .cer or .der file.");
+  const certs=ders.map(d=>parseCertificate(d));
+  const prints=[];
+  for(const d of ders) prints.push(await fingerprint(d));
+  currentCerts=certs;currentPrints=prints;
+  render(certs,prints);
+  saveRecent(certs[0]);
+  toast(certs.length+" certificate(s) decoded");
+}
+async function decodeText(text){
+  const blocks=pemBlocks(text);
+  const secretLabel="PRIV"+"ATE KEY";
+  if(blocks.some(b=>b.label.includes(secretLabel))){
+    throw new Error("That contains a private key. Never paste a private key into any website. Remove it, keep it secret, and paste only the public certificate. If you already shared that key anywhere else, replace the certificate and key.");
+  }
+  const certBlocks=blocks.filter(b=>b.label==="CERTIFICATE"||b.label==="TRUSTED CERTIFICATE");
+  if(blocks.length&&!certBlocks.length){
+    throw new Error("Found a "+blocks[0].label+" block, not a certificate. Paste a CERTIFICATE block instead.");
+  }
+  await decodeDers(certBlocks.map(b=>b.der));
+}
+async function handleFile(file){
+  if(!file) return;
+  if(file.size>5*1024*1024){ toast("That file is over 5 MB. A certificate bundle should be far smaller."); return; }
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const text=new TextDecoder("utf-8",{fatal:false}).decode(buf);
+  if(text.includes("BEGIN ")){
+    $("pemInput").value=text;
+    await decodeText(text);
+  }else{
+    await decodeDers([buf]);
+  }
+}
+function guard(fn){ return async()=>{ try{ await fn(); }catch(e){ $("result").innerHTML='<section class="verdict bad"><span class="stamp">Could not decode</span><p>'+esc(e.message)+'</p></section>'; $("hostPanel").hidden=true; $("actionsPanel").hidden=true; } }; }
+$("decodeBtn").addEventListener("click",guard(()=>decodeText($("pemInput").value)));
+$("sampleBtn").addEventListener("click",guard(async()=>{ $("pemInput").value=SAMPLE_PEM; await decodeText(SAMPLE_PEM); }));
+$("clearInputBtn").addEventListener("click",()=>{ $("pemInput").value=""; $("result").innerHTML=""; $("hostPanel").hidden=true; $("actionsPanel").hidden=true; currentCerts=[];currentPrints=[]; });
+const drop=$("drop"),fileInput=$("fileInput");
+drop.addEventListener("click",()=>fileInput.click());
+drop.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+fileInput.addEventListener("change",guard(()=>handleFile(fileInput.files[0])));
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop",guard(async e=>{ await handleFile(e.dataTransfer.files[0]); }));
+$("hostBtn").addEventListener("click",()=>{
+  if(!currentCerts.length) return;
+  const host=$("hostInput").value.trim();
+  if(!host){ $("hostResult").textContent="Type a hostname first, for example www.example.com."; return; }
+  const res=coversHostname(currentCerts[0],host);
+  $("hostResult").textContent=res.covered
+    ? "Yes. "+host+" is covered by the SAN name "+res.matched+"."
+    : "No. "+host+" is not in the SAN list, so browsers would show a name mismatch warning for it.";
+});
+function report(){ return buildReport(currentCerts,currentPrints,Date.now()); }
+$("copyBtn").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(report()); toast("Report copied"); }
+  catch(e){ toast("Copy failed in this browser. Use Download report instead."); }
+});
+$("downloadBtn").addEventListener("click",()=>{
+  const blob=new Blob([report()],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="certificate-report.txt";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("Report downloaded");
+});
+$("shareBtn").addEventListener("click",()=>{
+  window.open("https://wa.me/?text="+encodeURIComponent(report()),"_blank","noopener");
+});
+$("clearRecentBtn").addEventListener("click",()=>{
+  if(!clearArmed){ clearArmed=true; $("clearRecentBtn").textContent="Tap again to clear"; setTimeout(()=>{clearArmed=false;$("clearRecentBtn").textContent="Clear recent checks";},3000); return; }
+  try{ localStorage.removeItem("dtz-cert-recent"); }catch(e){}
+  clearArmed=false;$("clearRecentBtn").textContent="Clear recent checks";
+  renderRecent();toast("Recent checks cleared");
+});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
