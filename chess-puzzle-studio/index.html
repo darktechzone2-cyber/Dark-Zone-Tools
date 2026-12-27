@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Puzzle Studio: Free Daily Chess Puzzle and Mate Trainer | Dark Tech Zone</title>
+<meta name="description" content="Solve today's free chess puzzle in your browser, then train with offline mate-in-1 and mate-in-2 puzzles. Hints, streak tracking and shareable results. No signup, no download.">
+<meta name="keywords" content="chess puzzle, daily chess puzzle, mate in 1, mate in 2, chess tactics trainer, free chess puzzles online">
+<link rel="canonical" href="https://www.darktechzon.site/chess-puzzle-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chess Puzzle Studio: Free Daily Chess Puzzle and Mate Trainer">
+<meta property="og:description" content="One fresh puzzle every day plus an offline mate trainer. Hints, streaks and shareable results, free in your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/chess-puzzle-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Chess Puzzle Studio","url":"https://www.darktechzon.site/chess-puzzle-studio/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free daily chess puzzle and offline mate trainer in the browser. Hints, streak tracking and shareable results, no signup."}
+</script>
+<style>
+/* Hallmark · genre: atmospheric · theme: club-room felt (deep green + brass) · signature: the board itself, coordinates on the rim · nav: wordmark bar · footer: plain links */
+:root{
+  --bg:#0d1512; --panel:#14201a; --panel2:#1a2a21; --ink:#f0ead8; --muted:#a8b3a4;
+  --line:#2a3d31; --brass:#d9a441; --brass-ink:#1c1405; --good:#4ade80; --bad:#f26d6d;
+  --light-sq:#ecdcb9; --dark-sq:#739552; --radius:14px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+a{color:var(--brass)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bar img{width:42px;height:42px;border-radius:50%}
+.bar .brand{font-weight:700}
+.bar .tag{color:var(--muted);font-size:.9rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:28px 0 8px;overflow-wrap:break-word}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.board-frame{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:8px;overflow:hidden;aspect-ratio:1}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,7.2vw,46px);line-height:1;cursor:pointer;border:0;padding:0;aspect-ratio:1;-webkit-tap-highlight-color:transparent}
+.sq.light{background:var(--light-sq)} .sq.dark{background:var(--dark-sq)}
+.sq .pc{pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.sq .pc.w{color:#faf7ee} .sq .pc.b{color:#14181a}
+.sq.sel{box-shadow:inset 0 0 0 4px var(--brass)}
+.sq.hint-from{box-shadow:inset 0 0 0 4px var(--good)}
+.sq.last{filter:brightness(1.14)}
+.sq .coord{position:absolute;font-size:10px;font-weight:700;pointer-events:none;opacity:.85}
+.sq .coord.file{right:3px;bottom:2px}.sq .coord.rank{left:3px;top:2px}
+.sq.light .coord{color:var(--dark-sq)} .sq.dark .coord{color:var(--light-sq)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .28s ease 2}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{margin:0 0 6px;font-size:1.15rem}
+.status{font-size:1.05rem;font-weight:600;min-height:1.6em}
+.status.good{color:var(--good)} .status.bad{color:var(--bad)}
+.meta{color:var(--muted);font-size:.92rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--muted);font-size:.8rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+button.btn.primary{background:var(--brass);color:var(--brass-ink);border-color:var(--brass);font-weight:700}
+button.btn:disabled{opacity:.45;cursor:default}
+.moves{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;color:var(--muted);min-height:1.5em;margin-top:10px;word-break:break-word}
+.how{margin-top:26px;color:var(--muted);max-width:70ch}
+.how h2{color:var(--ink);font-size:1.1rem}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:flex;gap:18px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div><div class="brand">Dark Tech Zone</div><div class="tag">Learn. Build. Secure.</div></div>
+  </div>
+
+  <h1>Chess Puzzle Studio</h1>
+  <p class="lede">One fresh puzzle every day, then an offline mate trainer that works even with no internet. Tap a piece, tap its square. Free, no signup.</p>
+
+  <div class="layout">
+    <div class="board-frame"><div class="board" id="board" role="grid" aria-label="Chess board"></div></div>
+    <div class="panel">
+      <h2 id="puzzleTitle">Loading today's puzzle</h2>
+      <div class="status" id="status">Fetching the daily puzzle.</div>
+      <div class="meta" id="meta"></div>
+      <div class="stats">
+        <div class="stat"><b id="stSolved">0</b><span>solved</span></div>
+        <div class="stat"><b id="stStreak">0</b><span>streak</span></div>
+        <div class="stat"><b id="stMistakes">0</b><span>mistakes</span></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="btnNext" type="button">Next puzzle</button>
+        <button class="btn" id="btnDaily" type="button">Daily puzzle</button>
+        <button class="btn" id="btnHint" type="button">Hint</button>
+        <button class="btn" id="btnSolution" type="button">Show solution</button>
+        <button class="btn" id="btnShare" type="button" disabled>Copy result</button>
+      </div>
+      <div class="moves" id="moves"></div>
+    </div>
+  </div>
+
+  <div class="how">
+    <h2>How it works</h2>
+    <p>The daily puzzle comes from Lichess, the free open-source chess server. Find the best move sequence: after your correct move, the opponent replies automatically. A wrong move only costs a mistake, the position stays. The offline pack is built into this page, so mate training keeps working without a connection. Your solved count and streak are saved on this device only.</p>
+  </div>
+
+  <footer>
+    <a href="https://www.darktechzon.site/">All free tools</a>
+    <a href="https://t.me/DarkTechZone2">Telegram channel</a>
+    <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z">WhatsApp channel</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* DTZ-CORE-START */
+var GLYPH={k:"\u265A",q:"\u265B",r:"\u265C",b:"\u265D",n:"\u265E",p:"\u265F"};
+var OFFLINE=[
+ {title:"Back-rank mate",level:"Mate in 1",fen:"6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",solution:["e1e8"]},
+ {title:"Scholar's mate",level:"Mate in 1",fen:"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",solution:["h5f7"]},
+ {title:"Fool's mate",level:"Mate in 1",fen:"rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 1",solution:["d8h4"]},
+ {title:"Queen and king",level:"Mate in 1",fen:"7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",solution:["f7g7"]},
+ {title:"Open file",level:"Mate in 1",fen:"6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1",solution:["d1d8"]},
+ {title:"Two rooks ladder",level:"Mate in 1",fen:"7k/R7/1R6/8/8/8/8/6K1 w - - 0 1",solution:["b6b8"]},
+ {title:"Rook on the eighth",level:"Mate in 1",fen:"7k/7p/8/8/8/8/8/R5K1 w - - 0 1",solution:["a1a8"]},
+ {title:"Promotion mate",level:"Mate in 1",fen:"7k/5Ppp/8/8/8/8/8/6K1 w - - 0 1",solution:["f7f8q"]},
+ {title:"Queen sacrifice decoy",level:"Mate in 2",fen:"r5k1/5ppp/8/8/8/8/3R1PPP/3Q2K1 w - - 0 1",solution:["d1d8","a8d8","d2d8"]},
+ {title:"Doubled rooks decoy",level:"Mate in 2",fen:"r5k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",solution:["d1d8","a8d8","d2d8"]}
+];
+function parseFEN(fen){
+  var parts=fen.trim().split(/\s+/),rows=parts[0].split("/"),board=[];
+  for(var r=0;r<8;r++){var row=[];var s=rows[r]||"8";
+    for(var i=0;i<s.length;i++){var c=s[i];
+      if(/\d/.test(c)){for(var k=0;k<+c;k++)row.push(null);}
+      else row.push({t:c.toLowerCase(),c:c===c.toUpperCase()?"w":"b"});}
+    while(row.length<8)row.push(null);board.push(row);}
+  return {board:board,turn:parts[1]==="b"?"b":"w"};
+}
+function sqToXY(sq){return {x:sq.charCodeAt(0)-97,y:8-(+sq[1])};}
+function xyToSq(x,y){return "abcdefgh"[x]+(8-y);}
+function applyMove(state,uci){
+  var f=sqToXY(uci.slice(0,2)),t=sqToXY(uci.slice(2,4));
+  var piece=state.board[f.y][f.x];if(!piece)return state;
+  if(piece.t==="p"&&f.x!==t.x&&!state.board[t.y][t.x])state.board[f.y][t.x]=null;
+  state.board[t.y][t.x]=piece;state.board[f.y][f.x]=null;
+  if(uci.length>4)piece.t=uci[4];
+  if(piece.t==="k"&&Math.abs(t.x-f.x)===2){
+    var rx=t.x>f.x?7:0,rtx=t.x>f.x?5:3;
+    state.board[f.y][rtx]=state.board[f.y][rx];state.board[f.y][rx]=null;}
+  state.turn=state.turn==="w"?"b":"w";
+  return state;
+}
+/* DTZ-CORE-END */
+
+var $=function(id){return document.getElementById(id);};
+var cur=null,step=0,selected=null,mistakes=0,hints=0,solved=false,offlineIdx=-1,lastMove=null;
+var store={solved:0,streak:0,lastDay:""};
+try{var saved=JSON.parse(localStorage.getItem("dtz-chess")||"null");if(saved)store=saved;}catch(e){}
+function saveStore(){try{localStorage.setItem("dtz-chess",JSON.stringify(store));}catch(e){}}
+function renderStats(){$("stSolved").textContent=store.solved;$("stStreak").textContent=store.streak;$("stMistakes").textContent=mistakes;}
+
+function loadPuzzle(p){
+  cur=p;step=0;selected=null;mistakes=0;hints=0;solved=false;lastMove=null;
+  cur.state=parseFEN(p.fen);cur.player=cur.state.turn;
+  $("puzzleTitle").textContent=p.title;
+  $("meta").textContent=p.meta||"";
+  setStatus((cur.player==="w"?"White":"Black")+" to move. Find the best move.","");
+  $("moves").textContent="";$("btnShare").disabled=true;
+  renderStats();renderBoard();
+}
+function setStatus(txt,cls){var s=$("status");s.textContent=txt;s.className="status"+(cls?" "+cls:"");}
+
+function renderBoard(hintSq){
+  var b=$("board");b.innerHTML="";
+  var flip=cur.player==="b";
+  for(var ri=0;ri<8;ri++)for(var fi=0;fi<8;fi++){
+    var x=flip?7-fi:fi,y=flip?7-ri:ri;
+    var sq=xyToSq(x,y),piece=cur.state.board[y][x];
+    var btn=document.createElement("button");btn.type="button";
+    btn.className="sq "+(((x+y)%2===0)?"light":"dark");
+    btn.dataset.sq=sq;btn.setAttribute("role","gridcell");
+    btn.setAttribute("aria-label",sq+(piece?" "+(piece.c==="w"?"white ":"black ")+piece.t:""));
+    if(selected===sq)btn.classList.add("sel");
+    if(hintSq===sq)btn.classList.add("hint-from");
+    if(lastMove&&(lastMove.slice(0,2)===sq||lastMove.slice(2,4)===sq))btn.classList.add("last");
+    if(fi===0){var rc=document.createElement("span");rc.className="coord rank";rc.textContent=8-y;btn.appendChild(rc);}
+    if(ri===7){var fc=document.createElement("span");fc.className="coord file";fc.textContent="abcdefgh"[x];btn.appendChild(fc);}
+    if(piece){var sp=document.createElement("span");sp.className="pc "+piece.c;sp.textContent=GLYPH[piece.t];btn.appendChild(sp);}
+    btn.addEventListener("click",onSquare);
+    b.appendChild(btn);
+  }
+}
+function onSquare(ev){
+  if(solved||!cur)return;
+  var sq=ev.currentTarget.dataset.sq,xy=sqToXY(sq),piece=cur.state.board[xy.y][xy.x];
+  if(!selected){
+    if(piece&&piece.c===cur.player){selected=sq;renderBoard();}
+    return;
+  }
+  if(sq===selected){selected=null;renderBoard();return;}
+  if(piece&&piece.c===cur.player){selected=sq;renderBoard();return;}
+  var uci=selected+sq;
+  var expected=cur.solution[step];
+  var match=uci===expected||(expected.length===5&&uci===expected.slice(0,4));
+  selected=null;
+  if(!match){
+    mistakes++;renderStats();renderBoard();
+    var frame=document.querySelector(".board-frame");
+    frame.classList.remove("shake");void frame.offsetWidth;frame.classList.add("shake");
+    setStatus("Not the best move. Try again.","bad");
+    return;
+  }
+  playMove(expected);
+  if(step>=cur.solution.length){finish();return;}
+  setStatus("Correct. Opponent replies.","good");
+  setTimeout(function(){
+    playMove(cur.solution[step]);
+    if(step>=cur.solution.length){finish();return;}
+    setStatus("Your move again. Keep going.","");
+  },500);
+}
+function playMove(uci){
+  applyMove(cur.state,uci);lastMove=uci;step++;
+  $("moves").textContent=cur.solution.slice(0,step).join("  ");
+  renderBoard();
+}
+function finish(){
+  solved=true;
+  var today=new Date().toISOString().slice(0,10);
+  if(cur.daily&&store.lastDay!==today){store.streak=(store.lastDay&&((Date.parse(today)-Date.parse(store.lastDay))===864e5))?store.streak+1:1;store.lastDay=today;}
+  store.solved++;saveStore();renderStats();
+  setStatus("Solved"+(mistakes?" with "+mistakes+" mistake"+(mistakes>1?"s":""):" cleanly")+(hints?" and "+hints+" hint"+(hints>1?"s":""):"")+". Well played.","good");
+  $("btnShare").disabled=false;
+}
+$("btnHint").addEventListener("click",function(){
+  if(!cur||solved)return;hints++;
+  var expected=cur.solution[step];
+  if(hints%2===1){renderBoard(expected.slice(0,2));setStatus("Hint: move the piece on "+expected.slice(0,2)+".","");}
+  else{renderBoard(expected.slice(2,4));setStatus("Hint: the move is "+expected.slice(0,2)+" to "+expected.slice(2,4)+".","");}
+});
+$("btnSolution").addEventListener("click",function(){
+  if(!cur||solved)return;
+  var rest=cur.solution.slice(step);
+  setStatus("Solution: "+rest.join(" "),"");
+  var i=0;var iv=setInterval(function(){
+    if(i>=rest.length){clearInterval(iv);finish();return;}
+    playMove(rest[i]);i++;
+  },650);
+});
+$("btnNext").addEventListener("click",function(){
+  offlineIdx=(offlineIdx+1)%OFFLINE.length;
+  var p=OFFLINE[offlineIdx];
+  loadPuzzle({title:p.title,fen:p.fen,solution:p.solution.slice(),meta:"Offline trainer · "+p.level+" · puzzle "+(offlineIdx+1)+" of "+OFFLINE.length});
+});
+$("btnDaily").addEventListener("click",loadDaily);
+$("btnShare").addEventListener("click",function(){
+  var txt="DTZ Chess Puzzle Studio: I solved \""+cur.title+"\""+(mistakes?" with "+mistakes+" mistake(s)":" cleanly")+". Streak: "+store.streak+". Play free: https://www.darktechzon.site/chess-puzzle-studio/";
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){setStatus("Result copied. Paste it anywhere to share.","good");},
+      function(){setStatus(txt,"");});
+  }else setStatus(txt,"");
+});
+function loadDaily(){
+  setStatus("Fetching the daily puzzle.","");
+  fetch("https://lichess.org/api/puzzle/daily").then(function(r){
+    if(!r.ok)throw new Error("http "+r.status);return r.json();
+  }).then(function(d){
+    var p=d.puzzle;
+    loadPuzzle({title:"Daily puzzle",fen:p.fen,solution:p.solution.slice(),daily:true,
+      meta:"Rating "+p.rating+" · played "+Number(p.plays).toLocaleString()+" times · via Lichess"});
+  }).catch(function(){
+    offlineIdx=0;var p=OFFLINE[0];
+    loadPuzzle({title:p.title,fen:p.fen,solution:p.solution.slice(),meta:"Daily puzzle unreachable, offline trainer loaded · "+p.level});
+  });
+}
+loadDaily();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
