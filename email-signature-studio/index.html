@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Signature Maker: Free Professional Signature Generator | Dark Tech Zone</title>
+<meta name="description" content="Create a professional email signature free in your browser. Four templates, logo, social links and one-click copy for Gmail, Outlook and Yahoo. No signup, no watermark.">
+<meta name="keywords" content="email signature maker, email signature generator, professional email signature, gmail signature, outlook signature, free signature maker">
+<link rel="canonical" href="https://www.darktechzon.site/email-signature-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Email Signature Maker: Free Professional Signature Generator">
+<meta property="og:description" content="Design a clean email signature with logo and social links, then copy it straight into Gmail or Outlook. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/email-signature-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Email Signature Maker Studio","url":"https://www.darktechzon.site/email-signature-studio/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free professional email signature generator with templates, logo and social links. Copy for Gmail and Outlook, no signup."}
+</script>
+<style>
+/* Hallmark · genre: editorial · theme: letterhead paper (warm paper + ink navy + teal accent) · signature: the live signature on a sheet of paper · nav: wordmark bar · footer: plain links */
+:root{
+  --paper:#f7f3ea; --sheet:#fffdf7; --ink:#17233b; --muted:#5d6a80; --line:#ddd3bd;
+  --accent:#0e7c6b; --accent-ink:#ffffff; --warn:#b45309; --good:#15803d;
+  --radius:12px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bar img{width:42px;height:42px;border-radius:50%}
+.bar .brand{font-weight:700}
+.bar .tag{color:var(--muted);font-size:.9rem}
+h1{font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:28px 0 8px;overflow-wrap:break-word}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{font-size:1.05rem;margin:0 0 12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=url],.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit;font-size:.95rem}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tpl{border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);padding:10px 6px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.tpl[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--sheet);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+input[type=color]{width:38px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:2px;cursor:pointer}
+input[type=range]{width:100%}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:26px 24px;box-shadow:0 10px 28px rgba(23,35,59,.10);overflow-x:auto}
+.sheet .closing{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--sheet);color:var(--accent)}
+.btn.small{padding:8px 12px;font-size:.9rem}
+.status{margin-top:12px;font-size:.92rem;min-height:1.4em}
+.status.ok{color:var(--good)} .status.warn{color:var(--warn)}
+.hints{margin:10px 0 0;padding-left:18px;color:var(--warn);font-size:.9rem}
+.note{color:var(--muted);font-size:.9rem}
+.steps{margin-top:26px}
+.steps ol{padding-left:20px;color:var(--ink)}
+.steps li{margin-bottom:6px}
+.faq{margin-top:26px;max-width:76ch}
+.faq h2{font-family:var(--serif)}
+.faq h3{font-size:1rem;margin:18px 0 4px}
+.faq p{color:var(--muted);margin:0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.92rem}
+footer a{margin-right:16px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div><div class="brand">Dark Tech Zone</div><div class="tag">Learn. Build. Secure.</div></div>
+  </div>
+
+  <h1>Email Signature Maker</h1>
+  <p class="lede">Design a professional email signature for your shop, freelance work or job, then copy it straight into Gmail, Outlook or Yahoo. Everything runs in your browser: no signup, no watermark, and your details never leave your phone.</p>
+
+  <div class="layout">
+    <section class="panel" aria-label="Signature details">
+      <h2>Your details</h2>
+      <div class="tpls" role="group" aria-label="Template">
+        <button class="tpl" data-tpl="classic" aria-pressed="true">Classic</button>
+        <button class="tpl" data-tpl="modern" aria-pressed="false">Modern</button>
+        <button class="tpl" data-tpl="minimal" aria-pressed="false">Minimal</button>
+        <button class="tpl" data-tpl="bold" aria-pressed="false">Bold</button>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name" placeholder="Ahmed Raza"></div>
+        <div class="field"><label for="f-title">Job title</label><input type="text" id="f-title" placeholder="Owner"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-company">Company or shop</label><input type="text" id="f-company" placeholder="Raza Mobile Store"></div>
+        <div class="field"><label for="f-city">City or address</label><input type="text" id="f-city" placeholder="Saddar, Karachi"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="f-phone">Phone or WhatsApp</label><input type="tel" id="f-phone" autocomplete="tel" placeholder="+92 300 1234567"></div>
+      </div>
+      <div class="field"><label for="f-web">Website</label><input type="url" id="f-web" placeholder="https://yourshop.com"></div>
+      <div class="field"><label for="f-logo">Logo image URL (hosted link works best in Gmail)</label><input type="url" id="f-logo" placeholder="https://yourshop.com/logo.png"></div>
+      <div class="field"><label for="f-upload">Or upload a logo or photo</label><input type="file" id="f-upload" accept="image/*">
+      <p class="note">An uploaded logo is embedded in the downloaded HTML file. For the Gmail copy button, a hosted logo URL is more reliable.</p></div>
+      <div class="row2">
+        <div class="field"><label for="f-shape">Logo shape</label>
+          <select id="f-shape"><option value="round">Round</option><option value="square">Square</option><option value="none">No logo</option></select></div>
+        <div class="field"><label for="f-font">Font</label>
+          <select id="f-font"><option value="Arial, Helvetica, sans-serif">Arial</option><option value="Georgia, 'Times New Roman', serif">Georgia</option><option value="Verdana, Geneva, sans-serif">Verdana</option><option value="'Trebuchet MS', Helvetica, sans-serif">Trebuchet</option></select></div>
+      </div>
+      <div class="field"><label>Accent colour</label>
+        <div class="swatches" id="swatches">
+          <button class="sw" data-color="#0e7c6b" style="background:#0e7c6b" aria-pressed="true" aria-label="Teal"></button>
+          <button class="sw" data-color="#17233b" style="background:#17233b" aria-pressed="false" aria-label="Navy"></button>
+          <button class="sw" data-color="#b91c1c" style="background:#b91c1c" aria-pressed="false" aria-label="Red"></button>
+          <button class="sw" data-color="#b45309" style="background:#b45309" aria-pressed="false" aria-label="Amber"></button>
+          <button class="sw" data-color="#6d28d9" style="background:#6d28d9" aria-pressed="false" aria-label="Purple"></button>
+          <button class="sw" data-color="#111111" style="background:#111111" aria-pressed="false" aria-label="Black"></button>
+          <input type="color" id="f-color" value="#0e7c6b" aria-label="Custom colour">
+        </div>
+      </div>
+      <details>
+        <summary>Social links and banner</summary>
+        <div style="margin-top:12px">
+          <div class="row2">
+            <div class="field"><label for="f-fb">Facebook</label><input type="url" id="f-fb" placeholder="https://facebook.com/yourpage"></div>
+            <div class="field"><label for="f-ig">Instagram</label><input type="url" id="f-ig" placeholder="https://instagram.com/you"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-yt">YouTube</label><input type="url" id="f-yt" placeholder="https://youtube.com/@you"></div>
+            <div class="field"><label for="f-wa">WhatsApp channel or chat</label><input type="url" id="f-wa" placeholder="https://wa.me/923001234567"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-tg">Telegram</label><input type="url" id="f-tg" placeholder="https://t.me/yourchannel"></div>
+            <div class="field"><label for="f-li">LinkedIn</label><input type="url" id="f-li" placeholder="https://linkedin.com/in/you"></div>
+          </div>
+          <div class="field"><label for="f-banner">Banner line (offer or tagline)</label><input type="text" id="f-banner" placeholder="Free delivery in Karachi this week"></div>
+          <div class="field"><label for="f-bannerlink">Banner link</label><input type="url" id="f-bannerlink" placeholder="https://yourshop.com/offer"></div>
+        </div>
+      </details>
+      <div class="actions">
+        <button class="btn ghost small" id="btn-sample">Fill sample</button>
+        <button class="btn ghost small" id="btn-clear">Clear all</button>
+      </div>
+      <p class="note">Your draft is saved on this device only, so you can come back and edit it later.</p>
+    </section>
+
+    <section aria-label="Preview and copy">
+      <div class="sheet">
+        <p class="closing">Best regards,</p>
+        <div id="preview"></div>
+      </div>
+      <ul class="hints" id="hints"></ul>
+      <div class="actions">
+        <button class="btn" id="btn-copy-rich">Copy for Gmail</button>
+        <button class="btn ghost" id="btn-copy-html">Copy HTML code</button>
+        <button class="btn ghost" id="btn-download">Download .html</button>
+        <button class="btn ghost" id="btn-copy-text">Copy plain text</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+
+      <div class="steps panel">
+        <h2>Add it to your email</h2>
+        <ol>
+          <li><strong>Gmail:</strong> tap Copy for Gmail, open Gmail Settings, See all settings, Signature, Create new, then paste.</li>
+          <li><strong>Outlook:</strong> open Settings, Mail, Compose and reply, Email signature, then paste the copied signature.</li>
+          <li><strong>Yahoo:</strong> open Settings, More settings, Writing email, Signature, then paste.</li>
+          <li>Send yourself a test email and check it on your phone before using it for customers.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <h3>Is this email signature maker really free?</h3>
+    <p>Yes. All four templates, the logo option, social links and every copy and download button are free, with no account and no watermark. The signature is generated on your own device.</p>
+    <h3>Why does my logo not show in Gmail?</h3>
+    <p>Gmail can block logos that are embedded as file data. Host the logo somewhere public, paste its https link into the Logo image URL field, copy again, and the logo will load for every reader.</p>
+    <h3>What should a shop signature include?</h3>
+    <p>Your name, your role, the shop name, a WhatsApp number customers can tap, your city or market, and one link that matters, such as your website or WhatsApp channel. Keep it short so it stays readable on a phone.</p>
+    <h3>Can I use the same signature on my phone?</h3>
+    <p>Yes. Set it up once in Gmail or Outlook on a computer and it syncs to the app. Some phone apps only allow plain text, so use the Copy plain text button there.</p>
+  </section>
+
+  <footer>
+    <a href="https://www.darktechzon.site/">All free tools</a>
+    <a href="https://t.me/DarkTechZone2">Telegram channel</a>
+    <a href="https://whatsapp.com/channel/0029Vb9oK008V0txIkc3oj3z">WhatsApp channel</a>
+    <span>Dark Tech Zone. Learn. Build. Secure.</span>
+  </footer>
+</div>
+<script>
+"use strict";
+/*SIG-CORE-START*/
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function safeUrl(u){
+  u=String(u||"").trim();
+  if(!u) return "";
+  if(/^data:image\//i.test(u)) return u;
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(u)) u="https://"+u;
+  if(/^(https?:|mailto:|tel:)/i.test(u)) return u;
+  return "";
+}
+function telHref(p){var d=String(p||"").replace(/[^\d+]/g,"");return d?"tel:"+d:"";}
+function buildSignature(s){
+  var accent=/^#[0-9a-f]{6}$/i.test(s.color||"")?s.color:"#0e7c6b";
+  var font=s.font||"Arial, Helvetica, sans-serif";
+  var logo=s.shape==="none"?"":safeUrl(s.logo);
+  var radius=s.shape==="square"?"8px":"50%";
+  var name=esc(s.name||"Your Name");
+  var role=[s.title,s.company].filter(Boolean).map(esc).join(" | ");
+  var contacts=[];
+  if(s.phone) contacts.push('<a href="'+esc(telHref(s.phone))+'" style="color:#17233b;text-decoration:none;">'+esc(s.phone)+'</a>');
+  if(s.email) contacts.push('<a href="mailto:'+esc(s.email)+'" style="color:#17233b;text-decoration:none;">'+esc(s.email)+'</a>');
+  if(s.web){var w=safeUrl(s.web); if(w) contacts.push('<a href="'+esc(w)+'" style="color:'+accent+';text-decoration:none;">'+esc(String(s.web).replace(/^https?:\/\//i,"").replace(/\/$/,""))+'</a>');}
+  if(s.city) contacts.push('<span style="color:#5d6a80;">'+esc(s.city)+'</span>');
+  var socials=[["Facebook",s.fb],["Instagram",s.ig],["YouTube",s.yt],["WhatsApp",s.wa],["Telegram",s.tg],["LinkedIn",s.li]]
+    .filter(function(x){return safeUrl(x[1]);})
+    .map(function(x){return '<a href="'+esc(safeUrl(x[1]))+'" style="display:inline-block;padding:3px 10px;margin:0 4px 4px 0;border:1px solid '+accent+';border-radius:20px;color:'+accent+';font-size:11px;font-weight:bold;text-decoration:none;">'+x[0]+'</a>';}).join("");
+  var banner="";
+  if(s.banner){
+    var bl=safeUrl(s.bannerlink);
+    var inner='<span style="color:#ffffff;font-size:12px;font-weight:bold;">'+esc(s.banner)+'</span>';
+    banner='<div style="margin-top:10px;background:'+accent+';border-radius:6px;padding:7px 12px;display:inline-block;">'+(bl?'<a href="'+esc(bl)+'" style="text-decoration:none;">'+inner+'</a>':inner)+'</div>';
+  }
+  var logoImg=logo?'<img src="'+esc(logo)+'" alt="'+name+'" width="72" height="72" style="display:block;width:72px;height:72px;object-fit:cover;border-radius:'+radius+';border:2px solid '+accent+';">':"";
+  var nameHtml='<div style="font-size:17px;font-weight:bold;color:#17233b;line-height:1.25;">'+name+'</div>';
+  var roleHtml=role?'<div style="font-size:13px;color:'+accent+';font-weight:bold;margin-top:2px;">'+role+'</div>':"";
+  var contactHtml=contacts.length?'<div style="font-size:13px;color:#17233b;margin-top:6px;line-height:1.6;">'+contacts.join(' <span style="color:#c9c2ae;">|</span> ')+'</div>':"";
+  var socialHtml=socials?'<div style="margin-top:8px;">'+socials+'</div>':"";
+  var body=nameHtml+roleHtml+contactHtml+socialHtml+banner;
+  var tpl=s.template||"classic";
+  var inner;
+  if(tpl==="modern"){
+    inner='<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="border-top:4px solid '+accent+';padding-top:12px;">'
+      +(logo?'<div style="margin-bottom:8px;">'+logoImg+'</div>':"")+body+'</td></tr></table>';
+  }else if(tpl==="minimal"){
+    inner='<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td>'+body+'</td></tr></table>';
+  }else if(tpl==="bold"){
+    inner='<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background:#17233b;border-radius:10px;"><tr>'
+      +(logo?'<td style="padding:16px 0 16px 16px;vertical-align:top;">'+logoImg+'</td>':"")
+      +'<td style="padding:16px;vertical-align:top;">'
+      +body.replace(/#17233b/g,"#ffffff").replace(/#5d6a80/g,"#c3cede")
+      +'</td></tr></table>';
+  }else{
+    inner='<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>'
+      +(logo?'<td style="padding-right:16px;vertical-align:top;">'+logoImg+'</td><td style="border-left:3px solid '+accent+';padding-left:16px;vertical-align:top;">':'<td style="border-left:3px solid '+accent+';padding-left:16px;vertical-align:top;">')
+      +body+'</td></tr></table>';
+  }
+  return '<div style="font-family:'+font+';font-size:14px;color:#17233b;">'+inner+'</div>';
+}
+function buildPlainText(s){
+  var lines=[];
+  if(s.name) lines.push(s.name);
+  var role=[s.title,s.company].filter(Boolean).join(" | ");
+  if(role) lines.push(role);
+  if(s.phone) lines.push("Phone: "+s.phone);
+  if(s.email) lines.push("Email: "+s.email);
+  if(s.web) lines.push("Web: "+s.web);
+  if(s.city) lines.push(s.city);
+  if(s.banner) lines.push(s.banner);
+  return lines.join("\n");
+}
+function signatureHints(s){
+  var h=[];
+  if(!String(s.name||"").trim()) h.push("Add your full name so customers know who is writing.");
+  if(!String(s.phone||"").trim()&&!String(s.email||"").trim()) h.push("Add a phone number or email, otherwise the signature gives readers no way to reach you.");
+  if(s.logo&&/^http:\/\//i.test(s.logo)) h.push("Your logo link uses http. Use an https link or many email apps will hide the logo.");
+  if(s.logo&&/^data:/i.test(s.logo)) h.push("Uploaded logo: it is embedded in the downloaded file. For Gmail, a hosted https logo URL is more reliable.");
+  if(s.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) h.push("That email address does not look complete. Check it before copying.");
+  return h;
+}
+/*SIG-CORE-END*/
+
+var FIELDS=["name","title","company","city","email","phone","web","logo","shape","font","fb","ig","yt","wa","tg","li","banner","bannerlink"];
+var state={template:"classic",color:"#0e7c6b"};
+FIELDS.forEach(function(f){state[f]="";});
+state.shape="round";
+var uploadedLogo="";
+var $=function(id){return document.getElementById(id);};
+
+function collect(){
+  FIELDS.forEach(function(f){state[f]=$("f-"+f).value.trim();});
+  if(uploadedLogo&&!state.logo) state.logo=uploadedLogo;
+  return state;
+}
+function render(){
+  collect();
+  $("preview").innerHTML=buildSignature(state);
+  var hints=signatureHints(state);
+  $("hints").innerHTML=hints.map(function(h){return "<li>"+esc(h)+"</li>";}).join("");
+  try{localStorage.setItem("dtz-email-signature",JSON.stringify({state:state,uploadedLogo:uploadedLogo.length<400000?uploadedLogo:""}));}catch(e){}
+}
+function setStatus(msg,ok){
+  var el=$("status"); el.textContent=msg; el.className="status "+(ok?"ok":"warn");
+}
+function applyState(){
+  FIELDS.forEach(function(f){if(state[f]!=null)$("f-"+f).value=state[f];});
+  document.querySelectorAll(".tpl").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tpl===state.template?"true":"false");});
+  document.querySelectorAll(".sw").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.color===state.color?"true":"false");});
+  $("f-color").value=state.color;
+  render();
+}
+FIELDS.forEach(function(f){$("f-"+f).addEventListener("input",render);$("f-"+f).addEventListener("change",render);});
+document.querySelectorAll(".tpl").forEach(function(b){
+  b.addEventListener("click",function(){state.template=b.dataset.tpl;applyState();});
+});
+document.querySelectorAll(".sw").forEach(function(b){
+  b.addEventListener("click",function(){state.color=b.dataset.color;applyState();});
+});
+$("f-color").addEventListener("input",function(){state.color=this.value;render();});
+$("f-upload").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){uploadedLogo=String(reader.result||"");$("f-logo").value="";render();setStatus("Logo added. It will be embedded in the downloaded HTML file.",true);};
+  reader.readAsDataURL(file);
+});
+$("btn-sample").addEventListener("click",function(){
+  Object.assign(state,{name:"Ahmed Raza",title:"Owner",company:"Raza Mobile Store",city:"Saddar, Karachi",email:"ahmed@razamobile.example",phone:"+92 300 1234567",web:"https://razamobile.example",banner:"Free delivery in Karachi this week"});
+  uploadedLogo=""; applyState(); setStatus("Sample filled. Replace it with your own details.",true);
+});
+$("btn-clear").addEventListener("click",function(){
+  FIELDS.forEach(function(f){state[f]="";}); state.shape="round"; uploadedLogo="";
+  $("f-upload").value=""; applyState(); setStatus("Cleared. Start with your name and phone number.",true);
+});
+function copyText(text,msg){
+  function done(){setStatus(msg,true);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");done();}catch(e){setStatus("Copy was blocked by the browser. Use Download .html instead.",false);}
+    ta.remove();
+  }
+}
+$("btn-copy-rich").addEventListener("click",function(){
+  collect();
+  var html=buildSignature(state), text=buildPlainText(state);
+  if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+    var item=new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})});
+    navigator.clipboard.write([item]).then(function(){
+      setStatus("Copied. Paste it into Gmail Settings, Signature, and save.",true);
+    },function(){copyText(html,"HTML code copied instead. Paste it where HTML is accepted.");});
+  }else{
+    copyText(html,"HTML code copied. Your browser does not support rich copy, so paste it where HTML is accepted.");
+  }
+});
+$("btn-copy-html").addEventListener("click",function(){collect();copyText(buildSignature(state),"HTML code copied.");});
+$("btn-copy-text").addEventListener("click",function(){collect();copyText(buildPlainText(state),"Plain text signature copied.");});
+$("btn-download").addEventListener("click",function(){
+  collect();
+  var doc="<!DOCTYPE html>\n<html><head><meta charset=\"UTF-8\"><title>Email signature</title></head><body>\n"+buildSignature(state)+"\n</body></html>";
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
+  a.download="email-signature.html"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  setStatus("Downloaded email-signature.html. Open it, select all, copy, and paste into your email settings.",true);
+});
+try{
+  var saved=JSON.parse(localStorage.getItem("dtz-email-signature")||"null");
+  if(saved&&saved.state){Object.assign(state,saved.state);uploadedLogo=saved.uploadedLogo||"";if(uploadedLogo)state.logo="";}
+}catch(e){}
+applyState();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
