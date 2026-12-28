@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Tester: Test Every Key, NKRO and Stuck Keys Free | Dark Tech Zone</title>
+<meta name="description" content="Free online keyboard tester. Press every key on a full visual keyboard, check stuck keys, key chatter, ghosting and how many keys register at once (NKRO). No signup, works in your browser.">
+<meta name="keywords" content="keyboard tester, test keyboard online, stuck key test, NKRO test, ghosting test, key chatter test, mechanical keyboard test">
+<link rel="canonical" href="https://www.darktechzon.site/keyboard-tester-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keyboard Tester: Test Every Key, NKRO and Stuck Keys Free">
+<meta property="og:description" content="Press every key on a full visual keyboard. Find dead, stuck and chattering keys and check how many keys register at once. Free, no signup.">
+<meta property="og:url" content="https://www.darktechzon.site/keyboard-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Keyboard Tester Studio","url":"https://www.darktechzon.site/keyboard-tester-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online keyboard tester with visual key map, stuck key and chatter detection, and NKRO simultaneous key check."}
+</script>
+<style>
+/* Hallmark · genre: technical workbench · theme: dark bench + amber keycaps · signature: the full keycap board that lights as you press · nav: wordmark bar · footer: plain links */
+:root{
+  --bg:#101418; --panel:#171d24; --panel2:#1d242e; --ink:#e8edf2; --muted:#9aa7b4;
+  --line:#2b3541; --cap:#242e3a; --cap-edge:#0b0f14; --cap-ink:#cfd9e4;
+  --amber:#f5a623; --amber-ink:#1a1206; --good:#2fbf71; --good-bg:#123524;
+  --bad:#e5534b; --bad-bg:#3a1a18; --accent:#38b6c9;
+  --radius:12px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bar img{width:42px;height:42px;border-radius:50%}
+.bar .brand{font-weight:700}
+.bar .tag{color:var(--muted);font-size:.9rem}
+h1{font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:28px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:72ch;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.88rem}
+.progress{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--good);transition:width .25s ease}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 15px}
+button:hover{border-color:var(--amber)}
+button.primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-weight:700}
+button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-weight:700}
+.boardwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto}
+.board{min-width:880px}
+.row{display:flex;gap:6px;margin-bottom:6px}
+.row.gap{margin-top:14px}
+.key{flex:1 1 0;min-height:52px;border-radius:8px;background:var(--cap);color:var(--cap-ink);
+  border:1px solid var(--line);box-shadow:0 4px 0 var(--cap-edge);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:.82rem;font-weight:600;padding:4px 2px;user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;cursor:pointer;transition:transform .05s ease,background .1s ease}
+.key.w15{flex-grow:1.5}.key.w2{flex-grow:2}.key.w225{flex-grow:2.25}.key.w275{flex-grow:2.75}.key.w625{flex-grow:6.25}
+.key.down{background:var(--amber);color:var(--amber-ink);transform:translateY(3px);box-shadow:0 1px 0 var(--cap-edge)}
+.key.tested{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.key.stuck{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.key.target{outline:2px dashed var(--amber);outline-offset:2px}
+.key small{display:block;font-size:.62rem;font-weight:400;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:1.1rem;margin:0 0 8px}
+.card p,.card li{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.9rem}
+.log{max-height:220px;overflow:auto;margin:0;padding-left:20px}
+.warn{color:var(--bad);font-weight:600}
+.ok{color:var(--good);font-weight:600}
+.verdict{font-size:1.05rem}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.key,.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+    <div><div class="brand">Dark Tech Zone</div><div class="tag">Learn. Build. Secure.</div></div>
+  </div>
+
+  <h1>Keyboard Tester</h1>
+  <p class="lede">Click <strong>Start test</strong>, then press every key on your keyboard. Keys that work turn green. The tester also spots stuck keys, double-firing (chattering) switches, and how many keys your keyboard registers at the same time. Free, no signup, nothing leaves your browser.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="stTested">0 / 0</b><span>keys tested</span></div>
+    <div class="stat"><b id="stHeld">0</b><span>held right now</span></div>
+    <div class="stat"><b id="stMax">0</b><span>max keys at once (NKRO)</span></div>
+    <div class="stat"><b id="stPresses">0</b><span>total presses</span></div>
+    <div class="stat"><b id="stLast" class="mono">-</b><span>last key code</span></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+  <div class="controls">
+    <button id="btnStart" class="primary" type="button">Start test</button>
+    <button id="btnGuided" type="button" aria-pressed="false">Guided mode</button>
+    <button id="btnSkip" type="button" hidden>Skip this key</button>
+    <button id="btnSound" type="button" aria-pressed="false">Key sound: off</button>
+    <button id="btnReset" type="button">Reset</button>
+    <button id="btnCopy" type="button">Copy report</button>
+    <button id="btnDownload" type="button">Download report</button>
+    <button id="btnShare" type="button">Share on WhatsApp</button>
+  </div>
+  <p id="guide" class="verdict" role="status">Press Start test, then tap each key once. Hold several keys together to check ghosting.</p>
+  <p id="alerts" role="alert"></p>
+
+  <div class="boardwrap"><div class="board" id="board" aria-label="Visual keyboard"></div></div>
+  <p class="lede" style="margin-top:10px">On a phone with no keyboard attached you can tap the on-screen keys to see how it works, but a real test needs the physical keyboard. Browser shortcuts such as Ctrl+W or Alt+Tab cannot be captured by any website, so those combinations will leave the page instead of registering.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Verdict</h2>
+      <p class="verdict" id="verdict">No keys tested yet.</p>
+      <p id="untested"></p>
+    </section>
+    <section class="card">
+      <h2>Recent key events</h2>
+      <ol class="log mono" id="log"></ol>
+    </section>
+    <section class="card">
+      <h2>How to read the result</h2>
+      <ul>
+        <li><strong>Green</strong> means the key registered and released cleanly.</li>
+        <li><strong>Red</strong> means a key stayed down for over 4 seconds. If you were not holding it, the switch may be stuck.</li>
+        <li><strong>Chatter warning</strong> means a key fired again within 50 ms of release, a common sign of a worn switch typing double letters.</li>
+        <li><strong>Max keys at once</strong> is your rollover. Gaming keyboards often reach 10 or more; basic office keyboards may stop at 3 to 6.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Before you buy or sell</h2>
+      <p>Run the full board on a used keyboard before paying. A single dead row usually points to a damaged membrane or a broken trace, while one dead key is often just dirt under the keycap. Finish with the spacebar, Enter and both Shift keys, since those wear first.</p>
+      <p>More DTZ checks: <a href="https://www.darktechzon.site/typing-speed-test-studio/">Typing Speed Test</a>, <a href="https://www.darktechzon.site/gamepad-tester-studio/">Gamepad Tester</a>, <a href="https://www.darktechzon.site/screen-device-test-studio/">Screen and Device Test</a>.</p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Questions</h2>
+    <p><strong>Does this test work for laptop keyboards?</strong><br>Yes. Laptop, USB, Bluetooth and mechanical keyboards all send the same key events to the browser.</p>
+    <p><strong>Why did the Windows or Command key do nothing?</strong><br>The operating system intercepts it before the browser sees it. That is normal and does not mean the key is dead.</p>
+    <p><strong>Is my typing sent anywhere?</strong><br>No. Every check runs on this page. Close the tab and the result is gone unless you copy or download the report.</p>
+  </section>
+
+  <footer>DTZ Keyboard Tester Studio by Dark Tech Zone. Free tool, no signup, no watermark. <a href="https://www.darktechzon.site/">More free tools</a></footer>
+</div>
+
+<script>
+"use strict";
+// CORE START
+var KEY_ROWS = [
+  [["Escape","Esc"],["F1","F1"],["F2","F2"],["F3","F3"],["F4","F4"],["F5","F5"],["F6","F6"],["F7","F7"],["F8","F8"],["F9","F9"],["F10","F10"],["F11","F11"],["F12","F12"],["PrintScreen","PrtSc"],["ScrollLock","ScrLk"],["Pause","Pause"]],
+  [["Backquote","` ~"],["Digit1","1"],["Digit2","2"],["Digit3","3"],["Digit4","4"],["Digit5","5"],["Digit6","6"],["Digit7","7"],["Digit8","8"],["Digit9","9"],["Digit0","0"],["Minus","-"],["Equal","="],["Backspace","Backspace",2],["Insert","Ins"],["Home","Home"],["PageUp","PgUp"],["NumLock","Num"],["NumpadDivide","/"],["NumpadMultiply","*"],["NumpadSubtract","-"]],
+  [["Tab","Tab",1.5],["KeyQ","Q"],["KeyW","W"],["KeyE","E"],["KeyR","R"],["KeyT","T"],["KeyY","Y"],["KeyU","U"],["KeyI","I"],["KeyO","O"],["KeyP","P"],["BracketLeft","["],["BracketRight","]"],["Backslash","\\",1.5],["Delete","Del"],["End","End"],["PageDown","PgDn"],["Numpad7","7"],["Numpad8","8"],["Numpad9","9"],["NumpadAdd","+",1]],
+  [["CapsLock","Caps",1.75],["KeyA","A"],["KeyS","S"],["KeyD","D"],["KeyF","F"],["KeyG","G"],["KeyH","H"],["KeyJ","J"],["KeyK","K"],["KeyL","L"],["Semicolon",";"],["Quote","'"],["Enter","Enter",2.25],["Numpad4","4"],["Numpad5","5"],["Numpad6","6"]],
+  [["ShiftLeft","Shift",2.25],["KeyZ","Z"],["KeyX","X"],["KeyC","C"],["KeyV","V"],["KeyB","B"],["KeyN","N"],["KeyM","M"],["Comma",","],["Period","."],["Slash","/"],["ShiftRight","Shift",2.75],["ArrowUp","Up"],["Numpad1","1"],["Numpad2","2"],["Numpad3","3"],["NumpadEnter","Enter",1]],
+  [["ControlLeft","Ctrl",1.5],["MetaLeft","Win",1.25],["AltLeft","Alt",1.25],["Space","Space",6.25],["AltRight","Alt",1.25],["MetaRight","Win",1.25],["ContextMenu","Menu",1.25],["ControlRight","Ctrl",1.5],["ArrowLeft","Left"],["ArrowDown","Down"],["ArrowRight","Right"],["Numpad0","0",2],["NumpadDecimal","."]]
+];
+function allCodes(){ var out=[]; KEY_ROWS.forEach(function(r){ r.forEach(function(k){ out.push(k[0]); }); }); return out; }
+function labelFor(code){ var found=code; KEY_ROWS.forEach(function(r){ r.forEach(function(k){ if(k[0]===code) found=k[1]; }); }); return found; }
+function createState(){ return { tested:{}, held:{}, skipped:{}, presses:0, maxHeld:0, chatter:{}, stuckSeen:{}, lastCode:"", lastRelease:{}, longestHoldMs:0, history:[] }; }
+function pressKey(state, code, now){
+  if(state.held[code] !== undefined) return { repeat:true };
+  var chatter=false;
+  if(state.lastRelease[code] !== undefined && now - state.lastRelease[code] < 50 && now - state.lastRelease[code] >= 0){
+    chatter=true; state.chatter[code]=(state.chatter[code]||0)+1;
+  }
+  state.held[code]=now; state.presses+=1; state.lastCode=code;
+  var heldCount=Object.keys(state.held).length;
+  if(heldCount>state.maxHeld) state.maxHeld=heldCount;
+  state.history.unshift({code:code, at:now, type:"down"});
+  if(state.history.length>60) state.history.length=60;
+  return { repeat:false, chatter:chatter, heldCount:heldCount };
+}
+function releaseKey(state, code, now){
+  if(state.held[code] === undefined) return { wasHeld:false };
+  var heldMs=now-state.held[code];
+  delete state.held[code];
+  state.tested[code]=true; delete state.skipped[code];
+  state.lastRelease[code]=now;
+  if(heldMs>state.longestHoldMs) state.longestHoldMs=heldMs;
+  state.history.unshift({code:code, at:now, type:"up", heldMs:heldMs});
+  if(state.history.length>60) state.history.length=60;
+  return { wasHeld:true, heldMs:heldMs, stuck:heldMs>4000 };
+}
+function stuckKeys(state, now){
+  return Object.keys(state.held).filter(function(c){ return now-state.held[c]>4000; });
+}
+function untestedCodes(state){
+  return allCodes().filter(function(c){ return !state.tested[c] && !state.skipped[c]; });
+}
+function nextTarget(state){
+  var list=untestedCodes(state); return list.length?list[0]:null;
+}
+function verdictText(state){
+  var total=allCodes().length, done=Object.keys(state.tested).length;
+  var chatter=Object.keys(state.chatter);
+  if(done===0) return "No keys tested yet.";
+  if(chatter.length) return "Possible key chatter on: "+chatter.map(labelFor).join(", ")+". Those switches may type double letters.";
+  if(done>=total) return "Every key on the board registered cleanly. This keyboard passes.";
+  if(done>=Math.ceil(total*0.8)) return "Most keys pass. Finish the remaining keys, especially Space, Enter and both Shift keys.";
+  return "Keep going: "+done+" of "+total+" keys tested so far.";
+}
+function reportText(state){
+  var total=allCodes().length, done=Object.keys(state.tested).length;
+  var missing=untestedCodes(state).map(labelFor);
+  var chatter=Object.keys(state.chatter).map(function(c){ return labelFor(c)+" x"+state.chatter[c]; });
+  var lines=[
+    "DTZ Keyboard Tester report",
+    "Keys tested: "+done+" / "+total,
+    "Total presses: "+state.presses,
+    "Max keys at once (NKRO): "+state.maxHeld,
+    "Longest hold: "+Math.round(state.longestHoldMs)+" ms",
+    "Chatter suspects: "+(chatter.length?chatter.join(", "):"none"),
+    "Not tested: "+(missing.length?missing.join(", "):"none"),
+    "Verdict: "+verdictText(state),
+    "Tested free at https://www.darktechzon.site/keyboard-tester-studio/"
+  ];
+  return lines.join("\n");
+}
+// CORE END
+
+var state=createState();
+var running=false, guided=false, sound=false, audioCtx=null;
+var board=document.getElementById("board");
+var keyEls={};
+KEY_ROWS.forEach(function(row, ri){
+  var rowEl=document.createElement("div");
+  rowEl.className="row"+(ri===1?" gap":"");
+  row.forEach(function(k){
+    var el=document.createElement("div");
+    var w=k[2]||1;
+    el.className="key"+(w===1.5||w===1.75?" w15":w===2?" w2":w===2.25?" w225":w===2.75?" w275":w===6.25?" w625":"");
+    el.textContent=k[1];
+    el.title=k[0];
+    el.setAttribute("role","button");
+    el.setAttribute("aria-label","Key "+k[1]);
+    el.addEventListener("pointerdown",function(ev){ ev.preventDefault(); if(!running) startTest(); onDown(k[0]); });
+    el.addEventListener("pointerup",function(){ onUp(k[0]); });
+    el.addEventListener("pointerleave",function(){ if(state.held[k[0]]) onUp(k[0]); });
+    keyEls[k[0]]=el;
+    rowEl.appendChild(el);
+  });
+  board.appendChild(rowEl);
+});
+
+function beep(){
+  if(!sound) return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=880; g.gain.value=0.04;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+0.05);
+  }catch(e){}
+}
+function render(){
+  var total=allCodes().length, done=Object.keys(state.tested).length;
+  document.getElementById("stTested").textContent=done+" / "+total;
+  document.getElementById("stHeld").textContent=Object.keys(state.held).length;
+  document.getElementById("stMax").textContent=state.maxHeld;
+  document.getElementById("stPresses").textContent=state.presses;
+  document.getElementById("stLast").textContent=state.lastCode||"-";
+  document.getElementById("prog").style.width=(total?Math.round(done/total*100):0)+"%";
+  document.getElementById("verdict").textContent=verdictText(state);
+  var missing=untestedCodes(state);
+  document.getElementById("untested").textContent=done?("Still to test: "+(missing.length?missing.map(labelFor).join(", "):"none")):"";
+  var target=guided?nextTarget(state):null;
+  Object.keys(keyEls).forEach(function(code){
+    var el=keyEls[code];
+    el.classList.toggle("down",!!state.held[code]);
+    el.classList.toggle("tested",!!state.tested[code]&&!state.held[code]);
+    el.classList.toggle("target",code===target);
+  });
+  if(guided){
+    document.getElementById("guide").textContent=target?("Guided mode: press "+labelFor(target)+" ("+target+"), or skip it if your keyboard does not have it."):"Guided mode complete. Every key was tested or skipped.";
+  }
+  var log=document.getElementById("log");
+  log.innerHTML="";
+  state.history.slice(0,20).forEach(function(h){
+    var li=document.createElement("li");
+    li.textContent=h.code+" "+h.type+(h.type==="up"?" after "+Math.round(h.heldMs)+" ms":"");
+    log.appendChild(li);
+  });
+}
+function onDown(code){
+  var res=pressKey(state,code,performance.now());
+  if(res.chatter){
+    document.getElementById("alerts").innerHTML='<span class="warn">Chatter warning:</span> '+labelFor(code)+' fired again within 50 ms of release.';
+  }
+  beep(); render();
+}
+function onUp(code){
+  var res=releaseKey(state,code,performance.now());
+  if(res.stuck){
+    state.stuckSeen[code]=true;
+    document.getElementById("alerts").innerHTML='<span class="warn">Long hold:</span> '+labelFor(code)+' stayed down for '+Math.round(res.heldMs/1000)+' seconds. If you were not holding it, check for a stuck switch.';
+  }
+  render();
+}
+function startTest(){
+  running=true;
+  document.getElementById("btnStart").textContent="Test running - press your keys";
+  document.getElementById("guide").textContent=guided?document.getElementById("guide").textContent:"Test running. Press each key once, then hold a handful together to check rollover.";
+  render();
+}
+document.getElementById("btnStart").addEventListener("click",startTest);
+document.getElementById("btnGuided").addEventListener("click",function(){
+  guided=!guided;
+  this.setAttribute("aria-pressed",guided?"true":"false");
+  document.getElementById("btnSkip").hidden=!guided;
+  if(guided&&!running) startTest();
+  if(!guided) document.getElementById("guide").textContent="Guided mode off. Press any keys you like.";
+  render();
+});
+document.getElementById("btnSkip").addEventListener("click",function(){
+  var t=nextTarget(state); if(t){ state.skipped[t]=true; render(); }
+});
+document.getElementById("btnSound").addEventListener("click",function(){
+  sound=!sound;
+  this.setAttribute("aria-pressed",sound?"true":"false");
+  this.textContent="Key sound: "+(sound?"on":"off");
+});
+document.getElementById("btnReset").addEventListener("click",function(){
+  state=createState();
+  document.getElementById("alerts").textContent="";
+  render();
+});
+document.getElementById("btnCopy").addEventListener("click",function(){
+  var text=reportText(state), btn=this;
+  function done(){ btn.textContent="Copied"; setTimeout(function(){ btn.textContent="Copy report"; },1600); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); }
+});
+document.getElementById("btnDownload").addEventListener("click",function(){
+  var blob=new Blob([reportText(state)],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="dtz-keyboard-test-report.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+});
+document.getElementById("btnShare").addEventListener("click",function(){
+  window.open("https://wa.me/?text="+encodeURIComponent(reportText(state)),"_blank","noopener");
+});
+
+window.addEventListener("keydown",function(ev){
+  if(!running) return;
+  if(ev.metaKey) return;
+  var code=ev.code;
+  if(!code) return;
+  if(["Tab","Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Slash","Quote","Backspace"].indexOf(code)>=0||/^F\d+$/.test(code)) ev.preventDefault();
+  if(ev.repeat) return;
+  onDown(code);
+});
+window.addEventListener("keyup",function(ev){
+  if(!running||!ev.code) return;
+  onUp(ev.code);
+});
+window.addEventListener("blur",function(){
+  Object.keys(state.held).forEach(function(code){ releaseKey(state,code,performance.now()); });
+  render();
+});
+setInterval(function(){
+  var stuck=stuckKeys(state,performance.now());
+  Object.keys(keyEls).forEach(function(code){
+    keyEls[code].classList.toggle("stuck",stuck.indexOf(code)>=0);
+  });
+  if(stuck.length){
+    document.getElementById("alerts").innerHTML='<span class="warn">Still down after 4 seconds:</span> '+stuck.map(labelFor).join(", ")+'. Release the key, or check for a stuck switch.';
+  }
+},500);
+render();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
