@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Safe Zone Checker Free - TikTok, Reels and Shorts Text Checker | Dark Tech Zone</title>
+<meta name="description" content="Free reel safe zone checker in your browser. Test your TikTok, Instagram Reels and YouTube Shorts frame against the app interface so captions and text never hide under buttons. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/reel-safe-zone-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Reel Safe Zone Studio - Dark Tech Zone">
+<meta property="og:description" content="Check a vertical video frame against TikTok, Reels and Shorts interface zones before you post. Free, in your browser, nothing uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/reel-safe-zone-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Reel Safe Zone Studio","url":"https://www.darktechzon.site/reel-safe-zone-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: atmospheric · theme: studio-desk (charcoal stage, signal amber) · app screen · signature: verdict stamp over a phone frame */
+:root{
+--bg:#14161a;--panel:#1d2026;--panel2:#23262e;--ink:#f2efe8;--muted:#a9adb8;--line:#343945;
+--amber:#ffb224;--amber-ink:#241a02;--red:#ff5a5a;--green:#3ddc84;--cyan:#38d6e8;
+--stage:#0b0c0f;--box-bg:rgba(20,22,26,.55);--zone:rgba(255,70,70,.34);--zone-line:#ff5a5a;--safe-line:#3ddc84;
+--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--r:14px;--gap:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--cyan)}
+button,input,textarea,select{font-family:var(--font)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;gap:14px;align-items:center;padding:8px 0 18px}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.12;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stageCol{position:sticky;top:14px}
+@media(max-width:860px){.stageCol{position:static}}
+.phone{position:relative;width:min(100%,380px);aspect-ratio:9/16;margin:0 auto;background:var(--stage);border:3px solid var(--line);border-radius:28px;overflow:hidden;touch-action:none}
+.phone img.media,.phone video.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sample{position:absolute;inset:0}
+.sample svg{width:100%;height:100%;display:block}
+.zone{position:absolute;background:var(--zone);border:1.5px dashed var(--zone-line);color:var(--ink);font-size:11px;font-weight:700;padding:3px 6px;pointer-events:none}
+.safeRect{position:absolute;border:2px solid var(--safe-line);border-radius:8px;pointer-events:none}
+.safeRect span{position:absolute;top:-11px;left:8px;background:var(--stage);color:var(--safe-line);font-size:11px;font-weight:700;padding:0 6px}
+.textBox{position:absolute;border:2px solid var(--amber);background:var(--box-bg);color:var(--ink);font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;padding:6px;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden}
+.textBox:active{cursor:grabbing}
+.textBox.bad{border-color:var(--red)}
+.handle{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;background:var(--amber);border-radius:6px 0 6px 0;cursor:nwse-resize}
+.stamp{display:inline-block;margin:14px auto 0;padding:7px 16px;border:3px solid var(--green);color:var(--green);border-radius:8px;font-weight:900;letter-spacing:.04em;transform:rotate(-2deg);font-size:18px}
+.stamp.warn{border-color:var(--amber);color:var(--amber)}
+.stamp.bad{border-color:var(--red);color:var(--red)}
+.stampRow{text-align:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:var(--gap)}
+.panel h2{font-size:18px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+button,.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:15px}
+button:hover{border-color:var(--amber)}
+button.primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input[type=text],textarea{width:100%;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.sliders label{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:13px}
+ul.hits{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+ul.hits b{color:var(--ink)}
+.note{color:var(--muted);font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:16px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--amber);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--amber);color:var(--amber-ink);font-weight:800;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.recent{list-style:none;margin:8px 0;padding:0;color:var(--muted);font-size:14px}
+.recent li{padding:5px 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.stamp{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>Reel Safe Zone Checker</h1>
+<p class="sub">See exactly where TikTok, Instagram Reels and YouTube Shorts buttons and captions will cover your video. Drag the text box, fix the warnings, then post with confidence.</p>
+</div>
+</header>
+
+<div class="grid">
+<div class="stageCol">
+<div class="phone" id="phone" aria-label="Vertical video frame preview">
+<div class="sample" id="sampleArt" aria-hidden="true">
+<svg viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice">
+<rect width="540" height="960" fill="#1d3a4a"/>
+<rect y="620" width="540" height="340" fill="#12262f"/>
+<circle cx="420" cy="180" r="70" fill="#ffb224"/>
+<path d="M0 620 L170 380 L300 620 Z" fill="#28536b"/>
+<path d="M220 620 L390 330 L540 620 Z" fill="#1f4257"/>
+<circle cx="270" cy="470" r="52" fill="#e8b98a"/>
+<path d="M195 960 L215 560 Q270 515 325 560 L345 960 Z" fill="#c73e54"/>
+<rect x="150" y="700" width="240" height="14" rx="7" fill="#38d6e8"/>
+</svg>
+</div>
+<img class="media" id="imgMedia" alt="" hidden src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<video class="media" id="vidMedia" hidden playsinline muted loop></video>
+<div id="zoneLayer"></div>
+<div class="safeRect" id="safeRect"><span>Safe area</span></div>
+<div class="textBox" id="textBox"><span id="textBoxInner">Your text here</span><div class="handle" id="handle" aria-hidden="true"></div></div>
+</div>
+<div class="stampRow"><span class="stamp" id="stamp">SAFE</span></div>
+<p class="note" style="text-align:center" id="verdictLine">Sample frame loaded. Drag the amber text box anywhere on the frame.</p>
+</div>
+
+<div>
+<section class="panel">
+<h2>1. Your frame</h2>
+<div class="drop" id="drop">Drop an image or video here, paste an image, or choose a file. It never leaves your device.
+<div class="row" style="justify-content:center;margin-top:10px">
+<button type="button" id="chooseBtn">Choose image or video</button>
+<button type="button" id="sampleBtn">Use sample frame</button>
+</div>
+</div>
+<input type="file" id="fileInput" accept="image/*,video/*" hidden>
+<div id="videoTools" hidden>
+<label for="seekRange">Video moment</label>
+<input type="range" id="seekRange" min="0" max="100" value="10">
+<div class="row"><button type="button" id="playBtn">Play / pause</button><span class="note" id="timeLabel"></span></div>
+</div>
+<p class="note" id="mediaNote">Sample frame is fictional artwork, drawn for testing the checker.</p>
+</section>
+
+<section class="panel">
+<h2>2. Platform interface</h2>
+<div class="row" id="platformRow" role="group" aria-label="Platform">
+<button type="button" data-platform="tiktok" aria-pressed="true">TikTok</button>
+<button type="button" data-platform="reels" aria-pressed="false">Instagram Reels</button>
+<button type="button" data-platform="shorts" aria-pressed="false">YouTube Shorts</button>
+<button type="button" data-platform="all" aria-pressed="false">All three</button>
+</div>
+<div class="row" style="margin-top:12px">
+<button type="button" id="labelsBtn" aria-pressed="true">Zone labels</button>
+<button type="button" id="safeBtn" aria-pressed="true">Safe area outline</button>
+<button type="button" id="snapBtn" class="primary">Move text into safe area</button>
+</div>
+<div class="stats">
+<div class="stat"><b id="statCovered">0%</b><span>of text box covered</span></div>
+<div class="stat"><b id="statZones">0</b><span>interface zones hit</span></div>
+<div class="stat"><b id="statSafe">-</b><span>safe area of frame</span></div>
+</div>
+<ul class="hits" id="hits"></ul>
+</section>
+
+<section class="panel">
+<h2>3. Text box</h2>
+<label for="textInput">Caption or title text</label>
+<input type="text" id="textInput" value="Your text here" maxlength="90">
+<div class="sliders">
+<div><label for="xRange">Left position</label><input type="range" id="xRange" min="0" max="96" value="18"></div>
+<div><label for="yRange">Top position</label><input type="range" id="yRange" min="0" max="96" value="30"></div>
+<div><label for="wRange">Width</label><input type="range" id="wRange" min="12" max="100" value="56"></div>
+<div><label for="hRange">Height</label><input type="range" id="hRange" min="4" max="60" value="10"></div>
+<div><label for="fontRange">Text size</label><input type="range" id="fontRange" min="12" max="44" value="24"></div>
+</div>
+<p class="note">Tip: drag the box on the frame, pull its corner to resize, or use the sliders. Keep faces, prices and phone numbers out of the red zones too, not only text.</p>
+</section>
+
+<section class="panel">
+<h2>4. Export and share</h2>
+<div class="row">
+<button type="button" id="guideBtn" class="primary">Download transparent guide PNG</button>
+<button type="button" id="previewBtn">Download checked preview PNG</button>
+<button type="button" id="copyBtn">Copy report</button>
+<button type="button" id="waBtn">WhatsApp report</button>
+</div>
+<p class="note">The transparent guide is 1080 x 1920. Put it over your edit in CapCut or any editor, place text inside the green outline, then delete the guide before exporting.</p>
+<h2 style="margin-top:18px">Recent checks</h2>
+<ul class="recent" id="recentList"></ul>
+<button type="button" id="clearRecentBtn">Clear recent checks</button>
+</section>
+
+<section class="panel">
+<h2>Honest limits</h2>
+<p class="note">Zone sizes are close approximations of the 2026 app layouts. Apps change their interface, and screens differ, so always preview once inside the real app before posting. This tool checks placement only. It does not post, download or edit your video, and your file is never uploaded.</p>
+</section>
+</div>
+</div>
+
+<footer>
+<p>Dark Tech Zone - Learn. Build. Secure. Free tools with no signup: <a href="https://www.darktechzon.site/">darktechzon.site</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*CORE START*/
+var PLATFORMS={
+tiktok:{name:"TikTok",zones:[
+{label:"Top bar",x:0,y:0,w:100,h:7},
+{label:"Right buttons",x:86,y:42,w:14,h:42},
+{label:"Caption and username",x:0,y:78,w:84,h:15},
+{label:"Bottom navigation",x:0,y:93,w:100,h:7}]},
+reels:{name:"Instagram Reels",zones:[
+{label:"Top bar",x:0,y:0,w:100,h:6},
+{label:"Right buttons",x:87,y:48,w:13,h:38},
+{label:"Caption and username",x:0,y:76,w:85,h:18},
+{label:"Bottom navigation",x:0,y:94,w:100,h:6}]},
+shorts:{name:"YouTube Shorts",zones:[
+{label:"Top bar",x:0,y:0,w:100,h:8},
+{label:"Right buttons",x:87,y:50,w:13,h:36},
+{label:"Title and channel",x:0,y:82,w:85,h:12},
+{label:"Bottom navigation",x:0,y:94,w:100,h:6}]}
+};
+function zonesFor(platform){
+if(platform==="all"){
+var out=[];
+["tiktok","reels","shorts"].forEach(function(k){
+PLATFORMS[k].zones.forEach(function(z){out.push({label:PLATFORMS[k].name+" "+z.label.toLowerCase(),x:z.x,y:z.y,w:z.w,h:z.h});});
+});
+return out;
+}
+return PLATFORMS[platform].zones.slice();
+}
+function clampBox(b){
+var w=Math.max(8,Math.min(100,b.w)),h=Math.max(3,Math.min(80,b.h));
+return{x:Math.max(0,Math.min(100-w,b.x)),y:Math.max(0,Math.min(100-h,b.y)),w:w,h:h};
+}
+function overlapRect(a,b){
+var x=Math.max(a.x,b.x),y=Math.max(a.y,b.y);
+var r=Math.min(a.x+a.w,b.x+b.w),bot=Math.min(a.y+a.h,b.y+b.h);
+if(r<=x||bot<=y)return null;
+return{x:x,y:y,w:r-x,h:bot-y};
+}
+function coveredPercent(box,zones){
+var parts=[];
+zones.forEach(function(z){var o=overlapRect(box,z);if(o)parts.push(o);});
+if(!parts.length)return 0;
+var xs=[],ys=[];
+parts.forEach(function(p){xs.push(p.x,p.x+p.w);ys.push(p.y,p.y+p.h);});
+xs.sort(function(a,b){return a-b;});ys.sort(function(a,b){return a-b;});
+var area=0;
+for(var i=0;i<xs.length-1;i++)for(var j=0;j<ys.length-1;j++){
+var cx=(xs[i]+xs[i+1])/2,cy=(ys[j]+ys[j+1])/2;
+var inside=parts.some(function(p){return cx>p.x&&cx<p.x+p.w&&cy>p.y&&cy<p.y+p.h;});
+if(inside)area+=(xs[i+1]-xs[i])*(ys[j+1]-ys[j]);
+}
+return Math.round(area/(box.w*box.h)*1000)/10;
+}
+function zoneHits(box,zones){
+return zones.filter(function(z){return overlapRect(box,z);}).map(function(z){return z.label;});
+}
+function verdictFor(pct){
+if(pct<=0)return{stamp:"SAFE",cls:"",line:"Text box is fully clear of the interface."};
+if(pct<25)return{stamp:"PARTLY COVERED",cls:"warn",line:"A small part of the text box sits under the interface. Nudge it clear."};
+if(pct<60)return{stamp:"COVERED",cls:"bad",line:"Much of the text box will hide under buttons or captions."};
+return{stamp:"HIDDEN",cls:"bad",line:"Most of the text box will be hidden. Move it into the green safe area."};
+}
+function safeRectFor(platform){
+var zones=zonesFor(platform);
+var top=0,bottom=100,right=100;
+zones.forEach(function(z){
+if(z.y===0)top=Math.max(top,z.y+z.h);
+if(z.y+z.h>=100&&z.x===0&&z.w>=80)bottom=Math.min(bottom,z.y);
+if(z.x>50&&z.y>20)right=Math.min(right,z.x);
+});
+var captionTop=bottom;
+zones.forEach(function(z){if(z.x===0&&z.w>=80&&z.y>50)captionTop=Math.min(captionTop,z.y);});
+return{x:4,y:top+2,w:right-8,h:captionTop-top-4};
+}
+function safeAreaPercent(platform){
+var s=safeRectFor(platform);return Math.round(s.w*s.h/100);
+}
+function reportText(platform,box,pct,hits,text){
+var name=platform==="all"?"TikTok + Reels + Shorts":PLATFORMS[platform].name;
+var v=verdictFor(pct);
+var lines=["DTZ Reel Safe Zone Check","Platform: "+name,"Text: "+(text||"(empty)"),
+"Verdict: "+v.stamp+" - "+pct+"% of the text box covered",
+"Box position: left "+Math.round(box.x)+"%, top "+Math.round(box.y)+"%, width "+Math.round(box.w)+"%, height "+Math.round(box.h)+"%"];
+lines.push(hits.length?"Zones hit: "+hits.join(", "):"Zones hit: none");
+lines.push("Checked free at darktechzon.site/reel-safe-zone-studio/");
+return lines.join("\n");
+}
+function sanitizeRecent(list){
+if(!Array.isArray(list))return[];
+return list.filter(function(r){return r&&typeof r.name==="string"&&typeof r.verdict==="string";})
+.slice(0,10).map(function(r){return{name:r.name.slice(0,60),verdict:r.verdict.slice(0,30),when:String(r.when||"").slice(0,30)};});
+}
+function guideFilename(platform){return "dtz-safe-zone-guide-"+platform+"-1080x1920.png";}
+/*CORE END*/
+
+var state={platform:"tiktok",box:{x:18,y:30,w:56,h:10},labels:true,safe:true,mediaName:"Sample frame",clearArm:false};
+function el(id){return document.getElementById(id);}
+function toast(msg){var t=el("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function render(){
+state.box=clampBox(state.box);
+var zones=zonesFor(state.platform);
+var layer=el("zoneLayer");layer.innerHTML="";
+zones.forEach(function(z){
+var d=document.createElement("div");d.className="zone";
+d.style.left=z.x+"%";d.style.top=z.y+"%";d.style.width=z.w+"%";d.style.height=z.h+"%";
+d.textContent=state.labels?z.label:"";
+layer.appendChild(d);
+});
+var s=safeRectFor(state.platform),sr=el("safeRect");
+sr.style.display=state.safe?"block":"none";
+sr.style.left=s.x+"%";sr.style.top=s.y+"%";sr.style.width=s.w+"%";sr.style.height=s.h+"%";
+var tb=el("textBox");
+tb.style.left=state.box.x+"%";tb.style.top=state.box.y+"%";
+tb.style.width=state.box.w+"%";tb.style.height=state.box.h+"%";
+tb.style.fontSize=el("fontRange").value+"px";
+el("textBoxInner").textContent=el("textInput").value||"Your text here";
+var pct=coveredPercent(state.box,zones),hits=zoneHits(state.box,zones),v=verdictFor(pct);
+tb.classList.toggle("bad",pct>=25);
+var stamp=el("stamp");stamp.textContent=v.stamp;stamp.className="stamp"+(v.cls?" "+v.cls:"");
+el("verdictLine").textContent=v.line;
+el("statCovered").textContent=pct+"%";
+el("statZones").textContent=hits.length;
+el("statSafe").textContent=safeAreaPercent(state.platform)+"%";
+el("hits").innerHTML=hits.length?hits.map(function(h){return "<li>Under: <b>"+h.replace(/</g,"&lt;")+"</b></li>";}).join(""):"<li>No interface zone touches the text box.</li>";
+el("xRange").value=Math.round(state.box.x);el("yRange").value=Math.round(state.box.y);
+el("wRange").value=Math.round(state.box.w);el("hRange").value=Math.round(state.box.h);
+return{pct:pct,hits:hits,verdict:v};
+}
+function saveRecent(verdict){
+try{
+var list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-safe-zone-recent")||"[]"));
+list.unshift({name:state.mediaName,verdict:verdict,when:new Date().toLocaleDateString()});
+list=sanitizeRecent(list);
+localStorage.setItem("dtz-safe-zone-recent",JSON.stringify(list));
+renderRecent();
+}catch(e){}
+}
+function renderRecent(){
+var list=[];
+try{list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-safe-zone-recent")||"[]"));}catch(e){}
+el("recentList").innerHTML=list.length?list.map(function(r){
+return "<li>"+r.name.replace(/</g,"&lt;")+" - "+r.verdict.replace(/</g,"&lt;")+" - "+r.when.replace(/</g,"&lt;")+"</li>";
+}).join(""):"<li>No checks yet. Exports and copies are remembered here, names only.</li>";
+}
+function loadFile(file){
+if(!file)return;
+state.mediaName=file.name||"Pasted image";
+var url=URL.createObjectURL(file);
+el("sampleArt").hidden=true;
+if(file.type.indexOf("video/")===0){
+el("imgMedia").hidden=true;
+var v=el("vidMedia");v.hidden=false;v.src=url;
+el("videoTools").hidden=false;
+v.onloadedmetadata=function(){v.currentTime=Math.min(1,v.duration/10);el("timeLabel").textContent="Duration "+Math.round(v.duration)+"s";};
+el("mediaNote").textContent="Video loaded from your device. Scrub to the moment with your text, then check the zones.";
+}else{
+el("vidMedia").hidden=true;el("videoTools").hidden=true;
+var img=el("imgMedia");img.hidden=false;img.src=url;
+img.onload=function(){
+var ratio=img.naturalWidth/img.naturalHeight;
+el("mediaNote").textContent=ratio>0.45&&ratio<0.68?"Image loaded. It fills the 9:16 frame like a posted reel cover.":
+"Image loaded and cropped to fill 9:16, the same crop the apps apply. Check that nothing important is cut at the edges.";
+};
+}
+toast("Frame loaded");
+}
+function drawCover(ctx,source,sw,sh,W,H){
+var scale=Math.max(W/sw,H/sh),w=sw*scale,h=sh*scale;
+ctx.drawImage(source,(W-w)/2,(H-h)/2,w,h);
+}
+function exportPNG(withFrame){
+var W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;
+var ctx=c.getContext("2d");
+if(withFrame){
+ctx.fillStyle="#1d3a4a";ctx.fillRect(0,0,W,H);
+var img=el("imgMedia"),vid=el("vidMedia");
+if(!vid.hidden&&vid.videoWidth)drawCover(ctx,vid,vid.videoWidth,vid.videoHeight,W,H);
+else if(!img.hidden&&img.naturalWidth)drawCover(ctx,img,img.naturalWidth,img.naturalHeight,W,H);
+else{
+ctx.fillStyle="#ffb224";ctx.beginPath();ctx.arc(840,360,140,0,7);ctx.fill();
+ctx.fillStyle="#12262f";ctx.fillRect(0,1240,W,680);
+ctx.fillStyle="#c73e54";ctx.fillRect(390,1120,300,800);
+}
+}
+zonesFor(state.platform).forEach(function(z){
+ctx.fillStyle="rgba(255,70,70,.38)";ctx.fillRect(z.x/100*W,z.y/100*H,z.w/100*W,z.h/100*H);
+ctx.strokeStyle="#ff5a5a";ctx.lineWidth=4;ctx.setLineDash([18,12]);
+ctx.strokeRect(z.x/100*W+2,z.y/100*H+2,z.w/100*W-4,z.h/100*H-4);
+ctx.setLineDash([]);
+ctx.fillStyle="#ffffff";ctx.font="700 34px Arial";ctx.textAlign="left";
+ctx.fillText(z.label,z.x/100*W+18,z.y/100*H+48);
+});
+var s=safeRectFor(state.platform);
+ctx.strokeStyle="#3ddc84";ctx.lineWidth=8;
+ctx.strokeRect(s.x/100*W,s.y/100*H,s.w/100*W,s.h/100*H);
+ctx.fillStyle="#3ddc84";ctx.font="700 36px Arial";
+ctx.fillText("SAFE AREA",s.x/100*W+18,s.y/100*H+50);
+if(withFrame){
+var b=state.box;
+ctx.strokeStyle="#ffb224";ctx.lineWidth=7;
+ctx.strokeRect(b.x/100*W,b.y/100*H,b.w/100*W,b.h/100*H);
+ctx.fillStyle="#ffffff";ctx.font="800 "+Math.round(el("fontRange").value*2.6)+"px Arial";ctx.textAlign="center";
+ctx.fillText(el("textInput").value||"Your text here",(b.x+b.w/2)/100*W,(b.y+b.h/2)/100*H+20,b.w/100*W-30);
+}
+var a=document.createElement("a");
+a.download=withFrame?"dtz-safe-zone-preview-1080x1920.png":guideFilename(state.platform);
+a.href=c.toDataURL("image/png");a.click();
+var r=render();saveRecent(r.verdict.stamp);
+toast(withFrame?"Checked preview downloaded":"Transparent guide downloaded");
+}
+el("platformRow").addEventListener("click",function(e){
+var btn=e.target.closest("button[data-platform]");if(!btn)return;
+state.platform=btn.dataset.platform;
+Array.prototype.forEach.call(el("platformRow").querySelectorAll("button"),function(b){
+b.setAttribute("aria-pressed",b===btn?"true":"false");
+});
+render();
+});
+el("labelsBtn").addEventListener("click",function(){state.labels=!state.labels;this.setAttribute("aria-pressed",state.labels);render();});
+el("safeBtn").addEventListener("click",function(){state.safe=!state.safe;this.setAttribute("aria-pressed",state.safe);render();});
+el("snapBtn").addEventListener("click",function(){
+var s=safeRectFor(state.platform);
+state.box.x=s.x+2;state.box.w=Math.min(state.box.w,s.w-4);
+state.box.y=Math.max(s.y+2,Math.min(state.box.y,s.y+s.h-state.box.h-2));
+render();toast("Text moved into the safe area");
+});
+["xRange","yRange","wRange","hRange","fontRange"].forEach(function(id){
+el(id).addEventListener("input",function(){
+state.box={x:+el("xRange").value,y:+el("yRange").value,w:+el("wRange").value,h:+el("hRange").value};
+render();
+});
+});
+el("textInput").addEventListener("input",render);
+el("chooseBtn").addEventListener("click",function(){el("fileInput").click();});
+el("fileInput").addEventListener("change",function(){loadFile(this.files[0]);});
+el("sampleBtn").addEventListener("click",function(){
+el("sampleArt").hidden=false;el("imgMedia").hidden=true;el("vidMedia").hidden=true;el("videoTools").hidden=true;
+state.mediaName="Sample frame";
+el("mediaNote").textContent="Sample frame is fictional artwork, drawn for testing the checker.";
+render();
+});
+var drop=el("drop");
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){loadFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){
+var items=e.clipboardData&&e.clipboardData.items;
+if(!items)return;
+for(var i=0;i<items.length;i++)if(items[i].type.indexOf("image/")===0){loadFile(items[i].getAsFile());break;}
+});
+el("seekRange").addEventListener("input",function(){
+var v=el("vidMedia");if(v.duration)v.currentTime=v.duration*this.value/100;
+});
+el("playBtn").addEventListener("click",function(){
+var v=el("vidMedia");if(v.paused)v.play();else v.pause();
+});
+var drag=null;
+el("textBox").addEventListener("pointerdown",function(e){
+var phone=el("phone").getBoundingClientRect();
+drag={mode:e.target.id==="handle"?"resize":"move",sx:e.clientX,sy:e.clientY,box:Object.assign({},state.box),pw:phone.width,ph:phone.height};
+this.setPointerCapture(e.pointerId);e.preventDefault();
+});
+el("textBox").addEventListener("pointermove",function(e){
+if(!drag)return;
+var dx=(e.clientX-drag.sx)/drag.pw*100,dy=(e.clientY-drag.sy)/drag.ph*100;
+if(drag.mode==="move")state.box={x:drag.box.x+dx,y:drag.box.y+dy,w:drag.box.w,h:drag.box.h};
+else state.box={x:drag.box.x,y:drag.box.y,w:drag.box.w+dx,h:drag.box.h+dy};
+render();
+});
+["pointerup","pointercancel"].forEach(function(ev){el("textBox").addEventListener(ev,function(){drag=null;});});
+el("guideBtn").addEventListener("click",function(){exportPNG(false);});
+el("previewBtn").addEventListener("click",function(){exportPNG(true);});
+el("copyBtn").addEventListener("click",function(){
+var r=render(),text=reportText(state.platform,state.box,r.pct,r.hits,el("textInput").value);
+function done(){saveRecent(r.verdict.stamp);toast("Report copied");}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){toast("Copy blocked by browser");});
+else toast("Copy not available in this browser");
+});
+el("waBtn").addEventListener("click",function(){
+var r=render(),text=reportText(state.platform,state.box,r.pct,r.hits,el("textInput").value);
+saveRecent(r.verdict.stamp);
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+});
+el("clearRecentBtn").addEventListener("click",function(){
+if(!state.clearArm){state.clearArm=true;this.textContent="Tap again to clear";return;}
+state.clearArm=false;this.textContent="Clear recent checks";
+try{localStorage.removeItem("dtz-safe-zone-recent");}catch(e){}
+renderRecent();toast("Recent checks cleared");
+});
+render();renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

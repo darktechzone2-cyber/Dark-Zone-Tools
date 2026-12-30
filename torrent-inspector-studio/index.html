@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torrent File Inspector Online Free - Check Files, Trackers and Magnet Link | Dark Tech Zone</title>
+<meta name="description" content="Free torrent file inspector in your browser. Open a .torrent file to see every file inside, total size, trackers, info hash and magnet link before downloading. No upload, no signup.">
+<link rel="canonical" href="https://www.darktechzon.site/torrent-inspector-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torrent File Inspector Studio - Dark Tech Zone">
+<meta property="og:description" content="See what is really inside a .torrent file before you download: file list, sizes, trackers, warnings and magnet link. Your file is never uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/torrent-inspector-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Torrent File Inspector Studio","url":"https://www.darktechzon.site/torrent-inspector-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser torrent file inspector. Files stay on your device."}</script>
+<style>
+/* Hallmark · genre: editorial · theme: harbour manifest desk, slate ink on pale chart paper · signature: inspection verdict stamp */
+/* critique: manifest table leads, controls stay quiet, stamp carries the verdict */
+:root{
+--paper:#eef1ec;--paper-2:#e2e8e0;--ink:#1c2b2e;--muted:#5b6d6e;--line:#c3cfc6;
+--teal:#0f5e5c;--teal-dark:#093f3e;--amber:#b45309;--good:#1e6b4f;--warn:#9a5a12;--bad:#a12626;
+--card:#fbfcf9;--field:#fcfefd;--shadow:0 10px 28px rgba(9,63,62,.13);
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--font-mono:Consolas,"Courier New",monospace;
+--radius:14px;--space:18px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
+h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:8px 0 10px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);max-width:68ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--space)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:var(--space)}
+.card h2{font-family:var(--font-display);font-size:22px;margin:0 0 6px}
+.card p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.drop{border:2px dashed var(--teal);border-radius:var(--radius);padding:22px 14px;text-align:center;background:var(--paper-2);cursor:pointer}
+.drop.over{border-color:var(--amber);background:var(--card)}
+.drop strong{display:block;font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+textarea,input[type="text"],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font-family:var(--font-body);font-size:15px}
+textarea{font-family:var(--font-mono);font-size:13px;min-height:74px;resize:vertical}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:var(--field);padding:11px 16px;cursor:pointer}
+button.secondary{background:var(--card);color:var(--teal-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row button{flex:1 1 auto}
+.verdict{display:inline-block;border:3px solid var(--good);color:var(--good);font-family:var(--font-display);font-weight:700;font-size:20px;padding:6px 16px;border-radius:8px;transform:rotate(-2deg);margin:4px 0 10px}
+.verdict.warn{border-color:var(--warn);color:var(--warn)}
+.verdict.bad{border-color:var(--bad);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:19px}
+.stat span{color:var(--muted);font-size:13px}
+.kv{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+.kv b{color:var(--teal-dark)}
+.mono{font-family:var(--font-mono);font-size:13px;overflow-wrap:anywhere}
+.warnlist{margin:10px 0;padding-left:20px}
+.warnlist li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:13px}
+td.size{text-align:right;white-space:nowrap;font-family:var(--font-mono);font-size:13px}
+td.path{overflow-wrap:anywhere}
+.tag{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin-left:6px}
+.tools{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;margin:12px 0}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
+.recent{list-style:none;margin:8px 0;padding:0;font-size:14px}
+.recent li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--teal-dark);color:var(--field);padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px}
+footer a{color:var(--teal-dark)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.verdict{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+
+<h1>See inside a torrent file before you download</h1>
+<p class="lede">Drop a .torrent file and read its full manifest: every file inside, total size, trackers, info hash, magnet link and safety warnings. The file is read in your browser only and never uploaded. This tool does not download anything.</p>
+
+<div class="grid">
+<section class="card">
+<h2>Open a torrent</h2>
+<p class="sub">A .torrent file is only a small manifest. Checking it first shows whether the download is really what its name claims.</p>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a torrent file">
+<strong>Drop a .torrent file here</strong>
+<span>or tap to choose from your phone or computer</span>
+</div>
+<input type="file" id="fileInput" accept=".torrent,application/x-bittorrent" hidden>
+<div class="row">
+<button type="button" id="sampleBtn">Try the sample torrent</button>
+<button type="button" class="secondary" id="clearBtn">Clear</button>
+</div>
+<label for="magnetInput">Or paste a magnet link</label>
+<textarea id="magnetInput" placeholder="magnet:?xt=urn:btih:..."></textarea>
+<div class="row">
+<button type="button" class="secondary" id="magnetBtn">Read magnet link</button>
+</div>
+<p class="note">A magnet link alone cannot list the files inside, because that list lives in the torrent metadata your client fetches from peers. This tool reads the hash, name and trackers from the link itself.</p>
+<h2 style="margin-top:22px">Recent checks</h2>
+<p class="sub">Name and size only, kept in this browser.</p>
+<ul class="recent" id="recentList"></ul>
+<div class="row"><button type="button" class="secondary" id="clearRecentBtn">Clear recent checks</button></div>
+</section>
+
+<section class="card" id="resultCard">
+<h2>Inspection report</h2>
+<p class="sub" id="resultSub">No torrent opened yet. Try the sample to see a full report.</p>
+<div id="report"></div>
+<div class="tools" id="fileTools" hidden>
+<input type="text" id="searchInput" placeholder="Search files inside this torrent">
+<select id="sortSelect" aria-label="Sort files">
+<option value="size-desc">Largest first</option>
+<option value="size-asc">Smallest first</option>
+<option value="name">Name A to Z</option>
+</select>
+</div>
+<div id="fileTable"></div>
+<div class="row" id="actionRow" hidden>
+<button type="button" id="copyMagnetBtn">Copy magnet link</button>
+<button type="button" class="secondary" id="copyReportBtn">Copy report</button>
+<button type="button" class="secondary" id="csvBtn">File list CSV</button>
+<button type="button" class="secondary" id="jsonBtn">Report JSON</button>
+<button type="button" class="secondary" id="waBtn">Share on WhatsApp</button>
+</div>
+</section>
+</div>
+
+<section class="card">
+<h2>What the warnings mean</h2>
+<p class="sub">A torrent name can lie. The manifest cannot hide its file list, so read it before your client starts.</p>
+<ul class="warnlist">
+<li><b>Program file inside:</b> an .exe, .scr, .bat, .msi or .apk hiding in a video or document torrent is a classic malware trick. A real software torrent may include one on purpose, so judge it against what you expected.</li>
+<li><b>Double extension:</b> a file named movie.mp4.exe is a program pretending to be a video.</li>
+<li><b>Unsafe path:</b> entries with ../ can try to write outside the download folder in old or careless clients.</li>
+<li><b>No trackers:</b> the torrent relies on DHT and peer exchange only. That works, but finding the first peers can be slow.</li>
+<li><b>Private torrent:</b> DHT and peer exchange are switched off by the tracker. Sharing the file or magnet outside that community will not work.</li>
+</ul>
+<p class="note">Honest limits: this inspector reads the manifest only. It cannot tell you how many seeders exist, whether the download is fast or complete, or whether the content is safe or legal. Only download content you have the right to download, and scan programs before running them.</p>
+</section>
+
+<footer>
+<p>Free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. No signup, no upload, no watermark.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+//CORE START
+var EXEC_EXTS = ["exe","scr","bat","cmd","com","msi","apk","jar","ps1","vbs","js","sh","dmg","pkg","deb","rpm"];
+var DOUBLE_TRICKS = ["mp4","mkv","avi","mp3","pdf","jpg","png","doc","docx","zip","txt"];
+
+function decodeText(bytes){
+  try { return new TextDecoder("utf-8",{fatal:true}).decode(bytes); }
+  catch(e){
+    var s=""; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]);
+    return s;
+  }
+}
+function parseBencode(bytes){
+  var pos=0;
+  function fail(msg){ throw new Error(msg+" at byte "+pos); }
+  function parse(){
+    if(pos>=bytes.length) fail("Unexpected end of file");
+    var start=pos, c=String.fromCharCode(bytes[pos]);
+    if(c==="i"){
+      pos++;
+      var end=pos;
+      while(end<bytes.length && String.fromCharCode(bytes[end])!=="e") end++;
+      if(end>=bytes.length) fail("Unterminated integer");
+      var txt=decodeText(bytes.slice(pos,end));
+      if(!/^-?\d+$/.test(txt)) fail("Bad integer");
+      pos=end+1;
+      return {type:"int",value:Number(txt),start:start,end:pos};
+    }
+    if(c==="l"||c==="d"){
+      var isDict=(c==="d"); pos++;
+      var items=[], dict={};
+      while(true){
+        if(pos>=bytes.length) fail("Unterminated "+(isDict?"dictionary":"list"));
+        if(String.fromCharCode(bytes[pos])==="e"){ pos++; break; }
+        if(isDict){
+          var keyNode=parse();
+          if(keyNode.type!=="bytes") fail("Dictionary key is not a string");
+          var key=decodeText(keyNode.value);
+          dict[key]=parse();
+        } else items.push(parse());
+      }
+      return {type:isDict?"dict":"list",value:isDict?dict:items,start:start,end:pos};
+    }
+    if(c>="0"&&c<="9"){
+      var colon=pos;
+      while(colon<bytes.length && String.fromCharCode(bytes[colon])!==":") colon++;
+      if(colon>=bytes.length) fail("Missing colon in string");
+      var lenTxt=decodeText(bytes.slice(pos,colon));
+      if(!/^\d+$/.test(lenTxt)) fail("Bad string length");
+      var len=Number(lenTxt);
+      var from=colon+1;
+      if(from+len>bytes.length) fail("String runs past end of file");
+      pos=from+len;
+      return {type:"bytes",value:bytes.slice(from,pos),start:start,end:pos};
+    }
+    fail("Not a torrent file (bad bencode marker '"+c+"')");
+  }
+  var root=parse();
+  return {root:root,trailing:bytes.length-pos};
+}
+function nodeText(node){ return node&&node.type==="bytes"?decodeText(node.value):""; }
+function nodeInt(node){ return node&&node.type==="int"?node.value:null; }
+function extOf(path){
+  var base=path.split("/").pop()||"";
+  var dot=base.lastIndexOf(".");
+  return dot>0?base.slice(dot+1).toLowerCase():"";
+}
+function fileFlags(path){
+  var flags=[], base=(path.split("/").pop()||"").toLowerCase(), ext=extOf(path);
+  if(EXEC_EXTS.indexOf(ext)>=0) flags.push("program");
+  var parts=base.split(".");
+  if(parts.length>=3 && DOUBLE_TRICKS.indexOf(parts[parts.length-2])>=0 && EXEC_EXTS.indexOf(ext)>=0) flags.push("double extension");
+  if(path.indexOf("../")===0||path.indexOf("/../")>=0||path.charAt(0)==="/"||/^[a-zA-Z]:/.test(path)) flags.push("unsafe path");
+  return flags;
+}
+function analyzeTorrent(bytes){
+  var parsed=parseBencode(bytes), root=parsed.root;
+  if(root.type!=="dict") throw new Error("Not a torrent file: top level is not a dictionary");
+  var info=root.value["info"];
+  if(!info||info.type!=="dict") throw new Error("Not a torrent file: no info dictionary inside");
+  var iv=info.value;
+  var name=nodeText(iv["name.utf-8"])||nodeText(iv["name"]);
+  var pieceLength=nodeInt(iv["piece length"]);
+  var piecesNode=iv["pieces"];
+  var piecesBytes=(piecesNode&&piecesNode.type==="bytes")?piecesNode.value.length:0;
+  var isPrivate=nodeInt(iv["private"])===1;
+  var metaVersion=nodeInt(iv["meta version"]);
+  var files=[], warnings=[];
+  if(iv["files"]&&iv["files"].type==="list"){
+    iv["files"].value.forEach(function(entry){
+      if(entry.type!=="dict") return;
+      var comps=[];
+      var pathNode=entry.value["path.utf-8"]||entry.value["path"];
+      if(pathNode&&pathNode.type==="list") pathNode.value.forEach(function(p){ comps.push(nodeText(p)); });
+      var path=comps.join("/");
+      files.push({path:path,size:nodeInt(entry.value["length"])||0});
+    });
+  } else if(nodeInt(iv["length"])!==null){
+    files.push({path:name,size:nodeInt(iv["length"])});
+  } else if(iv["file tree"]){
+    warnings.push("This is a BitTorrent v2 torrent. File listing for v2 file trees is not read by this tool yet.");
+  }
+  var total=0, seen={}, dupes=0, zeroByte=0, programs=0, unsafe=0, doubles=0;
+  files.forEach(function(f){
+    total+=f.size;
+    f.ext=extOf(f.path);
+    f.flags=fileFlags(f.path);
+    if(seen[f.path]) dupes++; seen[f.path]=true;
+    if(f.size===0) zeroByte++;
+    if(f.flags.indexOf("program")>=0) programs++;
+    if(f.flags.indexOf("unsafe path")>=0) unsafe++;
+    if(f.flags.indexOf("double extension")>=0) doubles++;
+  });
+  var trackers=[], trackerSeen={};
+  function addTracker(t){ t=(t||"").trim(); if(t&&!trackerSeen[t]){ trackerSeen[t]=true; trackers.push(t); } }
+  addTracker(nodeText(root.value["announce"]));
+  var tiers=root.value["announce-list"];
+  if(tiers&&tiers.type==="list") tiers.value.forEach(function(tier){
+    if(tier.type==="list") tier.value.forEach(function(t){ addTracker(nodeText(t)); });
+    else addTracker(nodeText(tier));
+  });
+  var webSeeds=[];
+  var urlList=root.value["url-list"];
+  if(urlList){
+    if(urlList.type==="list") urlList.value.forEach(function(u){ var s=nodeText(u); if(s) webSeeds.push(s); });
+    else if(nodeText(urlList)) webSeeds.push(nodeText(urlList));
+  }
+  var expectedPieces=(pieceLength&&total>0)?Math.ceil(total/pieceLength):0;
+  var pieceCount=piecesBytes/20;
+  if(!name) warnings.push("The torrent has no name in its manifest.");
+  if(!trackers.length) warnings.push("No trackers listed. Your client must find peers through DHT and peer exchange only.");
+  if(isPrivate) warnings.push("Private torrent: DHT and peer exchange are off, so it only works inside its own tracker community.");
+  if(programs) warnings.push(programs+" program file"+(programs>1?"s":"")+" inside (exe, apk, bat or similar). Make sure a program is what you expected to download.");
+  if(doubles) warnings.push(doubles+" file"+(doubles>1?"s use":" uses")+" a double extension like movie.mp4.exe, a classic disguise trick.");
+  if(unsafe) warnings.push(unsafe+" file path"+(unsafe>1?"s look":" looks")+" unsafe (../ or absolute). Old clients could write outside the download folder.");
+  if(dupes) warnings.push(dupes+" duplicate file path"+(dupes>1?"s":"")+" in the manifest.");
+  if(zeroByte) warnings.push(zeroByte+" zero-byte file"+(zeroByte>1?"s":"")+" in the list.");
+  if(pieceLength&&total>0&&piecesBytes%20!==0) warnings.push("The pieces data is not a whole number of SHA-1 hashes. The file may be damaged.");
+  else if(pieceLength&&total>0&&pieceCount!==expectedPieces) warnings.push("Piece count does not match the total size ("+pieceCount+" hashes for "+expectedPieces+" expected pieces). The file may be damaged or edited.");
+  if(parsed.trailing>0) warnings.push(parsed.trailing+" extra bytes after the torrent data. Harmless in most clients, but unusual.");
+  var extCounts={};
+  files.forEach(function(f){ if(f.ext) extCounts[f.ext]=(extCounts[f.ext]||0)+1; });
+  var largest=files.slice().sort(function(a,b){return b.size-a.size;})[0]||null;
+  var verdict="Looks clean", level="good";
+  if(unsafe||doubles||(!name&&!files.length)){ verdict="Be careful"; level="bad"; }
+  else if(warnings.length){ verdict="Check warnings"; level="warn"; }
+  return {
+    name:name||"(no name)", files:files, totalSize:total, fileCount:files.length,
+    pieceLength:pieceLength, pieceCount:pieceCount, expectedPieces:expectedPieces,
+    isPrivate:isPrivate, metaVersion:metaVersion, trackers:trackers, webSeeds:webSeeds,
+    createdBy:nodeText(root.value["created by"]), comment:nodeText(root.value["comment"]),
+    encoding:nodeText(root.value["encoding"]),
+    creationDate:nodeInt(root.value["creation date"]),
+    source:nodeText(iv["source"]),
+    warnings:warnings, verdict:verdict, level:level,
+    programs:programs, extCounts:extCounts, largest:largest,
+    infoRaw:bytes.slice(info.start,info.end)
+  };
+}
+function formatBytes(n){
+  if(n===null||n===undefined||isNaN(n)) return "unknown";
+  if(n<1024) return n+" B";
+  var units=["KB","MB","GB","TB"], v=n;
+  for(var i=0;i<units.length;i++){ v=v/1024; if(v<1024||i===units.length-1) return (v>=100?v.toFixed(0):v.toFixed(2).replace(/0+$/,"").replace(/\.$/,""))+" "+units[i]; }
+  return n+" B";
+}
+function magnetLink(infoHashHex,name,trackers){
+  var m="magnet:?xt=urn:btih:"+infoHashHex;
+  if(name) m+="&dn="+encodeURIComponent(name);
+  (trackers||[]).forEach(function(t){ m+="&tr="+encodeURIComponent(t); });
+  return m;
+}
+function base32ToHex(s){
+  var alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", bits=0, value=0, out="";
+  s=s.toUpperCase().replace(/=+$/,"");
+  for(var i=0;i<s.length;i++){
+    var idx=alphabet.indexOf(s.charAt(i));
+    if(idx<0) return "";
+    value=(value<<5)|idx; bits+=5;
+    if(bits>=8){ out+=((value>>>(bits-8))&255).toString(16).padStart(2,"0"); bits-=8; }
+  }
+  return out;
+}
+function parseMagnet(text){
+  text=(text||"").trim();
+  if(text.indexOf("magnet:?")!==0) throw new Error("That does not start with magnet:? so it is not a magnet link.");
+  var params={};
+  text.slice(8).split("&").forEach(function(pair){
+    var eq=pair.indexOf("=");
+    if(eq<0) return;
+    var k=pair.slice(0,eq), v=pair.slice(eq+1);
+    try{ v=decodeURIComponent(v.replace(/\+/g," ")); }catch(e){}
+    if(!params[k]) params[k]=[];
+    params[k].push(v);
+  });
+  var xt=(params["xt"]||[])[0]||"";
+  var hash="", hashType="";
+  var m=xt.match(/^urn:btih:([a-fA-F0-9]{40})$/);
+  if(m){ hash=m[1].toLowerCase(); hashType="SHA-1 (v1)"; }
+  else{
+    m=xt.match(/^urn:btih:([a-zA-Z2-7]{32})$/);
+    if(m){ hash=base32ToHex(m[1]); hashType="SHA-1 (v1, base32)"; }
+    else{
+      m=xt.match(/^urn:btmh:1220([a-fA-F0-9]{64})$/);
+      if(m){ hash=m[1].toLowerCase(); hashType="SHA-256 (v2)"; }
+    }
+  }
+  if(!hash) throw new Error("No readable info hash (xt=urn:btih:...) found in that magnet link.");
+  return {infoHash:hash,hashType:hashType,name:(params["dn"]||[])[0]||"",trackers:params["tr"]||[],exactLength:(params["xl"]||[])[0]||""};
+}
+function csvEscape(v){
+  v=String(v===null||v===undefined?"":v);
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function fileListCsv(files){
+  var lines=["path,size_bytes,size,flags"];
+  files.forEach(function(f){ lines.push([csvEscape(f.path),f.size,csvEscape(formatBytes(f.size)),csvEscape((f.flags||[]).join("; "))].join(",")); });
+  return lines.join("\n");
+}
+function reportText(r,infoHash,magnet){
+  var lines=[];
+  lines.push("Torrent inspection: "+r.name);
+  lines.push("Verdict: "+r.verdict);
+  lines.push("Files: "+r.fileCount+" | Total size: "+formatBytes(r.totalSize));
+  if(infoHash) lines.push("Info hash: "+infoHash);
+  lines.push("Trackers: "+r.trackers.length+(r.isPrivate?" | Private torrent":""));
+  if(r.largest) lines.push("Largest file: "+r.largest.path+" ("+formatBytes(r.largest.size)+")");
+  if(r.warnings.length){ lines.push("Warnings:"); r.warnings.forEach(function(w){ lines.push("- "+w); }); }
+  if(magnet) lines.push("Magnet: "+magnet);
+  lines.push("Checked free with DTZ Torrent File Inspector Studio. The file was never uploaded.");
+  return lines.join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(x){ return x&&typeof x.name==="string"; }).slice(0,10).map(function(x){
+    return {name:x.name.slice(0,120),size:Number(x.size)||0,files:Number(x.files)||0,when:Number(x.when)||0};
+  });
+}
+function bencodeEncode(value){
+  var enc=new TextEncoder(), chunks=[];
+  function pushBytes(b){ chunks.push(b); }
+  function pushText(s){ chunks.push(enc.encode(s)); }
+  function walk(v){
+    if(typeof v==="number"){ pushText("i"+Math.floor(v)+"e"); }
+    else if(typeof v==="string"){ var b=enc.encode(v); pushText(b.length+":"); pushBytes(b); }
+    else if(v instanceof Uint8Array){ pushText(v.length+":"); pushBytes(v); }
+    else if(Array.isArray(v)){ pushText("l"); v.forEach(walk); pushText("e"); }
+    else{ pushText("d"); Object.keys(v).sort().forEach(function(k){ walk(k); walk(v[k]); }); pushText("e"); }
+  }
+  walk(value);
+  var total=0; chunks.forEach(function(c){ total+=c.length; });
+  var out=new Uint8Array(total), off=0;
+  chunks.forEach(function(c){ out.set(c,off); off+=c.length; });
+  return out;
+}
+function makeSampleTorrent(){
+  var pieceLength=262144;
+  var files=[
+    {length:734003200,path:["dtz-rescue-kit.iso"]},
+    {length:48213,path:["README.txt"]},
+    {length:1048576,path:["tools","usb-writer.exe"]},
+    {length:2097152,path:["docs","user-guide.pdf"]}
+  ];
+  var total=0; files.forEach(function(f){ total+=f.length; });
+  var pieceCount=Math.ceil(total/pieceLength);
+  var pieces=new Uint8Array(pieceCount*20);
+  for(var i=0;i<pieces.length;i++) pieces[i]=(i*37+11)%256;
+  return bencodeEncode({
+    announce:"udp://tracker.example.invalid:6969/announce",
+    "announce-list":[["udp://tracker.example.invalid:6969/announce"],["https://tracker2.example.invalid/announce"]],
+    comment:"Fictional sample made by Dark Tech Zone. Not a real download.",
+    "created by":"DTZ Torrent Inspector Studio sample",
+    "creation date":1766966400,
+    encoding:"UTF-8",
+    info:{
+      name:"Dark Tech Zone Rescue Kit (sample)",
+      "piece length":pieceLength,
+      pieces:pieces,
+      files:files
+    }
+  });
+}
+//CORE END
+
+var current=null, currentHash="", currentMagnet="", toastTimer=null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+function loadRecent(){
+  try{ return sanitizeRecent(JSON.parse(localStorage.getItem("dtz-torrent-recent")||"[]")); }catch(e){ return []; }
+}
+function saveRecent(entry){
+  var list=loadRecent().filter(function(x){ return x.name!==entry.name; });
+  list.unshift(entry);
+  try{ localStorage.setItem("dtz-torrent-recent",JSON.stringify(sanitizeRecent(list))); }catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=loadRecent(), ul=$("recentList");
+  ul.innerHTML=list.length?list.map(function(x){
+    return "<li><b>"+esc(x.name)+"</b><br>"+x.files+" files, "+esc(formatBytes(x.size))+"</li>";
+  }).join(""):"<li class='note'>Nothing checked yet.</li>";
+}
+function sha1Hex(bytes){
+  return crypto.subtle.digest("SHA-1",bytes).then(function(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  });
+}
+function renderFiles(){
+  if(!current) return;
+  var q=$("searchInput").value.trim().toLowerCase();
+  var sort=$("sortSelect").value;
+  var files=current.files.filter(function(f){ return !q||f.path.toLowerCase().indexOf(q)>=0; });
+  files=files.slice().sort(function(a,b){
+    if(sort==="name") return a.path.localeCompare(b.path);
+    if(sort==="size-asc") return a.size-b.size;
+    return b.size-a.size;
+  });
+  var shown=files.slice(0,300);
+  var html="<table><thead><tr><th>File inside</th><th style='text-align:right'>Size</th></tr></thead><tbody>";
+  shown.forEach(function(f){
+    var tags=(f.flags||[]).map(function(fl){ return "<span class='tag'>"+esc(fl)+"</span>"; }).join("");
+    html+="<tr><td class='path'>"+esc(f.path)+tags+"</td><td class='size'>"+esc(formatBytes(f.size))+"</td></tr>";
+  });
+  html+="</tbody></table>";
+  if(files.length>shown.length) html+="<p class='note'>Showing first 300 of "+files.length+" matching files. Search to narrow the list, or download the CSV for all of them.</p>";
+  if(!files.length) html="<p class='note'>No files match that search.</p>";
+  $("fileTable").innerHTML=html;
+}
+function showReport(r,hash,magnet){
+  current=r; currentHash=hash||""; currentMagnet=magnet||"";
+  $("resultSub").textContent="Read in your browser. Nothing was uploaded and nothing was downloaded.";
+  var extList=Object.keys(r.extCounts).sort(function(a,b){ return r.extCounts[b]-r.extCounts[a]; }).slice(0,6)
+    .map(function(e){ return "."+e+" x"+r.extCounts[e]; }).join(", ");
+  var html="<div class='verdict"+(r.level==="warn"?" warn":r.level==="bad"?" bad":"")+"'>"+esc(r.verdict)+"</div>";
+  html+="<p class='kv'><b>Name:</b> "+esc(r.name)+"</p>";
+  html+="<div class='stats'>"
+    +"<div class='stat'><b>"+r.fileCount+"</b><span>files inside</span></div>"
+    +"<div class='stat'><b>"+esc(formatBytes(r.totalSize))+"</b><span>total download size</span></div>"
+    +"<div class='stat'><b>"+r.trackers.length+"</b><span>trackers</span></div>"
+    +"<div class='stat'><b>"+(r.pieceLength?esc(formatBytes(r.pieceLength)):"unknown")+"</b><span>piece size, "+r.pieceCount+" pieces</span></div>"
+    +"</div>";
+  if(hash) html+="<p class='kv'><b>Info hash:</b> <span class='mono'>"+esc(hash)+"</span></p>";
+  if(extList) html+="<p class='kv'><b>File types:</b> "+esc(extList)+"</p>";
+  if(r.largest) html+="<p class='kv'><b>Largest file:</b> "+esc(r.largest.path)+" ("+esc(formatBytes(r.largest.size))+")</p>";
+  if(r.isPrivate) html+="<p class='kv'><b>Private:</b> yes, DHT and peer exchange are off.</p>";
+  if(r.createdBy) html+="<p class='kv'><b>Created by:</b> "+esc(r.createdBy)+"</p>";
+  if(r.creationDate) html+="<p class='kv'><b>Created on:</b> "+esc(new Date(r.creationDate*1000).toLocaleDateString())+"</p>";
+  if(r.comment) html+="<p class='kv'><b>Comment:</b> "+esc(r.comment)+"</p>";
+  if(r.trackers.length){
+    html+="<p class='kv'><b>Trackers:</b></p><ul class='warnlist'>"
+      +r.trackers.slice(0,12).map(function(t){ return "<li class='mono'>"+esc(t)+"</li>"; }).join("")+"</ul>";
+    if(r.trackers.length>12) html+="<p class='note'>And "+(r.trackers.length-12)+" more trackers in the magnet link and JSON report.</p>";
+  }
+  if(r.webSeeds.length) html+="<p class='kv'><b>Web seeds:</b> "+r.webSeeds.length+" direct download source"+(r.webSeeds.length>1?"s":"")+" listed.</p>";
+  if(r.warnings.length){
+    html+="<p class='kv'><b>Warnings:</b></p><ul class='warnlist'>"
+      +r.warnings.map(function(w){ return "<li>"+esc(w)+"</li>"; }).join("")+"</ul>";
+  } else {
+    html+="<p class='kv'>No warnings. The manifest matches its own size and piece data.</p>";
+  }
+  if(magnet) html+="<label for='magnetOut'>Magnet link for this torrent</label><textarea id='magnetOut' readonly>"+esc(magnet)+"</textarea>";
+  $("report").innerHTML=html;
+  $("fileTools").hidden=false;
+  $("actionRow").hidden=false;
+  renderFiles();
+}
+function inspectBytes(bytes,label){
+  var r;
+  try{ r=analyzeTorrent(bytes); }
+  catch(e){
+    current=null;
+    $("resultSub").textContent="That file could not be read as a torrent.";
+    $("report").innerHTML="<div class='verdict bad'>Not a torrent</div><p class='kv'>"+esc(e.message)+"</p><p class='note'>Check that you picked the small .torrent manifest file, not the downloaded content itself and not a magnet link saved as text.</p>";
+    $("fileTable").innerHTML=""; $("fileTools").hidden=true; $("actionRow").hidden=true;
+    return;
+  }
+  sha1Hex(r.infoRaw).then(function(hash){
+    showReport(r,hash,magnetLink(hash,r.name,r.trackers));
+    saveRecent({name:r.name,size:r.totalSize,files:r.fileCount,when:Date.now()});
+    toast(label||"Torrent inspected");
+  }).catch(function(){
+    showReport(r,"","");
+    toast("Torrent inspected. Info hash needs a secure page.");
+  });
+}
+function inspectFile(file){
+  if(!file) return;
+  if(file.size>20*1024*1024){ toast("That file is over 20 MB. A .torrent manifest is normally a few KB."); return; }
+  file.arrayBuffer().then(function(buf){ inspectBytes(new Uint8Array(buf),"Torrent inspected"); })
+    .catch(function(){ toast("Could not read that file."); });
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+}
+function slug(s){ return (s||"torrent").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"torrent"; }
+function copyText(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(msg); }).catch(function(){ toast("Copy failed. Select the text and copy it by hand."); });
+  } else toast("Copy is not available in this browser.");
+}
+
+var drop=$("drop"), fileInput=$("fileInput");
+drop.addEventListener("click",function(){ fileInput.click(); });
+drop.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop",function(e){ inspectFile(e.dataTransfer.files&&e.dataTransfer.files[0]); });
+fileInput.addEventListener("change",function(){ inspectFile(fileInput.files[0]); fileInput.value=""; });
+document.addEventListener("paste",function(e){
+  var f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];
+  if(f) inspectFile(f);
+});
+$("sampleBtn").addEventListener("click",function(){ inspectBytes(makeSampleTorrent(),"Sample torrent inspected"); });
+$("clearBtn").addEventListener("click",function(){
+  current=null; currentHash=""; currentMagnet="";
+  $("report").innerHTML=""; $("fileTable").innerHTML="";
+  $("fileTools").hidden=true; $("actionRow").hidden=true;
+  $("resultSub").textContent="No torrent opened yet. Try the sample to see a full report.";
+  $("magnetInput").value="";
+});
+$("magnetBtn").addEventListener("click",function(){
+  var m;
+  try{ m=parseMagnet($("magnetInput").value); }
+  catch(e){ toast(e.message); return; }
+  current=null; currentHash=m.infoHash; currentMagnet=$("magnetInput").value.trim();
+  $("resultSub").textContent="Magnet link read in your browser. Nothing was contacted or downloaded.";
+  var html="<div class='verdict warn'>Magnet only</div>";
+  html+="<p class='kv'><b>Name in link:</b> "+esc(m.name||"(none)")+"</p>";
+  html+="<p class='kv'><b>Info hash:</b> <span class='mono'>"+esc(m.infoHash)+"</span> ("+esc(m.hashType)+")</p>";
+  if(m.exactLength) html+="<p class='kv'><b>Exact size in link:</b> "+esc(formatBytes(Number(m.exactLength)))+"</p>";
+  html+="<p class='kv'><b>Trackers in link:</b> "+m.trackers.length+"</p>";
+  if(m.trackers.length) html+="<ul class='warnlist'>"+m.trackers.map(function(t){ return "<li class='mono'>"+esc(t)+"</li>"; }).join("")+"</ul>";
+  html+="<p class='note'>The file list is not inside a magnet link. To inspect the files before downloading, get the .torrent file for this hash and open it above.</p>";
+  $("report").innerHTML=html;
+  $("fileTable").innerHTML=""; $("fileTools").hidden=true; $("actionRow").hidden=false;
+  toast("Magnet link read");
+});
+$("searchInput").addEventListener("input",renderFiles);
+$("sortSelect").addEventListener("change",renderFiles);
+$("copyMagnetBtn").addEventListener("click",function(){
+  if(currentMagnet) copyText(currentMagnet,"Magnet link copied");
+  else toast("No magnet link for this report yet.");
+});
+$("copyReportBtn").addEventListener("click",function(){
+  if(current) copyText(reportText(current,currentHash,currentMagnet),"Report copied");
+  else if(currentHash) copyText("Magnet info hash: "+currentHash+"\n"+currentMagnet,"Magnet details copied");
+});
+$("csvBtn").addEventListener("click",function(){
+  if(!current){ toast("Open a .torrent file first for a file list."); return; }
+  download(slug(current.name)+"-files.csv",fileListCsv(current.files),"text/csv");
+  toast("File list CSV downloaded");
+});
+$("jsonBtn").addEventListener("click",function(){
+  if(!current){ toast("Open a .torrent file first for a full report."); return; }
+  var copy={name:current.name,verdict:current.verdict,infoHash:currentHash,magnet:currentMagnet,
+    totalSize:current.totalSize,fileCount:current.fileCount,pieceLength:current.pieceLength,
+    pieceCount:current.pieceCount,isPrivate:current.isPrivate,trackers:current.trackers,
+    webSeeds:current.webSeeds,warnings:current.warnings,files:current.files};
+  download(slug(current.name)+"-report.json",JSON.stringify(copy,null,2),"application/json");
+  toast("Report JSON downloaded");
+});
+$("waBtn").addEventListener("click",function(){
+  var text=current?reportText(current,currentHash,currentMagnet):("Magnet info hash: "+currentHash);
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+});
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){ clearArmed=true; this.textContent="Tap again to clear"; setTimeout(function(){ clearArmed=false; $("clearRecentBtn").textContent="Clear recent checks"; },3000); return; }
+  try{ localStorage.removeItem("dtz-torrent-recent"); }catch(e){}
+  clearArmed=false; this.textContent="Clear recent checks"; renderRecent(); toast("Recent checks cleared");
+});
+renderRecent();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

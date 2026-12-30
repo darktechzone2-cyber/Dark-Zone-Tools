@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free File Type Checker - What Is This File Really? | Dark Tech Zone</title>
+<meta name="description" content="Free online file type checker. Drop any file and see its real type from its magic bytes, catch renamed or disguised files like an EXE hiding as a PDF, and check ZIP files for APK or DOCX inside. No upload, no account.">
+<link rel="canonical" href="https://www.darktechzon.site/file-type-checker-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free File Type Checker - What Is This File Really? | Dark Tech Zone">
+<meta property="og:description" content="Drop a file and see its real type from its first bytes. Catch an EXE renamed as a PDF before you open it. 100% free, no upload, no account.">
+<meta property="og:url" content="https://www.darktechzon.site/file-type-checker-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ File Type Checker Studio","url":"https://www.darktechzon.site/file-type-checker-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Identify the real type of any file from its magic bytes and catch renamed or disguised files, free in your browser. No upload, no account."}
+</script>
+<style>
+/* Hallmark v2.0.0 | genre: modern-minimal | theme: evidence-desk (cool slate paper, ink, signal teal) | shape: workbench | signature: verdict stamp on every file card | waive: splash colours live in shared DTZ snippet */
+:root{
+  --paper:#eef1f4; --surface:#fbfcfd; --surface-2:#e3e9ee; --ink:#17222c; --muted:#55636f;
+  --line:#c9d4dd; --accent:#0b6e5d; --accent-ink:#f2fbf8; --good:#1e7a46; --warn:#9a6206; --bad:#b42318;
+  --good-bg:#e6f4ec; --warn-bg:#faf0da; --bad-bg:#fbe9e7; --mono-bg:#17222c; --mono-ink:#cfe8dd;
+  --font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --radius:14px; --radius-s:9px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;padding:10px 0 18px}
+header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;font-size:1.05rem}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+h1{text-wrap:balance;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.12;margin:8px 0 8px;overflow-wrap:break-word;min-width:0}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:1.05rem;margin:0 0 12px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px 14px;text-align:center;color:var(--muted);background:var(--surface)}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.drop strong{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;font-weight:650;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;transition:opacity .15s ease,transform .15s ease}
+button:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.verdict{font-size:1.02rem;font-weight:700;margin:0 0 6px}
+.muted{color:var(--muted);font-size:.9rem}
+.file{border:1px solid var(--line);border-radius:var(--radius-s);padding:14px;margin:0 0 12px;background:var(--surface)}
+.file h3{margin:0 0 4px;font-size:1rem;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:.78rem;font-weight:750;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.info{background:var(--surface-2);color:var(--ink)}
+.hex{font-family:var(--font-mono);font-size:.78rem;background:var(--mono-bg);color:var(--mono-ink);border-radius:var(--radius-s);padding:10px 12px;overflow-x:auto;white-space:pre;margin:10px 0}
+.warnline{color:var(--bad);font-weight:650;font-size:.92rem;margin:4px 0}
+.noteline{color:var(--warn);font-weight:600;font-size:.92rem;margin:4px 0}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.recent{font-size:.88rem;color:var(--muted)}
+.recent div{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:.88rem;margin-top:28px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>What is this file, really?</h1>
+<p class="lede">A file name can lie. Drop any file here and this checker reads its first bytes, the magic signature every real format starts with, and tells you what it actually is. An EXE renamed to invoice.pdf gets caught before you open it. Files never leave your phone or computer.</p>
+
+<div class="grid">
+<section class="card">
+<h2>Check a file</h2>
+<div class="drop" id="dropZone">
+<p><strong>Drop files here</strong><br>or paste a copied file, or choose below. You can check many at once.</p>
+<div class="row" style="justify-content:center">
+<button class="primary" id="chooseBtn" type="button">Choose files</button>
+<input type="file" id="fileInput" multiple hidden>
+</div>
+</div>
+<p class="muted" style="margin-top:14px">No file handy? Try a sample. One of them is lying about its name.</p>
+<div class="row">
+<button type="button" data-sample="photo">photo.png</button>
+<button type="button" data-sample="invoice">invoice.pdf</button>
+<button type="button" data-sample="song">song.mp3</button>
+<button type="button" data-sample="app">game.apk</button>
+<button type="button" data-sample="notes">notes.txt</button>
+</div>
+<div class="row" style="margin-top:16px">
+<button type="button" id="copyBtn">Copy report</button>
+<button type="button" id="waBtn">WhatsApp report</button>
+<button type="button" id="dlBtn">Download report</button>
+<button type="button" id="clearBtn">Clear results</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Verdict</h2>
+<p class="verdict" id="verdict">Nothing checked yet.</p>
+<p class="muted" id="verdictSub">Drop a file or tap a sample. The real type, the name it claims, and a plain verdict appear here.</p>
+<div id="results"></div>
+</section>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<section class="card">
+<h2>How the check works</h2>
+<ul class="tight">
+<li>Every real format starts with fixed bytes: PNG, PDF, ZIP, MP3 and the rest each have their own signature.</li>
+<li>ZIP-based files get opened up: an APK, DOCX, XLSX, PPTX, EPUB or JAR is recognised by what is inside, not by its name.</li>
+<li>The claimed extension is compared with the real type. A mismatch, a double extension like photo.jpg.exe, or a hidden program gets flagged.</li>
+<li>Only the first bytes and the ZIP index are read. Nothing is uploaded, and the file is never run.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Recent checks on this device</h2>
+<div class="recent" id="recentList"><div>No checks saved yet. Only the file name, real type and verdict are kept, never the file.</div></div>
+<div class="row" style="margin-top:12px"><button type="button" id="clearRecentBtn">Clear recent</button></div>
+<h2 style="margin-top:20px">Honest limits</h2>
+<ul class="tight">
+<li>This identifies the format, it is not an antivirus. A real PDF can still carry a bad link, and a real APK can still be a bad app.</li>
+<li>Plain text, scripts and some rare formats have no signature, so they are judged by their content and marked as a best guess.</li>
+<li>A correct match means the name is honest, not that the sender is.</li>
+</ul>
+</section>
+</div>
+
+<footer>DTZ File Type Checker Studio by Dark Tech Zone. Free forever, no upload, no account, no watermark. More free tools at darktechzon.site.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script id="core">
+"use strict";
+function $(id){return document.getElementById(id);}
+function starts(b,arr,off){off=off||0;if(b.length<off+arr.length)return false;for(var i=0;i<arr.length;i++)if(b[off+i]!==arr[i])return false;return true;}
+function ascii(b,off,len){var s="";for(var i=0;i<len&&off+i<b.length;i++)s+=String.fromCharCode(b[off+i]);return s;}
+function hexDump(b,n){n=Math.min(n||32,b.length);var parts=[];for(var i=0;i<n;i++)parts.push(("0"+b[i].toString(16)).slice(-2).toUpperCase());return parts.join(" ");}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(n<10240?1:0).replace(/\.0$/,"")+" KB";if(n<1073741824)return (n/1048576).toFixed(1)+" MB";return (n/1073741824).toFixed(2)+" GB";}
+function extOf(name){var m=/\.([A-Za-z0-9]{1,10})$/.exec(String(name||"").trim());return m?m[1].toLowerCase():"";}
+function doubleExt(name){var parts=String(name||"").toLowerCase().split(".");if(parts.length<3)return "";var mid=parts[parts.length-2],last=parts[parts.length-1];var doc=["pdf","jpg","jpeg","png","gif","doc","docx","xls","xlsx","txt","mp3","mp4","zip"];var run=["exe","scr","bat","cmd","com","msi","apk","jar","vbs","js","ps1","sh"];return (doc.indexOf(mid)>=0&&run.indexOf(last)>=0)?mid+"."+last:"";}
+/* Read entry names from a ZIP central directory (falls back to local headers). */
+function zipEntries(b,base){base=base||0;
+  var names=[],i;
+  var eocd=-1;
+  for(i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(b[i]===0x50&&b[i+1]===0x4b&&b[i+2]===0x05&&b[i+3]===0x06){eocd=i;break;}}
+  if(eocd>=0){
+    var count=b[eocd+10]|(b[eocd+11]<<8);
+    var cd=(b[eocd+16]|(b[eocd+17]<<8)|(b[eocd+18]<<16)|(b[eocd+19]<<24))>>>0;
+    var p=cd-base;
+    for(var k=0;k<count&&p+46<=b.length;k++){
+      if(!(b[p]===0x50&&b[p+1]===0x4b&&b[p+2]===0x01&&b[p+3]===0x02))break;
+      var nl=b[p+28]|(b[p+29]<<8),el=b[p+30]|(b[p+31]<<8),cl=b[p+32]|(b[p+33]<<8);
+      names.push(ascii(b,p+46,nl));
+      p+=46+nl+el+cl;
+    }
+    if(names.length)return names;
+  }
+  p=0;
+  while(p+30<=b.length&&names.length<500){
+    if(!(b[p]===0x50&&b[p+1]===0x4b&&b[p+2]===0x03&&b[p+3]===0x04))break;
+    var nl2=b[p+26]|(b[p+27]<<8),el2=b[p+28]|(b[p+29]<<8);
+    var csize=(b[p+18]|(b[p+19]<<8)|(b[p+20]<<16)|(b[p+21]<<24))>>>0;
+    names.push(ascii(b,p+30,nl2));
+    if(csize===0&&names.length>1)break;
+    p+=30+nl2+el2+csize;
+  }
+  return names;
+}
+function T(id,label,exts,mime,category,risk,detail){return{id:id,label:label,exts:exts,mime:mime,category:category,risk:risk||"normal",detail:detail||""};}
+function detectType(b,zipNames){
+  if(!b||b.length===0)return T("empty","Empty file (0 bytes)",[],"","empty","normal","There is nothing inside this file.");
+  if(starts(b,[0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]))return T("png","PNG image",["png"],"image/png","image");
+  if(starts(b,[0xff,0xd8,0xff]))return T("jpeg","JPEG image",["jpg","jpeg","jfif"],"image/jpeg","image");
+  if(ascii(b,0,6)==="GIF87a"||ascii(b,0,6)==="GIF89a")return T("gif","GIF image",["gif"],"image/gif","image");
+  if(ascii(b,0,4)==="RIFF"&&ascii(b,8,4)==="WEBP")return T("webp","WebP image",["webp"],"image/webp","image");
+  if(ascii(b,0,4)==="RIFF"&&ascii(b,8,4)==="WAVE")return T("wav","WAV audio",["wav"],"audio/wav","audio");
+  if(ascii(b,0,4)==="RIFF"&&ascii(b,8,4)==="AVI ")return T("avi","AVI video",["avi"],"video/x-msvideo","video");
+  if(starts(b,[0x42,0x4d]))return T("bmp","BMP image",["bmp"],"image/bmp","image");
+  if(starts(b,[0,0,1,0]))return T("ico","ICO icon",["ico"],"image/x-icon","image");
+  if(ascii(b,0,5)==="%PDF-")return T("pdf","PDF document",["pdf"],"application/pdf","document");
+  if(starts(b,[0x50,0x4b,0x03,0x04])||starts(b,[0x50,0x4b,0x05,0x06])||starts(b,[0x50,0x4b,0x07,0x08])){
+    var names=zipNames||zipEntries(b),joined="\n"+names.join("\n")+"\n";
+    if(joined.indexOf("\nAndroidManifest.xml\n")>=0)return T("apk","Android app (APK)",["apk"],"application/vnd.android.package-archive","app","program","A ZIP package with AndroidManifest.xml inside: this installs an Android app.");
+    if(joined.indexOf("\nword/document.xml\n")>=0)return T("docx","Word document (DOCX)",["docx"],"application/vnd.openxmlformats-officedocument.wordprocessingml.document","document");
+    if(joined.indexOf("\nxl/workbook.xml\n")>=0)return T("xlsx","Excel spreadsheet (XLSX)",["xlsx"],"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","document");
+    if(joined.indexOf("\nppt/presentation.xml\n")>=0)return T("pptx","PowerPoint presentation (PPTX)",["pptx"],"application/vnd.openxmlformats-officedocument.presentationml.presentation","document");
+    if(names[0]==="mimetype")return T("epub","EPUB ebook",["epub"],"application/epub+zip","document");
+    if(joined.indexOf("\nMETA-INF/MANIFEST.MF\n")>=0)return T("jar","Java program (JAR)",["jar"],"application/java-archive","program","program","A ZIP package with a Java manifest inside: this runs as a program.");
+    return T("zip","ZIP archive",["zip"],"application/zip","archive","normal",names.length?("Contains "+names.length+" file"+(names.length===1?"":"s")+": "+names.slice(0,5).join(", ")+(names.length>5?", and more":"")+"."):"");
+  }
+  if(starts(b,[0x52,0x61,0x72,0x21,0x1a,0x07]))return T("rar","RAR archive",["rar"],"application/vnd.rar","archive");
+  if(starts(b,[0x37,0x7a,0xbc,0xaf,0x27,0x1c]))return T("7z","7-Zip archive",["7z"],"application/x-7z-compressed","archive");
+  if(starts(b,[0x1f,0x8b]))return T("gz","GZIP archive",["gz","tgz"],"application/gzip","archive");
+  if(ascii(b,257,5)==="ustar")return T("tar","TAR archive",["tar"],"application/x-tar","archive");
+  if(starts(b,[0x4d,0x5a]))return T("exe","Windows program (EXE/DLL)",["exe","dll","scr","com","sys"],"application/x-msdownload","program","program","Starts with the MZ header of a Windows program. Opening it runs code.");
+  if(starts(b,[0x7f,0x45,0x4c,0x46]))return T("elf","Linux program (ELF)",["elf","so","bin"],"application/x-executable","program","program","A Linux executable binary.");
+  if(starts(b,[0x64,0x65,0x78,0x0a]))return T("dex","Android code (DEX)",["dex"],"application/octet-stream","program","program","Compiled Android app code.");
+  if(starts(b,[0xca,0xfe,0xba,0xbe]))return T("class","Java class file",["class"],"application/java-vm","program","program","Compiled Java code.");
+  if(starts(b,[0x00,0x61,0x73,0x6d]))return T("wasm","WebAssembly module",["wasm"],"application/wasm","program","program","Compiled code that runs in a browser or app.");
+  if(ascii(b,0,3)==="ID3"||starts(b,[0xff,0xfb])||starts(b,[0xff,0xf3])||starts(b,[0xff,0xf2]))return T("mp3","MP3 audio",["mp3"],"audio/mpeg","audio");
+  if(ascii(b,0,4)==="OggS")return T("ogg","OGG media",["ogg","oga","ogv","opus"],"audio/ogg","audio");
+  if(ascii(b,0,4)==="fLaC")return T("flac","FLAC audio",["flac"],"audio/flac","audio");
+  if(ascii(b,4,4)==="ftyp"){
+    var brand=ascii(b,8,4);
+    if(brand.indexOf("M4A")===0||brand.indexOf("M4B")===0)return T("m4a","M4A audio",["m4a","m4b"],"audio/mp4","audio");
+    if(brand.indexOf("qt")===0)return T("mov","QuickTime video (MOV)",["mov"],"video/quicktime","video");
+    if(brand.indexOf("3gp")===0)return T("3gp","3GP video",["3gp"],"video/3gpp","video");
+    return T("mp4","MP4 video",["mp4","m4v"],"video/mp4","video","normal","MP4 family, brand "+brand.trim()+".");
+  }
+  if(starts(b,[0x1a,0x45,0xdf,0xa3]))return T("webm","WebM / MKV video",["webm","mkv"],"video/webm","video");
+  if(ascii(b,0,15)==="SQLite format 3")return T("sqlite","SQLite database",["db","sqlite","sqlite3"],"application/vnd.sqlite3","data");
+  if(starts(b,[0,1,0,0])||ascii(b,0,4)==="true"||ascii(b,0,4)==="OTTO")return T("ttf","Font file (TTF/OTF)",["ttf","otf"],"font/ttf","font");
+  if(ascii(b,0,4)==="wOFF")return T("woff","Web font (WOFF)",["woff"],"font/woff","font");
+  if(ascii(b,0,4)==="wOF2")return T("woff2","Web font (WOFF2)",["woff2"],"font/woff2","font");
+  /* text family: judge by content */
+  var head=ascii(b,0,Math.min(1024,b.length));
+  var printable=0;for(var i=0;i<Math.min(512,b.length);i++){var c=b[i];if(c===9||c===10||c===13||(c>=32&&c<127)||c>=128)printable++;}
+  var ratio=printable/Math.min(512,b.length);
+  if(ratio>0.92){
+    var trimmed=head.replace(/^\uFEFF/,"").replace(/^\s+/,"");
+    if(trimmed.indexOf("#!")===0)return T("script","Script file (shebang)",["sh","py","pl","rb"],"text/plain","program","program","Starts with a #! line: a script that runs commands.");
+    if(/^<svg[\s>]/i.test(trimmed)||(/^<\?xml/i.test(trimmed)&&/<svg[\s>]/i.test(head)))return T("svg","SVG image (text)",["svg"],"image/svg+xml","image","normal","An SVG is text, so it can also carry script. Only open SVGs from people you trust.");
+    if(/^<!doctype html/i.test(trimmed)||/^<html[\s>]/i.test(trimmed))return T("html","HTML web page",["html","htm"],"text/html","document","scriptable","A web page file. It can run JavaScript when opened in a browser.");
+    if(/^<\?xml/i.test(trimmed))return T("xml","XML document",["xml"],"application/xml","data");
+    if(trimmed[0]==="{"||trimmed[0]==="[")return T("json","JSON data (text)",["json"],"application/json","data");
+    return T("text","Plain text",["txt","md","csv","log","text"],"text/plain","document","normal","Readable text with no fixed signature. Best guess from content.");
+  }
+  return T("unknown","Unknown format",[""],"application/octet-stream","unknown","normal","No known signature in the first bytes. It may be encrypted, damaged, or a rare format.");
+}
+function analyze(name,bytes,size,zipNames){
+  var type=detectType(bytes,zipNames);
+  var ext=extOf(name),dbl=doubleExt(name);
+  var warnings=[],notes=[];
+  var match="unknown";
+  if(type.id==="empty"){match="empty";}
+  else if(!ext){match="noext";notes.push("The name has no extension, so nothing claims a type.");}
+  else if(type.exts.indexOf(ext)>=0){match="match";}
+  else if(type.id==="unknown"||type.id==="text"){match="guess";notes.push("No fixed signature to compare against the ."+ext+" name.");}
+  else{match="mismatch";}
+  if(dbl)warnings.push("Double extension "+dbl+": a document name hiding a program ending. Classic disguise.");
+  if(match==="mismatch"&&type.risk==="program")warnings.push("This is a program wearing a ."+ext+" name. Do not open it unless you fully trust the sender.");
+  else if(match==="mismatch")warnings.push("The name claims ."+ext+" but the content is "+type.label+". Renamed files deserve a question before opening.");
+  if(match==="match"&&type.risk==="program")notes.push("The name is honest, but this is a program. Only run apps from sources you trust.");
+  if(type.risk==="scriptable"&&match!=="mismatch")notes.push("Web page files can run script in your browser.");
+  var level="good",verdict="";
+  if(warnings.length){level="bad";verdict="Do not open yet: "+name+" is really "+type.label+".";}
+  else if(match==="match"){level="good";verdict=name+" is really "+type.label+". The name is honest.";}
+  else if(match==="empty"){level="warn";verdict=name+" is empty. Nothing to open.";}
+  else{level="warn";verdict=name+" looks like "+type.label+", but that is a best guess.";}
+  return{name:name,size:size,ext:ext,type:type,match:match,level:level,verdict:verdict,warnings:warnings,notes:notes,hex:hexDump(bytes,32)};
+}
+function reportText(results){
+  var lines=["DTZ File Type Checker report",""];
+  results.forEach(function(r){
+    lines.push(r.name+" ("+fmtBytes(r.size)+")");
+    lines.push("Real type: "+r.type.label+(r.type.mime?" ("+r.type.mime+")":""));
+    lines.push("Verdict: "+r.verdict);
+    r.warnings.forEach(function(w){lines.push("Warning: "+w);});
+    r.notes.forEach(function(w){lines.push("Note: "+w);});
+    lines.push("");
+  });
+  lines.push("Checked free at darktechzon.site/file-type-checker-studio/ - files never uploaded.");
+  return lines.join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(function(x){return x&&typeof x.name==="string"&&typeof x.label==="string";})
+    .map(function(x){return{name:String(x.name).slice(0,80),label:String(x.label).slice(0,60),level:["good","warn","bad"].indexOf(x.level)>=0?x.level:"warn",at:String(x.at||"").slice(0,10)};})
+    .slice(0,10);
+}
+/* Minimal stored-ZIP builder, used for the APK sample. */
+function crc32(b){var table=crc32.t;if(!table){table=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;table[n]=c>>>0;}}var crc=0xffffffff;for(var i=0;i<b.length;i++)crc=table[(crc^b[i])&255]^(crc>>>8);return (crc^0xffffffff)>>>0;}
+function makeZipStored(entries){
+  var out=[],central=[],offset=0;
+  function push(arr){for(var i=0;i<arr.length;i++)out.push(arr[i]&255);}
+  function u16(v){return[v&255,(v>>8)&255];}
+  function u32(v){return[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  function str(s){var a=[];for(var i=0;i<s.length;i++)a.push(s.charCodeAt(i)&255);return a;}
+  entries.forEach(function(e){
+    var name=str(e.name),data=e.data,crc=crc32(data),local=offset;
+    var head=[].concat([0x50,0x4b,0x03,0x04],u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),name);
+    push(head);push(data);offset+=head.length+data.length;
+    central.push([].concat([0x50,0x4b,0x01,0x02],u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(local),name));
+  });
+  var cdStart=offset,cdSize=0;
+  central.forEach(function(c){push(c);cdSize+=c.length;});
+  push([].concat([0x50,0x4b,0x05,0x06],u16(0),u16(0),u16(entries.length),u16(entries.length),u32(cdSize),u32(cdStart),u16(0)));
+  return new Uint8Array(out);
+}
+function sampleFile(kind){
+  function bytes(arr){return new Uint8Array(arr);}
+  function text(s){var a=[];for(var i=0;i<s.length;i++)a.push(s.charCodeAt(i)&255);return new Uint8Array(a);}
+  if(kind==="photo")return{name:"photo.png",data:bytes([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,0,0,0,13,0x49,0x48,0x44,0x52,0,0,0,1,0,0,0,1,8,6,0,0,0,31,21,196,137,0,0,0,10,0x49,0x44,0x41,0x54,120,156,99,0,1,0,0,5,0,1,13,10,45,180,0,0,0,0,0x49,0x45,0x4e,0x44,174,66,96,130])};
+  if(kind==="invoice")return{name:"invoice.pdf",data:bytes([0x4d,0x5a,0x90,0,3,0,0,0,4,0,0,0,255,255,0,0,184,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,0,0,0])};
+  if(kind==="song")return{name:"song.mp3",data:bytes([0x49,0x44,0x33,3,0,0,0,0,0,33,0x54,0x49,0x54,0x32,0,0,0,13,0,0,0,68,97,114,107,32,84,101,99,104,32,90,111,110,101,0])};
+  if(kind==="app")return{name:"game.apk",data:makeZipStored([{name:"AndroidManifest.xml",data:text("sample manifest")},{name:"classes.dex",data:bytes([0x64,0x65,0x78,0x0a,0x30,0x33,0x35,0])},{name:"res/icon.png",data:bytes([0x89,0x50,0x4e,0x47])}])};
+  return{name:"notes.txt",data:text("Dark Tech Zone notes\nLearn. Build. Secure.\nThis is a plain text sample.\n")};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={detectType:detectType,analyze:analyze,zipEntries:zipEntries,extOf:extOf,doubleExt:doubleExt,hexDump:hexDump,fmtBytes:fmtBytes,reportText:reportText,sanitizeRecent:sanitizeRecent,makeZipStored:makeZipStored,crc32:crc32,sampleFile:sampleFile};}
+</script>
+<script>
+(function(){
+var results=[];
+var recent=[];
+try{recent=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-filetype-recent")||"[]"));}catch(e){recent=[];}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pillFor(r){
+  if(r.level==="bad")return '<span class="pill bad">Disguised or renamed</span>';
+  if(r.match==="match")return '<span class="pill good">Name matches content</span>';
+  if(r.match==="empty")return '<span class="pill warn">Empty file</span>';
+  return '<span class="pill warn">Best guess</span>';
+}
+function render(){
+  var box=$("results");box.innerHTML="";
+  if(!results.length){$("verdict").textContent="Nothing checked yet.";$("verdictSub").textContent="Drop a file or tap a sample. The real type, the name it claims, and a plain verdict appear here.";return;}
+  var bad=results.filter(function(r){return r.level==="bad";}).length;
+  var good=results.filter(function(r){return r.level==="good";}).length;
+  $("verdict").textContent=bad?("Warning: "+bad+" of "+results.length+" file"+(results.length===1?"":"s")+" is not what its name claims."):("Checked "+results.length+" file"+(results.length===1?"":"s")+": "+good+" honest name"+(good===1?"":"s")+(results.length-good?", "+(results.length-good)+" best guess":"")+".");
+  $("verdictSub").textContent=bad?"Do not open the flagged file until the sender explains it. Details below.":"Details for every file are below. Nothing was uploaded.";
+  results.forEach(function(r){
+    var d=document.createElement("div");d.className="file";
+    var html="<h3>"+esc(r.name)+"</h3>"+pillFor(r)+'<span class="pill info">'+esc(r.type.label)+"</span>"+'<span class="pill info">'+fmtBytes(r.size)+"</span>";
+    html+='<p class="muted" style="margin:4px 0">'+esc(r.verdict)+"</p>";
+    if(r.type.mime)html+='<p class="muted" style="margin:4px 0">MIME type: '+esc(r.type.mime)+(r.ext?" &nbsp; Claimed extension: ."+esc(r.ext):"")+"</p>";
+    if(r.type.detail)html+='<p class="muted" style="margin:4px 0">'+esc(r.type.detail)+"</p>";
+    r.warnings.forEach(function(w){html+='<p class="warnline">'+esc(w)+"</p>";});
+    r.notes.forEach(function(w){html+='<p class="noteline">'+esc(w)+"</p>";});
+    if(r.hex)html+='<div class="hex">First bytes: '+esc(r.hex)+"</div>";
+    d.innerHTML=html;box.appendChild(d);
+  });
+}
+function renderRecent(){
+  var box=$("recentList");
+  if(!recent.length){box.innerHTML="<div>No checks saved yet. Only the file name, real type and verdict are kept, never the file.</div>";return;}
+  box.innerHTML=recent.map(function(x){return "<div>"+esc(x.at)+" &nbsp; "+esc(x.name)+" &nbsp; really "+esc(x.label)+" &nbsp; ("+esc(x.level)+")</div>";}).join("");
+}
+function saveRecent(r){
+  recent.unshift({name:r.name,label:r.type.label,level:r.level,at:new Date().toISOString().slice(0,10)});
+  recent=sanitizeRecent(recent);
+  try{localStorage.setItem("dtz-filetype-recent",JSON.stringify(recent));}catch(e){}
+  renderRecent();
+}
+function addResult(name,data,size,zipNames){
+  var r=analyze(name,data,size,zipNames);
+  results.unshift(r);results=results.slice(0,20);
+  render();saveRecent(r);
+  return r;
+}
+function checkFile(file){
+  var head=file.slice(0,262144);
+  var tail=file.size>262144?file.slice(Math.max(0,file.size-131072)):null;
+  head.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf);
+    if(tail){return tail.arrayBuffer().then(function(tbuf){
+      var t=new Uint8Array(tbuf);
+      var names=(bytes[0]===0x50&&bytes[1]===0x4b)?zipEntries(t,file.size-t.length):null;
+      addResult(file.name,bytes,file.size,names&&names.length?names:null);
+    });}
+    addResult(file.name,bytes,file.size);
+  }).catch(function(){toast("Could not read "+file.name);});
+}
+var drop=$("dropZone");
+$("chooseBtn").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(e){Array.prototype.forEach.call(e.target.files,checkFile);e.target.value="";});
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){Array.prototype.forEach.call(e.dataTransfer.files,checkFile);});
+document.addEventListener("paste",function(e){
+  if(e.clipboardData&&e.clipboardData.files.length){Array.prototype.forEach.call(e.clipboardData.files,checkFile);}
+});
+document.querySelectorAll("[data-sample]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var s=sampleFile(btn.getAttribute("data-sample"));
+    var r=addResult(s.name,s.data,s.data.length);
+    toast(r.level==="bad"?"Caught it: "+s.name+" is really "+r.type.label:"Sample checked: "+r.type.label);
+  });
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!results.length){toast("Check a file first");return;}
+  var text=reportText(results);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Report copied");},function(){toast("Copy blocked by the browser");});}
+  else toast("Copy is not available in this browser");
+});
+$("waBtn").addEventListener("click",function(){
+  if(!results.length){toast("Check a file first");return;}
+  window.open("https://wa.me/?text="+encodeURIComponent(reportText(results)),"_blank","noopener");
+});
+$("dlBtn").addEventListener("click",function(){
+  if(!results.length){toast("Check a file first");return;}
+  var blob=new Blob([reportText(results)],{type:"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dtz-file-type-report.txt";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("Report downloaded");
+});
+var clearArm=false;
+$("clearBtn").addEventListener("click",function(){
+  if(!results.length){toast("Nothing to clear");return;}
+  if(!clearArm){clearArm=true;$("clearBtn").textContent="Tap again to clear";setTimeout(function(){clearArm=false;$("clearBtn").textContent="Clear results";},3000);return;}
+  results=[];clearArm=false;$("clearBtn").textContent="Clear results";render();toast("Results cleared");
+});
+var recentArm=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!recent.length){toast("Recent list is already empty");return;}
+  if(!recentArm){recentArm=true;$("clearRecentBtn").textContent="Tap again to clear recent";setTimeout(function(){recentArm=false;$("clearRecentBtn").textContent="Clear recent";},3000);return;}
+  recent=[];recentArm=false;$("clearRecentBtn").textContent="Clear recent";
+  try{localStorage.removeItem("dtz-filetype-recent");}catch(e){}
+  renderRecent();toast("Recent checks cleared");
+});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

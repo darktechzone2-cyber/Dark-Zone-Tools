@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP3 Tag Editor Online Free - Edit Title, Artist and Cover Art | Dark Tech Zone</title>
+<meta name="description" content="Free MP3 tag editor in your browser. Edit ID3 title, artist, album, year, genre, track, lyrics and cover art, then download the tagged MP3. No upload, no signup, no watermark.">
+<link rel="canonical" href="https://www.darktechzon.site/mp3-tag-editor-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MP3 Tag Editor Studio - Dark Tech Zone">
+<meta property="og:description" content="Fix MP3 title, artist, album and cover art free in your browser. Your file is never uploaded.">
+<meta property="og:url" content="https://www.darktechzon.site/mp3-tag-editor-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ MP3 Tag Editor Studio","url":"https://www.darktechzon.site/mp3-tag-editor-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser MP3 ID3 tag and cover art editor. Files stay on your device."}</script>
+<style>
+/* Hallmark · genre: editorial · theme: record-sleeve desk, warm paper and plum ink · signature: cover sleeve with verdict stamp */
+:root{
+--paper:#f6efe3;--paper-2:#efe4cf;--ink:#2b1a24;--muted:#6f5a63;--line:#d8c6a8;
+--plum:#6d213c;--plum-dark:#47142a;--gold:#c98a2d;--good:#1e6b4f;--warn:#9a5a12;--bad:#a12626;
+--card:#fffaf0;--field:#fffdf7;--shadow:0 10px 28px rgba(71,20,42,.14);
+--font-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+--font-display:Georgia,"Times New Roman",serif;
+--font-mono:Consolas,"Courier New",monospace;
+--radius:14px;--space:18px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand{font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-weight:600;color:var(--muted);letter-spacing:0}
+h1{text-wrap:balance;font-family:var(--font-display);font-size:clamp(30px,5.4vw,50px);line-height:1.08;margin:8px 0 10px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:17px;color:var(--muted);max-width:68ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--space)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{font-family:var(--font-display);font-size:22px;margin:0 0 6px}
+.card p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.drop{border:2px dashed var(--gold);border-radius:var(--radius);padding:22px 14px;text-align:center;background:var(--paper-2);cursor:pointer}
+.drop.over{border-color:var(--plum);background:var(--card)}
+.drop strong{display:block;font-size:17px}
+.drop span{color:var(--muted);font-size:14px}
+.sleeve{position:relative;margin:16px auto 6px;width:min(280px,82vw);aspect-ratio:1;border-radius:8px;background:var(--plum-dark);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--shadow)}
+.sleeve img{width:100%;height:100%;object-fit:cover;display:none}
+.sleeve .nocover{color:var(--paper);text-align:center;padding:18px;font-family:var(--font-display)}
+.sleeve .nocover b{display:block;font-size:21px;margin-bottom:6px;overflow-wrap:break-word}
+.stamp{position:absolute;right:10px;bottom:10px;transform:rotate(-6deg);border:3px double var(--gold);color:var(--gold);background:var(--plum-dark);padding:3px 10px;border-radius:6px;font-weight:800;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
+.stamp.good{border-color:var(--good);color:var(--good);background:var(--card)}
+.stamp.warn{border-color:var(--warn);color:var(--warn);background:var(--card)}
+audio{width:100%;margin-top:12px}
+.info{font-family:var(--font-mono);font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word;margin-top:10px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input[type=text],textarea,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:74px;resize:vertical}
+.full{grid-column:1/-1}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button,.btnlink{appearance:none;border:1px solid var(--plum);background:var(--card);color:var(--plum);padding:10px 15px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+button.primary{background:var(--plum);color:var(--paper)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:hover:not(:disabled),.btnlink:hover{background:var(--paper-2)}
+button.primary:hover:not(:disabled){background:var(--plum-dark)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:active,.btnlink:active{transform:translateY(1px)}
+.warnlist{margin:12px 0 0;padding-left:19px;color:var(--warn);font-size:14px}
+.warnlist li{margin:3px 0}
+.okline{color:var(--good);font-weight:700;margin-top:12px;font-size:14px}
+section.below{margin-top:var(--space)}
+section.below h2{font-family:var(--font-display);font-size:24px;margin:0 0 8px}
+section.below p,section.below li{color:var(--muted)}
+.recent{list-style:none;margin:10px 0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14px}
+.recent span{color:var(--muted);font-size:13px;white-space:nowrap}
+footer{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:50}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<h1>MP3 Tag Editor Studio</h1>
+<p class="lede">Fix the title, artist, album and cover art inside an MP3, free in your browser. The song file never leaves your phone or computer, and the audio itself is kept byte for byte.</p>
+
+<div class="grid">
+<div class="card">
+<h2>1. Open your MP3</h2>
+<p class="sub">Drop an .mp3 file, or try the sample first. Nothing is uploaded.</p>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose an MP3 file">
+<strong>Drop MP3 here</strong><span>or tap to choose a file</span>
+</div>
+<input type="file" id="fileInput" accept=".mp3,audio/mpeg" hidden>
+<div class="btns">
+<button id="sampleBtn" type="button">Try sample MP3</button>
+<button id="coverBtn" type="button">Add cover image</button>
+<button id="coverRemoveBtn" type="button">Remove cover</button>
+<input type="file" id="coverInput" accept="image/jpeg,image/png" hidden>
+</div>
+<div class="sleeve">
+<img id="coverImg" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Album cover preview">
+<div class="nocover" id="noCover"><b id="sleeveTitle">No cover art</b><span id="sleeveArtist">Open an MP3 to start</span></div>
+<div class="stamp" id="stamp">No file</div>
+</div>
+<audio id="player" controls hidden></audio>
+<div class="info" id="fileInfo">No file loaded yet.</div>
+<div id="warnBox"></div>
+</div>
+
+<div class="card">
+<h2>2. Edit the tags</h2>
+<p class="sub">These fields are what music apps, car players and phones show.</p>
+<div class="fields">
+<div class="full"><label for="fTitle">Title</label><input type="text" id="fTitle" placeholder="Song title"></div>
+<div><label for="fArtist">Artist</label><input type="text" id="fArtist" placeholder="Artist name"></div>
+<div><label for="fAlbumArtist">Album artist</label><input type="text" id="fAlbumArtist" placeholder="Optional"></div>
+<div><label for="fAlbum">Album</label><input type="text" id="fAlbum" placeholder="Album name"></div>
+<div><label for="fComposer">Composer</label><input type="text" id="fComposer" placeholder="Optional"></div>
+<div><label for="fYear">Year</label><input type="text" id="fYear" inputmode="numeric" placeholder="2026"></div>
+<div><label for="fGenre">Genre</label><input type="text" id="fGenre" list="genreList" placeholder="Pop, Naat, Podcast"></div>
+<datalist id="genreList"></datalist>
+<div><label for="fTrack">Track number</label><input type="text" id="fTrack" placeholder="3 or 3/12"></div>
+<div><label for="fDisc">Disc number</label><input type="text" id="fDisc" placeholder="1/1"></div>
+<div class="full"><label for="fComment">Comment</label><input type="text" id="fComment" placeholder="Optional note"></div>
+<div class="full"><label for="fLyrics">Lyrics</label><textarea id="fLyrics" placeholder="Optional lyrics shown by some players"></textarea></div>
+<div class="full"><label for="fFilename">Download file name</label><input type="text" id="fFilename" placeholder="Artist - Title.mp3"></div>
+</div>
+<div class="btns">
+<button id="downloadBtn" class="primary" type="button" disabled>Download tagged MP3</button>
+<button id="stripBtn" type="button" disabled>Download without tags</button>
+<button id="copyBtn" type="button">Copy summary</button>
+<a class="btnlink" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp share</a>
+</div>
+<p class="sub" style="margin-top:12px">Tip: fill Title, Artist and cover art, and the song will look right in almost every player.</p>
+</div>
+</div>
+
+<section class="below card">
+<h2>Recent edits on this device</h2>
+<p>Only song names and dates are remembered here. Audio and cover images are never stored.</p>
+<ul class="recent" id="recentList"></ul>
+<button id="clearRecentBtn" type="button">Clear recent list</button>
+</section>
+
+<section class="below card">
+<h2>How it works</h2>
+<ol>
+<li>Open an MP3. The tool reads its ID3v2 or old ID3v1 tags on your device.</li>
+<li>Change any field, add or replace the cover image (JPG or PNG).</li>
+<li>Download. A fresh ID3v2.3 tag is written in front of the exact same audio data, so sound quality does not change.</li>
+</ol>
+<h2>Honest limits</h2>
+<ul>
+<li>MP3 only. M4A, FLAC and OGG store tags differently and are not edited here.</li>
+<li>Some players cache old tags. If a player still shows the old name, remove the song from its library and add the new file again.</li>
+<li>Private owner frames from the old tag are dropped on purpose. Other unknown frames are kept.</li>
+<li>Very large cover images make the file bigger. A square image near 800 x 800 is plenty.</li>
+</ul>
+</section>
+
+<footer>Dark Tech Zone free tools. Your MP3 is edited locally in this tab: no upload, no account, no watermark. <a href="https://www.darktechzon.site/">All free tools</a></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+// CORE START
+var GENRES=["Blues","Classic Rock","Country","Dance","Disco","Funk","Grunge","Hip-Hop","Jazz","Metal","New Age","Oldies","Other","Pop","R&B","Rap","Reggae","Rock","Techno","Industrial","Alternative","Ska","Death Metal","Pranks","Soundtrack","Euro-Techno","Ambient","Trip-Hop","Vocal","Jazz+Funk","Fusion","Trance","Classical","Instrumental","Acid","House","Game","Sound Clip","Gospel","Noise","AlternRock","Bass","Soul","Punk","Space","Meditative","Instrumental Pop","Instrumental Rock","Ethnic","Gothic","Darkwave","Techno-Industrial","Electronic","Pop-Folk","Eurodance","Dream","Southern Rock","Comedy","Cult","Gangsta","Top 40","Christian Rap","Pop/Funk","Jungle","Native American","Cabaret","New Wave","Psychadelic","Rave","Showtunes","Trailer","Lo-Fi","Tribal","Acid Punk","Acid Jazz","Polka","Retro","Musical","Rock & Roll","Hard Rock","Folk","Folk-Rock","National Folk","Swing","Fast Fusion","Bebob","Latin","Revival","Celtic","Bluegrass","Avantgarde","Gothic Rock","Progressive Rock","Psychedelic Rock","Symphonic Rock","Slow Rock","Big Band","Chorus","Easy Listening","Acoustic","Humour","Speech","Chanson","Opera","Chamber Music","Sonata","Symphony","Booty Bass","Primus","Porn Groove","Satire","Slow Jam","Club","Tango","Samba","Folklore","Ballad","Power Ballad","Rhythmic Soul","Freestyle","Duet","Punk Rock","Drum Solo","Acapella","Euro-House","Dance Hall","Goa","Drum & Bass","Club-House","Hardcore","Terror","Indie","BritPop","Negerpunk","Polsk Punk","Beat","Christian Gangsta Rap","Heavy Metal","Black Metal","Crossover","Contemporary Christian","Christian Rock","Merengue","Salsa","Thrash Metal","Anime","JPop","Synthpop"];
+var FIELD_FRAMES={title:"TIT2",artist:"TPE1",albumArtist:"TPE2",album:"TALB",composer:"TCOM",year:"TYER",genre:"TCON",track:"TRCK",disc:"TPOS"};
+var KNOWN_IDS={TIT2:1,TPE1:1,TPE2:1,TALB:1,TCOM:1,TYER:1,TDRC:1,TCON:1,TRCK:1,TPOS:1,COMM:1,USLT:1,APIC:1,PIC:1,PRIV:1};
+function latin1(bytes,start,end){var s="";for(var i=start;i<end;i++)s+=String.fromCharCode(bytes[i]);return s;}
+function trimNulls(s){return String(s||"").replace(/\0+$/,"").replace(/^\0+/,"");}
+function decodeText(data){
+  if(!data||!data.length)return "";
+  var enc=data[0],body=data.subarray(1);
+  try{
+    if(enc===3)return trimNulls(new TextDecoder("utf-8").decode(body));
+    if(enc===1){
+      if(body.length>=2&&body[0]===0xFF&&body[1]===0xFE)return trimNulls(new TextDecoder("utf-16le").decode(body.subarray(2)));
+      if(body.length>=2&&body[0]===0xFE&&body[1]===0xFF)return trimNulls(new TextDecoder("utf-16be").decode(body.subarray(2)));
+      return trimNulls(new TextDecoder("utf-16le").decode(body));
+    }
+    if(enc===2)return trimNulls(new TextDecoder("utf-16be").decode(body));
+  }catch(e){}
+  return trimNulls(latin1(body,0,body.length));
+}
+function findTerm(data,start,enc){
+  if(enc===1||enc===2){for(var i=start;i+1<data.length;i+=2){if(data[i]===0&&data[i+1]===0)return i;}return data.length;}
+  for(var j=start;j<data.length;j++){if(data[j]===0)return j;}
+  return data.length;
+}
+function decodeLangText(data){
+  if(!data||data.length<4)return "";
+  var enc=data[0],descEnd=findTerm(data,4,enc),step=(enc===1||enc===2)?2:1;
+  var rest=new Uint8Array(data.length-(descEnd+step)+1);rest[0]=enc;rest.set(data.subarray(descEnd+step),1);
+  return decodeText(rest);
+}
+function genreName(raw){
+  var s=trimNulls(raw||"").trim();
+  var m=s.match(/^\((\d+)\)(.*)$/);
+  if(m){var name=GENRES[Number(m[1])]||"";var extra=(m[2]||"").trim();return extra||name||s;}
+  return s;
+}
+function synchsafe(b,o){return ((b[o]&0x7F)<<21)|((b[o+1]&0x7F)<<14)|((b[o+2]&0x7F)<<7)|(b[o+3]&0x7F);}
+function parseId3v1(bytes){
+  var out=null;
+  if(bytes.length>=128){
+    var o=bytes.length-128;
+    if(latin1(bytes,o,o+3)==="TAG"){
+      var g=bytes[o+127];
+      out={title:trimNulls(latin1(bytes,o+3,o+33)).trim(),artist:trimNulls(latin1(bytes,o+33,o+63)).trim(),
+        album:trimNulls(latin1(bytes,o+63,o+93)).trim(),year:trimNulls(latin1(bytes,o+93,o+97)).trim(),
+        comment:trimNulls(latin1(bytes,o+97,o+127)).trim(),genre:GENRES[g]||"",track:""};
+      if(bytes[o+125]===0&&bytes[o+126]!==0)out.track=String(bytes[o+126]);
+    }
+  }
+  return out;
+}
+function parseMp3(bytes){
+  var fields={title:"",artist:"",albumArtist:"",album:"",composer:"",year:"",genre:"",track:"",disc:"",comment:"",lyrics:""};
+  var cover=null,otherFrames=[],version="",audioStart=0,warnings=[];
+  var v1=parseId3v1(bytes);
+  var audioEnd=v1?bytes.length-128:bytes.length;
+  if(bytes.length>=10&&latin1(bytes,0,3)==="ID3"){
+    var major=bytes[3],flags=bytes[5],size=synchsafe(bytes,6);
+    version="ID3v2."+major;
+    var tagEnd=Math.min(10+size,bytes.length);
+    audioStart=tagEnd+((flags&0x10)?10:0);
+    var body=bytes.subarray(10,tagEnd);
+    if(flags&0x80){
+      var clean=[];for(var i=0;i<body.length;i++){clean.push(body[i]);if(body[i]===0xFF&&body[i+1]===0x00)i++;}
+      body=new Uint8Array(clean);
+    }
+    var pos=0;
+    if((flags&0x40)&&body.length>=4){
+      pos=(major===4)?synchsafe(body,0):((body[0]<<24)|(body[1]<<16)|(body[2]<<8)|body[3])+4;
+    }
+    while(pos+10<=body.length){
+      var id=latin1(body,pos,pos+4);
+      if(!/^[A-Z0-9]{4}$/.test(id))break;
+      var fsize=(major===4)?synchsafe(body,pos+4):((body[pos+4]<<24)|(body[pos+5]<<16)|(body[pos+6]<<8)|body[pos+7]);
+      if(fsize<0||pos+10+fsize>body.length)break;
+      var data=body.subarray(pos+10,pos+10+fsize);
+      if(id==="APIC"&&data.length>4){
+        var enc=data[0],mimeEnd=findTerm(data,1,0);
+        var mime=latin1(data,1,mimeEnd)||"image/jpeg";
+        var descStart=mimeEnd+2,descEnd=findTerm(data,descStart,enc),step=(enc===1||enc===2)?2:1;
+        cover={mime:mime,bytes:new Uint8Array(data.subarray(descEnd+step))};
+      }else if(id==="COMM"){fields.comment=decodeLangText(data);}
+      else if(id==="USLT"){fields.lyrics=decodeLangText(data);}
+      else{
+        var matched=false;
+        for(var key in FIELD_FRAMES){if(FIELD_FRAMES[key]===id){fields[key]=decodeText(data);matched=true;}}
+        if(id==="TDRC"){fields.year=decodeText(data).slice(0,4);matched=true;}
+        if(!matched&&!KNOWN_IDS[id])otherFrames.push({id:id,data:new Uint8Array(data)});
+      }
+      pos+=10+fsize;
+    }
+    fields.genre=genreName(fields.genre);
+  }else if(v1){
+    version="ID3v1";
+    for(var k in v1)if(fields[k]!==undefined)fields[k]=v1[k];
+  }
+  if(audioStart>=audioEnd)warnings.push("No audio data found after the tag. This may not be a real MP3.");
+  return {fields:fields,cover:cover,otherFrames:otherFrames,version:version||"No tag",
+    audioStart:audioStart,audioEnd:audioEnd,warnings:warnings};
+}
+function encodeUtf16(text){
+  var out=[1,0xFF,0xFE];
+  for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);out.push(c&0xFF,(c>>8)&0xFF);}
+  return new Uint8Array(out);
+}
+function frameBytes(id,data){
+  var out=new Uint8Array(10+data.length);
+  for(var i=0;i<4;i++)out[i]=id.charCodeAt(i);
+  out[4]=(data.length>>>24)&0xFF;out[5]=(data.length>>>16)&0xFF;out[6]=(data.length>>>8)&0xFF;out[7]=data.length&0xFF;
+  out.set(data,10);return out;
+}
+function langTextFrame(id,text){
+  var enc=encodeUtf16(text),out=new Uint8Array(4+2+enc.length-1);
+  out[0]=1;out[1]=101;out[2]=110;out[3]=103;out[4]=0;out[5]=0;
+  out.set(enc.subarray(1),6);return frameBytes(id,out);
+}
+function buildTag(fields,cover,otherFrames){
+  var parts=[];
+  for(var key in FIELD_FRAMES){
+    var val=String(fields[key]||"").trim();
+    if(val)parts.push(frameBytes(FIELD_FRAMES[key],encodeUtf16(val)));
+  }
+  if(String(fields.comment||"").trim())parts.push(langTextFrame("COMM",String(fields.comment).trim()));
+  if(String(fields.lyrics||"").trim())parts.push(langTextFrame("USLT",String(fields.lyrics).trim()));
+  if(cover&&cover.bytes&&cover.bytes.length){
+    var mime=cover.mime||"image/jpeg",head=[0];
+    for(var i=0;i<mime.length;i++)head.push(mime.charCodeAt(i));
+    head.push(0,3,0);
+    var apic=new Uint8Array(head.length+cover.bytes.length);
+    apic.set(head,0);apic.set(cover.bytes,head.length);
+    parts.push(frameBytes("APIC",apic));
+  }
+  (otherFrames||[]).forEach(function(f){
+    if(/^[A-Z0-9]{4}$/.test(f.id)&&!KNOWN_IDS[f.id])parts.push(frameBytes(f.id,f.data));
+  });
+  var bodyLen=parts.reduce(function(n,p){return n+p.length;},0)+1024;
+  var out=new Uint8Array(10+bodyLen);
+  out[0]=73;out[1]=68;out[2]=51;out[3]=3;out[4]=0;out[5]=0;
+  out[6]=(bodyLen>>>21)&0x7F;out[7]=(bodyLen>>>14)&0x7F;out[8]=(bodyLen>>>7)&0x7F;out[9]=bodyLen&0x7F;
+  var pos=10;parts.forEach(function(p){out.set(p,pos);pos+=p.length;});
+  return out;
+}
+function buildTaggedMp3(original,fields,cover,otherFrames){
+  var parsed=parseMp3(original);
+  var tag=buildTag(fields,cover,otherFrames||parsed.otherFrames);
+  var audio=original.subarray(parsed.audioStart,parsed.audioEnd);
+  var out=new Uint8Array(tag.length+audio.length);
+  out.set(tag,0);out.set(audio,tag.length);return out;
+}
+function stripTags(original){
+  var parsed=parseMp3(original);
+  return new Uint8Array(original.subarray(parsed.audioStart,parsed.audioEnd));
+}
+function sampleMp3(cover){
+  var frame=new Uint8Array(417);frame[0]=0xFF;frame[1]=0xFB;frame[2]=0x90;frame[3]=0x00;
+  var audio=new Uint8Array(417*80);
+  for(var i=0;i<80;i++)audio.set(frame,i*417);
+  var fields={title:"Midnight Drive (Sample)",artist:"Dark Tech Zone",albumArtist:"",album:"DTZ Sample Album",
+    composer:"",year:"2026",genre:"Electronic",track:"1/1",disc:"",comment:"Sample file for practising tag editing",lyrics:""};
+  var tag=buildTag(fields,cover||null,[]);
+  var out=new Uint8Array(tag.length+audio.length);out.set(tag,0);out.set(audio,tag.length);
+  return out;
+}
+var BITRATES=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0];
+var RATES=[44100,48000,32000,0];
+function mp3Info(bytes){
+  var parsed=parseMp3(bytes),o=parsed.audioStart;
+  for(var i=o;i+3<Math.min(bytes.length,o+4096);i++){
+    if(bytes[i]===0xFF&&(bytes[i+1]&0xE0)===0xE0){
+      var br=BITRATES[(bytes[i+2]>>4)&0x0F],rate=RATES[(bytes[i+2]>>2)&0x03];
+      if(br&&rate){
+        var audioBytes=parsed.audioEnd-parsed.audioStart;
+        return {bitrateKbps:br,sampleRate:rate,seconds:Math.round(audioBytes*8/(br*1000)),audioBytes:audioBytes};
+      }
+    }
+  }
+  return {bitrateKbps:0,sampleRate:0,seconds:0,audioBytes:Math.max(0,parsed.audioEnd-parsed.audioStart)};
+}
+function fieldWarnings(fields,hasCover){
+  var w=[];
+  if(!String(fields.title||"").trim())w.push("Title is empty. Players will show the file name instead.");
+  if(!String(fields.artist||"").trim())w.push("Artist is empty.");
+  if(!String(fields.album||"").trim())w.push("Album is empty.");
+  if(!hasCover)w.push("No cover art. The song will show a blank or default picture.");
+  var y=String(fields.year||"").trim();
+  if(y&&!/^\d{4}$/.test(y))w.push("Year should be 4 digits, like 2026.");
+  var t=String(fields.track||"").trim();
+  if(t&&!/^\d+(\/\d+)?$/.test(t))w.push("Track should look like 3 or 3/12.");
+  return w;
+}
+function verdictText(fields,hasCover){
+  var w=fieldWarnings(fields,hasCover);
+  if(!String(fields.title||"").trim()&&!String(fields.artist||"").trim())return "Needs tags";
+  return w.length?"Check warnings":"Ready";
+}
+function safeFilename(fields,fallback){
+  var title=String(fields.title||"").trim(),artist=String(fields.artist||"").trim();
+  var base=artist&&title?artist+" - "+title:(title||artist||String(fallback||"song").replace(/\.mp3$/i,""));
+  base=base.replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim().slice(0,90)||"song";
+  return base+".mp3";
+}
+function summaryText(fields,hasCover,info){
+  var lines=["MP3 tags - Dark Tech Zone","Title: "+(fields.title||"-"),"Artist: "+(fields.artist||"-"),
+    "Album: "+(fields.album||"-"),"Year: "+(fields.year||"-"),"Genre: "+(fields.genre||"-"),
+    "Track: "+(fields.track||"-"),"Cover art: "+(hasCover?"Yes":"No")];
+  if(info&&info.bitrateKbps)lines.push("Audio: "+info.bitrateKbps+" kbps, "+info.sampleRate+" Hz, about "+info.seconds+" seconds");
+  lines.push("Edited free at darktechzon.site/mp3-tag-editor-studio/");
+  return lines.join("\n");
+}
+function sanitizeRecent(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(x){return x&&typeof x.name==="string"&&x.name;})
+    .slice(0,10).map(function(x){return {name:String(x.name).slice(0,90),when:String(x.when||"").slice(0,30)};});
+}
+// CORE END
+</script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var state={bytes:null,name:"",cover:null,otherFrames:[],objectUrl:"",coverUrl:""};
+var FIELD_IDS={title:"fTitle",artist:"fArtist",albumArtist:"fAlbumArtist",album:"fAlbum",composer:"fComposer",year:"fYear",genre:"fGenre",track:"fTrack",disc:"fDisc",comment:"fComment",lyrics:"fLyrics"};
+GENRES.forEach(function(g){var o=document.createElement("option");o.value=g;$("genreList").appendChild(o);});
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function readFields(){var f={};for(var k in FIELD_IDS)f[k]=$(FIELD_IDS[k]).value;return f;}
+function writeFields(f){for(var k in FIELD_IDS)$(FIELD_IDS[k]).value=f[k]||"";}
+function fmtSize(n){if(n>1048576)return (n/1048576).toFixed(2)+" MB";if(n>1024)return Math.round(n/1024)+" KB";return n+" B";}
+function refresh(){
+  var f=readFields(),hasCover=!!(state.cover&&state.cover.bytes.length);
+  var verdict=state.bytes?verdictText(f,hasCover):"No file";
+  var stamp=$("stamp");stamp.textContent=verdict;
+  stamp.className="stamp"+(verdict==="Ready"?" good":verdict==="Check warnings"?" warn":"");
+  $("sleeveTitle").textContent=f.title||"No cover art";
+  $("sleeveArtist").textContent=f.artist||(state.bytes?"Unknown artist":"Open an MP3 to start");
+  var box=$("warnBox");box.innerHTML="";
+  if(state.bytes){
+    var w=fieldWarnings(f,hasCover);
+    if(w.length){var ul=document.createElement("ul");ul.className="warnlist";
+      w.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});box.appendChild(ul);}
+    else{var p=document.createElement("p");p.className="okline";p.textContent="Tags look complete. Download when ready.";box.appendChild(p);}
+    $("fFilename").value=safeFilename(f,state.name);
+  }
+  var info=state.bytes?mp3Info(state.bytes):null;
+  $("waLink").href="https://wa.me/?text="+encodeURIComponent(summaryText(f,hasCover,info));
+}
+function showCover(){
+  if(state.coverUrl)URL.revokeObjectURL(state.coverUrl);
+  if(state.cover&&state.cover.bytes.length){
+    state.coverUrl=URL.createObjectURL(new Blob([state.cover.bytes],{type:state.cover.mime||"image/jpeg"}));
+    $("coverImg").src=state.coverUrl;$("coverImg").style.display="block";$("noCover").style.display="none";
+  }else{$("coverImg").style.display="none";$("noCover").style.display="block";}
+}
+function loadBytes(bytes,name){
+  state.bytes=bytes;state.name=name;
+  var parsed=parseMp3(bytes);
+  state.cover=parsed.cover;state.otherFrames=parsed.otherFrames;
+  writeFields(parsed.fields);showCover();
+  var info=mp3Info(bytes);
+  $("fileInfo").textContent=name+"\n"+fmtSize(bytes.length)+" - tag: "+parsed.version+
+    (info.bitrateKbps?"\n"+info.bitrateKbps+" kbps - "+info.sampleRate+" Hz - about "+info.seconds+" seconds":"\nAudio frame not recognised")+
+    (parsed.otherFrames.length?"\n"+parsed.otherFrames.length+" extra tag frame(s) will be kept":"")+
+    (parsed.warnings.length?"\n"+parsed.warnings.join(" "):"");
+  if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);
+  state.objectUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+  $("player").src=state.objectUrl;$("player").hidden=false;
+  $("downloadBtn").disabled=false;$("stripBtn").disabled=false;
+  refresh();
+}
+function loadFile(file){
+  if(!file)return;
+  if(!/\.mp3$/i.test(file.name)&&file.type!=="audio/mpeg"){toast("Please choose an MP3 file");return;}
+  file.arrayBuffer().then(function(buf){loadBytes(new Uint8Array(buf),file.name);toast("MP3 loaded: "+file.name);})
+    .catch(function(){toast("Could not read that file");});
+}
+$("drop").addEventListener("click",function(){$("fileInput").click();});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fileInput").click();}});
+$("fileInput").addEventListener("change",function(){loadFile(this.files[0]);this.value="";});
+["dragover","dragenter"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.remove("over");});});
+$("drop").addEventListener("drop",function(e){loadFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){
+  var items=(e.clipboardData||{}).files;if(items&&items.length)loadFile(items[0]);
+});
+function sampleCover(){
+  return new Promise(function(resolve){
+    var c=document.createElement("canvas");c.width=800;c.height=800;
+    var x=c.getContext("2d"),cs=getComputedStyle(document.documentElement);
+    x.fillStyle=cs.getPropertyValue("--plum-dark").trim();x.fillRect(0,0,800,800);
+    x.strokeStyle=cs.getPropertyValue("--gold").trim();x.lineWidth=10;
+    x.beginPath();x.arc(400,360,190,0,Math.PI*2);x.stroke();
+    x.beginPath();x.arc(400,360,60,0,Math.PI*2);x.stroke();
+    x.fillStyle=cs.getPropertyValue("--paper").trim();x.textAlign="center";
+    x.font="bold 54px Georgia,serif";x.fillText("MIDNIGHT DRIVE",400,660);
+    x.font="34px Georgia,serif";x.fillText("Dark Tech Zone",400,715);
+    c.toBlob(function(b){b.arrayBuffer().then(function(buf){resolve({mime:"image/jpeg",bytes:new Uint8Array(buf)});});},"image/jpeg",0.9);
+  });
+}
+$("sampleBtn").addEventListener("click",function(){
+  sampleCover().then(function(cover){loadBytes(sampleMp3(cover),"dtz-sample.mp3");toast("Sample loaded. Edit a field and download");});
+});
+$("coverBtn").addEventListener("click",function(){$("coverInput").click();});
+$("coverInput").addEventListener("change",function(){
+  var file=this.files[0];this.value="";if(!file)return;
+  if(file.size>8388608){toast("Cover image is over 8 MB. Choose a smaller one");return;}
+  file.arrayBuffer().then(function(buf){
+    state.cover={mime:file.type||"image/jpeg",bytes:new Uint8Array(buf)};showCover();refresh();toast("Cover image added");
+  });
+});
+$("coverRemoveBtn").addEventListener("click",function(){state.cover=null;showCover();refresh();toast("Cover removed");});
+Object.keys(FIELD_IDS).forEach(function(k){$(FIELD_IDS[k]).addEventListener("input",refresh);});
+function saveRecent(name){
+  var list=[];try{list=JSON.parse(localStorage.getItem("dtz-mp3-recent")||"[]");}catch(e){}
+  list=sanitizeRecent([{name:name,when:new Date().toISOString().slice(0,10)}].concat(list));
+  try{localStorage.setItem("dtz-mp3-recent",JSON.stringify(list));}catch(e){}
+  renderRecent();
+}
+function renderRecent(){
+  var list=[];try{list=sanitizeRecent(JSON.parse(localStorage.getItem("dtz-mp3-recent")||"[]"));}catch(e){}
+  var ul=$("recentList");ul.innerHTML="";
+  if(!list.length){var li=document.createElement("li");li.textContent="No edits yet on this device.";ul.appendChild(li);return;}
+  list.forEach(function(x){var li=document.createElement("li");
+    var a=document.createElement("b");a.textContent=x.name;var b=document.createElement("span");b.textContent=x.when;
+    li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+}
+var clearArmed=false;
+$("clearRecentBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear";setTimeout(function(){clearArmed=false;$("clearRecentBtn").textContent="Clear recent list";},3000);return;}
+  try{localStorage.removeItem("dtz-mp3-recent");}catch(e){}
+  clearArmed=false;this.textContent="Clear recent list";renderRecent();toast("Recent list cleared");
+});
+function download(bytes,name){
+  var url=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+  var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+$("downloadBtn").addEventListener("click",function(){
+  if(!state.bytes)return;
+  var name=($("fFilename").value.trim()||safeFilename(readFields(),state.name));
+  if(!/\.mp3$/i.test(name))name+=".mp3";
+  download(buildTaggedMp3(state.bytes,readFields(),state.cover,state.otherFrames),name);
+  saveRecent(name);toast("Tagged MP3 downloaded: "+name);
+});
+$("stripBtn").addEventListener("click",function(){
+  if(!state.bytes)return;
+  var name=safeFilename(readFields(),state.name).replace(/\.mp3$/i,"")+" (no tags).mp3";
+  download(stripTags(state.bytes),name);toast("MP3 without tags downloaded");
+});
+$("copyBtn").addEventListener("click",function(){
+  var text=summaryText(readFields(),!!state.cover,state.bytes?mp3Info(state.bytes):null);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast("Summary copied");});
+  else toast("Copy is not available in this browser");
+});
+renderRecent();refresh();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

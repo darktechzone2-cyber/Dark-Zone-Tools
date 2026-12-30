@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Verifier Online Free - Bulk Email Checker and List Cleaner | Dark Tech Zone</title>
+<meta name="description" content="Free bulk email verifier in your browser. Check syntax, live MX records, disposable domains, role accounts and typos, then download a clean list. No signup, no upload.">
+<link rel="canonical" href="https://www.darktechzon.site/email-verifier-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Email Verifier Studio - Dark Tech Zone">
+<meta property="og:description" content="Clean an email list before you send: syntax, live MX, disposable and typo checks for up to 500 addresses, free in your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/email-verifier-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Email Verifier Studio","url":"https://www.darktechzon.site/email-verifier-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark stamp: manifest ledger, paper cream / postal ink, verdict-stamp signature. Waiver: shared DTZ splash keeps its own styles. */
+:root{
+--paper:#f6f1e5;--paper2:#fffdf6;--ink:#1c2b3a;--ink2:#54677a;--line:#d8cfba;
+--stamp:#0f766e;--warn:#b45309;--bad:#b42318;--accent:#0f766e;--accent-ink:#f2fbf8;
+--chip:#ece4d0;--focus:#0f766e;--shadow:0 18px 40px rgba(28,43,58,.14);
+--font:Georgia,'Times New Roman',serif;--font-ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 64px}
+.top{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2)}
+.top img{width:42px;height:42px;border-radius:50%}
+.top b{color:var(--ink)}
+h1{text-wrap:balance;font-family:var(--font);font-size:clamp(34px,6vw,58px);line-height:1.05;margin:26px 0 10px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:18px;color:var(--ink2);max-width:680px;margin:0 0 24px}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+label{font-weight:650;font-size:14px;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:14px;font-family:var(--font-mono);font-size:14px;background:var(--paper);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--ink);background:var(--paper2);color:var(--ink);padding:10px 18px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding:12px 26px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+.note{font-size:13px;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:22px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper2)}
+.stat .n{font-family:var(--font);font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--ink2);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--chip);border-color:var(--line);padding:6px 14px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:650}
+td.email{font-family:var(--font-mono);word-break:break-all}
+.verdict{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:1px 8px;font-weight:800;font-size:12px;transform:rotate(-2deg)}
+.v-deliverable{color:var(--stamp)}.v-risky{color:var(--warn)}.v-undeliverable{color:var(--bad)}.v-duplicate{color:var(--ink2)}
+.why{color:var(--ink2);font-size:13px}
+progress{width:100%;height:10px}
+.guide{margin-top:36px;max-width:760px}
+.guide h2{font-family:var(--font);font-size:28px}
+.guide p,.guide li{color:var(--ink2)}
+footer{margin-top:44px;font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo"><span><b>Dark Tech Zone</b> free tools</span></header>
+<h1>Clean your email list before you send.</h1>
+<p class="lede">Paste up to 500 addresses. Every one gets a syntax check, a live MX record lookup, and disposable, role-account and typo screening, then you download the clean list.</p>
+
+<section class="panel" aria-label="Email verifier">
+<label for="input">Email addresses, one per line or separated by commas</label>
+<textarea id="input" placeholder="name@example.com&#10;shop@yourstore.pk" spellcheck="false"></textarea>
+<div class="row">
+<button class="primary" id="verifyBtn" type="button">Verify list</button>
+<button id="sampleBtn" type="button">Load sample</button>
+<button id="fileBtn" type="button">Import .txt or .csv</button>
+<input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv" hidden>
+<button id="clearBtn" type="button">Clear</button>
+<span class="note" id="countNote">Nothing is uploaded. Only domain names are sent to a public DNS resolver for the MX check.</span>
+</div>
+<div id="progressWrap" hidden><progress id="progress" max="100" value="0"></progress><p class="note" id="progressText"></p></div>
+</section>
+
+<section id="results" hidden>
+<div class="stats" id="stats"></div>
+<div class="row">
+<button id="dlClean" type="button">Download clean list (.txt)</button>
+<button id="dlCsv" type="button">Download full report (.csv)</button>
+<button id="copyClean" type="button">Copy clean list</button>
+<span class="note" id="copyNote"></span>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter results">
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="deliverable" aria-pressed="false">Deliverable</button>
+<button class="chip" type="button" data-filter="risky" aria-pressed="false">Risky</button>
+<button class="chip" type="button" data-filter="undeliverable" aria-pressed="false">Undeliverable</button>
+<button class="chip" type="button" data-filter="duplicate" aria-pressed="false">Duplicates</button>
+</div>
+<div class="panel" style="padding:6px 14px"><table><thead><tr><th>Email</th><th>Verdict</th><th>What we found</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="note">An MX record proves the domain accepts mail. It cannot prove a specific mailbox exists, so treat "deliverable" as "worth sending to", not a guarantee.</p>
+</section>
+
+<section class="guide">
+<h2>Why clean a list first?</h2>
+<p>Mail providers watch bounce rates. Sending to dead, disposable or mistyped addresses hurts your sender reputation and can land real mail in spam. A two-minute clean protects the domain you send from.</p>
+<ul>
+<li><b>Deliverable</b>: valid syntax, live MX records, no red flags.</li>
+<li><b>Risky</b>: disposable domain, role account (info@, sales@) or a likely typo such as gmial.com.</li>
+<li><b>Undeliverable</b>: broken syntax or a domain with no mail servers.</li>
+</ul>
+<p>More free tools at <a href="https://www.darktechzon.site/">darktechzon.site</a>.</p>
+</section>
+<footer>DTZ Email Verifier Studio, a free Dark Tech Zone tool. Learn. Build. Secure.</footer>
+</div>
+
+<script>
+"use strict";
+var DISPOSABLE={"mailinator.com":1,"tempmail.com":1,"temp-mail.org":1,"10minutemail.com":1,"guerrillamail.com":1,"yopmail.com":1,"throwawaymail.com":1,"getnada.com":1,"sharklasers.com":1,"maildrop.cc":1,"dispostable.com":1,"fakeinbox.com":1,"mintemail.com":1,"trashmail.com":1,"mohmal.com":1,"emailondeck.com":1,"tempinbox.com":1,"burnermail.io":1,"mytemp.email":1,"tempmailo.com":1};
+var ROLE={"info":1,"sales":1,"support":1,"admin":1,"contact":1,"hello":1,"help":1,"office":1,"team":1,"marketing":1,"billing":1,"noreply":1,"no-reply":1,"postmaster":1,"webmaster":1,"enquiries":1,"inquiries":1,"orders":1,"careers":1,"jobs":1};
+var COMMON=["gmail.com","yahoo.com","hotmail.com","outlook.com","icloud.com","proton.me","protonmail.com","live.com","msn.com","aol.com","yandex.com","mail.com","gmx.com","zoho.com","fastmail.com"];
+
+function parseList(text){
+  var seen={},out=[],dup=0,raw=String(text||"").split(/[\s,;]+/);
+  for(var i=0;i<raw.length;i++){
+    var e=raw[i].trim().replace(/^[<("']+|[>)"'.]+$/g,"").toLowerCase();
+    if(!e)continue;
+    if(seen[e]){dup++;out.push({email:e,duplicate:true});}
+    else{seen[e]=1;out.push({email:e,duplicate:false});}
+  }
+  return{items:out.slice(0,500),duplicates:dup,truncated:out.length>500};
+}
+function syntaxOk(e){
+  if(e.length>254)return false;
+  var m=/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(e);
+  if(!m)return false;
+  var local=e.split("@")[0];
+  if(local.length>64||local.indexOf("..")>-1)return false;
+  var tld=e.split(".").pop();
+  return /^[a-z]{2,}$/.test(tld);
+}
+function lev(a,b){
+  var d=[],i,j;
+  for(i=0;i<=b.length;i++)d[i]=[i];
+  for(j=0;j<=a.length;j++)d[0][j]=j;
+  for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[j-1]===b[i-1]?0:1));
+  return d[b.length][a.length];
+}
+function typoSuggestion(domain){
+  if(COMMON.indexOf(domain)>-1)return null;
+  for(var i=0;i<COMMON.length;i++){
+    var dist=lev(domain,COMMON[i]);
+    if(dist===1||(dist===2&&domain.length>7))return COMMON[i];
+  }
+  return null;
+}
+function judge(email,mx){ /* mx: true | false | null(unknown) */
+  var reasons=[];
+  if(!syntaxOk(email))return{verdict:"undeliverable",reasons:["Invalid email syntax"]};
+  var parts=email.split("@"),local=parts[0],domain=parts[1];
+  if(mx===false)return{verdict:"undeliverable",reasons:["Domain has no MX mail servers"]};
+  if(DISPOSABLE[domain])reasons.push("Disposable / temporary domain");
+  if(ROLE[local])reasons.push("Role account, not a person");
+  var fix=typoSuggestion(domain);
+  if(fix)reasons.push("Possible typo, did you mean "+fix+"?");
+  if(mx===null)reasons.push("MX lookup could not be completed");
+  if(reasons.length)return{verdict:"risky",reasons:reasons};
+  return{verdict:"deliverable",reasons:["Valid syntax, live MX records"]};
+}
+function csvEscape(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function buildCsv(rows){
+  var lines=["email,verdict,reasons"];
+  rows.forEach(function(r){lines.push([csvEscape(r.email),r.verdict,csvEscape(r.reasons.join("; "))].join(","));});
+  return lines.join("\n");
+}
+function cleanList(rows){
+  return rows.filter(function(r){return r.verdict==="deliverable";}).map(function(r){return r.email;}).join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseList:parseList,syntaxOk:syntaxOk,lev:lev,typoSuggestion:typoSuggestion,judge:judge,buildCsv:buildCsv,cleanList:cleanList,csvEscape:csvEscape};}
+
+/* ---------- UI ---------- */
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var rows=[],filter="all",mxCache={};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+$("sampleBtn").addEventListener("click",function(){
+  $("input").value=["hassnain.ali@gmail.com","support@github.com","info@example.com","test@mailinator.com","user@gmial.com","not-an-email","hassnain.ali@gmail.com","sales@nonexistent-domain-xyz123.com"].join("\n");
+});
+$("clearBtn").addEventListener("click",function(){$("input").value="";$("results").hidden=true;rows=[];});
+$("fileBtn").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(t){
+    var emails=t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[];
+    $("input").value=emails.join("\n");
+    $("countNote").textContent=emails.length+" addresses imported from "+f.name+".";
+  });
+});
+function lookupMx(domain){
+  if(domain in mxCache)return Promise.resolve(mxCache[domain]);
+  var url="https://cloudflare-dns.com/dns-query?name="+encodeURIComponent(domain)+"&type=MX";
+  return fetch(url,{headers:{accept:"application/dns-json"}}).then(function(r){return r.json();}).then(function(j){
+    var ok=!!(j.Answer&&j.Answer.some(function(a){return a.type===15;}));
+    mxCache[domain]=ok;return ok;
+  }).catch(function(){mxCache[domain]=null;return null;});
+}
+function render(){
+  var counts={deliverable:0,risky:0,undeliverable:0,duplicate:0};
+  rows.forEach(function(r){counts[r.verdict]++;});
+  var total=rows.length||1;
+  $("stats").innerHTML=
+    stat(rows.length,"checked")+stat(counts.deliverable,"deliverable ("+Math.round(counts.deliverable/total*100)+"%)")+
+    stat(counts.risky,"risky")+stat(counts.undeliverable,"undeliverable")+stat(counts.duplicate,"duplicates removed");
+  $("tbody").innerHTML=rows.filter(function(r){return filter==="all"||r.verdict===filter;}).map(function(r){
+    return "<tr><td class='email'>"+esc(r.email)+"</td><td><span class='verdict v-"+r.verdict+"'>"+r.verdict+"</span></td><td class='why'>"+esc(r.reasons.join("; "))+"</td></tr>";
+  }).join("")||"<tr><td colspan='3' class='why'>No addresses in this group.</td></tr>";
+  $("results").hidden=false;
+}
+function stat(n,l){return "<div class='stat'><div class='n'>"+n+"</div><div class='l'>"+esc(l)+"</div></div>";}
+$("chips").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-filter]");if(!b)return;
+  filter=b.dataset.filter;
+  this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});
+  render();
+});
+$("verifyBtn").addEventListener("click",function(){
+  var parsed=parseList($("input").value);
+  if(!parsed.items.length){$("countNote").textContent="Paste at least one email address first.";return;}
+  var btn=this;btn.disabled=true;
+  $("progressWrap").hidden=false;
+  var domains={};
+  parsed.items.forEach(function(it){if(!it.duplicate&&syntaxOk(it.email))domains[it.email.split("@")[1]]=1;});
+  var list=Object.keys(domains),done=0;
+  function tick(){done++;$("progress").value=list.length?done/list.length*100:100;$("progressText").textContent="Checking mail servers: "+done+" of "+list.length+" domains.";}
+  var queue=list.slice();
+  function worker(){
+    var d=queue.shift();if(!d)return Promise.resolve();
+    return lookupMx(d).then(function(){tick();return worker();});
+  }
+  Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]).then(function(){
+    rows=parsed.items.map(function(it){
+      if(it.duplicate)return{email:it.email,verdict:"duplicate",reasons:["Same address already in the list"]};
+      var mx=syntaxOk(it.email)?mxCache[it.email.split("@")[1]]:false;
+      var j=judge(it.email,mx===undefined?null:mx);
+      return{email:it.email,verdict:j.verdict,reasons:j.reasons};
+    });
+    $("progressWrap").hidden=true;btn.disabled=false;
+    if(parsed.truncated)$("countNote").textContent="Only the first 500 addresses were checked.";
+    render();
+  });
+});
+function download(name,text,type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+$("dlClean").addEventListener("click",function(){download("clean-emails.txt",cleanList(rows),"text/plain");});
+$("dlCsv").addEventListener("click",function(){download("email-report.csv",buildCsv(rows),"text/csv");});
+$("copyClean").addEventListener("click",function(){
+  navigator.clipboard.writeText(cleanList(rows)).then(function(){$("copyNote").textContent="Clean list copied.";});
+});
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>

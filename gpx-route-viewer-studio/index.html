@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free GPX Route Viewer Online - View GPS Track, Elevation and Splits | Dark Tech Zone</title>
+<meta name="description" content="Free online GPX route viewer. Open a GPX file from Strava, Google Fit or any fitness app to see your GPS track shape, distance, elevation gain, pace and per-kilometre splits. No upload, no account, works in your browser.">
+<link rel="canonical" href="https://www.darktechzon.site/gpx-route-viewer-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free GPX Route Viewer Online - View GPS Track, Elevation and Splits | Dark Tech Zone">
+<meta property="og:description" content="Open a GPX file and see route shape, distance, elevation gain, pace and kilometre splits. 100% free, no upload, no account.">
+<meta property="og:url" content="https://www.darktechzon.site/gpx-route-viewer-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ GPX Route Viewer Studio","url":"https://www.darktechzon.site/gpx-route-viewer-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GPX route viewer: GPS track shape, distance, elevation profile, pace and per-kilometre splits, fully in the browser."}
+</script>
+<style>
+/* Hallmark · genre: modern-minimal · theme: trail-map paper/forest green · signature: route canvas + elevation profile */
+:root{
+--paper:#eef1e4; --paper-2:#e3e9d2; --card:#f8f9f1; --ink:#1d2b1f; --muted:#5a6b57;
+--pine:#1e4d33; --pine-2:#2c6b47; --route:#e05e1a; --amber:#d9930d; --line:#c9d2b4;
+--start:#1f9d55; --finish:#c0392b; --warn-bg:#fdf3d8; --warn-ink:#7a5a00;
+--err-bg:#fbe7e2; --err-ink:#8c2b18; --grid:#d5dcbf; --ele-fill:#b9d3ae;
+--font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.55;
+background-image:radial-gradient(circle at 85% -10%,var(--paper-2) 0,transparent 55%),radial-gradient(circle at -10% 30%,var(--paper-2) 0,transparent 45%)}
+a{color:var(--pine-2)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;padding:16px 0 4px}
+header.top img{width:44px;height:44px;border-radius:50%}
+header.top .brand{font-weight:800;font-size:1.05rem;color:var(--pine)}
+header.top .brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.hero{padding:22px 0 8px;max-width:760px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px;color:var(--pine)}
+.hero p{margin:0;color:var(--muted);font-size:1.05rem}
+.drop{margin-top:22px;background:var(--card);border:2px dashed var(--pine-2);border-radius:var(--radius);padding:26px 18px;text-align:center;transition:border-color .2s ease,background .2s ease}
+.drop.over{border-color:var(--route);background:var(--warn-bg)}
+.drop svg{width:44px;height:44px;color:var(--pine-2)}
+.drop p{margin:8px 0 4px;font-weight:600}
+.drop .hint{color:var(--muted);font-weight:400;font-size:.9rem}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+button,.btn{font-family:var(--font);font-size:.95rem;font-weight:600;border-radius:10px;border:1px solid var(--pine);
+padding:11px 18px;cursor:pointer;background:var(--card);color:var(--pine);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .18s ease,color .18s ease}
+button:hover,.btn:hover{background:var(--paper-2)}
+button.primary{background:var(--pine);color:var(--card)}
+button.primary:hover{background:var(--pine-2)}
+button.route-btn{background:var(--route);border-color:var(--route);color:var(--card)}
+button svg,.btn svg{width:17px;height:17px;flex:none}
+.pastebox{display:none;margin-top:16px;text-align:left}
+.pastebox.open{display:block}
+.pastebox textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--mono);font-size:.8rem;background:var(--card);color:var(--ink)}
+.msg{display:none;margin-top:16px;border-radius:10px;padding:12px 14px;font-size:.93rem}
+.msg.show{display:block}
+.msg.err{background:var(--err-bg);color:var(--err-ink)}
+.msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:20px}
+section.panel h2{margin:0 0 4px;font-size:1.2rem;color:var(--pine)}
+section.panel .sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+#trackName{font-size:1.35rem}
+.verdict{font-size:1.02rem;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .v{font-size:1.3rem;font-weight:800;color:var(--pine);font-family:var(--mono)}
+.stat .l{color:var(--muted);font-size:.82rem}
+canvas.plot{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.grid2{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:820px){.grid2{grid-template-columns:1.15fr .85fr}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+th:first-child,td:first-child{text-align:left;font-family:var(--font)}
+th{color:var(--pine);font-family:var(--font)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.coords{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:12px;word-break:break-word}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.92rem}
+.recent .d{color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.empty{color:var(--muted);font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.step b{color:var(--pine)}
+.step p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+footer{margin-top:34px;color:var(--muted);font-size:.88rem;text-align:center}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div class="brand">Dark Tech Zone<small>Learn. Build. Secure.</small></div>
+</header>
+<div class="hero">
+<h1>GPX Route Viewer: see your GPS track, elevation and splits</h1>
+<p>Open a GPX file from Strava, Google Fit or any fitness app and see route shape, distance, elevation gain, pace and kilometre splits — free, no upload, no account.</p>
+</div>
+<div class="drop" id="dropZone">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+<p>Drop your .gpx file here</p>
+<p class="hint">Up to 10 MB. The file never leaves your phone or computer — everything is read locally in this page.</p>
+<div class="btnrow">
+<button type="button" class="primary" id="chooseBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+Choose GPX file</button>
+<button type="button" class="route-btn" id="sampleBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19c4-1 4-6 8-7s4-5 8-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg>
+Try the sample trail</button>
+<button type="button" id="pasteToggle">Paste GPX text</button>
+</div>
+<input type="file" id="fileInput" accept=".gpx,application/gpx+xml,text/xml" class="hidden">
+<div class="pastebox" id="pasteBox">
+<label for="pasteText">Paste the full GPX XML here:</label>
+<textarea id="pasteText" placeholder="&lt;?xml version=&quot;1.0&quot;?&gt; &lt;gpx ...&gt;"></textarea>
+<div class="btnrow" style="justify-content:flex-start">
+<button type="button" class="primary" id="pasteLoadBtn">View pasted track</button>
+</div>
+</div>
+</div>
+<div class="msg err" id="errorBox" role="alert"></div>
+<div class="msg warn" id="warnBox"></div>
+<section class="panel hidden" id="resultPanel">
+<h2 id="trackName">Your track</h2>
+<p class="sub" id="trackMeta"></p>
+<p class="verdict" id="verdict"></p>
+<div class="stats" id="statsGrid"></div>
+<p class="coords" id="coordsLine"></p>
+<div class="actions">
+<button type="button" id="copyBtn">Copy summary</button>
+<a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button type="button" id="csvBtn">Download splits CSV</button>
+<button type="button" class="primary" id="pngBtn">Download route card PNG</button>
+</div>
+<p class="sub" id="actionMsg" style="margin-top:10px"></p>
+</section>
+<div class="grid2 hidden" id="vizGrid">
+<section class="panel">
+<h2>Route shape</h2>
+<p class="sub">Green dot is the start, red flag is the finish. Track shape only — no street map behind it.</p>
+<canvas class="plot" id="routeCanvas" width="880" height="640"></canvas>
+</section>
+<section class="panel">
+<h2>Elevation profile</h2>
+<p class="sub">Height from the file, plotted against distance along the track.</p>
+<canvas class="plot" id="eleCanvas" width="880" height="420"></canvas>
+<h2 style="margin-top:22px">Kilometre splits</h2>
+<p class="sub">Time, pace and elevation change for each kilometre.</p>
+<div style="overflow-x:auto"><table id="splitsTable">
+<thead><tr><th>Split</th><th>Time</th><th>Pace</th><th>Elev. change</th></tr></thead>
+<tbody id="splitsBody"></tbody>
+</table></div>
+</section>
+</div>
+<section class="panel">
+<h2>Recent tracks on this device</h2>
+<p class="sub">Only the name, date and distance are remembered here (maximum 10) — never the GPX file itself.</p>
+<ul class="recent" id="recentList"></ul>
+<p class="empty" id="recentEmpty">No tracks viewed yet on this device.</p>
+<div class="actions"><button type="button" id="clearRecentBtn">Clear recent list</button></div>
+</section>
+<section class="panel">
+<h2>How to get a GPX file</h2>
+<p class="sub">Most fitness apps can export any recorded activity as GPX.</p>
+<div class="steps">
+<div class="step"><b>Strava</b><p>Open the activity on the Strava website, tap the three-dot menu, and choose Export GPX.</p></div>
+<div class="step"><b>Google Fit / Fitbit</b><p>Export your activity data from the app settings or Google Takeout, then pick the .gpx file for the workout.</p></div>
+<div class="step"><b>Other apps and watches</b><p>Garmin, Suunto, Polar, Samsung Health and most GPS watches offer a GPX export for each activity.</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>Honest limits</h2>
+<p class="sub" style="margin:0">Route shape only — no street map, roads or place names. GPS accuracy depends on the recording phone or watch; elevation comes from the file, not a survey. Small wobbles are smoothed in the gain count, and impossible jumps (over 60 km/h) are flagged and left out of the distance.</p>
+</section>
+<footer>
+<p>DTZ GPX Route Viewer Studio — a free tool by <a href="https://www.darktechzon.site/">Dark Tech Zone</a>. Your GPX file is processed only in your browser; nothing is uploaded.</p>
+</footer>
+</div>
+<script>
+/*CORE-START*/
+var DTZ_GPX = (function(){
+function haversineKm(a,b){
+var R=6371, dLat=(b.lat-a.lat)*Math.PI/180, dLon=(b.lon-a.lon)*Math.PI/180;
+var la1=a.lat*Math.PI/180, la2=b.lat*Math.PI/180;
+var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)*Math.sin(dLon/2);
+return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function decodeEntities(s){
+return String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+.replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,'&');
+}
+function parseGpx(text){
+if(typeof text!=='string' || text.indexOf('<')===-1) throw new Error('That does not look like a GPX file. Please choose a .gpx file exported from your fitness app.');
+var nameMatch=text.match(/<name>([^<]*)<\/name>/i);
+var name=nameMatch?decodeEntities(nameMatch[1]).trim():'';
+var points=[];
+var re=/<(?:trkpt|rtept)\b([^>]*)>([\s\S]*?)<\/(?:trkpt|rtept)>|<(?:trkpt|rtept)\b([^>]*)\/>/gi;
+var m;
+while((m=re.exec(text))!==null){
+var attrs=m[1]!==undefined?m[1]:(m[3]||'');
+var inner=m[2]||'';
+var latM=attrs.match(/\blat\s*=\s*"([^"]+)"/i)||attrs.match(/\blat\s*=\s*'([^']+)'/i);
+var lonM=attrs.match(/\blon\s*=\s*"([^"]+)"/i)||attrs.match(/\blon\s*=\s*'([^']+)'/i);
+if(!latM||!lonM) continue;
+var lat=parseFloat(latM[1]), lon=parseFloat(lonM[1]);
+if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180) continue;
+var eleM=inner.match(/<ele>([^<]*)<\/ele>/i);
+var timeM=inner.match(/<time>([^<]*)<\/time>/i);
+var ele=eleM?parseFloat(eleM[1]):null;
+var t=timeM?Date.parse(timeM[1].trim()):NaN;
+points.push({lat:lat,lon:lon,ele:isFinite(ele)?ele:null,time:isFinite(t)?t:null});
+}
+if(points.length===0) throw new Error('No track points were found in that file. Make sure it is a GPX activity export with a recorded track, not a route-only or empty file.');
+return {name:name,points:points};
+}
+function elevationTotals(points){
+var gain=0,loss=0,anchor=null,min=null,max=null,has=false;
+for(var i=0;i<points.length;i++){
+var e=points[i].ele;
+if(e===null||e===undefined||!isFinite(e)) continue;
+has=true;
+if(min===null||e<min)min=e;
+if(max===null||e>max)max=e;
+if(anchor===null){anchor=e;continue;}
+var diff=e-anchor;
+if(diff>=1){gain+=diff;anchor=e;}
+else if(diff<=-1){loss+=-diff;anchor=e;}
+}
+return {gain:gain,loss:loss,min:min,max:max,has:has};
+}
+function analyzeTrack(points){
+if(!points||points.length===0) throw new Error('No track points to analyse.');
+var warnings=[];
+var dist=0,spikes=0,movingSec=0,maxSpeed=0;
+var cum=[0];
+var hasTime=points.some(function(p){return p.time!==null&&p.time!==undefined;});
+for(var i=1;i<points.length;i++){
+var d=haversineKm(points[i-1],points[i]);
+var dt=(hasTime&&points[i].time!=null&&points[i-1].time!=null)?(points[i].time-points[i-1].time)/1000:null;
+var speed=(dt!==null&&dt>0)?(d/(dt/3600)):null;
+if(speed!==null&&speed>60){spikes++;cum.push(dist);continue;}
+dist+=d;cum.push(dist);
+if(speed!==null){
+if(speed>maxSpeed)maxSpeed=speed;
+if(speed>0.5)movingSec+=dt;
+}
+}
+var ele=elevationTotals(points);
+var elapsedSec=null;
+if(hasTime){
+var first=null,last=null;
+points.forEach(function(p){if(p.time!=null){if(first===null)first=p.time;last=p.time;}});
+if(first!==null&&last!==null&&last>first)elapsedSec=(last-first)/1000;
+}
+if(!hasTime)warnings.push('This file has no timestamps, so time, pace and splits by time cannot be shown. Distance and elevation are still calculated.');
+if(!ele.has)warnings.push('This file has no elevation data, so the elevation profile and gain are unavailable.');
+if(spikes>0)warnings.push(spikes+' GPS jump'+(spikes>1?'s were':' was')+' detected (faster than 60 km/h between points) and left out of the distance. This usually means the GPS lost signal for a moment.');
+if(points.length<10)warnings.push('This track has very few points ('+points.length+'), so the route shape and numbers are only rough.');
+var bbox={minLat:Infinity,maxLat:-Infinity,minLon:Infinity,maxLon:-Infinity};
+points.forEach(function(p){
+if(p.lat<bbox.minLat)bbox.minLat=p.lat; if(p.lat>bbox.maxLat)bbox.maxLat=p.lat;
+if(p.lon<bbox.minLon)bbox.minLon=p.lon; if(p.lon>bbox.maxLon)bbox.maxLon=p.lon;
+});
+var splits=buildSplits(points,cum,dist,hasTime);
+var avgSpeed=(elapsedSec&&elapsedSec>0)?dist/(elapsedSec/3600):null;
+var avgPace=(elapsedSec&&dist>0)?(elapsedSec/60)/dist:null;
+var stats={
+pointCount:points.length,distanceKm:dist,
+gainM:ele.has?ele.gain:null,lossM:ele.has?ele.loss:null,
+minEleM:ele.min,maxEleM:ele.max,hasEle:ele.has,hasTime:hasTime,
+elapsedSec:elapsedSec,movingSec:hasTime?movingSec:null,
+avgSpeedKmh:avgSpeed,avgPaceMinKm:avgPace,
+maxSpeedKmh:hasTime?maxSpeed:null,spikes:spikes,
+start:points[0],end:points[points.length-1],bbox:bbox,
+splits:splits,warnings:warnings,cumKm:cum
+};
+stats.verdict=verdict(stats);
+return stats;
+}
+function buildSplits(points,cum,totalKm,hasTime){
+var splits=[];
+if(totalKm<=0)return splits;
+var whole=Math.floor(totalKm);
+var bounds=[];
+for(var k=1;k<=whole;k++)bounds.push(k);
+if(totalKm-whole>0.05)bounds.push(totalKm);
+if(bounds.length===0)bounds.push(totalKm);
+function atKm(target){
+for(var i=1;i<cum.length;i++){
+if(cum[i]>=target){
+var seg=cum[i]-cum[i-1];
+var f=seg>0?(target-cum[i-1])/seg:0;
+var t=(points[i-1].time!=null&&points[i].time!=null)?points[i-1].time+f*(points[i].time-points[i-1].time):null;
+var e=(points[i-1].ele!=null&&points[i].ele!=null)?points[i-1].ele+f*(points[i].ele-points[i-1].ele):null;
+return {time:t,ele:e};
+}
+}
+var last=points[points.length-1];
+return {time:last.time,ele:last.ele};
+}
+var prevKm=0,prev=atKm(0);
+bounds.forEach(function(b,idx){
+var cur=atKm(b);
+var len=b-prevKm;
+var sec=(hasTime&&prev.time!=null&&cur.time!=null)?(cur.time-prev.time)/1000:null;
+splits.push({
+index:idx+1,fromKm:prevKm,toKm:b,lengthKm:len,
+seconds:sec,paceMinKm:(sec!==null&&len>0)?(sec/60)/len:null,
+eleChangeM:(prev.ele!=null&&cur.ele!=null)?cur.ele-prev.ele:null
+});
+prevKm=b;prev=cur;
+});
+return splits;
+}
+function verdict(s){
+var kind=s.distanceKm<3?'short outing':(s.distanceKm<10?'solid outing':(s.distanceKm<25?'long outing':'big endurance effort'));
+var climb=(s.gainM!==null&&s.gainM>=30)?' with '+Math.round(s.gainM)+' m of climbing':(s.gainM!==null?' on mostly gentle ground':'');
+var time=s.elapsedSec?(' in '+formatDuration(s.elapsedSec)):'';
+var pace=s.avgPaceMinKm?(' at an average of '+formatPace(s.avgPaceMinKm)):'';
+return 'A '+kind+' of '+s.distanceKm.toFixed(2)+' km'+climb+time+pace+'.';
+}
+function formatDuration(sec){
+if(sec===null||sec===undefined||!isFinite(sec))return '--';
+sec=Math.round(sec);
+var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+function pad(n){return (n<10?'0':'')+n;}
+return h>0?(h+':'+pad(m)+':'+pad(s)):(m+':'+pad(s));
+}
+function formatPace(minPerKm){
+if(minPerKm===null||minPerKm===undefined||!isFinite(minPerKm)||minPerKm<=0)return '--';
+var totalSec=Math.round(minPerKm*60);
+var m=Math.floor(totalSec/60),s=totalSec%60;
+return m+':'+(s<10?'0':'')+s+' /km';
+}
+function fmt(n,digits){return (n===null||n===undefined||!isFinite(n))?'--':Number(n).toFixed(digits===undefined?2:digits);}
+function buildSummary(name,s){
+var lines=[];
+lines.push((name||'GPX track')+' — viewed with DTZ GPX Route Viewer Studio');
+lines.push(s.verdict);
+lines.push('Distance: '+fmt(s.distanceKm)+' km');
+if(s.elapsedSec)lines.push('Time: '+formatDuration(s.elapsedSec)+(s.movingSec!==null?' (moving '+formatDuration(s.movingSec)+')':''));
+if(s.avgPaceMinKm)lines.push('Average pace: '+formatPace(s.avgPaceMinKm));
+if(s.avgSpeedKmh)lines.push('Average speed: '+fmt(s.avgSpeedKmh,1)+' km/h');
+if(s.gainM!==null)lines.push('Elevation gain: '+Math.round(s.gainM)+' m, loss: '+Math.round(s.lossM)+' m (min '+Math.round(s.minEleM)+' m, max '+Math.round(s.maxEleM)+' m)');
+lines.push('Track points: '+s.pointCount);
+lines.push('Free tool: https://www.darktechzon.site/gpx-route-viewer-studio/');
+return lines.join('\n');
+}
+function csvEscape(v){
+var str=String(v===null||v===undefined?'':v);
+if(/[",\n\r]/.test(str))return '"'+str.replace(/"/g,'""')+'"';
+return str;
+}
+function buildSplitsCsv(name,s){
+var rows=[['Track',name||'GPX track'],['Split','From km','To km','Time','Pace per km','Elevation change m']];
+s.splits.forEach(function(sp){
+rows.push([sp.index,fmt(sp.fromKm),fmt(sp.toKm),
+sp.seconds!==null?formatDuration(sp.seconds):'',
+sp.paceMinKm!==null?formatPace(sp.paceMinKm):'',
+sp.eleChangeM!==null?Math.round(sp.eleChangeM):'']);
+});
+return rows.map(function(r){return r.map(csvEscape).join(',');}).join('\r\n');
+}
+function sanitizeRecent(list){
+if(!Array.isArray(list))return [];
+var out=[];
+for(var i=0;i<list.length&&out.length<10;i++){
+var it=list[i];
+if(!it||typeof it!=='object')continue;
+var nm=typeof it.name==='string'?it.name.slice(0,80):'';
+var dt=typeof it.date==='string'?it.date.slice(0,30):'';
+var dk=Number(it.distanceKm);
+if(!nm||!isFinite(dk)||dk<0)continue;
+out.push({name:nm,date:dt,distanceKm:Math.round(dk*100)/100});
+}
+return out;
+}
+function sampleTrack(){
+var points=[];
+var centerLat=33.7450,centerLon=73.0550;
+var start=Date.UTC(2026,0,4,6,30,0);
+var N=260,raw=[];
+for(var i=0;i<=N;i++){
+var th=(i/N)*Math.PI*2;
+var rKm=1.02+0.16*Math.sin(3*th+0.6)+0.07*Math.sin(5*th);
+var dx=rKm*Math.cos(th)*1.18, dy=rKm*Math.sin(th)*0.92;
+var lat=centerLat+dy/111.32;
+var lon=centerLon+dx/(111.32*Math.cos(centerLat*Math.PI/180));
+var ele=655+128*Math.sin(th-0.9)+22*Math.sin(3*th+1.2);
+raw.push({lat:lat,lon:lon,ele:Math.round(ele*10)/10,time:null});
+}
+var total=0,dists=[0];
+for(var j=1;j<raw.length;j++){var d=haversineKm(raw[j-1],raw[j]);total+=d;dists.push(d);}
+var targetSec=58*60,weights=[],wsum=0;
+for(var k=1;k<raw.length;k++){
+var uphill=Math.max(0,raw[k].ele-raw[k-1].ele);
+var w=dists[k]*(1+uphill*0.55);
+weights.push(w);wsum+=w;
+}
+var t=start;raw[0].time=t;
+for(var q=1;q<raw.length;q++){t+=targetSec*(weights[q-1]/wsum)*1000;raw[q].time=Math.round(t);}
+return {name:'Sample: Margalla Hills trail loop (simulated)',points:raw};
+}
+return {haversineKm:haversineKm,parseGpx:parseGpx,analyzeTrack:analyzeTrack,
+elevationTotals:elevationTotals,formatDuration:formatDuration,formatPace:formatPace,
+buildSummary:buildSummary,buildSplitsCsv:buildSplitsCsv,csvEscape:csvEscape,
+sanitizeRecent:sanitizeRecent,sampleTrack:sampleTrack,fmt:fmt};
+})();
+/*CORE-END*/
+</script>
+<script>
+(function(){
+var C=DTZ_GPX;
+var current=null,currentName='',clearArmed=false;
+function $(id){return document.getElementById(id);}
+function token(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function showError(msg){var b=$('errorBox');b.textContent=msg;b.className='msg err show';}
+function hideError(){$('errorBox').className='msg err';}
+function showWarnings(list){
+var b=$('warnBox');
+if(!list||!list.length){b.className='msg warn';b.textContent='';return;}
+b.textContent=list.join(' ');
+b.className='msg warn show';
+}
+function statHtml(v,l){return '<div class="stat"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function loadRecent(){
+try{return C.sanitizeRecent(JSON.parse(localStorage.getItem('dtz-gpx-recent-v1')||'[]'));}
+catch(e){return [];}
+}
+function renderRecent(){
+var list=loadRecent(),ul=$('recentList');
+ul.innerHTML=list.map(function(it){
+return '<li><span>'+esc(it.name)+'</span><span class="d">'+esc(it.date)+' · '+C.fmt(it.distanceKm)+' km</span></li>';
+}).join('');
+$('recentEmpty').style.display=list.length?'none':'block';
+}
+function remember(name,stats){
+var list=loadRecent();
+list.unshift({name:name,date:new Date().toISOString().slice(0,10),distanceKm:stats.distanceKm});
+try{localStorage.setItem('dtz-gpx-recent-v1',JSON.stringify(C.sanitizeRecent(list)));}catch(e){}
+renderRecent();
+}
+function drawRoute(canvas,points,stats,forCard){
+var ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+var paper=token('--paper'),grid=token('--grid'),route=token('--route'),
+pine=token('--pine'),start=token('--start'),finish=token('--finish'),muted=token('--muted');
+ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+ctx.strokeStyle=grid;ctx.lineWidth=1;
+for(var gx=0;gx<=W;gx+=W/10){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+for(var gy=0;gy<=H;gy+=H/8){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+var b=stats.bbox,pad=forCard?70:46;
+var midLat=(b.minLat+b.maxLat)/2;
+var kx=Math.cos(midLat*Math.PI/180);
+var spanX=Math.max(0.0001,(b.maxLon-b.minLon)*kx),spanY=Math.max(0.0001,b.maxLat-b.minLat);
+var scale=Math.min((W-pad*2)/spanX,(H-pad*2)/spanY);
+var ox=(W-spanX*scale)/2,oy=(H-spanY*scale)/2;
+function px(p){return [ox+(p.lon-b.minLon)*kx*scale, H-(oy+(p.lat-b.minLat)*scale)];}
+ctx.strokeStyle=route;ctx.lineWidth=forCard?9:5;ctx.lineJoin='round';ctx.lineCap='round';
+ctx.beginPath();
+points.forEach(function(p,i){var xy=px(p);if(i===0)ctx.moveTo(xy[0],xy[1]);else ctx.lineTo(xy[0],xy[1]);});
+ctx.stroke();
+var s=px(points[0]),f=px(points[points.length-1]);
+ctx.fillStyle=start;ctx.beginPath();ctx.arc(s[0],s[1],forCard?16:10,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.stroke();
+ctx.strokeStyle=finish;ctx.lineWidth=forCard?6:4;
+ctx.beginPath();ctx.moveTo(f[0],f[1]);ctx.lineTo(f[0],f[1]-(forCard?64:40));ctx.stroke();
+ctx.fillStyle=finish;ctx.beginPath();
+ctx.moveTo(f[0],f[1]-(forCard?64:40));ctx.lineTo(f[0]+(forCard?44:28),f[1]-(forCard?48:30));ctx.lineTo(f[0],f[1]-(forCard?32:20));
+ctx.closePath();ctx.fill();
+ctx.fillStyle=pine;ctx.font='bold '+(forCard?34:20)+'px sans-serif';ctx.textAlign='center';
+ctx.fillText('N',W-34,44);
+ctx.beginPath();ctx.moveTo(W-34,54);ctx.lineTo(W-44,82);ctx.lineTo(W-24,82);ctx.closePath();ctx.fill();
+var widthKm=C.haversineKm({lat:midLat,lon:b.minLon},{lat:midLat,lon:b.maxLon});
+ctx.fillStyle=muted;ctx.font=(forCard?26:15)+'px sans-serif';ctx.textAlign='left';
+ctx.fillText('Track width approx '+C.fmt(widthKm,1)+' km',18,H-16);
+}
+function drawElevation(canvas,points,stats){
+var ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+var paper=token('--paper'),grid=token('--grid'),pine=token('--pine'),
+fill=token('--ele-fill'),muted=token('--muted'),route=token('--route');
+ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+ctx.font='15px sans-serif';
+if(!stats.hasEle){
+ctx.fillStyle=muted;ctx.textAlign='center';
+ctx.fillText('No elevation data in this file.',W/2,H/2);return;
+}
+var padL=58,padR=16,padT=18,padB=36;
+var min=stats.minEleM,max=stats.maxEleM;
+if(max-min<10){max+=5;min-=5;}
+var total=Math.max(0.01,stats.distanceKm);
+function X(km){return padL+(km/total)*(W-padL-padR);}
+function Y(e){return padT+(1-(e-min)/(max-min))*(H-padT-padB);}
+ctx.strokeStyle=grid;ctx.fillStyle=muted;ctx.textAlign='right';
+for(var i=0;i<=3;i++){
+var e=min+(max-min)*i/3,y=Y(e);
+ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+ctx.fillText(Math.round(e)+' m',padL-8,y+5);
+}
+ctx.textAlign='center';
+for(var k=0;k<=Math.floor(total);k+=Math.max(1,Math.floor(total/6))){
+ctx.fillText(k+' km',X(k),H-12);
+}
+ctx.beginPath();var started=false,lastX=padL;
+points.forEach(function(p,i){
+if(p.ele===null)return;
+var x=X(stats.cumKm[i]),y=Y(p.ele);
+if(!started){ctx.moveTo(x,H-padB);ctx.lineTo(x,y);started=true;}
+else ctx.lineTo(x,y);
+lastX=x;
+});
+ctx.lineTo(lastX,H-padB);ctx.closePath();
+ctx.fillStyle=fill;ctx.fill();
+ctx.beginPath();started=false;
+points.forEach(function(p,i){
+if(p.ele===null)return;
+var x=X(stats.cumKm[i]),y=Y(p.ele);
+if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+});
+ctx.strokeStyle=pine;ctx.lineWidth=2.5;ctx.stroke();
+ctx.fillStyle=route;
+ctx.fillText('max '+Math.round(stats.maxEleM)+' m',X(total*0.5),padT+4);
+}
+function render(name,points,stats,isSample){
+current={points:points,stats:stats};currentName=name;
+$('trackName').textContent=name;
+$('trackMeta').textContent=(isSample?'Built-in simulated sample track. ':'')+stats.pointCount+' track points'+
+(stats.hasTime&&points[0].time?' · recorded '+new Date(points[0].time).toLocaleString():'');
+$('verdict').textContent=stats.verdict;
+var html='';
+html+=statHtml(C.fmt(stats.distanceKm)+' km','Distance');
+html+=statHtml(stats.elapsedSec?C.formatDuration(stats.elapsedSec):'--','Elapsed time');
+html+=statHtml(stats.movingSec!==null&&stats.hasTime?C.formatDuration(stats.movingSec):'--','Moving time');
+html+=statHtml(C.formatPace(stats.avgPaceMinKm),'Average pace');
+html+=statHtml(stats.avgSpeedKmh?C.fmt(stats.avgSpeedKmh,1)+' km/h':'--','Average speed');
+html+=statHtml(stats.maxSpeedKmh?C.fmt(stats.maxSpeedKmh,1)+' km/h':'--','Max speed');
+html+=statHtml(stats.gainM!==null?Math.round(stats.gainM)+' m':'--','Elevation gain');
+html+=statHtml(stats.lossM!==null?Math.round(stats.lossM)+' m':'--','Elevation loss');
+html+=statHtml(stats.minEleM!==null?Math.round(stats.minEleM)+'–'+Math.round(stats.maxEleM)+' m':'--','Elevation range');
+$('statsGrid').innerHTML=html;
+$('coordsLine').textContent='Start '+stats.start.lat.toFixed(5)+', '+stats.start.lon.toFixed(5)+
+'  ·  Finish '+stats.end.lat.toFixed(5)+', '+stats.end.lon.toFixed(5);
+$('splitsBody').innerHTML=stats.splits.map(function(sp){
+var label='Km '+(sp.index)+(sp.lengthKm<0.95?' ('+C.fmt(sp.lengthKm)+' km)':'');
+return '<tr><td>'+label+'</td><td>'+(sp.seconds!==null?C.formatDuration(sp.seconds):'--')+
+'</td><td>'+C.formatPace(sp.paceMinKm)+'</td><td>'+
+(sp.eleChangeM!==null?(sp.eleChangeM>=0?'+':'')+Math.round(sp.eleChangeM)+' m':'--')+'</td></tr>';
+}).join('')||'<tr><td colspan="4">No splits for this track.</td></tr>';
+$('waBtn').href='https://wa.me/?text='+encodeURIComponent(C.buildSummary(name,stats));
+$('resultPanel').className='panel';
+$('vizGrid').className='grid2';
+drawRoute($('routeCanvas'),points,stats,false);
+drawElevation($('eleCanvas'),points,stats);
+showWarnings(stats.warnings);
+$('actionMsg').textContent='';
+}
+function handleText(text,fallbackName,isSample){
+try{
+var parsed=C.parseGpx(text);
+var stats=C.analyzeTrack(parsed.points);
+hideError();
+var name=parsed.name||fallbackName||'GPX track';
+render(name,parsed.points,stats,!!isSample);
+remember(name,stats);
+}catch(err){
+showError(err.message+' Your previous track (if any) is still shown below.');
+}
+}
+function handleFile(file){
+if(!file)return;
+if(file.size>10*1024*1024){showError('That file is larger than 10 MB. Please export a single activity GPX and try again.');return;}
+var reader=new FileReader();
+reader.onload=function(){handleText(String(reader.result||''),file.name.replace(/\.gpx$/i,''),false);};
+reader.onerror=function(){showError('The file could not be read. Please try choosing it again.');};
+reader.readAsText(file);
+}
+$('chooseBtn').addEventListener('click',function(){$('fileInput').click();});
+$('fileInput').addEventListener('change',function(e){handleFile(e.target.files[0]);e.target.value='';});
+var dz=$('dropZone');
+['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.className='drop over';});});
+['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.className='drop';});});
+dz.addEventListener('drop',function(e){if(e.dataTransfer.files.length)handleFile(e.dataTransfer.files[0]);});
+document.addEventListener('paste',function(e){
+var t=(e.clipboardData||window.clipboardData);
+if(!t)return;
+var text=t.getData('text');
+if(text&&text.indexOf('<gpx')!==-1&&document.activeElement!==$('pasteText')){
+handleText(text,'Pasted GPX track',false);
+}
+});
+$('pasteToggle').addEventListener('click',function(){
+var b=$('pasteBox');b.className=b.className.indexOf('open')===-1?'pastebox open':'pastebox';
+});
+$('pasteLoadBtn').addEventListener('click',function(){handleText($('pasteText').value,'Pasted GPX track',false);});
+$('sampleBtn').addEventListener('click',function(){
+var s=C.sampleTrack();
+try{
+hideError();
+var stats=C.analyzeTrack(s.points);
+render(s.name,s.points,stats,true);
+remember(s.name,stats);
+}catch(err){showError(err.message);}
+});
+$('copyBtn').addEventListener('click',function(){
+if(!current)return;
+var text=C.buildSummary(currentName,current.stats);
+function done(){$('actionMsg').textContent='Summary copied. Paste it anywhere you like.';}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){$('actionMsg').textContent=text;});
+}else{$('actionMsg').textContent=text;}
+});
+function download(blob,filename){
+var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download=filename;
+document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+$('csvBtn').addEventListener('click',function(){
+if(!current)return;
+download(new Blob([C.buildSplitsCsv(currentName,current.stats)],{type:'text/csv'}),'dtz-gpx-splits.csv');
+$('actionMsg').textContent='Splits CSV downloaded.';
+});
+$('pngBtn').addEventListener('click',function(){
+if(!current)return;
+var stats=current.stats;
+var card=document.createElement('canvas');card.width=1080;card.height=1350;
+var ctx=card.getContext('2d');
+ctx.fillStyle=token('--card');ctx.fillRect(0,0,1080,1350);
+ctx.fillStyle=token('--pine');ctx.textAlign='left';
+ctx.font='bold 44px sans-serif';
+var title=currentName.length>42?currentName.slice(0,42)+'…':currentName;
+ctx.fillText(title,60,90);
+ctx.font='30px sans-serif';ctx.fillStyle=token('--muted');
+ctx.fillText(stats.verdict.length>64?stats.verdict.slice(0,64)+'…':stats.verdict,60,140);
+var routeC=document.createElement('canvas');routeC.width=960;routeC.height=700;
+drawRoute(routeC,current.points,stats,true);
+ctx.drawImage(routeC,60,180);
+ctx.fillStyle=token('--pine');ctx.font='bold 52px sans-serif';
+ctx.fillText(C.fmt(stats.distanceKm)+' km',60,980);
+ctx.fillText(stats.elapsedSec?C.formatDuration(stats.elapsedSec):'--',420,980);
+ctx.fillText(stats.gainM!==null?Math.round(stats.gainM)+' m gain':'--',720,980);
+ctx.font='28px sans-serif';ctx.fillStyle=token('--muted');
+ctx.fillText('Distance',60,1024);ctx.fillText('Time',420,1024);ctx.fillText('Elevation',720,1024);
+ctx.fillText('Pace '+C.formatPace(stats.avgPaceMinKm)+'  ·  '+stats.pointCount+' GPS points',60,1100);
+ctx.fillStyle=token('--route');ctx.font='bold 36px sans-serif';
+ctx.fillText('Dark Tech Zone',60,1230);
+ctx.fillStyle=token('--muted');ctx.font='28px sans-serif';
+ctx.fillText('darktechzon.site/gpx-route-viewer-studio',60,1280);
+card.toBlob(function(blob){
+if(blob){download(blob,'dtz-gpx-route-card.png');$('actionMsg').textContent='Route card PNG downloaded (1080 x 1350).';}
+},'image/png');
+});
+$('clearRecentBtn').addEventListener('click',function(){
+if(!clearArmed){
+clearArmed=true;this.textContent='Tap again to confirm clear';
+var btn=this;setTimeout(function(){clearArmed=false;btn.textContent='Clear recent list';},3500);
+return;
+}
+clearArmed=false;this.textContent='Clear recent list';
+try{localStorage.removeItem('dtz-gpx-recent-v1');}catch(e){}
+renderRecent();
+});
+renderRecent();
+})();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
