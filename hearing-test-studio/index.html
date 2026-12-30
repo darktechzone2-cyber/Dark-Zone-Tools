@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearing Test Online Free - Frequency Tone Test for Ears | Dark Tech Zone</title>
+<meta name="description" content="Free online hearing test in your browser. Play pure tones from 125 Hz to 16 kHz in your left ear, right ear or both, mark what you hear and get a clear frequency report. No signup, nothing uploaded.">
+<link rel="canonical" href="https://www.darktechzon.site/hearing-test-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Hearing Test Studio - Dark Tech Zone">
+<meta property="og:description" content="Check which frequencies you can hear, ear by ear, with pure tones from 125 Hz to 16 kHz. Free, in your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/hearing-test-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Hearing Test Studio","url":"https://www.darktechzon.site/hearing-test-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: atmospheric · theme: deep-aqua (dark slate, aqua signal) · app screen · signature: frequency ladder that lights up as you answer */
+:root{
+--bg:#0e171c;--panel:#16232b;--panel2:#1d2f39;--ink:#eef6f4;--muted:#a9bcb8;--line:#2b414d;
+--aqua:#2dd4bf;--aqua-ink:#0b2420;--amber:#ffb224;--red:#ff6b6b;--stage:#091116;
+--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--r:14px;--gap:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--aqua)}
+button,input,select{font-family:var(--font)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;gap:14px;align-items:center;padding:8px 0 18px}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(26px,4.5vw,40px);line-height:1.12;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:6px 0 0;max-width:64ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:var(--gap)}
+.panel h2{font-size:18px;margin:0 0 10px}
+.stage{background:var(--stage);border:2px dashed var(--line);border-radius:var(--r);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.freq{font-family:var(--mono);font-size:clamp(34px,7vw,56px);font-weight:800;line-height:1}
+.hint{color:var(--muted);margin-top:10px;max-width:46ch}
+.wave{display:flex;gap:5px;align-items:flex-end;height:44px;margin:16px 0 4px}
+.wave i{width:7px;background:var(--line);border-radius:4px;height:42px;transform-origin:bottom;transform:scaleY(.25)}
+.wave.playing i{background:var(--aqua);animation:wave 0.7s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
+@keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:15px}
+button:hover{border-color:var(--aqua)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{background:var(--aqua);color:var(--aqua-ink);border-color:var(--aqua)}
+button.sel{border-color:var(--aqua);box-shadow:inset 0 0 0 1px var(--aqua)}
+label{color:var(--muted);font-size:14px}
+input[type=range]{accent-color:var(--aqua);width:180px;max-width:60vw}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:640px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rung{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.rung b{display:block;font-family:var(--mono);font-size:16px}
+.rung span{color:var(--muted);font-size:13px}
+.rung.heard{border-color:var(--aqua)} .rung.heard span{color:var(--aqua)}
+.rung.missed{border-color:var(--red)} .rung.missed span{color:var(--red)}
+.rung.now{box-shadow:0 0 0 2px var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:13px}
+ul.check{list-style:none;margin:8px 0 0;padding:0}
+ul.check li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.note{color:var(--muted);font-size:14px}
+.warn{border-left:4px solid var(--amber);padding:10px 12px;background:var(--stage);border-radius:8px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--aqua);color:var(--aqua-ink);font-weight:800;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){.wave.playing i{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>DTZ Hearing Test Studio</h1>
+<p class="sub">Play pure tones from 125 Hz to 16 kHz and mark what you actually hear. Best with headphones in a quiet room. Free, no signup, nothing is uploaded or recorded.</p>
+</div>
+</header>
+
+<div class="grid">
+<main>
+<section class="panel" aria-label="Hearing test">
+<h2>1. Pick an ear, set a comfortable volume</h2>
+<div class="row" role="group" aria-label="Ear">
+<button id="earBoth" class="sel" type="button">Both ears</button>
+<button id="earLeft" type="button">Left ear</button>
+<button id="earRight" type="button">Right ear</button>
+</div>
+<div class="row">
+<label for="vol">Tone volume</label>
+<input id="vol" type="range" min="2" max="40" value="14">
+<span id="volVal" class="note">14%</span>
+<button id="calBtn" type="button">Play 1 kHz check tone</button>
+</div>
+<p class="note">Start low. If the check tone feels loud, lower the volume before you begin. Never turn it up just to chase a tone you cannot hear.</p>
+
+<h2 style="margin-top:20px">2. Listen, then answer honestly</h2>
+<div class="stage">
+<div class="freq" id="freqLabel">Ready</div>
+<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="hint" id="stageHint">Press Start test. Each tone plays for about a second. Answer Heard it or Did not hear it, and the next frequency follows.</p>
+</div>
+<div class="row">
+<button id="startBtn" class="primary" type="button">Start test</button>
+<button id="replayBtn" type="button" disabled>Replay tone</button>
+<button id="heardBtn" type="button" disabled>Heard it</button>
+<button id="missedBtn" type="button" disabled>Did not hear it</button>
+<button id="resetBtn" type="button">Reset</button>
+</div>
+<div class="ladder" id="ladder" aria-label="Frequency results"></div>
+<div class="stats">
+<div class="stat"><b id="statHeard">0 / 10</b><span>tones heard</span></div>
+<div class="stat"><b id="statHigh">—</b><span>highest heard</span></div>
+<div class="stat"><b id="statEar">Both</b><span>ear tested</span></div>
+</div>
+<div class="row">
+<button id="copyBtn" type="button" disabled>Copy report</button>
+</div>
+<p class="note" id="verdict">Your result summary will appear here after the test.</p>
+</section>
+</main>
+
+<aside>
+<section class="panel">
+<h2>How to read the result</h2>
+<ul class="check">
+<li>125–500 Hz: low sounds, bass and rumble.</li>
+<li>1–4 kHz: the range that carries most speech clarity.</li>
+<li>8 kHz and above: high detail. Many adults stop hearing the top tones first, and cheap earbuds often cannot play them at all.</li>
+<li>Compare left and right. A big difference between ears is worth checking properly.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Before you trust a miss</h2>
+<p class="warn">This is a quick self-check, not a medical test. Phone speakers and low-cost earbuds roll off low and high frequencies, and room noise hides quiet tones. If you miss speech-range tones, or one ear is clearly weaker, see an audiologist for a real test. Keep the volume comfortable and stop if anything hurts.</p>
+</section>
+<section class="panel">
+<h2>More free tools</h2>
+<ul class="check">
+<li><a href="https://www.darktechzon.site/">All Dark Tech Zone tools</a></li>
+<li><a href="https://www.darktechzon.site/mouse-tester-studio/">Mouse Tester Studio</a></li>
+<li><a href="https://www.darktechzon.site/keyboard-tester-studio/">Keyboard Tester Studio</a></li>
+</ul>
+</section>
+</aside>
+</div>
+
+<footer>Dark Tech Zone. Learn. Build. Secure. Tones are generated live in your browser with Web Audio. No audio is recorded or sent anywhere.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* CORE-START */
+var FREQUENCIES = [125,250,500,1000,2000,3000,4000,6000,8000,16000];
+function formatFreq(hz){ return hz >= 1000 ? ((hz/1000) + " kHz") : (hz + " Hz"); }
+function panForEar(ear){ return ear === "left" ? -1 : (ear === "right" ? 1 : 0); }
+function summarize(results){
+  var heard = results.filter(function(r){return r.heard;});
+  var missed = results.filter(function(r){return !r.heard;});
+  var highest = heard.length ? Math.max.apply(null, heard.map(function(r){return r.hz;})) : 0;
+  var speechMissed = missed.filter(function(r){return r.hz >= 1000 && r.hz <= 4000;}).map(function(r){return r.hz;});
+  return {total: results.length, heardCount: heard.length, missedCount: missed.length, highestHeard: highest, speechMissed: speechMissed};
+}
+function verdictFor(summary){
+  if (!summary.total) return "No tones answered yet.";
+  if (summary.speechMissed.length) return "You missed speech-range tone(s) at " + summary.speechMissed.map(formatFreq).join(", ") + ". Try again in a quiet room with headphones, and get a proper hearing check if it repeats.";
+  if (summary.heardCount === summary.total) return "You heard every tone in this test, up to " + formatFreq(summary.highestHeard) + ". Nice ears, and good headphones.";
+  return "Speech-range tones all heard. Highest tone heard: " + formatFreq(summary.highestHeard) + ". Missing only the highest tones is common and can also be your earbuds.";
+}
+function buildReport(ear, results){
+  var s = summarize(results);
+  var lines = ["DTZ Hearing Test Studio report", "Ear: " + ear, "Heard: " + s.heardCount + " / " + s.total, "Highest heard: " + (s.highestHeard ? formatFreq(s.highestHeard) : "none")];
+  results.forEach(function(r){ lines.push(formatFreq(r.hz) + ": " + (r.heard ? "heard" : "not heard")); });
+  lines.push(verdictFor(s));
+  lines.push("Quick self-check only, not a medical test. https://www.darktechzon.site/hearing-test-studio/");
+  return lines.join("\n");
+}
+/* CORE-END */
+
+var ear = "both", idx = -1, results = [], ctx = null, playing = false;
+var $ = function(id){ return document.getElementById(id); };
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.className="toast show"; setTimeout(function(){t.className="toast";},2200); }
+function audioCtx(){ if(!ctx){ var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); } if(ctx.state==="suspended") ctx.resume(); return ctx; }
+function playTone(hz){
+  var ac = audioCtx(), t = ac.currentTime;
+  var osc = ac.createOscillator(), gain = ac.createGain();
+  osc.type = "sine"; osc.frequency.value = hz;
+  var vol = Number($("vol").value)/100;
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(vol, t+0.08);
+  gain.gain.setValueAtTime(vol, t+0.95);
+  gain.gain.linearRampToValueAtTime(0, t+1.15);
+  var node = gain;
+  if (ac.createStereoPanner){ var pan = ac.createStereoPanner(); pan.pan.value = panForEar(ear); gain.connect(pan); node = pan; }
+  osc.connect(gain); node.connect(ac.destination);
+  playing = true; $("wave").className = "wave playing";
+  osc.start(t); osc.stop(t+1.2);
+  osc.onended = function(){ playing=false; $("wave").className="wave"; };
+}
+function renderLadder(){
+  var box = $("ladder"); box.innerHTML = "";
+  FREQUENCIES.forEach(function(hz,i){
+    var d = document.createElement("div"); d.className = "rung" + (i===idx ? " now" : "");
+    var r = results[i];
+    if (r){ d.className += r.heard ? " heard" : " missed"; }
+    d.innerHTML = "<b>" + formatFreq(hz) + "</b><span>" + (r ? (r.heard ? "heard" : "not heard") : (i===idx ? "playing" : "waiting")) + "</span>";
+    box.appendChild(d);
+  });
+  var s = summarize(results.filter(Boolean));
+  $("statHeard").textContent = s.heardCount + " / " + FREQUENCIES.length;
+  $("statHigh").textContent = s.highestHeard ? formatFreq(s.highestHeard) : "—";
+  $("statEar").textContent = ear === "both" ? "Both" : (ear === "left" ? "Left" : "Right");
+}
+function setEar(next){
+  ear = next;
+  $("earBoth").className = ear==="both" ? "sel" : "";
+  $("earLeft").className = ear==="left" ? "sel" : "";
+  $("earRight").className = ear==="right" ? "sel" : "";
+  renderLadder();
+}
+function askCurrent(){
+  if (idx >= FREQUENCIES.length){ finish(); return; }
+  $("freqLabel").textContent = "Tone " + (idx+1) + " of " + FREQUENCIES.length;
+  $("stageHint").textContent = "Listen carefully. Did you hear a clear tone just now?";
+  $("heardBtn").disabled = false; $("missedBtn").disabled = false; $("replayBtn").disabled = false;
+  renderLadder(); playTone(FREQUENCIES[idx]);
+}
+function answer(heard){
+  results[idx] = {hz: FREQUENCIES[idx], heard: heard};
+  idx++; renderLadder();
+  if (idx >= FREQUENCIES.length){ finish(); } else { askCurrent(); }
+}
+function finish(){
+  idx = FREQUENCIES.length;
+  $("freqLabel").textContent = "Done";
+  $("stageHint").textContent = "Test complete. Copy the report, or reset and test the other ear.";
+  $("heardBtn").disabled = true; $("missedBtn").disabled = true; $("replayBtn").disabled = true;
+  $("copyBtn").disabled = false;
+  $("verdict").textContent = verdictFor(summarize(results.filter(Boolean)));
+  renderLadder();
+}
+function reset(){
+  idx = -1; results = [];
+  $("freqLabel").textContent = "Ready";
+  $("stageHint").textContent = "Press Start test. Each tone plays for about a second.";
+  $("heardBtn").disabled = true; $("missedBtn").disabled = true; $("replayBtn").disabled = true; $("copyBtn").disabled = true;
+  $("verdict").textContent = "Your result summary will appear here after the test.";
+  renderLadder();
+}
+$("earBoth").onclick = function(){ setEar("both"); };
+$("earLeft").onclick = function(){ setEar("left"); };
+$("earRight").onclick = function(){ setEar("right"); };
+$("vol").oninput = function(){ $("volVal").textContent = $("vol").value + "%"; };
+$("calBtn").onclick = function(){ playTone(1000); toast("Playing 1 kHz check tone"); };
+$("startBtn").onclick = function(){ results = []; idx = 0; $("copyBtn").disabled = true; askCurrent(); };
+$("replayBtn").onclick = function(){ if(idx>=0 && idx<FREQUENCIES.length) playTone(FREQUENCIES[idx]); };
+$("heardBtn").onclick = function(){ answer(true); };
+$("missedBtn").onclick = function(){ answer(false); };
+$("resetBtn").onclick = reset;
+$("copyBtn").onclick = function(){
+  var text = buildReport(ear, results.filter(Boolean));
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast("Report copied"); }); }
+  else { toast("Copy not available in this browser"); }
+};
+renderLadder();
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
