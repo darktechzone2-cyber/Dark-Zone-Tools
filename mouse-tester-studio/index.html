@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse Tester Online Free - Button, Double Click and Scroll Test | Dark Tech Zone</title>
+<meta name="description" content="Free online mouse tester in your browser. Test left, right, middle and side buttons, catch double-click switch faults, check scroll wheel direction and estimate polling rate. No signup, nothing uploaded.">
+<link rel="canonical" href="https://www.darktechzon.site/mouse-tester-studio/">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DTZ Mouse Tester Studio - Dark Tech Zone">
+<meta property="og:description" content="Test every mouse button, catch double-click faults, check the scroll wheel and estimate polling rate. Free, in your browser.">
+<meta property="og:url" content="https://www.darktechzon.site/mouse-tester-studio/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DTZ Mouse Tester Studio","url":"https://www.darktechzon.site/mouse-tester-studio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+/* Hallmark · genre: atmospheric · theme: bench-teal (graphite bench, lime signal) · app screen · signature: lit mouse diagram over a test bench */
+:root{
+--bg:#10161a;--panel:#182026;--panel2:#1f2a31;--ink:#eef4f1;--muted:#a7b5ae;--line:#2c3a41;
+--lime:#b6f09c;--lime-ink:#1c2b12;--teal:#2dd4bf;--red:#ff6b6b;--amber:#ffb224;
+--stage:#0a0f12;--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--r:14px;--gap:16px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--teal)}
+button,input{font-family:var(--font)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;gap:14px;align-items:center;padding:8px 0 18px}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+h1{text-wrap:balance;font-size:clamp(26px,4.5vw,40px);line-height:1.12;margin:0;overflow-wrap:break-word;min-width:0}
+.sub{color:var(--muted);margin:6px 0 0;max-width:64ch}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:var(--gap)}
+.panel h2{font-size:18px;margin:0 0 10px}
+.mouseBox{text-align:center}
+.mouseBox svg{width:min(100%,260px);height:auto}
+.part{fill:var(--panel2);stroke:var(--line);stroke-width:2;transition:fill .12s ease}
+.part.lit{fill:var(--lime)}
+.part.seen{stroke:var(--teal)}
+.partLabel{fill:var(--muted);font-size:13px;font-family:var(--font)}
+.verdict{display:inline-block;margin-top:12px;padding:7px 16px;border:3px solid var(--muted);color:var(--muted);border-radius:8px;font-weight:900;letter-spacing:.04em;transform:rotate(-2deg);font-size:17px}
+.verdict.good{border-color:var(--lime);color:var(--lime)}
+.verdict.warn{border-color:var(--amber);color:var(--amber)}
+.verdict.bad{border-color:var(--red);color:var(--red)}
+.pad{position:relative;background:var(--stage);border:2px dashed var(--line);border-radius:var(--r);min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad.over{border-color:var(--lime)}
+.pad .big{font-size:22px;font-weight:800}
+.pad .hint{color:var(--muted);margin-top:6px;max-width:46ch}
+.trail{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--teal);pointer-events:none;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:21px;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:15px}
+button:hover{border-color:var(--lime)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+ul.check{list-style:none;margin:8px 0 0;padding:0}
+ul.check li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+ul.check li b{color:var(--ink);font-family:var(--mono);font-weight:700;text-align:right}
+.note{color:var(--muted);font-size:14px}
+.log{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:13px;max-height:170px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lime);color:var(--lime-ink);font-weight:800;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){.part,.toast{transition:none}.verdict{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone logo">
+<div>
+<h1>DTZ Mouse Tester Studio</h1>
+<p class="sub">Test every button, catch double-click switch faults, check the scroll wheel and estimate polling rate. Free in your browser, no signup, nothing uploaded.</p>
+</div>
+</header>
+
+<div class="grid">
+<section class="panel mouseBox" aria-label="Mouse diagram">
+<h2>Your mouse</h2>
+<svg viewBox="0 0 260 340" role="img" aria-label="Mouse diagram with left, right, middle and side buttons">
+<path class="part" id="partBody" d="M130 18 C74 18 42 66 42 140 L42 238 C42 296 82 326 130 326 C178 326 218 296 218 238 L218 140 C218 66 186 18 130 18 Z"></path>
+<path class="part" id="partLeft" d="M130 18 C88 18 56 48 46 96 L130 96 Z"></path>
+<path class="part" id="partRight" d="M130 18 C172 18 204 48 214 96 L130 96 Z"></path>
+<rect class="part" id="partMiddle" x="118" y="52" width="24" height="58" rx="12"></rect>
+<rect class="part" id="partBack" x="30" y="150" width="16" height="44" rx="8"></rect>
+<rect class="part" id="partForward" x="30" y="202" width="16" height="44" rx="8"></rect>
+<text class="partLabel" x="66" y="66">Left</text>
+<text class="partLabel" x="164" y="66">Right</text>
+<text class="partLabel" x="104" y="132">Wheel</text>
+<text class="partLabel" x="52" y="176">Back</text>
+<text class="partLabel" x="52" y="228">Forward</text>
+</svg>
+<div><span class="verdict" id="verdict">Start clicking</span></div>
+<p class="note">Buttons light up live. A teal outline means that button has been seen at least once.</p>
+<div class="row" style="justify-content:center">
+<button type="button" id="demoBtn">Run demo</button>
+<button type="button" id="resetBtn">Reset test</button>
+</div>
+</section>
+
+<div>
+<section class="panel" aria-label="Test pad">
+<h2>Test bench</h2>
+<div class="pad" id="pad" tabindex="0" aria-label="Mouse test pad. Click, scroll and move your mouse here.">
+<div>
+<div class="big" id="padTitle">Click, scroll and move here</div>
+<div class="hint" id="padHint">Use left, right, middle and side buttons. Scroll up and down. Move in circles for the polling estimate. Right-click menu is blocked inside this pad only.</div>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="statClicks">0</b><span>Total clicks</span></div>
+<div class="stat"><b id="statFaults">0</b><span>Double-click faults</span></div>
+<div class="stat"><b id="statScroll">0 / 0</b><span>Scroll up / down</span></div>
+<div class="stat"><b id="statPoll">-</b><span>Polling estimate</span></div>
+</div>
+<div class="row">
+<button type="button" class="primary" id="copyBtn">Copy report</button>
+<button type="button" id="saveBtn">Save result</button>
+</div>
+<p class="note" id="saveNote"></p>
+</section>
+
+<section class="panel" aria-label="Checklist">
+<h2>Checklist</h2>
+<ul class="check">
+<li><span>Buttons seen</span><b id="checkButtons">0 / 5</b></li>
+<li><span>Fastest repeat click</span><b id="checkFastest">-</b></li>
+<li><span>Scroll wheel</span><b id="checkScroll">Not tested</b></li>
+<li><span>Movement samples</span><b id="checkSamples">0</b></li>
+<li><span>Drag hold</span><b id="checkDrag">Not tested</b></li>
+</ul>
+<p class="note">A repeat click under 80 ms on the same button is flagged as a possible switch fault. Fast human double clicks are usually slower than that. Polling is an estimate from browser movement events, so treat it as a guide, not a lab measurement.</p>
+</section>
+
+<section class="panel" aria-label="Event log">
+<h2>Event log</h2>
+<div class="log" id="log">No events yet.</div>
+</section>
+</div>
+</div>
+
+<footer>
+<p>Dark Tech Zone - Learn. Build. Secure. This tester runs fully on your device. On a phone, use Run demo to see how it works, then test a real mouse on a computer.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var BUTTON_NAMES={0:"Left",1:"Middle",2:"Right",3:"Back",4:"Forward"};
+var FAULT_MS=80;
+function classifyInterval(ms){
+  if(ms===null||ms===undefined||!isFinite(ms)||ms<0)return "none";
+  if(ms<FAULT_MS)return "fault";
+  if(ms<250)return "double";
+  return "normal";
+}
+function median(list){
+  if(!list||!list.length)return null;
+  var s=list.slice().sort(function(a,b){return a-b;});
+  var m=Math.floor(s.length/2);
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;
+}
+function pollingHz(intervals){
+  var clean=(intervals||[]).filter(function(x){return isFinite(x)&&x>0&&x<100;});
+  if(clean.length<12)return null;
+  var med=median(clean);
+  if(!med)return null;
+  return Math.round(1000/med);
+}
+function verdictFor(state){
+  var seen=Object.keys(state.seen||{}).length;
+  if(state.faults>0)return {label:"Fault found",tone:"bad"};
+  if(seen>=3&&state.scrollUp>0&&state.scrollDown>0)return {label:"Looks healthy",tone:"good"};
+  if(state.clicks>0||state.scrollUp>0||state.scrollDown>0)return {label:"Keep testing",tone:"warn"};
+  return {label:"Start clicking",tone:""};
+}
+function reportText(state){
+  var seen=Object.keys(state.seen||{}).map(function(k){return BUTTON_NAMES[k]||k;}).join(", ")||"none";
+  var hz=pollingHz(state.moveIntervals||[]);
+  return [
+    "DTZ Mouse Tester Studio report",
+    "Verdict: "+verdictFor(state).label,
+    "Buttons seen: "+seen+" ("+Object.keys(state.seen||{}).length+"/5)",
+    "Total clicks: "+state.clicks,
+    "Double-click faults (under 80 ms): "+state.faults,
+    "Fastest repeat click: "+(state.fastest===null?"-":Math.round(state.fastest)+" ms"),
+    "Scroll up/down: "+state.scrollUp+" / "+state.scrollDown,
+    "Polling estimate: "+(hz?hz+" Hz (browser estimate)":"not enough movement samples"),
+    "Drag hold: "+(state.dragMs?Math.round(state.dragMs)+" ms over "+Math.round(state.dragDist)+" px":"not tested")
+  ].join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={BUTTON_NAMES:BUTTON_NAMES,FAULT_MS:FAULT_MS,classifyInterval:classifyInterval,median:median,pollingHz:pollingHz,verdictFor:verdictFor,reportText:reportText};
+}
+if(typeof document!=="undefined"){
+  var state=null;
+  var lastClick={};
+  var lastMoveAt=null,lastPos=null,dragStart=null,dragDist=0;
+  var logLines=[];
+  function freshState(){
+    return {clicks:0,faults:0,seen:{},counts:{},scrollUp:0,scrollDown:0,fastest:null,moveIntervals:[],dragMs:0,dragDist:0};
+  }
+  state=freshState();
+  function el(id){return document.getElementById(id);}
+  function toast(msg){
+    var t=el("toast");t.textContent=msg;t.classList.add("show");
+    setTimeout(function(){t.classList.remove("show");},2600);
+  }
+  function addLog(line){
+    logLines.unshift(line);
+    if(logLines.length>40)logLines.length=40;
+    el("log").textContent=logLines.join("\n");
+  }
+  function partId(button){
+    return {0:"partLeft",1:"partMiddle",2:"partRight",3:"partBack",4:"partForward"}[button]||null;
+  }
+  function light(button,on){
+    var id=partId(button);if(!id)return;
+    var node=el(id);
+    if(on)node.classList.add("lit");else node.classList.remove("lit");
+    if(state.seen[button])node.classList.add("seen");
+  }
+  function render(){
+    el("statClicks").textContent=String(state.clicks);
+    el("statFaults").textContent=String(state.faults);
+    el("statScroll").textContent=state.scrollUp+" / "+state.scrollDown;
+    var hz=pollingHz(state.moveIntervals);
+    el("statPoll").textContent=hz?hz+" Hz":"-";
+    el("checkButtons").textContent=Object.keys(state.seen).length+" / 5";
+    el("checkFastest").textContent=state.fastest===null?"-":Math.round(state.fastest)+" ms";
+    el("checkScroll").textContent=(state.scrollUp>0&&state.scrollDown>0)?"Both directions":(state.scrollUp+state.scrollDown>0?"One direction":"Not tested");
+    el("checkSamples").textContent=String(state.moveIntervals.length);
+    el("checkDrag").textContent=state.dragMs?Math.round(state.dragMs)+" ms, "+Math.round(state.dragDist)+" px":"Not tested";
+    var v=verdictFor(state);
+    var badge=el("verdict");
+    badge.textContent=v.label;
+    badge.className="verdict"+(v.tone?" "+v.tone:"");
+  }
+  function press(button,now,source){
+    var name=BUTTON_NAMES[button]||("Button "+button);
+    state.clicks++;
+    state.seen[button]=true;
+    state.counts[button]=(state.counts[button]||0)+1;
+    var prev=lastClick[button];
+    var kind="normal";
+    if(prev!==undefined){
+      var gap=now-prev;
+      if(state.fastest===null||gap<state.fastest)state.fastest=gap;
+      kind=classifyInterval(gap);
+      if(kind==="fault"){
+        state.faults++;
+        addLog(name+" repeat in "+Math.round(gap)+" ms - possible double-click fault");
+      }else{
+        addLog(name+" click ("+state.counts[button]+"), repeat gap "+Math.round(gap)+" ms");
+      }
+    }else{
+      addLog(name+" click ("+state.counts[button]+")"+(source==="demo"?" - demo":""));
+    }
+    lastClick[button]=now;
+    light(button,true);
+    setTimeout(function(){light(button,false);},180);
+    render();
+    return kind;
+  }
+  var pad=el("pad");
+  pad.addEventListener("contextmenu",function(e){e.preventDefault();});
+  pad.addEventListener("mousedown",function(e){
+    e.preventDefault();
+    press(e.button,performance.now(),"real");
+    dragStart={at:performance.now(),x:e.clientX,y:e.clientY};
+    dragDist=0;lastPos={x:e.clientX,y:e.clientY};
+    pad.classList.add("over");
+  });
+  window.addEventListener("mouseup",function(){
+    if(dragStart){
+      var held=performance.now()-dragStart.at;
+      if(held>250&&dragDist>30){
+        state.dragMs=held;state.dragDist=dragDist;
+        addLog("Drag hold "+Math.round(held)+" ms over "+Math.round(dragDist)+" px");
+      }
+      dragStart=null;pad.classList.remove("over");render();
+    }
+  });
+  pad.addEventListener("wheel",function(e){
+    e.preventDefault();
+    if(e.deltaY<0){state.scrollUp++;addLog("Scroll up ("+state.scrollUp+")");}
+    else if(e.deltaY>0){state.scrollDown++;addLog("Scroll down ("+state.scrollDown+")");}
+    light(1,true);setTimeout(function(){light(1,false);},140);
+    render();
+  },{passive:false});
+  pad.addEventListener("mousemove",function(e){
+    var now=performance.now();
+    if(lastMoveAt!==null){
+      var gap=now-lastMoveAt;
+      if(gap>0&&gap<100){
+        state.moveIntervals.push(gap);
+        if(state.moveIntervals.length>240)state.moveIntervals.shift();
+      }
+    }
+    lastMoveAt=now;
+    if(dragStart&&lastPos){
+      var dx=e.clientX-lastPos.x,dy=e.clientY-lastPos.y;
+      dragDist+=Math.sqrt(dx*dx+dy*dy);
+    }
+    lastPos={x:e.clientX,y:e.clientY};
+    if(state.moveIntervals.length%12===0)render();
+  });
+  pad.addEventListener("touchstart",function(){
+    el("padTitle").textContent="Touch detected";
+    el("padHint").textContent="A phone touch is not a mouse test. Tap Run demo to preview, then open this page on a computer with the mouse you want to check.";
+  },{passive:true});
+  el("resetBtn").addEventListener("click",function(){
+    state=freshState();lastClick={};lastMoveAt=null;logLines=[];
+    ["partLeft","partMiddle","partRight","partBack","partForward"].forEach(function(id){
+      el(id).classList.remove("lit");el(id).classList.remove("seen");
+    });
+    el("log").textContent="No events yet.";
+    el("saveNote").textContent="";
+    render();toast("Test reset");
+  });
+  el("demoBtn").addEventListener("click",function(){
+    var seq=[0,2,1,3,4];
+    seq.forEach(function(button,i){
+      setTimeout(function(){press(button,performance.now(),"demo");},i*420);
+    });
+    setTimeout(function(){
+      state.scrollUp++;state.scrollDown++;
+      addLog("Demo scroll up and down");
+      render();toast("Demo done - now try your real mouse");
+    },seq.length*420+200);
+  });
+  el("copyBtn").addEventListener("click",function(){
+    var text=reportText(state);
+    function done(){toast("Report copied");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(err){toast("Copy failed - select the log instead");}
+      document.body.removeChild(ta);
+    }
+  });
+  el("saveBtn").addEventListener("click",function(){
+    try{
+      var key="dtz_mouse_tester_recent";
+      var list=JSON.parse(localStorage.getItem(key)||"[]");
+      list.unshift({at:new Date().toISOString(),verdict:verdictFor(state).label,clicks:state.clicks,faults:state.faults});
+      list=list.slice(0,5);
+      localStorage.setItem(key,JSON.stringify(list));
+      el("saveNote").textContent="Saved on this device. Recent saves: "+list.length+" (latest: "+list[0].verdict+").";
+      toast("Result saved on this device");
+    }catch(err){
+      el("saveNote").textContent="Saving is not available in this browser.";
+    }
+  });
+  render();
+}
+</script>
+<!-- DTZ Splash Intro (added 2026-11-25) -->
+<style>
+#dtz-splash-overlay{position:fixed;inset:0;z-index:2147483647;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .45s ease;cursor:pointer}
+#dtz-splash-overlay.dtz-splash-hide{opacity:0;pointer-events:none}
+.dtz-splash-logo-wrap{position:relative;width:190px;height:190px;margin-bottom:22px}
+.dtz-splash-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.dtz-splash-ring1{inset:-12px;border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:dtz-splash-spin 3.2s linear infinite}
+.dtz-splash-ring2{inset:-22px;border-left-color:#ff2e88;border-right-color:#ff2e88;animation:dtz-splash-spin-rev 4.6s linear infinite}
+.dtz-splash-ring3{inset:-32px;border-top-color:#9d4dff;animation:dtz-splash-spin 7s linear infinite;opacity:.7}
+@keyframes dtz-splash-spin{to{transform:rotate(360deg)}}
+@keyframes dtz-splash-spin-rev{to{transform:rotate(-360deg)}}
+.dtz-splash-logo{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 42px #00e5ff,0 0 90px rgba(157,77,255,.45);animation:dtz-splash-logo-in .8s cubic-bezier(.17,.89,.32,1.28) both}
+@keyframes dtz-splash-logo-in{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dtz-splash-title{font-size:30px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#fff;text-align:center;animation:dtz-splash-title-in .7s ease .25s both}
+.dtz-splash-title span{color:#00e5ff}
+@keyframes dtz-splash-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.dtz-splash-tagline{margin-top:8px;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#8be9ff;text-align:center;animation:dtz-splash-title-in .7s ease .45s both}
+.dtz-splash-skip{margin-top:20px;font-size:11px;letter-spacing:2px;color:#5b7186;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dtz-splash-ring,.dtz-splash-logo,.dtz-splash-title,.dtz-splash-tagline{animation:none!important}}
+@media (max-width:480px){.dtz-splash-logo-wrap{width:150px;height:150px}.dtz-splash-title{font-size:22px;letter-spacing:3px}.dtz-splash-tagline{font-size:12px;letter-spacing:3px}}
+</style>
+<div id="dtz-splash-overlay" role="presentation">
+  <div class="dtz-splash-logo-wrap">
+    <div class="dtz-splash-ring dtz-splash-ring1"></div>
+    <div class="dtz-splash-ring dtz-splash-ring2"></div>
+    <div class="dtz-splash-ring dtz-splash-ring3"></div>
+    <img class="dtz-splash-logo" src="https://cdn.jsdelivr.net/gh/darktechzone2-cyber/dark-zone-md-pair@main/dtz-official-logo.jpg" alt="Dark Tech Zone" onerror="this.style.display='none'">
+  </div>
+  <div class="dtz-splash-title">Dark <span>Tech</span> Zone</div>
+  <div class="dtz-splash-tagline">Learn. Build. Secure.</div>
+  <div class="dtz-splash-skip">Tap to skip</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('dtz-splash-overlay');
+  if(!el)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    el.classList.add('dtz-splash-hide');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},500);
+  }
+  el.addEventListener('click',hide);
+  el.addEventListener('touchstart',hide,{passive:true});
+  setTimeout(hide,reduced?350:2500);
+})();
+</script>
+<!-- /DTZ Splash Intro -->
+
+</body>
+</html>
